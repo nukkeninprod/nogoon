@@ -9,6 +9,17 @@
   },
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.nogoon.io"
+        }
+      ],
+      "destination": "https://nogoon.io/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
