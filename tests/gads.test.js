@@ -275,6 +275,33 @@ test('keyless: Vercel token is exchanged for a service account token, then the s
   assert.ok(!google.calls.some((c) => c.url.includes('oauth2.googleapis.com')));
 });
 
+test('keyless: the manager account of the OAuth setup is not sent', async () => {
+  // Production keeps GOOGLE_ADS_LOGIN_CUSTOMER_ID from the OAuth setup. The
+  // service account is a direct user of the account, not of that manager.
+  const env = { ...ENV, ...KEYLESS_ENV };
+  const google = keylessGoogle({ ':uploadClickConversions': json(200, { results: [{}] }) });
+  const redis = fakeRedis();
+  await reportPurchase({ session: session(), redis, env, fetchImpl: google.fetchImpl, oidc: async () => 'jwt' });
+  const ingest = google.calls.at(-1);
+  assert.deepEqual(ingest.body.destinations[0], {
+    operatingAccount: { accountType: 'GOOGLE_ADS', accountId: '1234567890' },
+    productDestinationId: '555000111',
+  });
+
+  const adsOnly = keylessGoogle({ ':uploadClickConversions': json(200, { results: [{}] }) });
+  await reportPurchase({ session: session({ id: 'cs_live_ads' }), redis, env: { ...env, GOOGLE_ADS_UPLOAD_API: 'googleads' }, fetchImpl: adsOnly.fetchImpl, oidc: async () => 'jwt' });
+  assert.equal(adsOnly.calls.at(-1).headers['login-customer-id'], undefined);
+  assert.equal(adsOnly.calls.at(-1).headers['developer-token'], 'dev-token');
+
+  // The OAuth sign-in still sends it.
+  const oauth = fakeGoogle({
+    'oauth2.googleapis.com/token': json(200, { access_token: 'tok', scope: DM_SCOPE }),
+    'datamanager.googleapis.com/v1/events:ingest': json(200, { requestId: 'r' }),
+  });
+  await reportPurchase({ session: session({ id: 'cs_live_oauth' }), redis, env: ENV, fetchImpl: oauth.fetchImpl });
+  assert.equal(oauth.calls.at(-1).body.destinations[0].loginAccount.accountId, '1112223333');
+});
+
 test('keyless: each failing step is named, and the sale waits for a retry', async () => {
   const run = async (google, oidc = async () => 'jwt') => {
     const redis = fakeRedis();
