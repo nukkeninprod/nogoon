@@ -15,8 +15,11 @@ try {
 
 const ATTR_FIELDS = [
   'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
-  'gclid', 'fbclid', 'rdt_cid', 'ttclid', 'referrer', 'landing_path',
+  'gclid', 'gbraid', 'wbraid', 'click_ts', 'fbclid', 'rdt_cid', 'ttclid',
+  'referrer', 'landing_path',
 ];
+
+const hasAdClick = (a) => Boolean(a.gclid || a.gbraid || a.wbraid);
 
 function getClientIp(req) {
   return (
@@ -27,17 +30,32 @@ function getClientIp(req) {
   );
 }
 
+function pickAttr(obj) {
+  const out = {};
+  if (!obj || typeof obj !== 'object') return out;
+  for (const f of ATTR_FIELDS) {
+    if (obj[f]) out[f] = String(obj[f]).slice(0, 450); // Stripe metadata value max 500 chars
+  }
+  return out;
+}
+
+// Attribution cookie set by /api/attr on the landing page.
+function loadAttrFromCookie(req) {
+  const match = (req.headers.cookie || '').match(/(?:^|;\s*)ng_attr=([^;]+)/);
+  if (!match) return {};
+  try {
+    return pickAttr(JSON.parse(Buffer.from(match[1], 'base64url').toString('utf8')));
+  } catch (e) {
+    return {};
+  }
+}
+
 async function loadAttrByIp(ip) {
   if (!redis || !ip || ip === 'unknown') return {};
   try {
     const raw = await redis.get(`nogoon:attr:ip:${ip}`);
     if (!raw) return {};
-    const obj = typeof raw === 'string' ? JSON.parse(raw) : raw;
-    const out = {};
-    for (const f of ATTR_FIELDS) {
-      if (obj[f]) out[f] = String(obj[f]).slice(0, 450); // Stripe metadata value max 500 chars
-    }
-    return out;
+    return pickAttr(typeof raw === 'string' ? JSON.parse(raw) : raw);
   } catch (e) {
     console.error('[checkout] attr lookup error:', e.message);
     return {};
@@ -60,8 +78,17 @@ export default async function handler(req, res) {
       : stripe;
 
     const ip = getClientIp(req);
-    const attr = await loadAttrByIp(ip);
+    // The cookie belongs to this browser, so it wins. The IP record is the
+    // fallback: the desktop app has no cookie, and a buyer may have clicked
+    // the ad in another browser on the same connection.
+    const fromCookie = loadAttrFromCookie(req);
+    const fromIp = await loadAttrByIp(ip);
+    const useCookie = Object.keys(fromCookie).length > 0 && (hasAdClick(fromCookie) || !hasAdClick(fromIp));
+    const attr = useCookie ? fromCookie : fromIp;
     const metadata = { ...attr, attr_ip: ip };
+    if (Object.keys(attr).length) metadata.attr_src = useCookie ? 'cookie' : 'ip';
+    const country = String(req.headers['x-vercel-ip-country'] || '').toUpperCase();
+    if (/^[A-Z]{2}$/.test(country)) metadata.country = country;
     if (req.query?.os === 'win' || /Windows/i.test(req.headers['user-agent'] || '')) {
       metadata.platform = 'win';
       metadata.delivery = isApp ? 'desktop' : 'website';
