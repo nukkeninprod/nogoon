@@ -2542,6 +2542,10 @@
     // Analytics helper
     function track(name, data) {
       const payload = Object.assign({ product: 'app' }, data || {});
+      // GA4 reads an event parameter named "source" as the traffic source and
+      // re-attributes the whole session to it (a Google Ads visit became
+      // "hero_copy"). Send the button name as "cta" instead.
+      if ('source' in payload) { payload.cta = payload.source; delete payload.source; }
       if (window.va) window.va('event', { name, data: payload });
       if (typeof gtag === 'function') gtag('event', name, payload);
     }
@@ -2566,8 +2570,10 @@
     // /api/track records the source (google/reddit/tiktok/direct/etc).
     (function captureAttribution() {
       try {
-        if (sessionStorage.getItem('nogoon_attr_sent')) return;
         const qs = new URLSearchParams(window.location.search);
+        // A new ad click is always recorded, even later in the same tab session.
+        const hasAdClick = qs.get('gclid') || qs.get('gbraid') || qs.get('wbraid');
+        if (sessionStorage.getItem('nogoon_attr_sent') && !hasAdClick) return;
         const payload = {
           utm_source:   qs.get('utm_source')   || '',
           utm_medium:   qs.get('utm_medium')   || '',
@@ -2575,13 +2581,15 @@
           utm_content:  qs.get('utm_content')  || '',
           utm_term:     qs.get('utm_term')     || '',
           gclid:        qs.get('gclid')        || '',
+          gbraid:       qs.get('gbraid')       || '',
+          wbraid:       qs.get('wbraid')       || '',
           fbclid:       qs.get('fbclid')       || '',
           rdt_cid:      qs.get('rdt_cid')      || '',
           ttclid:       qs.get('ttclid')       || '',
           referrer:     document.referrer      || '',
           landing_path: window.location.pathname || '/',
         };
-        const hasSignal = payload.utm_source || payload.gclid || payload.fbclid ||
+        const hasSignal = payload.utm_source || hasAdClick || payload.fbclid ||
                           payload.rdt_cid || payload.ttclid || payload.referrer;
         if (!hasSignal) {
           sessionStorage.setItem('nogoon_attr_sent', '1');

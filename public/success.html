@@ -380,37 +380,54 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'AW-17897044845');
-    gtag('config', 'G-0TPCRYPNQT');
-
-    // Google Ads purchase conversion — Achat PermaBlock
-    // Dedup via transaction_id (Stripe checkout session_id is unique).
-    gtag('event', 'conversion', {
-      'send_to': 'AW-17897044845/ABmjCLap3LAcEO32_NVC',
-      'value': 9.0,
-      'currency': 'USD',
-      'transaction_id': new URLSearchParams(window.location.search).get('session_id') || ''
-    });
-
-    // GA4 purchase event
-    gtag('event', 'purchase', {
-      'transaction_id': new URLSearchParams(window.location.search).get('session_id') || '',
-      'value': 9.0,
-      'currency': 'USD',
-      'items': [{ 'item_id': 'nogoon_permanent', 'item_name': 'nogoon permanent block', 'price': 9.0, 'quantity': 1 }]
-    });
+    // Coming back from Stripe Checkout must not restart the visit as a
+    // "checkout.stripe.com" referral, or GA4 loses the real traffic source.
+    gtag('config', 'G-0TPCRYPNQT', /(^|\.)stripe\.com$/.test((document.referrer.match(/^https?:\/\/([^/]+)/) || [])[1] || '') ? { ignore_referrer: 'true' } : {});
   </script>
   <!-- Reddit Pixel -->
   <script>
     !function(w,d){if(!w.rdt){var p=w.rdt=function(){p.sendEvent?p.sendEvent.apply(p,arguments):p.callQueue.push(arguments)};p.callQueue=[];var t=d.createElement("script");t.src="https://www.redditstatic.com/ads/pixel.js",t.async=!0;var s=d.getElementsByTagName("script")[0];s.parentNode.insertBefore(t,s)}}(window,document);
     rdt('init','a2_j0oae916y0oa');
     rdt('track', 'PageVisit');
-    // Reddit Purchase conversion — dedup via transactionId (Stripe session_id)
-    rdt('track', 'Purchase', {
-      value: 9.0,
-      currency: 'USD',
-      transactionId: new URLSearchParams(window.location.search).get('session_id') || '',
-      itemCount: 1
-    });
+  </script>
+  <script>
+    // Purchase events (GA4, Reddit): sent once per order, and only after the
+    // server confirms the Stripe session is paid. Before, they fired on every
+    // load of this page (reloads, test orders, visits without an order), which
+    // inflated purchases in GA4.
+    // Google Ads does not get its purchase from this page: the server reports
+    // it (lib/gads.js), so ad blockers cannot hide a sale from Google Ads.
+    (function reportPurchaseOnce() {
+      var sid = new URLSearchParams(window.location.search).get('session_id') || '';
+      if (!/^cs_live_/.test(sid)) return; // no order, or Stripe test mode
+      var key = 'ng_purchase_reported_' + sid;
+      try { if (localStorage.getItem(key)) return; } catch (e) {}
+      var tries = 0;
+      (function check() {
+        tries++;
+        fetch('/api/check-payment?session=' + encodeURIComponent(sid) + '&details=1', { cache: 'no-store' })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (d) {
+            if (!d || !d.paid) { if (tries < 5) setTimeout(check, 1500); return; }
+            try {
+              if (localStorage.getItem(key)) return;
+              localStorage.setItem(key, '1');
+            } catch (e) {}
+            var value = typeof d.amount === 'number' ? d.amount / 100 : 9.0;
+            var currency = String(d.currency || 'usd').toUpperCase();
+            gtag('event', 'purchase', {
+              'transaction_id': sid,
+              'value': value,
+              'currency': currency,
+              'items': [{ 'item_id': 'nogoon_permanent', 'item_name': 'nogoon permanent block', 'price': value, 'quantity': 1 }]
+            });
+            if (typeof rdt === 'function') {
+              rdt('track', 'Purchase', { value: value, currency: currency, transactionId: sid, itemCount: 1 });
+            }
+          })
+          .catch(function () { if (tries < 5) setTimeout(check, 1500); });
+      })();
+    })();
   </script>
   <!-- Hotjar Tracking Code for nogoon -->
   <script>

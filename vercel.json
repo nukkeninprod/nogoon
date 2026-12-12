@@ -5,8 +5,17 @@
     },
     "api/setup-ps1.js": {
       "includeFiles": "scripts/setup.ps1"
+    },
+    "api/gads-cron.js": {
+      "maxDuration": 60
     }
   },
+  "crons": [
+    {
+      "path": "/api/gads-cron",
+      "schedule": "15 */3 * * *"
+    }
+  ],
   "redirects": [
     {
       "source": "/",

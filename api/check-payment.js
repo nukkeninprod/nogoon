@@ -24,9 +24,13 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Invalid session' });
   }
 
+  // details=1 (success page): also return the amount, so the purchase event
+  // carries the real order value. Needs Stripe, so it skips the Redis fast path.
+  const wantsDetails = req.query.details === '1';
+
   try {
     // Fast path: Redis already marked paid by webhook
-    if (redis) {
+    if (redis && !wantsDetails) {
       const val = await redis.get(`nogoon:paid:${session}`);
       if (val === '1') return res.status(200).json({ paid: true });
     }
@@ -38,6 +42,15 @@ export default async function handler(req, res) {
     // Cache in Redis so future polls are fast
     if (paid && redis) {
       await redis.set(`nogoon:paid:${session}`, '1', { ex: 86400 }).catch(() => {});
+    }
+
+    if (wantsDetails) {
+      return res.status(200).json({
+        paid,
+        amount: stripeSession.amount_total,
+        currency: stripeSession.currency,
+        livemode: stripeSession.livemode,
+      });
     }
 
     return res.status(200).json({ paid });
