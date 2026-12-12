@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {
   reportPurchase, reconcile, checkHealth, loadRecord, saveRecord, recentRecords,
-  dataManagerBody, googleAdsBody, readConfig, conversionFromSession, MAX_ATTEMPTS,
+  dataManagerBody, googleAdsBody, readConfig, conversionFromSession, missingConfig, MAX_ATTEMPTS,
 } from '../lib/gads.js';
 
 const ENV = {
@@ -223,6 +223,119 @@ test('health: validate-only probe, no secrets in the report', async () => {
   const broken = await checkHealth({ env: { ...ENV, GOOGLE_ADS_REFRESH_TOKEN: '' }, fetchImpl: google.fetchImpl });
   assert.equal(broken.health.ok, false);
   assert.deepEqual(broken.health.missing, ['GOOGLE_ADS_REFRESH_TOKEN']);
+});
+
+// ── Keyless sign-in (Vercel OIDC -> Google service account) ─────────────────
+
+const PROVIDER = 'projects/1234/locations/global/workloadIdentityPools/vercel/providers/site';
+const KEYLESS_ENV = {
+  GOOGLE_ADS_CUSTOMER_ID: '123-456-7890',
+  GOOGLE_ADS_CONVERSION_ACTION_ID: '555000111',
+  GOOGLE_ADS_WIF_PROVIDER: PROVIDER,
+  GOOGLE_ADS_SERVICE_ACCOUNT: 'uploader@example.iam.gserviceaccount.com',
+};
+const keylessGoogle = (extra = {}) => fakeGoogle({
+  'sts.googleapis.com/v1/token': json(200, { access_token: 'federated' }),
+  ':generateAccessToken': json(200, { accessToken: 'sa-token', expireTime: '2030-01-01T00:00:00Z' }),
+  'datamanager.googleapis.com/v1/events:ingest': json(200, { requestId: 'req-k' }),
+  ...extra,
+});
+
+test('keyless: no OAuth client or refresh token is needed', () => {
+  assert.deepEqual(missingConfig(readConfig(KEYLESS_ENV)), []);
+  // A full provider URL is accepted too.
+  assert.equal(readConfig({ ...KEYLESS_ENV, GOOGLE_ADS_WIF_PROVIDER: `//iam.googleapis.com/${PROVIDER}` }).wifProvider, PROVIDER);
+  // Half-configured keyless falls back to requiring the OAuth variables.
+  assert.deepEqual(
+    missingConfig(readConfig({ ...KEYLESS_ENV, GOOGLE_ADS_SERVICE_ACCOUNT: '' })),
+    ['GOOGLE_ADS_CLIENT_ID', 'GOOGLE_ADS_CLIENT_SECRET', 'GOOGLE_ADS_REFRESH_TOKEN'],
+  );
+});
+
+test('keyless: Vercel token is exchanged for a service account token, then the sale is sent', async () => {
+  const google = keylessGoogle();
+  const redis = fakeRedis();
+  const asked = [];
+  const oidc = async (audience) => { asked.push(audience); return 'vercel-oidc-jwt'; };
+  const rec = await reportPurchase({ session: session(), redis, env: KEYLESS_ENV, fetchImpl: google.fetchImpl, oidc });
+  assert.equal(rec.status, 'sent');
+  assert.equal(rec.api, 'datamanager');
+
+  assert.deepEqual(asked, [`https://iam.googleapis.com/${PROVIDER}`]);
+  const [sts, imp, ingest] = google.calls;
+  assert.match(sts.url, /sts\.googleapis\.com\/v1\/token$/);
+  assert.equal(sts.body.audience, `//iam.googleapis.com/${PROVIDER}`);
+  assert.equal(sts.body.subjectToken, 'vercel-oidc-jwt');
+  assert.equal(sts.body.subjectTokenType, 'urn:ietf:params:oauth:token-type:jwt');
+  assert.match(imp.url, /serviceAccounts\/uploader%40example\.iam\.gserviceaccount\.com:generateAccessToken$/);
+  assert.equal(imp.headers.Authorization, 'Bearer federated');
+  assert.deepEqual(imp.body.scope, [DM_SCOPE, ADS_SCOPE]);
+  assert.equal(ingest.headers.Authorization, 'Bearer sa-token');
+  // No call to the OAuth refresh endpoint.
+  assert.ok(!google.calls.some((c) => c.url.includes('oauth2.googleapis.com')));
+});
+
+test('keyless: each failing step is named, and the sale waits for a retry', async () => {
+  const run = async (google, oidc = async () => 'jwt') => {
+    const redis = fakeRedis();
+    return reportPurchase({ session: session(), redis, env: KEYLESS_ENV, fetchImpl: google.fetchImpl, oidc });
+  };
+  const noToken = await run(keylessGoogle(), async () => { throw new Error('x-vercel-oidc-token header is missing'); });
+  assert.equal(noToken.status, 'retry');
+  assert.equal(noToken.error.code, 'KEYLESS_OIDC');
+  assert.equal(noToken.error.kind, 'config');
+
+  const badExchange = await run(keylessGoogle({
+    'sts.googleapis.com/v1/token': json(400, { error: 'invalid_grant', error_description: 'The audience in ID Token does not match the expected audience.' }),
+  }));
+  assert.equal(badExchange.error.code, 'KEYLESS_STS:invalid_grant');
+  assert.equal(badExchange.attempts, 0); // a setup problem does not use up attempts
+
+  const notAllowed = await run(keylessGoogle({
+    ':generateAccessToken': json(403, { error: { code: 403, status: 'PERMISSION_DENIED', message: 'Permission iam.serviceAccounts.getAccessToken denied' } }),
+  }));
+  assert.equal(notAllowed.error.code, 'KEYLESS_IMPERSONATE:PERMISSION_DENIED');
+  assert.equal(notAllowed.status, 'retry');
+});
+
+test('keyless: falls back to the OAuth refresh token when keyless fails and one is configured', async () => {
+  const google = keylessGoogle({
+    'sts.googleapis.com/v1/token': json(400, { error: 'invalid_target' }),
+    'oauth2.googleapis.com/token': json(200, { access_token: 'tok', scope: DM_SCOPE }),
+  });
+  const redis = fakeRedis();
+  const rec = await reportPurchase({ session: session(), redis, env: { ...ENV, ...KEYLESS_ENV }, fetchImpl: google.fetchImpl, oidc: async () => 'jwt' });
+  assert.equal(rec.status, 'sent');
+  assert.equal(google.calls.at(-1).headers.Authorization, 'Bearer tok');
+
+  // Both broken: the keyless error is the one reported.
+  const both = keylessGoogle({
+    'sts.googleapis.com/v1/token': json(400, { error: 'invalid_target' }),
+    'oauth2.googleapis.com/token': json(400, { error: 'invalid_grant' }),
+  });
+  const failed = await reportPurchase({ session: session({ id: 'cs_live_both' }), redis, env: { ...ENV, ...KEYLESS_ENV }, fetchImpl: both.fetchImpl, oidc: async () => 'jwt' });
+  assert.equal(failed.error.code, 'KEYLESS_STS:invalid_target');
+});
+
+test('keyless: health says which sign-in is used and that the account is not shared yet', async () => {
+  const ok = await checkHealth({ env: KEYLESS_ENV, fetchImpl: keylessGoogle().fetchImpl, oidc: async () => 'jwt' });
+  assert.equal(ok.health.ok, true);
+  assert.equal(ok.health.keyless, true);
+  assert.equal(ok.health.oauth.method, 'keyless');
+  assert.equal(ok.health.active_api, 'datamanager');
+  assert.ok(!JSON.stringify(ok.health).includes('sa-token'));
+
+  // Service account not yet added as a user of the Google Ads account.
+  const denied = await checkHealth({
+    env: KEYLESS_ENV,
+    oidc: async () => 'jwt',
+    fetchImpl: keylessGoogle({
+      'datamanager.googleapis.com/v1/events:ingest': json(403, { error: { code: 403, status: 'PERMISSION_DENIED', message: 'The caller does not have permission', details: [{ '@type': 'type.googleapis.com/google.rpc.ErrorInfo', reason: 'PERMISSION_DENIED', metadata: { field_path: 'destinations[0]' } }] } }),
+    }).fetchImpl,
+  });
+  assert.equal(denied.health.ok, false);
+  assert.equal(denied.health.oauth.ok, true);
+  assert.equal(denied.health.apis.datamanager.code, 'PERMISSION_DENIED');
 });
 
 test('reconcile: reports missed sales, confirms earlier uploads, retries rejected ones, handles refunds', async () => {
