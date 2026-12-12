@@ -1,0 +1,458 @@
+// Funnel pages for people searching another product by name.
+//
+// Rules for this file:
+// - Say only what the other product's own website says about itself, as read
+//   on FACTS_CHECKED. Anything that could not be confirmed there is left out.
+// - No prices for other products: they change, and a stale price is a false
+//   claim. Describe the pricing model instead.
+// - Name what the other product is better at. These pages are for the reader
+//   who wants a hard block on their own computer, not for everyone.
+// - nogoon is not affiliated with any of these products; each page says so.
+//
+// Not written on purpose:
+// - Quittr: its store listings and website were unreachable on FACTS_CHECKED,
+//   so nothing about it could be confirmed.
+// - Victory: it is the current name of the Covenant Eyes product, so it is
+//   covered by the Covenant Eyes page instead of a near-duplicate.
+export const FACTS_CHECKED = '2026-12-12';
+
+const US = {
+  what: 'A one-time command that blocks adult sites',
+  how: 'Sets a DNS filter, a hosts blocklist and forced SafeSearch, then locks them',
+  blocks: 'Yes: the pages don’t load',
+  alone: 'Just you',
+  privacy: 'Nothing is monitored or sent',
+  off: 'No off switch; reversing it takes terminal work',
+  noApp: 'No app and no extension',
+  devices: 'Mac and Windows computers',
+  pay: '$9 once, after a free 72-hour trial',
+};
+
+// Fills in what every brand page shares.
+function brand(p) {
+  return {
+    midTitle: 'Try the hard block free for 72 hours',
+    sharedFaq: ['undo', 'safe', 'slow', 'phone'],
+    finalText: 'Free for 72 hours. $9 once to make it permanent.\nNo app, no subscription, no account.',
+    finalButton: 'Buy permanent block — $9',
+    ...p,
+    compare: {
+      title: `${p.name} or nogoon?`,
+      them: p.name,
+      rows: p.rows,
+      note: `What this table says about ${p.name} comes from its own website, read in December 2026. Check there for current details.`,
+    },
+    faq: [
+      { q: `When is ${p.name} the better choice?`, a: p.better },
+      ...(p.moreFaq || []),
+      { q: `Is nogoon affiliated with ${p.name}?`, a: `No. nogoon is an independent product and ${p.name} is a trademark of its owner. What this page says about it comes from its own website as read in December 2026.` },
+    ],
+  };
+}
+
+export default [
+  // ── The category ─────────────────────────────────────────────────────────
+  {
+    slug: 'accountability-app-alternative',
+    label: 'Accountability app alternative',
+    title: 'Accountability App Alternative: Block Porn, Don’t Report It',
+    description: 'Accountability apps tell a partner what you looked at, after you looked. If you would rather it never loaded, block porn on your computer with one command.',
+    keywords: ['accountability app', 'accountability software', 'porn accountability app', 'accountability partner app', 'accountability app alternative'],
+    h1: 'Instead of a report,',
+    h1Highlight: 'A LOCKED DOOR',
+    subtitle: 'An accountability app tells someone what you looked at. nogoon makes it not load in the first place. One command, on your Mac or PC, with no one watching.',
+    s1: {
+      title: 'A report arrives after the fact',
+      text: 'Accountability software records what you do and sends a summary to a person you chose. By then you have already watched.',
+      punch: 'It relies on shame to do the work a block would do.',
+    },
+    s2: {
+      title: 'It needs a partner, for as long as you use it',
+      text: 'Someone has to read the reports and have the conversation, week after week. Partners get busy. Reports go unread. Most of these services are also subscriptions.',
+      punch: 'nogoon needs no one else and is paid for once.',
+    },
+    s3: {
+      title: 'Nothing to report',
+      text: 'With adult sites blocked at the system level, there is no activity to log and no screenshot to send. Your screen stays your own.',
+      punch: 'A hard block and your privacy, instead of a soft block and a watched screen.',
+    },
+    shameText: '...report sent on Monday',
+    compare: {
+      title: 'Accountability app or hard block?',
+      them: 'Accountability app',
+      rows: [
+        ['What it does', 'Records activity and reports it to a partner', 'Blocks adult sites so they don’t load'],
+        ['When it acts', 'After you have looked', 'Before the page opens'],
+        ['Who is involved', 'You and an accountability partner', US.alone],
+        ['Your privacy', 'Your browsing or your screen is monitored', US.privacy],
+        ['Payment', 'Usually a subscription', '$9 once'],
+      ],
+      note: 'Accountability apps differ from one another, and some also include a filter. This table describes the category in general.',
+    },
+    midTitle: 'Try the hard block free for 72 hours',
+    faq: [
+      { q: 'When is an accountability app the better choice?', a: 'When you want another person involved: a spouse, a mentor, a group. Being seen is powerful for some people, and these apps cover phones as well. A hard block is better when you want porn gone from your computer without anyone watching your screen.' },
+      { q: 'Can I use both?', a: 'Yes. They solve different problems. The block stops the page from loading on your computer; an accountability app keeps another person in the loop on the devices it covers.' },
+    ],
+    sharedFaq: ['undo', 'safe', 'slow', 'phone'],
+    finalTitle: 'Skip the report. Lock the door.',
+    finalText: 'Free for 72 hours. $9 once to make it permanent.\nNo app, no subscription, no account.',
+    finalButton: 'Buy permanent block — $9',
+    related: ['covenant-eyes-alternative', 'accountable2you-alternative', 'ever-accountable-alternative', 'best-porn-blocker'],
+  },
+
+  // ── Accountability software ──────────────────────────────────────────────
+  brand({
+    slug: 'covenant-eyes-alternative',
+    name: 'Covenant Eyes',
+    label: 'Covenant Eyes alternative',
+    title: 'Covenant Eyes Alternative: Block Porn, No Monitoring',
+    description: 'Covenant Eyes (now Victory) monitors your screen and reports to an ally. To block porn on your computer with no one watching, try nogoon: $9 once.',
+    keywords: ['covenant eyes alternative', 'covenant eyes alternatives', 'covenant eyes', 'covenant eyes cost', 'covenant eyes review', 'victory app', 'victory by covenant eyes'],
+    h1: 'Covenant Eyes alternative',
+    h1Highlight: 'NO MONITORING',
+    subtitle: 'Covenant Eyes, now called Victory, is built on being seen by an ally. nogoon is built on the page not loading. One command on your Mac or PC, and no one watches your screen.',
+    s1: {
+      title: 'Covenant Eyes works by being watched',
+      text: 'It takes periodic screenshots, flags explicit content and sends a report to an ally you invite. The idea is that you behave differently when someone will see.',
+      punch: 'For many people that works. It also means a monitored screen.',
+    },
+    s2: {
+      title: 'An ally, a subscription, an app on every device',
+      text: 'It needs a person willing to read your reports, a recurring payment, and software running on each device you use.',
+      punch: 'If all you want is porn gone from your computer, that is a lot of machinery.',
+    },
+    s3: {
+      title: 'A block with nothing to report',
+      text: 'nogoon blocks adult sites at the system level and leaves no app behind. Nothing is captured, nothing is sent, and no one else is involved.',
+      punch: 'Paid for once. No account.',
+    },
+    shameText: '...it will be in Monday’s report',
+    rows: [
+      ['What it is', 'Accountability software, now sold as Victory by Covenant Eyes', US.what],
+      ['How it works', 'Periodic screenshots, explicit content flagged and reported to an ally; porn blocking is also offered', US.how],
+      ['Who is involved', 'You and an ally who receives reports', US.alone],
+      ['Your privacy', 'Your screen is monitored', US.privacy],
+      ['Devices', 'Windows, Mac, iPhone, Android', US.devices],
+      ['Payment', 'Monthly or yearly subscription, or a lifetime plan', US.pay],
+    ],
+    better: 'When you want another person involved, when you need phones covered as well as computers, or when you want a faith-based programme with courses and community around it. Covenant Eyes offers all of that and nogoon offers none of it.',
+    moreFaq: [
+      { q: 'Is Victory the same thing as Covenant Eyes?', a: 'Yes. The company now sells its product as Victory by Covenant Eyes, and the app that does the monitoring and blocking is called Victory Shield.' },
+    ],
+    finalTitle: 'Blocked, with no one watching',
+    related: ['accountability-app-alternative', 'accountable2you-alternative', 'ever-accountable-alternative', 'best-porn-blocker'],
+  }),
+  brand({
+    slug: 'accountable2you-alternative',
+    name: 'Accountable2You',
+    label: 'Accountable2You alternative',
+    title: 'Accountable2You Alternative That Actually Blocks Porn',
+    description: 'Accountable2You reports your activity to partners and, by its own description, does not block websites. If you want the page not to load at all, try nogoon.',
+    keywords: ['accountable2you alternative', 'accountable2you', 'accountable 2 you', 'accountable2you review', 'accountable2you cost'],
+    h1: 'Accountable2You reports.',
+    h1Highlight: 'THIS ONE BLOCKS',
+    subtitle: 'Accountable2You shows your partners what you did. nogoon stops the page from loading. One command on your Mac or PC, and nobody gets an email.',
+    s1: {
+      title: 'Accountable2You is monitoring, by design',
+      text: 'It records activity on your devices, highlights anything questionable and reports it to your partners, in real time if you want.',
+      punch: 'Its own site is clear that it does not block websites.',
+    },
+    s2: {
+      title: 'The page still loads',
+      text: 'What stands between you and the site is the thought of a report. On a bad night that thought loses, and the conversation comes afterwards.',
+      punch: 'You can also uninstall it; your partners get an email saying so.',
+    },
+    s3: {
+      title: 'A block instead of a report',
+      text: 'nogoon blocks adult sites at the system level. There is nothing to log, nobody to notify, and no app to remove.',
+      punch: 'Paid for once. No account.',
+    },
+    shameText: '...partners notified',
+    rows: [
+      ['What it is', 'Accountability monitoring', US.what],
+      ['How it works', 'Records device activity and sends reports and alerts to your partners', US.how],
+      ['Blocks porn?', 'No. Its own site says it does not block websites', US.blocks],
+      ['Turning it off', 'Can be uninstalled; partners are emailed', US.off],
+      ['Devices', 'Android, iOS, Windows, Mac, Linux, Chromebook', US.devices],
+      ['Payment', 'Monthly or yearly subscription', US.pay],
+    ],
+    better: 'When the point is openness with another person rather than a block: a spouse, a parent, a mentor who sees what you do across all your devices, phones included. That is what Accountable2You is built for.',
+    finalTitle: 'Make it not load',
+    related: ['accountability-app-alternative', 'covenant-eyes-alternative', 'ever-accountable-alternative', 'porn-blocker'],
+  }),
+  brand({
+    slug: 'ever-accountable-alternative',
+    name: 'Ever Accountable',
+    label: 'Ever Accountable alternative',
+    title: 'Ever Accountable Alternative: A Block, Not a Weekly Report',
+    description: 'Ever Accountable shares your activity with a partner and does not block porn by default. If you want it blocked on your computer with no report, try nogoon.',
+    keywords: ['ever accountable alternative', 'ever accountable', 'ever accountable review', 'ever accountable cost', 'ever accountable app'],
+    h1: 'Not a weekly report.',
+    h1Highlight: 'A BLOCK',
+    subtitle: 'Ever Accountable sends your partner a report of what you viewed. nogoon makes adult sites not load on your Mac or PC, and tells no one.',
+    s1: {
+      title: 'Ever Accountable is about being seen',
+      text: 'It shares the screens, apps and websites you viewed with an accountability partner, in a weekly report with alerts in between.',
+      punch: 'By default it does not block porn. It reports it.',
+    },
+    s2: {
+      title: 'The report comes after the relapse',
+      text: 'Accountability helps when the thought of the report is enough. When it isn’t, the page loads and the hard conversation follows.',
+      punch: 'It can be uninstalled, too; your partners are told by email.',
+    },
+    s3: {
+      title: 'Blocked before, not reported after',
+      text: 'nogoon blocks adult sites at the system level. Nothing is recorded, nobody is notified, and there is no app to remove.',
+      punch: 'Paid for once. No account.',
+    },
+    shameText: '...it will be in the weekly report',
+    rows: [
+      ['What it is', 'Accountability software', US.what],
+      ['How it works', 'Shares your activity with a partner in a weekly report, with alerts', US.how],
+      ['Blocks porn?', 'Not by default; filtering can be switched on for Android and iOS', 'Yes, on your computer'],
+      ['Turning it off', 'Can be uninstalled; partners are alerted by email', US.off],
+      ['Devices', 'Android, iOS, Windows, macOS, Chromebook, Kindle Fire', US.devices],
+      ['Payment', 'Monthly or yearly subscription, or a lifetime plan', US.pay],
+    ],
+    better: 'When you want a partner in the loop on every device you own, phones and tablets included, or when you want coaching alongside the software. Ever Accountable offers both; nogoon is only a block for computers.',
+    finalTitle: 'Blocked, not reported',
+    related: ['accountability-app-alternative', 'covenant-eyes-alternative', 'accountable2you-alternative', 'porn-blocker'],
+  }),
+  brand({
+    slug: 'truple-alternative',
+    name: 'Truple',
+    label: 'Truple alternative',
+    title: 'Truple Alternative: Block Porn Without Screenshots',
+    description: 'Truple takes random screenshots of your devices and shares them. To block porn on your computer and keep your screen private, try nogoon.',
+    keywords: ['truple alternative', 'truple', 'truple app', 'truple review', 'truple accountability'],
+    h1: 'Truple alternative',
+    h1Highlight: 'NO SCREENSHOTS',
+    subtitle: 'Truple photographs your screen and shares it. nogoon blocks adult sites on your Mac or PC so there is nothing to photograph. One command, nobody watching.',
+    s1: {
+      title: 'Truple is screenshot accountability',
+      text: 'It takes screenshots at random intervals, marks the risky ones and sends reports to people you choose.',
+      punch: 'Its focus is holding you accountable, not blocking the site.',
+    },
+    s2: {
+      title: 'Everything on your screen is in scope',
+      text: 'Random screenshots can capture whatever is open, though Truple offers blurring on some platforms. That is the trade this kind of accountability asks for, along with a subscription.',
+      punch: 'If you only want porn gone, you don’t need your whole screen watched.',
+    },
+    s3: {
+      title: 'Nothing captured, nothing sent',
+      text: 'nogoon blocks adult sites at the system level and leaves no app running. It takes no screenshots and has no reports.',
+      punch: 'Paid for once. No account.',
+    },
+    shameText: '...screenshot taken',
+    rows: [
+      ['What it is', 'Screenshot accountability', US.what],
+      ['How it works', 'Random screenshots, risky ones flagged, reports sent to people you choose', US.how],
+      ['Blocks porn?', 'Its focus is reporting rather than blocking', US.blocks],
+      ['Turning it off', 'Sends an alert if it is switched off or uninstalled', US.off],
+      ['Devices', 'iPhone, iPad, Android, Windows, Mac, Chrome OS, Linux and more', US.devices],
+      ['Payment', 'Monthly or yearly subscription', US.pay],
+    ],
+    better: 'When you want someone you trust to see what you do, on every kind of device. Truple covers far more platforms than nogoon and is built for exactly that kind of oversight.',
+    finalTitle: 'Keep your screen to yourself',
+    related: ['accountability-app-alternative', 'covenant-eyes-alternative', 'ever-accountable-alternative', 'porn-blocker'],
+  }),
+
+  // ── Blockers and filters ─────────────────────────────────────────────────
+  brand({
+    slug: 'blockerx-alternative',
+    name: 'BlockerX',
+    label: 'BlockerX alternative',
+    title: 'BlockerX Alternative for Mac & PC: One Command, $9 Once',
+    description: 'BlockerX is a porn blocker app with accountability tools, sold as a subscription or lifetime plan. nogoon blocks porn on your computer with one command and no app.',
+    keywords: ['blockerx alternative', 'blockerx', 'blocker x', 'blockerx review', 'blockerx for pc', 'blockerx for mac'],
+    h1: 'BlockerX alternative',
+    h1Highlight: 'WITHOUT THE APP',
+    subtitle: 'BlockerX is an app with a feature list, a partner option and a plan to choose. nogoon is one command on your Mac or PC, with nothing installed and one small payment.',
+    s1: {
+      title: 'BlockerX does a lot',
+      text: 'Website filtering, keyword and image detection, custom lists, an accountability partner, a community. It runs on phones and computers.',
+      punch: 'If you want all of that in one place, it is a real option.',
+    },
+    s2: {
+      title: 'All of that is an app to run and a plan to pay for',
+      text: 'On a computer it means installing an app and choosing between a yearly subscription and a lifetime plan.',
+      punch: 'For one job, blocking porn on this computer, that is more than you need.',
+    },
+    s3: {
+      title: 'One command, nothing installed',
+      text: 'nogoon sets a DNS filter, a hosts blocklist and forced SafeSearch, locks them and leaves. There is no app, no account and no settings screen.',
+      punch: '$9, once.',
+    },
+    shameText: '...app closed',
+    rows: [
+      ['What it is', 'A porn blocker app with accountability tools', US.what],
+      ['How it works', 'Filters sites, keywords and images; can alert an accountability partner', US.how],
+      ['On your computer', 'A Windows or macOS app, plus a Chrome extension', US.noApp],
+      ['Who is involved', 'You, and an accountability partner if you add one', US.alone],
+      ['Devices', 'Android, iOS, Chrome, Windows, macOS', US.devices],
+      ['Payment', 'Yearly subscription or a lifetime plan', US.pay],
+    ],
+    better: 'When you want one tool across your phone and your computer, with an accountability partner and a community built in. BlockerX covers Android and iOS; nogoon’s paid block does not.',
+    finalTitle: 'The block, without the app',
+    related: ['porn-blocker', 'best-porn-blocker', 'accountability-app-alternative', 'free-porn-blocker'],
+  }),
+  brand({
+    slug: 'canopy-alternative',
+    name: 'Canopy',
+    label: 'Canopy alternative',
+    title: 'Canopy Alternative for Adults: Block Porn on Your Own PC',
+    description: 'Canopy is a content-filtering app made mainly for parents, on an annual subscription. To block porn on your own Mac or PC with one command and $9, try nogoon.',
+    keywords: ['canopy alternative', 'canopy app', 'canopy porn blocker', 'canopy parental control', 'canopy app review'],
+    h1: 'Canopy alternative',
+    h1Highlight: 'FOR YOUR OWN PC',
+    subtitle: 'Canopy is made for parents protecting a family’s devices. nogoon is made for one adult blocking porn on their own Mac or PC, with one command and no app.',
+    s1: {
+      title: 'Canopy is parental control first',
+      text: 'It filters explicit images, video and text inside pages in real time, sends sexting alerts to a parent, and resists removal.',
+      punch: 'For a family with children’s phones to protect, that is the right shape.',
+    },
+    s2: {
+      title: 'For one adult, it is a lot of product',
+      text: 'An app on each device, a dashboard, a plan billed by the year, and someone to approve changes if you set up an accountability partner.',
+      punch: 'You are not managing a household. You are locking one door.',
+    },
+    s3: {
+      title: 'A simple, total block',
+      text: 'nogoon doesn’t filter inside pages. It makes adult sites not load at all, forces SafeSearch, and leaves no app on your computer.',
+      punch: '$9, once.',
+    },
+    shameText: '...request approved',
+    rows: [
+      ['What it is', 'A content-filtering app, marketed mainly as parental control', US.what],
+      ['How it works', 'Filters explicit images, video and text inside pages in real time', 'Blocks adult sites entirely: DNS filter, hosts blocklist, forced SafeSearch'],
+      ['Who is involved', 'A parent, or an accountability partner who approves removal', US.alone],
+      ['On your computer', 'An app with removal prevention', US.noApp],
+      ['Devices', 'iOS, Android, Windows, macOS, Chromebook', US.devices],
+      ['Payment', 'Subscription, billed annually', US.pay],
+    ],
+    better: 'For a family. Canopy is designed for parents protecting children’s devices, phones included, and it can filter explicit content inside otherwise normal sites instead of blocking whole sites. nogoon does neither.',
+    finalTitle: 'One adult, one computer, one command',
+    related: ['porn-blocker', 'block-porn-from-yourself', 'best-porn-blocker', 'blockerx-alternative'],
+  }),
+  brand({
+    slug: 'cold-turkey-alternative',
+    name: 'Cold Turkey Blocker',
+    label: 'Cold Turkey alternative',
+    title: 'Cold Turkey Alternative for Blocking Porn Specifically',
+    description: 'Cold Turkey Blocker is a strong general-purpose blocker where you build the list and set the lock. nogoon is a ready-made porn block: one command, nothing to set up.',
+    keywords: ['cold turkey alternative', 'cold turkey blocker', 'cold turkey app', 'cold turkey blocker alternative', 'cold turkey porn blocker'],
+    h1: 'Cold Turkey alternative',
+    h1Highlight: 'JUST FOR PORN',
+    subtitle: 'Cold Turkey Blocker is a toolbox for blocking any distraction. nogoon does one job: adult sites off your Mac or PC, with one command and nothing to configure.',
+    s1: {
+      title: 'Cold Turkey is one of the blockers that really locks',
+      text: 'Once a block is locked, it is built to be almost impossible to stop, and the uninstaller is blocked too. For productivity, it is excellent.',
+      punch: 'This page isn’t here to tell you it is weak. It isn’t.',
+    },
+    s2: {
+      title: 'But you write the list and choose the lock',
+      text: 'It blocks what you put on the list, for as long as the lock you picked lasts. You know which sites you left off, and when the timer ends.',
+      punch: 'A porn block you designed yourself has the gaps you designed into it.',
+    },
+    s3: {
+      title: 'Ready-made, and always on',
+      text: 'nogoon’s block is not a list you maintain: a DNS filter covers adult sites in general, a hosts blocklist backs it up, SafeSearch is forced, and there is no timer.',
+      punch: 'No app, no extension, no schedule to edit.',
+    },
+    shameText: '...timer ended',
+    rows: [
+      ['What it is', 'A website and app blocker for productivity', 'A ready-made porn block'],
+      ['What gets blocked', 'The lists you build or import', 'Adult sites, through a DNS filter plus a built-in list'],
+      ['Turning it off', 'Almost impossible during a locked block; normal outside one', 'No off switch at any time'],
+      ['On your computer', 'A desktop app plus browser extensions', US.noApp],
+      ['Devices', 'Windows and macOS', US.devices],
+      ['Payment', 'Free version; Pro is a one-time purchase', US.pay],
+    ],
+    better: 'When you want to block distractions in general: social media, games, apps, the whole internet on a schedule. Cold Turkey Blocker is far more flexible than nogoon, which blocks adult sites and nothing else.',
+    moreFaq: [
+      { q: 'Can I use both?', a: 'Yes. They don’t conflict: Cold Turkey Blocker for focus and schedules, nogoon as the permanent floor under it for adult sites.' },
+    ],
+    finalTitle: 'One job, done once',
+    related: ['blocksite-alternative', 'porn-blocker', 'best-porn-blocker', 'block-porn-from-yourself'],
+  }),
+  brand({
+    slug: 'blocksite-alternative',
+    name: 'BlockSite',
+    label: 'BlockSite alternative',
+    title: 'BlockSite Alternative: Block Porn Below the Browser',
+    description: 'BlockSite is a productivity blocker that runs as a browser extension and mobile app. nogoon blocks porn underneath every browser on your computer, with one command.',
+    keywords: ['blocksite alternative', 'blocksite', 'block site extension', 'blocksite porn', 'blocksite review'],
+    h1: 'BlockSite alternative',
+    h1Highlight: 'BELOW THE BROWSER',
+    subtitle: 'BlockSite lives in your browser and on your phone. nogoon sits underneath every browser on your Mac or PC, so there is no extension to get past.',
+    s1: {
+      title: 'BlockSite is made for focus',
+      text: 'It blocks distracting sites and apps, by list, category or keyword, with schedules and a focus mode. Adult content is one of the categories.',
+      punch: 'For keeping social media out of your work day, it does the job.',
+    },
+    s2: {
+      title: 'An extension works in the browser it is in',
+      text: 'On a computer it is best known as a browser extension, and its settings can be locked with a password. A password you set is a password you know.',
+      punch: 'For porn, the block needs to be somewhere you can’t reach in a weak moment.',
+    },
+    s3: {
+      title: 'Under every browser at once',
+      text: 'nogoon blocks adult sites in the system itself: a DNS filter, a locked hosts blocklist and forced SafeSearch. Every browser and every private window is covered.',
+      punch: 'No extension, no password, no settings page.',
+    },
+    shameText: '...password entered',
+    rows: [
+      ['What it is', 'A productivity blocker for websites and apps', US.what],
+      ['Where it runs', 'Browser extension and mobile apps', 'In the system, under every browser'],
+      ['Adult sites', 'Blockable as a category', 'Blocked by a DNS filter, a hosts list and forced SafeSearch'],
+      ['Turning it off', 'Settings can be protected with a password you choose', 'No password and no off switch'],
+      ['Devices', 'Chrome, Edge, Firefox, Safari, Android, iPhone', US.devices],
+      ['Payment', 'Free version with paid plans', US.pay],
+    ],
+    better: 'For everyday focus: blocking social media or news during work hours, on a schedule, on your phone as well as your computer. BlockSite is built for that and nogoon is not.',
+    finalTitle: 'Block it where no extension reaches',
+    related: ['cold-turkey-alternative', 'block-porn-on-chrome', 'porn-blocker', 'best-porn-blocker'],
+  }),
+  brand({
+    slug: 'cleanbrowsing-alternative',
+    name: 'CleanBrowsing',
+    label: 'CleanBrowsing alternative',
+    title: 'CleanBrowsing Alternative? nogoon Uses It, Then Locks It',
+    description: 'A DNS setting can be changed back in seconds. nogoon sets CleanBrowsing’s adult filter on your computer, adds a hosts blocklist and locks it.',
+    keywords: ['cleanbrowsing alternative', 'cleanbrowsing', 'clean browsing dns', 'cleanbrowsing adult filter', 'cleanbrowsing review'],
+    h1: 'CleanBrowsing,',
+    h1Highlight: 'LOCKED IN PLACE',
+    subtitle: 'nogoon doesn’t replace CleanBrowsing. It points your Mac or PC at CleanBrowsing’s adult filter, then adds the parts that stop you from switching it back.',
+    s1: {
+      title: 'CleanBrowsing is a good filter',
+      text: 'Point your DNS at it and adult domains stop resolving, in every browser, with nothing installed. The basic filters are free.',
+      punch: 'That is why nogoon uses its adult filter.',
+    },
+    s2: {
+      title: 'DNS alone is easy to walk around',
+      text: 'Anyone who can open network settings can set the DNS back. CleanBrowsing’s own guides say so, and recommend router and firewall rules to prevent it.',
+      punch: 'When you are the one who set it up, you are also the one who can undo it.',
+    },
+    s3: {
+      title: 'The filter, plus what holds it there',
+      text: 'One command sets the filter, adds a hosts blocklist that applies whatever the DNS is, blocks browsers’ encrypted-DNS shortcuts, forces SafeSearch and locks the hosts file.',
+      punch: 'Same filter. No easy way back.',
+    },
+    shameText: '...DNS set back to automatic',
+    rows: [
+      ['What it is', 'A DNS filtering service', 'A one-time command that sets up a DNS filter and locks it down'],
+      ['The filter', 'Free Family, Adult and Security filters; paid plans add custom rules', 'Uses CleanBrowsing’s free Adult filter'],
+      ['Changing it back', 'DNS can be reset by anyone able to change network settings', 'A locked hosts blocklist still applies if the DNS changes'],
+      ['Whole home network', 'Yes, when set on the router', 'No: only the computer you run it on'],
+      ['Payment', 'Free filters; paid plans by subscription', US.pay],
+    ],
+    better: 'For a household or a network. Set CleanBrowsing on your router and every device at home is filtered, for free, and its paid plans add custom categories and reports. It also has a Windows app with a PIN. nogoon protects one computer and has no settings.',
+    moreFaq: [
+      { q: 'Does nogoon pay for or resell CleanBrowsing?', a: 'No. The command points your computer’s DNS at CleanBrowsing’s free public adult filter. You don’t need a CleanBrowsing account.' },
+    ],
+    sharedFaq: ['undo', 'safe', 'vpn', 'phone'],
+    finalTitle: 'Keep the filter. Lose the off switch.',
+    related: ['porn-blocker-dns', 'porn-sites-block-list', 'porn-blocker', 'best-porn-blocker'],
+  }),
+];
