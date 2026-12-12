@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "npx serve public -p 3000",
     "start": "npx serve public",
-    "test": "node test-local.js"
+    "test": "node test-local.js",
+    "sitemap": "node scripts/gen-sitemap.mjs"
   },
   "dependencies": {
     "@upstash/redis": "^1.36.3",

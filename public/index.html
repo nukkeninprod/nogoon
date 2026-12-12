@@ -1491,7 +1491,7 @@
     .premium-mid .animate-combined-3d-opposite { animation: pm-float3d-opposite 6s ease-in-out infinite, pm-windowWarning 6s infinite; }
 
     /* Bulletproof H1 — independent of Tailwind, overrides global .page-content h1 */
-    .premium-mid h1.pm-headline {
+    .premium-mid .pm-headline {
       font-family: 'Inter', sans-serif;
       font-size: clamp(2.5rem, 7vw, 5.25rem);
       font-weight: 900;
@@ -1502,7 +1502,7 @@
       margin: 0 0 2rem;
       text-align: center;
     }
-    .premium-mid h1.pm-headline .pm-gradient {
+    .premium-mid .pm-headline .pm-gradient {
       display: inline-block;
       margin-top: 0.4rem;
       font-weight: 900;
@@ -1765,6 +1765,9 @@
       line-height: 1;
     }
     .mdl-h1 {
+      line-height: 1.08;
+      text-align: inherit;
+      max-width: 750px;
       font-size: 1.5rem;
       font-weight: 800;
       margin: 0 0 0.35rem;
@@ -2125,12 +2128,12 @@
 
     <!-- Header -->
     <div class="pm-header pt-24 pb-12 text-center px-4 relative" style="z-index:2;">
-      <h1 class="pm-headline text-5xl md:text-7xl font-black tracking-tighter text-slate-900 mb-8 drop-shadow-sm">
+      <h2 class="pm-headline text-5xl md:text-7xl font-black tracking-tighter text-slate-900 mb-8 drop-shadow-sm">
         Millions of porn sites, <br class="hidden md:block"/>
         <span class="pm-gradient relative inline-block mt-2 tracking-wide font-black uppercase text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-600 to-sky-500">
           GONE FOREVER.
         </span>
-      </h1>
+      </h2>
 
       <div class="marquee-wrapper overflow-hidden w-full max-w-7xl mx-auto py-6">
         <div class="marquee-content items-center">
@@ -3207,7 +3210,7 @@
       <button class="modal-close" type="button" aria-label="Close" onclick="closeInstallModal()">×</button>
       <div class="mdl-success-card">
         <div class="mdl-check">⚡</div>
-        <h1 id="install-modal-title" class="mdl-h1">Your free trial command</h1>
+        <h2 id="install-modal-title" class="mdl-h1">Your free trial command</h2>
         <p class="mdl-sub">Paste this in your terminal. Porn is blocked for 72 hours.</p>
 
         <div class="terminal-wrapper pm-terminal" id="mdl-terminal-wrapper">

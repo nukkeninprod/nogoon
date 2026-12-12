@@ -7,6 +7,79 @@
       "includeFiles": "scripts/setup.ps1"
     }
   },
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.nogoon.io"
+        }
+      ],
+      "destination": "https://nogoon.io/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-block-porn-forever-8-seconds",
+      "destination": "/blog/how-to-block-porn-forever",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-quit-porn-and-masturbation",
+      "destination": "/blog/how-to-quit-porn-and-masturbating",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-stop-watching-porn-and-masturbating",
+      "destination": "/blog/how-to-quit-porn-and-masturbating",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-stop-watching-porn-and-jerking-off",
+      "destination": "/blog/how-to-quit-porn-and-masturbating",
+      "permanent": true
+    },
+    {
+      "source": "/blog/alternative-to-covenant-eyes",
+      "destination": "/blog/covenant-eyes-alternative",
+      "permanent": true
+    },
+    {
+      "source": "/blog/covenant-eyes-free-alternative",
+      "destination": "/blog/covenant-eyes-alternative",
+      "permanent": true
+    },
+    {
+      "source": "/blog/easy-peasy-way-to-quit-porn",
+      "destination": "/blog/the-easy-peasy-way-to-quit-porn",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-block-porn-on-mac",
+      "destination": "/blog/how-to-block-porn-on-mac-permanently",
+      "permanent": true
+    },
+    {
+      "source": "/blog/block-porn-on-windows-11",
+      "destination": "/blog/how-to-block-porn-on-windows-11",
+      "permanent": true
+    },
+    {
+      "source": "/blog/best-porn-blocker-no-subscription",
+      "destination": "/blog/best-permanent-porn-blocker-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/porn-blocker-vs-browser-extension",
+      "destination": "/blog/how-to-make-porn-blocker-impossible-to-bypass",
+      "permanent": true
+    },
+    {
+      "source": "/blog/is-curl-sudo-bash-safe",
+      "destination": "/remove-porn-forever",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/setup.sh",
@@ -167,6 +240,14 @@
     {
       "source": "/block-porn-permanently",
       "destination": "/block-porn-permanently.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy.html"
+    },
+    {
+      "source": "/terms",
+      "destination": "/terms.html"
     }
   ],
   "headers": [
