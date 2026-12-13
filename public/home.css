@@ -225,19 +225,20 @@ button, summary { -webkit-tap-highlight-color: transparent; }
   margin: 24px 0 27px; font-size:clamp(16px,1.35vw,19px); font-weight:440;
   line-height:1.63; letter-spacing:-.018em; color:#47566d; max-width:43ch;
 }
-/* A small version of the hero sky, with the same two rotating border beams on interaction. */
+/* Electric blue with the hero’s light arc and rotating border beams. */
 .feature-action {
   container-type:inline-size;
   display:flex; align-items:center; gap:clamp(12px,1.55vw,22px);
 }
 .feature-action .download-btn-wrapper {
   display:flex; flex:none; border-radius:16px;
-  box-shadow:0 6px 16px #0e356524;
+  box-shadow:0 6px 18px #116bff38, 0 2px 4px #1857ed1f;
 }
 .feature-action .download-btn {
-  background:radial-gradient(ellipse at 50% 118%, #2288ffba, transparent 66%), var(--hero-sky);
-  color:#fff; border-color:#245391; white-space:nowrap;
-  box-shadow:inset 0 1px 1px #8cd9ff33, inset 0 -2px 6px #388eff36;
+  background:radial-gradient(ellipse 73% 80% at 50% 124%, #46dfff, #0da7ff99 40%, transparent 82%),
+             linear-gradient(112deg, #0766ec, #1556f4 52%, #2547e8);
+  color:#fff; border-color:#1b5bfa; white-space:nowrap;
+  box-shadow:inset 0 1px 1px #bdefff80, inset 0 -2px 5px #144afb55;
 }
 .feature-action .download-btn::before,
 .feature-action .download-btn::after {
