@@ -1,19 +1,43 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 608 134" role="img" aria-label="Nogoon">
   <title>Nogoon</title>
   <defs>
-    <linearGradient id="tide" gradientUnits="userSpaceOnUse" x1="25" y1="0" x2="67" y2="100">
-      <stop stop-color="#a1f7ff"/>
-      <stop offset=".4" stop-color="#3ccfff"/>
-      <stop offset="1" stop-color="#2174ff"/>
+    <radialGradient id="depth" gradientUnits="userSpaceOnUse" cx="22" cy="32" r="46">
+      <stop stop-color="#39d7ff"/>
+      <stop offset=".54" stop-color="#0662f2"/>
+      <stop offset=".88" stop-color="#0734c1"/>
+      <stop offset="1" stop-color="#1427ae"/>
+    </radialGradient>
+    <radialGradient id="tide" gradientUnits="userSpaceOnUse" cx="10" cy="22" r="61">
+      <stop stop-color="#b1fff9"/>
+      <stop offset=".37" stop-color="#25eff9"/>
+      <stop offset=".8" stop-color="#049fff"/>
+      <stop offset="1" stop-color="#1751e2"/>
+    </radialGradient>
+    <linearGradient id="turn" gradientUnits="userSpaceOnUse" x1="87" y1="6" x2="45" y2="67">
+      <stop stop-color="#70ffde"/>
+      <stop offset=".35" stop-color="#17e9f4"/>
+      <stop offset=".68" stop-color="#03b6fa"/>
+      <stop offset="1" stop-color="#0b72ff"/>
     </linearGradient>
-    <linearGradient id="swell" gradientUnits="userSpaceOnUse" x1="93" y1="23" x2="35" y2="96">
-      <stop stop-color="#43dfff"/>
-      <stop offset=".54" stop-color="#229dff"/>
-      <stop offset="1" stop-color="#225aff"/>
+    <radialGradient id="swell" gradientUnits="userSpaceOnUse" cx="7" cy="71" r="91">
+      <stop stop-color="#22d2ff"/>
+      <stop offset=".34" stop-color="#078fff"/>
+      <stop offset=".7" stop-color="#2349f0"/>
+      <stop offset="1" stop-color="#151da8"/>
+    </radialGradient>
+    <linearGradient id="glint" gradientUnits="userSpaceOnUse" x1="30" y1="53" x2="95" y2="40">
+      <stop stop-color="#6ceaff" stop-opacity="0"/>
+      <stop offset=".45" stop-color="#a1fff8" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#6ceaff" stop-opacity="0"/>
     </linearGradient>
-    <g id="shield">
-      <path id="ring" fill="url(#tide)" fill-rule="evenodd" d="M49 0C60 0 80 7 89 14Q96 20 97 32C101 66 91 85 54 102Q49 104.5 44 102C7 85-3 66 1 32Q2 20 9 14C18 7 38 0 49 0ZM49 26C36 26 29 36 29 51S36 76 49 76 69 66 69 51 62 26 49 26Z"/>
-      <path fill="url(#swell)" d="M97 32C101 66 91 85 54 102Q49 104.5 44 102C29.2 95.2 18.72 88.08 11.728 79.808C51 91 89 68 97 32Z"/>
+    <path id="crest" d="M49 0C60 0 80 7 89 14Q96 20 97 32C101 66 91 85 54 102Q49 104.5 44 102C7 85-3 66 1 32Q2 20 9 14C18 7 38 0 49 0Z"/>
+    <mask id="bounds" maskUnits="userSpaceOnUse" x="-4" y="-4" width="106" height="112"><use xlink:href="#crest" fill="white"/></mask>
+    <g id="shield" mask="url(#bounds)">
+      <rect x="-4" y="-4" width="106" height="112" fill="url(#depth)"/>
+      <path fill="url(#swell)" d="M15 22C-11 72 77 103 104 24V110H-6V40Z"/>
+      <path fill="url(#tide)" d="M-6-4H106V4L58 52C76 24 24 3-6 67Z"/>
+      <path fill="url(#turn)" d="M4 17C61-9 87 39 36 63C75 68 96 53 102 20V-6H4Z"/>
+      <path fill="url(#glint)" d="M36 63C75 68 96 53 102 20C94 52 73 66 36 63Z"/>
     </g>
     <path id="n" d="M0 97V5h27v13C32 8 42 2 56 2c22 0 35 14 35 38v57H62V46c0-13-5-19-16-19S29 35 29 47v50Z"/>
     <path id="o" fill-rule="evenodd" d="M49 2C78 2 98 22 98 51S78 100 49 100 0 80 0 51 20 2 49 2Zm0 24C36 26 29 36 29 51s7 25 20 25 20-10 20-25-7-25-20-25Z"/>
