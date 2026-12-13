@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import core from './pages-core.mjs';
 import brands from './pages-brands.mjs';
+import lists from './pages-list.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const pub = (f) => path.join(root, 'public', f);
@@ -18,7 +19,7 @@ const labels = {
   'block-porn-permanently': 'Block porn permanently',
   'stop-gooning': 'Stop gooning',
 };
-for (const p of [...core, ...brands]) labels[p.slug] = p.label;
+for (const p of [...core, ...brands, ...lists]) labels[p.slug] = p.label;
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const label = (slug) => {

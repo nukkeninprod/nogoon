@@ -2,8 +2,11 @@
 // Builds the funnel landing pages: one page per search intent, all ending on
 // the same 72-hour free trial and the same $9 checkout.
 //
-// The page shell (styles, tracking, terminal, checkout, chat) lives in
-// funnels/template.html. The words of each page live in funnels/pages-*.mjs.
+// The words of each page live in funnels/pages-*.mjs. There are two shells:
+// - funnels/template.html: the three-block page (pages-core, pages-brands)
+// - funnels/template-list.html: the ranked-list page in the home page's
+//   design (pages-list). It is derived from public/index.html by
+//   funnels/derive-list-template.mjs; run that again when the home page changes.
 // This script writes public/<slug>.html for every page and makes sure
 // vercel.json has the clean-URL rewrite for it.
 //
@@ -13,14 +16,18 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import core from './pages-core.mjs';
 import brands from './pages-brands.mjs';
+import lists from './pages-list.mjs';
+import { visuals } from './visuals.mjs';
 import { sharedFaq } from './shared.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const pub = path.join(root, 'public');
 const SITE = 'https://nogoon.io';
 const template = fs.readFileSync(path.join(root, 'funnels/template.html'), 'utf8');
+const listTemplate = fs.readFileSync(path.join(root, 'funnels/template-list.html'), 'utf8');
+const listCss = fs.readFileSync(path.join(root, 'funnels/list.css'), 'utf8').trimEnd();
 
-const pages = [...core, ...brands];
+const pages = [...core, ...brands, ...lists];
 
 // Pages that already exist by hand and can be linked to from "related".
 const EXISTING = {
@@ -35,9 +42,22 @@ const esc = s => String(s)
 const REQUIRED = ['slug', 'label', 'title', 'description', 'keywords', 'h1', 'h1Highlight', 'subtitle',
   's1', 's2', 's3', 'midTitle', 'faq', 'finalTitle', 'finalText', 'finalButton', 'related'];
 
+const REQUIRED_LIST = ['slug', 'label', 'title', 'description', 'keywords', 'navLabel', 'h1', 'h1Highlight',
+  'subtitle', 'list', 'installTitle', 'faq', 'finalTitle', 'finalText', 'related'];
+const REQUIRED_ITEM = ['name', 'kind', 'text', 'off', 'short', 'best', 'visual'];
+
 function check(p) {
-  for (const k of REQUIRED) if (p[k] === undefined) throw new Error(`${p.slug || '?'}: missing "${k}"`);
-  for (const s of ['s1', 's2', 's3']) {
+  for (const k of p.list ? REQUIRED_LIST : REQUIRED) if (p[k] === undefined) throw new Error(`${p.slug || '?'}: missing "${k}"`);
+  if (p.list) {
+    for (const k of ['title', 'titleHighlight', 'lead', 'offLabel', 'disclosure', 'countdown', 'items']) {
+      if (!p.list[k]) throw new Error(`${p.slug}: list needs "${k}"`);
+    }
+    for (const it of p.list.items) {
+      for (const k of REQUIRED_ITEM) if (!it[k]) throw new Error(`${p.slug}: list entry "${it.name || '?'}" needs "${k}"`);
+      if (!visuals[it.visual]) throw new Error(`${p.slug}: unknown visual "${it.visual}"`);
+    }
+    if (p.list.items.filter(it => it.us).length !== 1 || !p.list.items.at(-1).us) throw new Error(`${p.slug}: nogoon must be the last entry, once`);
+  } else for (const s of ['s1', 's2', 's3']) {
     if (!p[s].title || !p[s].text || !p[s].punch) throw new Error(`${p.slug}: ${s} needs title, text, punch`);
   }
   if (!/^[a-z0-9-]+$/.test(p.slug)) throw new Error(`${p.slug}: bad slug`);
@@ -81,8 +101,7 @@ function faqItems(p) {
 }
 
 function jsonld(p, items) {
-  const data = {
-    '@context': 'https://schema.org',
+  const faqPage = {
     '@type': 'FAQPage',
     mainEntity: items.map(f => ({
       '@type': 'Question',
@@ -90,6 +109,16 @@ function jsonld(p, items) {
       acceptedAnswer: { '@type': 'Answer', text: f.a },
     })),
   };
+  // A list page also describes its ranking, best first.
+  const ranking = p.list && {
+    '@type': 'ItemList',
+    name: p.title,
+    itemListOrder: 'https://schema.org/ItemListOrderAscending',
+    itemListElement: [...p.list.items].reverse().map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name })),
+  };
+  const data = ranking
+    ? { '@context': 'https://schema.org', '@graph': [faqPage, ranking] }
+    : { '@context': 'https://schema.org', ...faqPage };
   return `  <!-- Structured Data -->
   <script type="application/ld+json">
 ${JSON.stringify(data, null, 2).replace(/</g, '\\u003c').split('\n').map(l => '  ' + l).join('\n')}
@@ -156,7 +185,113 @@ function relatedHtml(p, bySlug) {
 `;
 }
 
+// ── List pages ─────────────────────────────────────────────────────────────
+const anchor = name => 'rank-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+// The whole ranking on one card, best first.
+function glanceHtml(p) {
+  const l = p.list;
+  const n = l.items.length;
+  const rows = [...l.items].reverse().map((it, i) => `            <li><a class="ls-row${it.us ? ' ls-row-us' : ''}" href="#${anchor(it.name)}">
+              <span class="ls-row-num">${i + 1}</span>
+              <span class="ls-row-name">${esc(it.name)}<small>${esc(it.kind)}</small></span>
+              <span class="ls-row-off">${esc(it.short)}</span>
+            </a></li>`).join('\n');
+  return `      <!-- The short version -->
+      <section id="ranking" class="ls-glance">
+        <p class="ls-lead">${esc(l.lead)}</p>
+        <div class="ls-card">
+          <div class="ls-card-head"><span>Rank</span><span>Blocker</span><span>${esc(l.offLabel)}</span></div>
+          <ol>
+${rows}
+          </ol>
+        </div>
+        <p class="ls-disclosure">${esc(l.disclosure)}</p>
+        <!-- ${n} entries, counted down below -->
+      </section>
+
+      <p class="ls-countdown">${esc(l.countdown)}</p>
+`;
+}
+
+// One entry: words on one side, its off switch drawn on the other, sides alternating.
+function itemHtml(p, it, i, bySlug) {
+  const n = p.list.items.length;
+  const rank = n - i;
+  const flip = i % 2 === 1;
+  const name = it.us
+    ? `<span class="relative whitespace-nowrap">
+              <span class="relative z-10">${esc(it.name)}</span>
+              <span class="absolute -bottom-2 left-0 w-full h-3 bg-blue-100/80 -z-10 transform -rotate-1"></span>
+            </span>`
+    : esc(it.name);
+  let more = '';
+  if (it.more) {
+    if (!bySlug[it.more.slug]) throw new Error(`${p.slug}: unknown page "${it.more.slug}"`);
+    more = `\n          <a class="ls-more" href="/${it.more.slug}">${esc(it.more.text)}</a>`;
+  }
+  const cta = it.us ? `
+          <div class="pt-2 pm-cta-row">
+            <a href="#install" class="pm-try-cta inline-flex items-center justify-center px-8 py-4 text-base font-bold text-white transition-all duration-300 transform rounded-full shadow-lg hover:-translate-y-1" data-cta-source="try_free_list_winner">
+              Try For Free
+              <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+            </a>
+            <span class="pm-cta-or">or</span>
+            <form class="checkout-form" action="/api/checkout" method="get">
+              <button type="submit" class="stripe-buy pm-buy-link" data-buy-location="list_winner">Buy permanent block for $9</button>
+            </form>
+          </div>` : '';
+  return `      <!-- ${rank}. ${esc(it.name)} -->
+      <section id="${anchor(it.name)}" class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center relative${it.us ? ' ls-us' : ''}">
+        <div class="space-y-6 z-10${flip ? ' lg:order-2' : ''}">
+          <div class="ls-rank"><span class="ls-num">${rank}</span><span class="ls-kind">${esc(it.kind)}</span></div>
+          <h2 class="text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">${name}</h2>
+          <p class="text-xl text-slate-600 leading-relaxed font-medium">${esc(it.text)}</p>
+          <div class="ls-off">
+            <div class="ls-off-label">${esc(p.list.offLabel)}</div>
+            <div class="ls-off-value">${esc(it.off)}</div>
+          </div>
+          <p class="ls-best"><strong>Best for:</strong> ${esc(it.best)}</p>${more}${cta}
+        </div>
+        ${visuals[it.visual]()}
+      </section>
+`;
+}
+
+function renderList(p, bySlug) {
+  const items = faqItems(p);
+  const related = p.related.map(slug => {
+    const label = bySlug[slug]?.label || EXISTING[slug];
+    if (!label) throw new Error(`${p.slug}: unknown related page "${slug}"`);
+    return `<a href="/${slug}">${esc(label)}</a>`;
+  });
+  const values = {
+    meta: meta(p),
+    jsonld: jsonld(p, items),
+    listCss,
+    navLabel: esc(p.navLabel),
+    h1: esc(p.h1),
+    h1Highlight: esc(p.h1Highlight),
+    subtitle: esc(p.subtitle),
+    listTitle: esc(p.list.title),
+    listTitleHighlight: esc(p.list.titleHighlight),
+    marquee: p.list.items.map(it => `<span>${esc(it.name)}</span>`).join(''),
+    list: glanceHtml(p) + '\n' + p.list.items.map((it, i) => itemHtml(p, it, i, bySlug)).join('\n'),
+    installTitle: esc(p.installTitle),
+    faq: faqHtml(items),
+    finalTitle: esc(p.finalTitle),
+    finalText: esc(p.finalText).replace(/\n/g, '<br>'),
+    related: `  <!-- Related pages -->\n  <nav class="ls-related" aria-label="Related pages">\n    ${related.join('\n    ')}\n  </nav>\n\n`,
+  };
+  const out = listTemplate.replace(/\{\{(\w+)\}\}/g, (m, k) => {
+    if (!(k in values)) throw new Error(`${p.slug}: list template wants "${k}"`);
+    return values[k];
+  });
+  return out;
+}
+
 function render(p, bySlug) {
+  if (p.list) return renderList(p, bySlug);
   const items = faqItems(p);
   const values = {
     meta: meta(p),
