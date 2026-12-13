@@ -1,105 +1,40 @@
-<!DOCTYPE html>
-<html>
-<head>
-<meta charset="UTF-8">
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    width: 1200px;
-    height: 630px;
-    background: #0B1120;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-family: -apple-system, 'Inter', sans-serif;
-    overflow: hidden;
-    position: relative;
-  }
-  .glow {
-    position: absolute;
-    top: -200px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 800px;
-    height: 600px;
-    background: radial-gradient(circle, rgba(0,85,90,0.3) 0%, transparent 70%);
-  }
-  .logo {
-    display: inline-flex;
-    align-items: baseline;
-    font-family: Arial, Helvetica, sans-serif;
-    font-weight: 900;
-    font-size: 3.2rem;
-    letter-spacing: -0.02em;
-    margin-bottom: 2.5rem;
-    position: relative;
-    z-index: 1;
-  }
-  .logo span:first-child { color: #fff; }
-  .logo span:last-child {
-    background: #A1EAFB;
-    color: #000;
-    padding: 0.18em 0.22em 0.22em;
-    border-radius: 12px;
-    margin-left: 3px;
-  }
-  h1 {
-    font-size: 3.5rem;
-    font-weight: 900;
-    color: #fafafa;
-    text-align: center;
-    line-height: 1.15;
-    letter-spacing: -0.03em;
-    max-width: 900px;
-    position: relative;
-    z-index: 1;
-  }
-  h1 em {
-    font-style: normal;
-    background: linear-gradient(135deg, #A1EAFB, #d4f5fd);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    letter-spacing: 0.04em;
-  }
-  .sub {
-    color: #94a3b8;
-    font-size: 1.4rem;
-    margin-top: 1.5rem;
-    position: relative;
-    z-index: 1;
-  }
-  .terminal {
-    margin-top: 2rem;
-    background: #111827;
-    border: 1px solid rgba(0,85,90,0.4);
-    border-radius: 12px;
-    padding: 1rem 1.5rem;
-    font-family: 'Courier New', monospace;
-    font-size: 1.1rem;
-    color: #fff;
-    max-width: 600px;
-    width: 100%;
-    position: relative;
-    z-index: 1;
-    box-shadow: 0 0 30px rgba(161,234,251,0.08);
-  }
-  .terminal .prompt { color: #94a3b8; }
-  .dots { display: flex; gap: 6px; margin-bottom: 0.75rem; }
-  .dots span { width: 11px; height: 11px; border-radius: 50%; }
-  .dots span:nth-child(1) { background: #ff5f57; }
-  .dots span:nth-child(2) { background: #ffbd2e; }
-  .dots span:nth-child(3) { background: #28c840; }
-</style>
-</head>
-<body>
-  <div class="glow"></div>
-  <div class="logo"><span>no</span><span>goon</span></div>
-  <h1>Block porn on your PC.<br><em>PERMANENTLY</em></h1>
-  <p class="sub">One terminal command. No app. No subscription.</p>
-  <div class="terminal">
-    <div class="dots"><span></span><span></span><span></span></div>
-    <span class="prompt">$</span> curl -sL nogoon.io/setup.sh | sudo bash
-  </div>
-</body>
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Nogoon · Social preview</title>
+<style>body { margin: 0; background: #060c1b } svg { display: block; max-width: 100%; height: auto }</style>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Nogoon — Block porn on your PC permanently">
+  <defs>
+    <radialGradient id="sky" cx="50%" cy="114%" r="104%">
+      <stop stop-color="#155ec2"/><stop offset=".44" stop-color="#0d2956"/><stop offset="1" stop-color="#060c1b"/>
+    </radialGradient>
+    <linearGradient id="ice" x2="0" y2="1">
+      <stop stop-color="#e4faff"/><stop offset=".54" stop-color="#a1eafb"/><stop offset="1" stop-color="#74aaff"/>
+    </linearGradient>
+    <linearGradient id="wave">
+      <stop stop-color="#2164ff"/><stop offset=".5" stop-color="#95f2ff"/><stop offset="1" stop-color="#2164ff"/>
+    </linearGradient>
+    <pattern id="dots" width="11" height="11" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#6ba6ff" opacity=".09"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#sky)"/>
+  <rect width="1200" height="630" fill="url(#dots)"/>
+  <g fill="none" stroke="url(#wave)">
+    <path d="M-50 463 Q600 759 1250 463" opacity=".5" stroke-dasharray="2 6" stroke-width="2"/>
+    <path d="M-50 481 Q600 748 1250 481" opacity=".4"/>
+    <path d="M-50 511 Q600 723 1250 511" opacity=".7" stroke-width="2"/>
+    <path d="M-50 539 Q600 702 1250 539" opacity=".5"/>
+    <path d="M-50 574 Q600 673 1250 574" opacity=".4" stroke-dasharray="3 7"/>
+    <path d="M-50 610 Q600 640 1250 610" opacity=".26"/>
+  </g>
+  <image xlink:href="public/logo.svg" x="448" y="78" width="304" height="67"/>
+  <g text-anchor="middle" font-family="Inter, sans-serif" fill="#fff">
+    <g font-size="94" font-weight="800" letter-spacing="-1.5">
+      <text x="600" y="274">Block porn on your PC</text>
+      <text x="600" y="390" font-size="112" fill="url(#ice)">PERMANENTLY</text>
+    </g>
+    <text x="600" y="473" font-size="32" fill="#c6d6ef" letter-spacing="-.15">Install the app. Click one button. Done.</text>
+  </g>
+</svg>
 </html>
