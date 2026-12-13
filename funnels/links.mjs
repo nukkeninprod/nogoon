@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import core from './pages-core.mjs';
 import brands from './pages-brands.mjs';
+import { buildHowto, SLUG as HOWTO, LABEL as HOWTO_LABEL } from './howto.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const pub = (f) => path.join(root, 'public', f);
@@ -16,6 +17,8 @@ const pub = (f) => path.join(root, 'public', f);
 const labels = {
   // Hand-made funnel pages, not in the generator.
   'block-porn-permanently': 'Block porn permanently',
+  // Built from the home page by funnels/howto.mjs.
+  [HOWTO]: HOWTO_LABEL,
 };
 for (const p of [...core, ...brands]) labels[p.slug] = p.label;
 
@@ -50,7 +53,7 @@ function place(html, name, block, anchor, file) {
 const directory = [
   ['Block porn', ['block-porn-permanently', 'block-porn-from-yourself', 'porn-blocker', 'best-porn-blocker', 'free-porn-blocker', 'remove-porn-forever']],
   ['Device and method', ['porn-blocker-for-mac', 'porn-blocker-for-windows', 'block-porn-on-chrome', 'block-porn-on-safari', 'block-porn-on-firefox', 'porn-blocker-dns', 'porn-sites-block-list']],
-  ['Quit porn', ['stop-gooning', 'quit-porn', 'stop-masturbating', 'nofap', 'porn-addiction-test', 'effects-of-porn', 'quit-porn-app']],
+  ['Quit porn', [HOWTO, 'stop-gooning', 'quit-porn', 'stop-masturbating', 'nofap', 'porn-addiction-test', 'effects-of-porn', 'quit-porn-app']],
   ['Alternatives', ['covenant-eyes-alternative', 'accountable2you-alternative', 'ever-accountable-alternative', 'truple-alternative', 'accountability-app-alternative']],
   ['More alternatives', ['blockerx-alternative', 'canopy-alternative', 'cold-turkey-alternative', 'blocksite-alternative', 'cleanbrowsing-alternative']],
 ];
@@ -116,6 +119,10 @@ for (const [file, tracked] of [['index.html', true]]) {
   html = place(html, 'funnel-links', directoryHtml(tracked), '<nav class="footer-links"', file);
   writeFileSync(pub(file), html);
 }
+
+// The how-to page is the home page with other words: rebuild it now that the
+// home page has its final footer.
+buildHowto();
 
 // ── Blog articles ───────────────────────────────────────────────────────────
 const blog = {
