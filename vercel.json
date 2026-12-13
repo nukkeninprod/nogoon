@@ -120,6 +120,10 @@
       "destination": "https://us-assets.i.posthog.com/array/:path"
     },
     {
+      "source": "/relay/in/",
+      "destination": "https://us.i.posthog.com/i/v0/e/"
+    },
+    {
       "source": "/relay/:path(.*)",
       "destination": "https://us.i.posthog.com/:path"
     },

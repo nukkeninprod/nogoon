@@ -26,6 +26,21 @@
     } catch (e) { /* ignore */ }
   }
 
+  // Ad blockers drop any request whose path looks like PostHog's capture
+  // endpoint (/i/v0/e/, /e/), even on our own domain. Events go to /relay/in/
+  // instead, which vercel.json rewrites to that endpoint. If PostHog renames
+  // the property, events fall back to the standard path.
+  function onLoaded(ph) {
+    try {
+      Object.defineProperty(ph, 'analyticsDefaultEndpoint', {
+        configurable: true,
+        get: function () { return '/in/'; },
+        set: function () { /* keep ours when the remote config arrives */ }
+      });
+    } catch (e) { /* ignore */ }
+    linkVisitor(ph);
+  }
+
   posthog.init(KEY, {
     // Same-origin path, rewritten to PostHog in vercel.json.
     api_host: '/relay',
@@ -33,7 +48,7 @@
     defaults: '2026-08-30',
     person_profiles: 'always',
     disable_session_recording: true,
-    loaded: linkVisitor
+    loaded: onLoaded
   });
 
   // Mirror the Google Analytics events into PostHog, so each page keeps one
