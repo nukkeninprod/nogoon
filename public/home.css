@@ -347,7 +347,10 @@ body #chat-panel { --accent:#1555b8; --accent-glow:#22559550; }
   body #chat-panel { height:100dvh; }
 }
 @media (max-width: 364px) {
-  .premium-mid .trial .download-btn { gap:8px; padding-inline:12px; }
+  .hero .download-btn, .feature-action .download-btn, .premium-mid .trial .download-btn {
+    gap:8px; padding-inline:12px;
+  }
+  .premium-mid .trial .download-btn { font-size:14px; padding-inline:9px; }
   .hero .download-btn { font-size:16px; }
   .hero .subtitle { margin:16px 0 23px; }
   .hero { padding:94px 12px 64px; }
