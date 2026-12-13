@@ -37,3 +37,15 @@ test('the how-to page has its own address, title and structured data', () => {
   assert.ok(vercel.rewrites.some((r) => r.source === `/${SLUG}` && r.destination === `/${SLUG}.html`));
   assert.ok(read('public/sitemap.xml').includes(`<loc>https://nogoon.io/${SLUG}</loc>`));
 });
+
+test('the hero keeps its "Ask ChatGPT if it\'s safe" link, on the home and on the how-to page', () => {
+  for (const [html, location] of [[read('public/index.html'), 'hero'], [page, 'howto_hero']]) {
+    const link = html.match(/<p class="ask-ai"><a href="(https:\/\/chatgpt\.com\/\?q=[^"]+)"[^>]*>Ask ChatGPT/);
+    assert.ok(link, 'link under the hero button');
+    assert.match(decodeURIComponent(link[1]), /Nogoon \(nogoon\.io\), a porn blocker app for Mac/);
+    assert.ok(html.includes(`track('click_ask_gpt',{location:'${location}'})`));
+    assert.ok(html.indexOf('class="ask-ai"') < html.indexOf('class="assurances"'));
+  }
+  // Windows visitors get their own question, set by the Windows script.
+  assert.match(decodeURIComponent(read('public/windows-download.js')), /a porn blocker app for Windows/);
+});

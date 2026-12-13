@@ -138,6 +138,7 @@ swap('<span class="lead">Block porn <span>on your PC</span></span>', '<span clas
 swap('<span class="highlight">PERMANENTLY</span>', '<span class="highlight">FOR GOOD</span>');
 swap('Install the app. Click one button. Done.', 'Five steps that don’t depend on willpower. The first one is right here.');
 swap(`track('download_click',{location:'hero'})`, `track('download_click',{location:'howto_hero'})`);
+swap(`track('click_ask_gpt',{location:'hero'})`, `track('click_ask_gpt',{location:'howto_hero'})`);
 
 // ── Light section: headline and the strip of struck-through excuses ────────
 swap('Millions of porn sites,', 'You don’t need more willpower,');
