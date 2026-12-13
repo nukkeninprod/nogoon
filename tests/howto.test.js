@@ -49,3 +49,13 @@ test('the hero keeps its "Ask ChatGPT if it\'s safe" link, on the home and on th
   // Windows visitors get their own question, set by the Windows script.
   assert.match(decodeURIComponent(read('public/windows-download.js')), /a porn blocker app for Windows/);
 });
+
+test('every download button has the "Ask ChatGPT" link under it, with its own name', () => {
+  const names = (html, event) => [...html.matchAll(new RegExp(`track\\('${event}',\\{location:'([a-z_0-9]+)'\\}\\)`, 'g'))].map((m) => m[1]);
+  for (const html of [read('public/index.html'), page]) {
+    assert.deepEqual(names(html, 'click_ask_gpt'), names(html, 'download_click'));
+    const questions = new Set([...html.matchAll(/<p class="ask-ai"><a href="([^"]+)"/g)].map((m) => m[1]));
+    assert.equal(questions.size, 1, 'one question for all the links');
+  }
+  assert.equal(names(read('public/index.html'), 'click_ask_gpt').length, 5);
+});
