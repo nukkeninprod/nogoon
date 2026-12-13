@@ -192,132 +192,6 @@
       z-index: 1;
     }
 
-    /* ── Header ── */
-    header:not(.new-header) {
-      display: none;
-    }
-
-    /* ── NEW Floating Header (taap.it style adapted) ── */
-    .new-header {
-      display: flex;
-      justify-content: center;
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      z-index: 9999;
-      padding: 2.5rem 1.5rem 0;
-      pointer-events: none;
-      box-sizing: border-box;
-    }
-    .header-inner {
-      width: 60%;
-      background: transparent;
-      border: none;
-      border-radius: 24px;
-      padding: 1.25rem 2rem;
-      box-shadow: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      pointer-events: auto;
-      box-sizing: border-box;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      transform: scale(0.95);
-      transform-origin: top center;
-    }
-    /* Left, Center, Right layout */
-    .header-left, .header-center, .header-right {
-      flex: 1;
-      display: flex;
-      align-items: center;
-    }
-    .header-left {
-      justify-content: flex-start;
-    }
-    .header-center {
-      justify-content: center;
-    }
-    .header-right {
-      justify-content: flex-end;
-      gap: 1.5rem;
-    }
-
-    .header-brand {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      cursor: pointer;
-      text-decoration: none;
-    }
-    .header-brand svg.brand-mark {
-      height: 48px;
-      width: auto;
-      display: block;
-      margin-top: -6px;
-      margin-bottom: -6px;
-      transform: scale(4.0);
-      transform-origin: center center;
-    }
-
-    .header-item {
-      font-size: 17px;
-      font-weight: 800;
-      color: #ffffff;
-      text-decoration: none;
-      transition: color 0.15s;
-      display: flex;
-      align-items: center;
-      gap: 0.375rem;
-      cursor: pointer;
-      background: none;
-      padding: 0;
-      font-family: inherit;
-      letter-spacing: -0.02em;
-    }
-    .header-item:hover { color: #d1d5db; }
-    .header-lang .chevron {
-      width: 16px;
-      height: 16px;
-      color: #9ca3af;
-      margin-top: 2px;
-      transition: color 0.15s;
-    }
-    .header-lang:hover .chevron { color: #d1d5db; }
-
-    @media (max-width: 1024px) {
-      .header-inner { width: 80%; }
-    }
-    @media (max-width: 640px) {
-      .header-inner { width: 95%; }
-      .header-item { display: none; } /* Hide text links on mobile, maybe keep the icon */
-    }
-
-    /* ── Hero ── */
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 6rem 1.5rem 5rem; /* Ajout d'un gros padding top pour ne pas écraser le header */
-      position: relative;
-      gap: 0.25rem;
-    }
-
-    .hero::before {
-      content: '';
-      position: absolute;
-      top: -50%;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 600px;
-      height: 600px;
-      background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
     .badge {
       display: inline-flex;
       align-items: center;
@@ -342,32 +216,6 @@
     @keyframes pulse {
       0%, 100% { opacity: 1; }
       50% { opacity: 0.4; }
-    }
-
-    h1 {
-      font-size: clamp(2.4rem, 8vw, 4.5rem);
-      font-weight: 900;
-      line-height: 1.08;
-      letter-spacing: -0.03em;
-      margin-bottom: 1.25rem;
-      max-width: 750px;
-      color: var(--text);
-    }
-
-    h1 .highlight {
-      background: linear-gradient(135deg, #A1EAFB, #d4f5fd);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      letter-spacing: 0.04em;
-    }
-
-    .subtitle {
-      font-size: clamp(1.05rem, 3vw, 1.3rem);
-      color: #b0b0b0 ;
-      max-width: 520px;
-      line-height: 1.6;
-      margin-bottom: 1.75rem;
     }
 
     .arrow-hint {
@@ -905,59 +753,6 @@
       flex-shrink: 0;
     }
 
-    /* ── FAQ ── */
-    .faq-list {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .faq-item {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-    }
-
-    .faq-q {
-      padding: 1.25rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.95rem;
-      user-select: none;
-    }
-
-    .faq-q::after {
-      content: '+';
-      font-size: 1.3rem;
-      color: var(--muted);
-      transition: transform 0.2s;
-    }
-
-    .faq-item.open .faq-q::after {
-      transform: rotate(45deg);
-    }
-
-    .faq-a {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.3s ease;
-    }
-
-    .faq-item.open .faq-a {
-      max-height: 300px;
-    }
-
-    .faq-a p {
-      padding: 0 1.25rem 1.25rem;
-      color: var(--muted);
-      font-size: 0.9rem;
-      line-height: 1.6;
-    }
-
     /* ── Social proof ── */
     .proof {
       text-align: center;
@@ -1025,14 +820,6 @@
       transition: transform 0.4s ease;
     }
     .footer-logo:hover { transform: scale(1.03); }
-    .footer-logo svg.brand-mark {
-      height: 40px;
-      width: auto;
-      display: block;
-      transform: scale(4.0);
-      transform-origin: center center;
-      margin: -4px 0;
-    }
     .footer-tagline {
       color: rgba(255,255,255,0.55);
       font-size: 0.875rem;
@@ -1578,69 +1365,6 @@
     .premium-mid .animate-combined-3d { animation: pm-float3d 6s ease-in-out infinite, pm-windowWarning 6s infinite; }
     .premium-mid .animate-combined-3d-opposite { animation: pm-float3d-opposite 6s ease-in-out infinite, pm-windowWarning 6s infinite; }
 
-    /* Bulletproof H1 independent of Tailwind, overrides global .page-content h1 */
-    .premium-mid h2.pm-headline {
-      font-family: 'Inter', sans-serif;
-      font-size: clamp(2.5rem, 7vw, 5.25rem);
-      font-weight: 900;
-      letter-spacing: -0.04em;
-      line-height: 1.05;
-      color: #0f172a;
-      max-width: none;
-      margin: 0 0 2rem;
-      text-align: center;
-    }
-    .premium-mid h2.pm-headline .pm-gradient {
-      display: inline-block;
-      margin-top: 0.4rem;
-      font-weight: 900;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      background: linear-gradient(90deg, #2563eb 0%, #4f46e5 50%, #0284c7 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-              background-clip: text;
-              color: transparent;
-      filter: drop-shadow(0 2px 10px rgba(59,130,246,0.15));
-    }
-    .premium-mid h2 {
-      font-family: 'Inter', sans-serif;
-      color: #0f172a;
-      max-width: none;
-      margin: 0;
-    }
-
-    /* Neutralize global section/h2 styles inside the premium-mid scope */
-    .premium-mid main > section:not(#install) {
-      padding: 0;
-      max-width: none;
-      margin: 0;
-    }
-    .premium-mid #install {
-      padding: 0;
-      max-width: none;
-      margin: 0 auto;
-    }
-    .premium-mid main {
-      max-width: 72rem; /* match max-w-6xl */
-      margin-left: auto;
-      margin-right: auto;
-    }
-    .premium-mid h2 {
-      text-align: left;
-      margin-bottom: 0;
-      font-size: clamp(2rem, 4.5vw, 3rem);
-      letter-spacing: -0.02em;
-      line-height: 1.1;
-    }
-    .premium-mid section h2 { text-align: left; }
-    .premium-mid #install h2,
-    .premium-mid section.text-center h2 { text-align: center; }
-    .premium-mid p {
-      max-width: none;
-      margin: 0;
-    }
-
     /* Copy button match live prod hero .copy-btn */
     .premium-mid #pm-copy-btn {
       background: #ffffff !important;
@@ -2039,6 +1763,9 @@
     body.modal-open { overflow: hidden; }
   </style>
 
+  <link rel="stylesheet" href="/home.css">
+  <link rel="preload" href="/floppy.png" as="image">
+
   <!-- Tailwind CDN for the premium mid section. Preflight is disabled
        so it cannot reset the rest of the landing's typography. -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -2078,33 +1805,28 @@
   </script>
 </head>
 <body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute"><symbol id="apple-icon" viewBox="0 0 24 24"><path d="M17.08 1c.12 1.26-.44 2.56-1.24 3.48-.81.96-2.14 1.7-3.41 1.61-.16-1.2.45-2.5 1.22-3.36C14.5 1.76 15.92 1.06 17.08 1ZM20.9 16.9c-.35 1-.86 1.96-1.47 2.87-.95 1.39-1.95 2.88-3.47 2.91-1.49.03-1.97-.88-3.69-.88-1.71 0-2.25.85-3.64.91-1.47.05-2.58-1.5-3.54-2.87-1.93-2.82-3.43-7.98-1.43-11.45 1-1.73 2.77-2.83 4.68-2.86 1.46-.02 2.85.99 3.74.99.87 0 2.55-1.2 4.3-1.02.73.03 2.78.3 4.1 2.24-.1.07-2.43 1.43-2.41 4.29.03 3.4 2.79 4.77 2.83 4.87Z"/></symbol></svg>
 
   <!-- Hero Wrapper -->
   <div class="hero-wrapper">
     <!-- Unicorn Studio background -->
-    <div class="cyber-bg" data-us-project="nqjFCHlAg41OBQKXsVqT"></div>
+    <div class="cyber-bg" aria-hidden="true" data-us-project="nqjFCHlAg41OBQKXsVqT"></div>
 
-    <!-- Header -->
-  <header class="new-header">
-    <nav class="header-inner">
-      <!-- Left: Language Selector -->
-      <div class="header-left">
-        <div class="header-item header-lang">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#ffffff;">
-            <circle cx="12" cy="12" r="10"></circle>
-            <line x1="2" y1="12" x2="22" y2="12"></line>
-            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-          </svg>
-          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="6 9 12 15 18 9"></polyline>
-          </svg>
+    <canvas class="signal" aria-hidden="true"></canvas>
+    <header class="new-header">
+    <nav class="header-inner" aria-label="Main navigation">
+      <details class="platform">
+        <summary aria-label="Select operating system"><svg class="os-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><use href="#apple-icon"/></svg><span>macOS</span><svg class="chevron" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="platform-list">
+          <a data-os="mac" href="?platform=mac"><svg class="os-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><use href="#apple-icon"/></svg>macOS</a>
+          <a data-os="windows" href="?platform=windows"><svg class="os-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M2 2h9v9H2zm11 0h9v9h-9zM2 13h9v9H2zm11 0h9v9h-9z"/></svg>Windows</a>
         </div>
-      </div>
+      </details>
 
       <!-- Middle: Logo -->
       <div class="header-center">
-        <a href="/" class="header-brand">
-          <svg class="brand-mark" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+        <a href="/" class="header-brand" aria-label="Nogoon home">
+          <svg class="brand-mark" viewBox="3 10.4 18 4.2" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
             <path fill="#ffffff" d="M3.4,10.9h0.9v0.4c0.2-0.3,0.4-0.4,0.7-0.4c0.5,0,0.9,0.3,0.9,1v1.8H5v-1.6c0-0.3-0.1-0.4-0.3-0.4c-0.2,0-0.4,0.2-0.4,0.5v1.5H3.4V10.9z"/>
             <path fill="#ffffff" d="M9.2,12.1c0-0.9,0.4-1.4,1.1-1.4c0.3,0,0.5,0.1,0.6,0.3v-0.2h0.9v2.7c0,0.7-0.5,1.1-1.3,1.1c-0.7,0-1.2-0.3-1.3-1h0.9c0,0.2,0.2,0.3,0.4,0.3c0.2,0,0.3-0.1,0.3-0.4v-0.4c-0.2,0.2-0.4,0.3-0.6,0.3C9.6,13.5,9.2,13,9.2,12.1z M10.9,12.1c0-0.4-0.1-0.6-0.4-0.6c-0.2,0-0.4,0.2-0.4,0.6s0.1,0.6,0.4,0.6C10.8,12.7,10.9,12.5,10.9,12.1z"/>
             <path fill="#ffffff" d="M12.1,12.2c0-0.9,0.5-1.4,1.4-1.4c0.8,0,1.4,0.5,1.4,1.4c0,0.9-0.5,1.4-1.4,1.4C12.7,13.6,12.1,13.1,12.1,12.2z M13.9,12.2c0-0.4-0.1-0.7-0.4-0.7s-0.4,0.2-0.4,0.7c0,0.4,0.1,0.7,0.4,0.7S13.9,12.6,13.9,12.2z"/>
@@ -2116,10 +1838,11 @@
       </div>
 
       <!-- Right: Links -->
-      <div class="header-right">
+      <button class="nav-toggle" type="button" aria-controls="nav-links" aria-expanded="false" aria-label="Navigation menu"><span></span><span></span></button>
+      <div class="header-right" id="nav-links">
         <a href="#how-it-works" class="header-item" onclick="if(typeof track==='function')track('nav_click',{location:'header',label:'how_it_works'})">How it works</a>
         <a href="#faq" class="header-item" onclick="if(typeof track==='function')track('nav_click',{location:'header',label:'faq'})">FAQ</a>
-        <a href="/blog" class="header-item" onclick="if(typeof track==='function')track('nav_click',{location:'header',label:'blog'})">Blog</a>
+        <a href="/blog" class="header-item" onclick="if(typeof track==='function')track('nav_click',{location:'header',label:'blog'})">Blog<svg width="14" height="14" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
       </div>
     </nav>
   </header>
@@ -2127,7 +1850,7 @@
   <!-- Hero -->
   <div class="hero">
     <h1>
-      Block porn on your PC<br>
+      <span class="lead">Block porn <span>on your PC</span></span>
       <span class="highlight">PERMANENTLY</span>
     </h1>
 
@@ -2135,24 +1858,24 @@
       Install the app. Click one button. Done.
     </p>
 
-    
-
     <div class="download-btn-wrapper">
       <div aria-hidden="true" class="terminal-beam glow animate-border-beam"></div>
       <div aria-hidden="true" class="terminal-beam animate-border-beam"></div>
-      <a class="cta download-btn" id="btn-download-mac" href="https://pub-a2492cfac08a428b86bea0af43d3bd94.r2.dev/Nogoon-0.1.0-universal.dmg" onclick="if(typeof track==='function')track('download_click',{location:'hero'})">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-        Download for Mac Free
-      </a>
+      <a class="cta download-btn" id="btn-download-mac" href="https://pub-a2492cfac08a428b86bea0af43d3bd94.r2.dev/Nogoon-0.1.0-universal.dmg" onclick="if(typeof track==='function')track('download_click',{location:'hero'})"><svg class="os-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><use href="#apple-icon"/></svg><span>Download for Mac</span><svg class="save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></a>
     </div>
-    <p style="margin-top: 0.75rem; font-size: 0.8rem; color: #b0b0b0;">No account. No subscription. One-time.</p>
-    <div class="floppy-wrap"><img src="/floppy.png" alt="Permanent Blocker"></div>
-
-
+    <ul class="assurances">
+      <li>72 hours free</li>
+      <li>No account</li>
+      <li>No subscription</li>
+    </ul>
+    <div class="floppy-wrap">
+      <div class="disk"><img src="/floppy.png" width="1184" height="1040" fetchpriority="high" alt="Permanent Blocker"></div>
+      <div class="halo" aria-hidden="true"></div>
+    </div>
   </div>
 
   <!-- Stylish Netflix-style arc separator inside hero wrapper -->
-  <div class="arc-separator-container">
+  <div class="arc-separator-container" aria-hidden="true">
     <div class="ambient-glow"></div>
     <div class="particles">
       <div class="particle" style="--delay: 0s;    --x: -40px; --y: -80px;"></div>
@@ -2187,29 +1910,21 @@
        Sits between the hero and the FAQ. Uses Tailwind utilities
        (preflight disabled) + scoped .premium-mid styles.
        ============================================================ -->
-  <div class="premium-mid">
-    <!-- Ambient background blobs (disabled to keep blanc cassé background clean) -->
-    <div class="absolute inset-0 overflow-hidden pointer-events-none hidden" style="z-index:0;">
-      <div class="absolute top-0 left-1/4 w-96 h-96 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob" style="background-color: rgba(191,219,254,0.3);"></div>
-      <div class="absolute top-0 right-1/4 w-96 h-96 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob animation-delay-2000" style="background-color: rgba(199,210,254,0.35);"></div>
-      <div class="absolute -bottom-8 left-1/2 w-96 h-96 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob animation-delay-4000" style="background-color: rgba(186,230,253,0.3);"></div>
-    </div>
-
-    <!-- Header -->
-    <div class="pm-header pt-24 pb-12 text-center px-4 relative" style="z-index:2;">
-      <h2 class="pm-headline text-5xl md:text-7xl font-black tracking-tighter text-slate-900 mb-8 drop-shadow-sm">
-        Millions of porn sites, <br class="hidden md:block"/>
-        <span class="pm-gradient relative inline-block mt-2 tracking-wide font-black uppercase text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-600 to-sky-500">
+  <div class="premium-mid" id="how-it-works">
+    <div class="pm-header">
+      <h2 class="pm-headline">
+        Millions of porn sites,
+        <span class="pm-gradient">
           GONE FOREVER.
         </span>
       </h2>
 
       <div class="marquee-wrapper overflow-hidden w-full max-w-7xl mx-auto py-6">
-        <div class="marquee-content items-center">
-          <div class="flex space-x-16 px-8 items-center text-3xl font-extrabold uppercase tracking-widest select-none" style="color: rgba(203,213,225,0.6);">
+        <div class="marquee-content items-center" aria-hidden="true">
+          <div class="domains">
             <span>OnlyFans</span><span>XVideos</span><span>xHamster</span><span>Brazzers</span><span>RedTube</span><span>Chaturbate</span><span>Pornhub</span>
           </div>
-          <div class="flex space-x-16 px-8 items-center text-3xl font-extrabold uppercase tracking-widest select-none" style="color: rgba(203,213,225,0.6);">
+          <div class="domains">
             <span>OnlyFans</span><span>XVideos</span><span>xHamster</span><span>Brazzers</span><span>RedTube</span><span>Chaturbate</span><span>Pornhub</span>
           </div>
         </div>
@@ -2222,30 +1937,28 @@
       <!-- SECTION 1: Resisting is never enough -->
       <section data-section="resisting" class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
         <!-- Left Text Content -->
-        <div class="space-y-8 z-10">
-          <h2 class="text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">
-            Resisting is <span class="relative whitespace-nowrap">
+        <div class="feature-copy z-10">
+          <div class="feature-kicker"><span>01</span> System-wide blocking</div>
+          <h2>
+            Resisting is <span class="mark relative whitespace-nowrap">
               <span class="relative z-10">never enough</span>
               <span class="absolute -bottom-2 left-0 w-full h-3 bg-blue-100/80 -z-10 transform -rotate-1"></span>
             </span>
           </h2>
           <p class="text-xl text-slate-600 leading-relaxed font-medium">
-            You work on your computer, everything is fine, then suddenly, you find yourself opening a tab, typing the first initials, hitting enter and you wake up after the act, with shame.
+            Sometimes you open a tab before you even think about it. Nogoon blocks adult sites across browsers, even in a private window.
           </p>
-          <div class="pt-2">
+          <div class="feature-action">
             <div class="download-btn-wrapper">
               <div aria-hidden="true" class="terminal-beam glow animate-border-beam"></div>
               <div aria-hidden="true" class="terminal-beam animate-border-beam"></div>
-              <a class="cta download-btn" href="https://pub-a2492cfac08a428b86bea0af43d3bd94.r2.dev/Nogoon-0.1.0-universal.dmg" onclick="if(typeof track==='function')track('download_click',{location:'section_resisting'})">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-                Download for Mac Free
-              </a>
+              <a class="cta download-btn" href="https://pub-a2492cfac08a428b86bea0af43d3bd94.r2.dev/Nogoon-0.1.0-universal.dmg" onclick="if(typeof track==='function')track('download_click',{location:'section_resisting'})"><svg class="os-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><use href="#apple-icon"/></svg><span>Download for Mac</span><svg class="save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></a>
             </div>
           </div>
         </div>
 
         <!-- Right Visual Content (3D Mock Browser) -->
-        <div class="relative w-full max-w-lg mx-auto perspective-1000 z-10 pt-10 lg:pt-0">
+        <div aria-hidden="true" class="relative w-full max-w-lg mx-auto perspective-1000 z-10 pt-10 lg:pt-0">
           <div class="absolute inset-0 bg-gradient-to-tr from-blue-400 to-indigo-500 rounded-[2rem] blur-2xl opacity-20 transform rotate-3"></div>
           <div class="relative bg-slate-900 rounded-2xl shadow-2xl border border-slate-700/50 overflow-hidden flex flex-col h-80 preserve-3d animate-float-3d ring-1 ring-white/10">
             <div class="bg-slate-800/80 backdrop-blur px-4 py-3 flex items-center gap-3 border-b border-slate-700/80 relative z-20">
@@ -2262,13 +1975,13 @@
               </div>
             </div>
             <div class="browser-body flex-1 relative overflow-hidden">
-              <div class="absolute inset-0 pattern-grid-lg text-slate-800/20"></div>
+              <div class="attempt"><span></span>Checking site…</div>
               <div class="block-screen absolute inset-0 bg-slate-900/95 backdrop-blur-xl flex flex-col items-center justify-center p-6 text-center z-30">
                 <div class="w-16 h-16 bg-blue-500/10 rounded-full flex items-center justify-center mb-4 border border-blue-500/20">
                   <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><line x1="9" y1="9" x2="15" y2="15"></line><line x1="15" y1="9" x2="9" y2="15"></line></svg>
                 </div>
                 <h3 class="text-white font-bold text-xl mb-2 tracking-tight">Access Restricted</h3>
-                <p class="text-slate-400 text-sm font-medium">This site has been permanently blocked by your productivity settings.</p>
+                <p class="text-slate-400 text-sm font-medium">This site is on your blocklist.</p>
               </div>
             </div>
           </div>
@@ -2277,10 +1990,10 @@
 
       <!-- SECTION 2: Limiters do not work -->
       <section data-section="apps" class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center relative">
-        <div class="absolute left-1/2 -top-16 bottom-0 w-px bg-gradient-to-b from-transparent via-slate-200 to-transparent -z-10 hidden lg:block"></div>
+
 
         <!-- Visual Column Left (Deactivation Limiter) -->
-        <div class="order-2 lg:order-1 relative w-full max-w-md mx-auto perspective-1000 z-10 pt-10 lg:pt-0">
+        <div aria-hidden="true" class="order-2 lg:order-1 relative w-full max-w-md mx-auto perspective-1000 z-10 pt-10 lg:pt-0">
           <div class="absolute inset-0 bg-gradient-to-tr from-rose-400 to-orange-500 rounded-[2rem] blur-3xl opacity-20 transform -rotate-3 animate-blob animation-delay-4000"></div>
 
           <div class="relative bg-slate-900 rounded-xl overflow-hidden flex flex-col h-72 preserve-3d animate-combined-3d-opposite ring-1 ring-white/10 border-2">
@@ -2310,7 +2023,7 @@
                   </span>
                 </div>
 
-                <div class="w-12 h-6 rounded-full relative cursor-pointer animate-switch-bg transition-colors duration-300">
+                <div class="w-12 h-6 rounded-full relative animate-switch-bg transition-colors duration-300">
                   <div class="absolute top-[2px] left-0 w-5 h-5 bg-white rounded-full shadow animate-switch-knob transition-transform duration-300"></div>
                   <div class="absolute top-0 right-0 z-50 pointer-events-none animate-cursor-click">
                     <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -2320,33 +2033,31 @@
                 </div>
               </div>
 
-              <div class="mt-5 text-[11px] font-medium text-slate-500 underline decoration-slate-600 underline-offset-4 cursor-pointer hover:text-rose-400 transition-colors">
-                Uninstall Limiter / Quit Process
+              <div class="mt-5 text-[11px] font-medium text-slate-500 underline decoration-slate-600 underline-offset-4  transition-colors">
+                Uninstall limiter
               </div>
             </div>
           </div>
         </div>
 
         <!-- Text Column Right -->
-        <div class="order-1 lg:order-2 space-y-8 z-10">
-          <h2 class="text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">
-            Limiters <span class="relative whitespace-nowrap">
+        <div class="order-1 lg:order-2 feature-copy z-10">
+          <div class="feature-kicker"><span>02</span> Permanent protection</div>
+          <h2>
+            Limiters <span class="mark relative whitespace-nowrap">
               <span class="relative z-10">do not work</span>
               <span class="absolute -bottom-2 left-0 w-full h-3 bg-rose-100 -z-10 transform -rotate-1"></span>
             </span>
           </h2>
           <p class="text-xl text-slate-600 leading-relaxed font-medium">
-            Limiters give you the possibility to reverse it. Temptation will always get the best of you when deactivation is just one click away.
+            A pause button is all it takes to let a site back in. With Nogoon’s permanent block, there’s no switch to flip. You can even close the app.
           </p>
 
-          <div class="pt-2">
+          <div class="feature-action">
             <div class="download-btn-wrapper">
               <div aria-hidden="true" class="terminal-beam glow animate-border-beam"></div>
               <div aria-hidden="true" class="terminal-beam animate-border-beam"></div>
-              <a class="cta download-btn" href="https://pub-a2492cfac08a428b86bea0af43d3bd94.r2.dev/Nogoon-0.1.0-universal.dmg" onclick="if(typeof track==='function')track('download_click',{location:'section_apps'})">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-                Download for Mac Free
-              </a>
+              <a class="cta download-btn" href="https://pub-a2492cfac08a428b86bea0af43d3bd94.r2.dev/Nogoon-0.1.0-universal.dmg" onclick="if(typeof track==='function')track('download_click',{location:'section_apps'})"><svg class="os-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><use href="#apple-icon"/></svg><span>Download for Mac</span><svg class="save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></a>
             </div>
           </div>
         </div>
@@ -2354,34 +2065,32 @@
 
       <!-- SECTION 3: Blocking them all is hard (Manual Interactive Step Terminal) -->
       <section data-section="blocking" class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center relative">
-        <div class="absolute left-1/2 -top-16 bottom-0 w-px bg-gradient-to-b from-transparent via-slate-200 to-transparent -z-10 hidden lg:block"></div>
+
 
         <!-- Text Column Left -->
-        <div class="space-y-8 z-10">
-          <h2 class="text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">
-            Blocking them all <span class="relative whitespace-nowrap">
+        <div class="feature-copy z-10">
+          <div class="feature-kicker"><span>03</span> Automatic setup</div>
+          <h2>
+            Blocking them all <span class="mark relative whitespace-nowrap">
               <span class="relative z-10">is hard</span>
               <span class="absolute -bottom-2 left-0 w-full h-3 bg-emerald-100 -z-10 transform -rotate-1"></span>
             </span>
           </h2>
           <p class="text-xl text-slate-600 leading-relaxed font-medium">
-            Configuring DNS servers, manually editing hosts files, and running flush commands is incredibly tedious. Even if you manage to block a single domain, missing subdomains, alternative routing protocols, and encrypted HTTPS SNI bypasses render your hard work useless.
+            You could edit your hosts file one site at a time. Or let Nogoon set up the blocklist and DNS filter together, with your approval.
           </p>
 
-          <div class="pt-2">
+          <div class="feature-action">
             <div class="download-btn-wrapper">
               <div aria-hidden="true" class="terminal-beam glow animate-border-beam"></div>
               <div aria-hidden="true" class="terminal-beam animate-border-beam"></div>
-              <a class="cta download-btn" href="https://pub-a2492cfac08a428b86bea0af43d3bd94.r2.dev/Nogoon-0.1.0-universal.dmg" onclick="if(typeof track==='function')track('download_click',{location:'section_blocking'})">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-                Download for Mac Free
-              </a>
+              <a class="cta download-btn" href="https://pub-a2492cfac08a428b86bea0af43d3bd94.r2.dev/Nogoon-0.1.0-universal.dmg" onclick="if(typeof track==='function')track('download_click',{location:'section_blocking'})"><svg class="os-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><use href="#apple-icon"/></svg><span>Download for Mac</span><svg class="save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></a>
             </div>
           </div>
         </div>
 
         <!-- Visual Column Right (Terminal) -->
-        <div class="relative w-full max-w-md mx-auto perspective-1000 z-10 pt-10 lg:pt-0">
+        <div aria-hidden="true" class="relative w-full max-w-md mx-auto perspective-1000 z-10 pt-10 lg:pt-0">
           <div class="absolute inset-0 bg-gradient-to-tr from-emerald-400 to-cyan-500 rounded-[2rem] blur-3xl opacity-20 transform -rotate-2 animate-blob animation-delay-2000"></div>
 
           <div class="relative bg-slate-900 rounded-xl overflow-hidden flex flex-col h-72 preserve-3d animate-terminal-3d ring-1 ring-white/10 border-2">
@@ -2456,7 +2165,7 @@
                     <div class="text-slate-300 text-[10px] leading-relaxed text-left space-y-1">
                       <div>⚠️ <span class="font-bold text-rose-300">HTTPS SNI</span> bypass detected.</div>
                       <div>⚠️ Alternative DNS over HTTPS <span class="font-bold text-rose-300">(DoH)</span> active.</div>
-                      <div>⚠️ <span class="font-bold text-rose-300">12,402</span> unblocked subdomains found.</div>
+                      <div>⚠️ <span class="font-bold text-rose-300">Other subdomains</span> are still accessible.</div>
                     </div>
                   </div>
                 </div>
@@ -2467,32 +2176,23 @@
       </section>
 
       <!-- SECTION 4: Install / Pricing -->
-      <section id="install" data-section="install" class="flex flex-col items-center justify-center pt-16 pb-16 w-full text-center relative" style="z-index:20;">
-        <div class="relative w-full overflow-hidden px-8 py-20 sm:px-16 sm:py-28 text-center" style="background-color:#0B1120; border-radius:24px; border:1px solid rgba(120,130,255,0.2);">
-          <div class="cyber-bg" data-us-project="nqjFCHlAg41OBQKXsVqT" style="inset: -50% -25%; width: 150%; height: 200%;"></div>
+      <section id="install" data-section="install">
+        <div class="trial">
+          <div class="cyber-bg" aria-hidden="true" data-us-project="nqjFCHlAg41OBQKXsVqT" style="inset: -50% -25%; width: 150%; height: 200%;"></div>
 
-          <h2 class="relative z-10 text-4xl md:text-5xl font-black tracking-tight" style="color:#ffffff; margin-bottom:2rem !important;">
-            Not ready to block permanently yet?
-          </h2>
-          <p class="relative z-10 text-xl leading-relaxed font-medium max-w-xl mx-auto" style="color:rgba(255,255,255,0.65); margin-bottom:1.5rem;">Block it for 72 hours to get yourself used to it before taking the big <br>step of blocking permanently. Repeat it as much as you want.</p>
-          <div class="relative z-10 mt-4 mb-4 animate-bounce flex justify-center" style="color:#38bdf8;">
-            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="12" y1="5" x2="12" y2="19"></line>
-              <polyline points="19 12 12 19 5 12"></polyline>
-            </svg>
+          <div class="trial-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3.5 5v6c0 5 4 9 8.5 11 4.5-2 8.5-6 8.5-11V5Z"/><path d="m8 12 2.5 2.5L16 9"/></svg>
           </div>
-
-          <div class="download-btn-wrapper" style="position:relative; z-index:10;">
+          <h2>Not ready to block<br>permanently yet?</h2>
+          <p>Try it free for 72 hours. The block lifts automatically. <br>Repeat it anytime or pay $9 once to keep it on.</p>
+          <div class="download-btn-wrapper">
             <div aria-hidden="true" class="terminal-beam glow animate-border-beam"></div>
             <div aria-hidden="true" class="terminal-beam animate-border-beam"></div>
-            <a class="cta download-btn" href="https://pub-a2492cfac08a428b86bea0af43d3bd94.r2.dev/Nogoon-0.1.0-universal.dmg" onclick="if(typeof track==='function')track('download_click',{location:'section_install'})" style="background:#ffffff;border-color:#ffffff;color:#000000;">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="#000000" style="fill:#000000 !important;"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-              Download Block for 72h
-            </a>
+            <a class="cta download-btn" href="https://pub-a2492cfac08a428b86bea0af43d3bd94.r2.dev/Nogoon-0.1.0-universal.dmg" onclick="if(typeof track==='function')track('download_click',{location:'section_install'})"><svg class="os-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><use href="#apple-icon"/></svg><span>Download for Mac</span><svg class="save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></a>
           </div>
 
-          <p class="relative z-10 text-sm font-medium" style="color:rgba(255,255,255,0.5); margin-top:1rem;">
-            No account. No subscription. One-time.
+          <p class="trial-note">
+            No account. No subscription.
           </p>
         </div>
       </section>
@@ -2501,46 +2201,52 @@
 
   <!-- FAQ -->
   <section id="faq">
-    <h2>FAQ</h2>
+    <h2>Frequently asked questions</h2>
     <div class="faq-list">
       <div class="faq-item">
-        <div class="faq-q">Can I really not undo this?</div>
+        <button type="button" class="faq-q" aria-expanded="false">What happens after the free 72 hours?</button>
         <div class="faq-a">
-          <p>The 72h block reverts automatically. The permanent block is locked at the system level you'd need advanced terminal knowledge to reverse it, and that friction is the whole point. The urge to watch porn lasts ~15 minutes. By the time you'd figure out how to undo it, the urge is gone.</p>
+          <p>Your previous settings are restored. You can start another free block or choose “Block permanently” in the app. A one-time $9 payment gives you a license key to activate the permanent block. There’s no automatic charge.</p>
         </div>
       </div>
       <div class="faq-item">
-        <div class="faq-q">Does this slow down my Mac?</div>
+        <button type="button" class="faq-q" aria-expanded="false">Can I really not undo this?</button>
+        <div class="faq-a">
+          <p>The 72h block reverts automatically. The permanent block has no off switch in the app. Reversing it requires manually changing system settings.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false">Does this slow down my Mac?</button>
         <div class="faq-a">
           <p>No. You can close the app once the block is on. There's no VPN and nothing filtering your traffic in the background. It changes system-level DNS settings and a text file. Zero performance impact.</p>
         </div>
       </div>
       <div class="faq-item">
-        <div class="faq-q">Will it affect YouTube, Netflix, or gaming?</div>
+        <button type="button" class="faq-q" aria-expanded="false">Will it affect YouTube, Netflix, or gaming?</button>
         <div class="faq-a">
           <p>No. Only dedicated porn sites are blocked. YouTube, Netflix, Twitch, Steam, and every other normal site works exactly as before.</p>
         </div>
       </div>
       <div class="faq-item">
-        <div class="faq-q">Can I also block Reddit or Twitter?</div>
+        <button type="button" class="faq-q" aria-expanded="false">Can I also block Reddit or Twitter?</button>
         <div class="faq-a">
           <p>Not yet. The app uses its built-in adult-site blocklist. Optional blocking of Reddit, Twitter/X, and Tumblr is not included in this version.</p>
         </div>
       </div>
       <div class="faq-item">
-        <div class="faq-q">What about my phone?</div>
+        <button type="button" class="faq-q" aria-expanded="false">What about my phone?</button>
         <div class="faq-a">
           <p>This works on Mac and Windows computers only. For your phone, use the built-in Screen Time settings on iOS or Digital Wellbeing on Android.</p>
         </div>
       </div>
       <div class="faq-item">
-        <div class="faq-q">Does it work with VPNs?</div>
+        <button type="button" class="faq-q" aria-expanded="false">Does it work with VPNs?</button>
         <div class="faq-a">
           <p>The hosts file blocks work even with a VPN active. The DNS filtering works when the VPN is off. For full coverage, make sure your VPN's own DNS settings also use family-safe filters.</p>
         </div>
       </div>
       <div class="faq-item">
-        <div class="faq-q">Is this safe? What does the app actually do?</div>
+        <button type="button" class="faq-q" aria-expanded="false">Is this safe? What does the app actually do?</button>
         <div class="faq-a">
           <p>With your administrator password, the app does three things: (1) sets your DNS to CleanBrowsing's adult content filter, (2) adds adult sites to your system hosts blocklist, (3) forces SafeSearch on Google/Bing. The app sends installation outcomes to help us improve reliability; it does not collect your browsing history.</p>
         </div>
@@ -2552,10 +2258,10 @@
 
   <!-- Footer -->
   <footer>
-    <div class="cyber-bg" data-us-project="nqjFCHlAg41OBQKXsVqT"></div>
+    <div class="cyber-bg" aria-hidden="true" data-us-project="nqjFCHlAg41OBQKXsVqT"></div>
 
     <a href="/" class="footer-logo" aria-label="nogoon home">
-      <svg class="brand-mark" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+      <svg class="brand-mark" viewBox="3 10.4 18 4.2" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
         <path fill="#ffffff" d="M3.4,10.9h0.9v0.4c0.2-0.3,0.4-0.4,0.7-0.4c0.5,0,0.9,0.3,0.9,1v1.8H5v-1.6c0-0.3-0.1-0.4-0.3-0.4c-0.2,0-0.4,0.2-0.4,0.5v1.5H3.4V10.9z"/>
         <path fill="#ffffff" d="M9.2,12.1c0-0.9,0.4-1.4,1.1-1.4c0.3,0,0.5,0.1,0.6,0.3v-0.2h0.9v2.7c0,0.7-0.5,1.1-1.3,1.1c-0.7,0-1.2-0.3-1.3-1h0.9c0,0.2,0.2,0.3,0.4,0.3c0.2,0,0.3-0.1,0.3-0.4v-0.4c-0.2,0.2-0.4,0.3-0.6,0.3C9.6,13.5,9.2,13,9.2,12.1z M10.9,12.1c0-0.4-0.1-0.6-0.4-0.6c-0.2,0-0.4,0.2-0.4,0.6s0.1,0.6,0.4,0.6C10.8,12.7,10.9,12.5,10.9,12.1z"/>
         <path fill="#ffffff" d="M12.1,12.2c0-0.9,0.5-1.4,1.4-1.4c0.8,0,1.4,0.5,1.4,1.4c0,0.9-0.5,1.4-1.4,1.4C12.7,13.6,12.1,13.1,12.1,12.2z M13.9,12.2c0-0.4-0.1-0.7-0.4-0.7s-0.4,0.2-0.4,0.7c0,0.4,0.1,0.7,0.4,0.7S13.9,12.6,13.9,12.2z"/>
@@ -2668,6 +2374,7 @@
       q.addEventListener('click', () => {
         const wasOpen = q.parentElement.classList.contains('open');
         q.parentElement.classList.toggle('open');
+        q.setAttribute('aria-expanded', String(!wasOpen));
         if (!wasOpen) track('faq_open', { question: q.textContent.trim().slice(0, 50) });
       });
     });
@@ -2745,11 +2452,11 @@
   <script defer src="/_vercel/insights/script.js"></script>
 
   <!-- Chat Widget -->
-  <div id="chat-bubble" onclick="window.__toggleChat()" title="Chat with us">
+  <button type="button" aria-controls="chat-panel" aria-expanded="false" id="chat-bubble" onclick="window.__toggleChat()" title="Chat with us">
     <svg id="chat-icon" width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="#fff" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
     <svg id="chat-x-icon" width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="#fff" stroke-width="2" style="display:none"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
     <span id="chat-notif"></span>
-  </div>
+  </button>
 
   <div id="chat-panel">
     <div class="ch-hdr">
@@ -2972,6 +2679,7 @@
       var ico = document.getElementById('chat-icon');
       var xco = document.getElementById('chat-x-icon');
       isOpen = !isOpen;
+      document.getElementById('chat-bubble').setAttribute('aria-expanded', String(isOpen));
       if (isOpen) {
         panel.classList.add('open');
         ico.style.display = 'none'; xco.style.display = 'block';
@@ -3053,8 +2761,9 @@
   <script src="/video-modal.js" defer></script>
 
   <!-- Unicorn Studio WebGL background -->
-  <script type="text/javascript">!function(){var u=window.UnicornStudio;if(u&&u.init){if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",function(){u.init()})}else{u.init()}}else{window.UnicornStudio={isInitialized:!1};var i=document.createElement("script");i.src="https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v2.0.5/dist/unicornStudio.umd.js",i.onload=function(){if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",function(){UnicornStudio.init()})}else{UnicornStudio.init()}},(document.head||document.body).appendChild(i)}}();</script>
+  <script type="text/javascript">!function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var u=window.UnicornStudio;if(u&&u.init){if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",function(){u.init()})}else{u.init()}}else{window.UnicornStudio={isInitialized:!1};var i=document.createElement("script");i.src="https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v2.0.5/dist/unicornStudio.umd.js",i.onload=function(){if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",function(){UnicornStudio.init()})}else{UnicornStudio.init()}},(document.head||document.body).appendChild(i)}}();</script>
 
   <script src="/windows-download.js"></script>
+  <script src="/home.js"></script>
 </body>
 </html>

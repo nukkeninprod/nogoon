@@ -1,5 +1,8 @@
 (() => {
-  if (!/Windows NT/.test(navigator.userAgent) && new URLSearchParams(location.search).get('platform') !== 'windows') return;
+  const platform = new URLSearchParams(location.search).get('platform');
+  const pickerIcon = document.querySelector('.platform [data-os="windows"] .os-icon');
+  if (pickerIcon && platform === 'mac') return;
+  if (platform !== 'windows' && !/Windows NT/.test(navigator.userAgent)) return;
   const icon = '<svg width="24" height="24" style="flex-shrink:0" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h9v8H2zm11 0h9v8h-9zM2 13h9v8H2zm11 0h9v8h-9z"/></svg>';
   const buttons = document.querySelectorAll('a.download-btn');
   const windowsAnswers = {
@@ -15,7 +18,13 @@
   });
   buttons.forEach(button => {
     button.href = '/api/windows?action=download';
-    button.innerHTML = icon + ' <span>Download for Windows Free</span>';
+    const osIcon = button.querySelector('.os-icon');
+    if (osIcon && pickerIcon) {
+      osIcon.replaceWith(pickerIcon.cloneNode(true));
+      button.querySelector('span').textContent = 'Download for Windows';
+    } else {
+      button.innerHTML = icon + ' <span>Download for Windows Free</span>';
+    }
     button.addEventListener('click', () => {
       if (typeof window.track === 'function') window.track('windows_download_requested', { os: 'win', version: '0.2.0' });
     });
