@@ -10,6 +10,7 @@ import path from 'node:path';
 import core from './pages-core.mjs';
 import brands from './pages-brands.mjs';
 import { buildHowto, SLUG as HOWTO, LABEL as HOWTO_LABEL } from './howto.mjs';
+import { buildSource } from './source.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const pub = (f) => path.join(root, 'public', f);
@@ -123,6 +124,8 @@ for (const [file, tracked] of [['index.html', true]]) {
 // The how-to page is the home page with other words: rebuild it now that the
 // home page has its final footer.
 buildHowto();
+// The two pages that show the setup scripts follow the scripts.
+buildSource();
 
 // ── Blog articles ───────────────────────────────────────────────────────────
 const blog = {

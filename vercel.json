@@ -406,6 +406,14 @@
     {
       "source": "/how-to-stop-gooning",
       "destination": "/how-to-stop-gooning.html"
+    },
+    {
+      "source": "/source-mac",
+      "destination": "/source-mac.html"
+    },
+    {
+      "source": "/source-windows",
+      "destination": "/source-windows.html"
     }
   ],
   "headers": [
