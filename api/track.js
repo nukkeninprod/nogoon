@@ -130,16 +130,22 @@ export default async function handler(req, res) {
 
   // PostHog: the free block was installed. Same person as the page views
   // when the visitor's connection is known (see lib/posthog.js).
+  // The install script pings three times: at the start of an install, when
+  // it finds the block already in place (rerun=1), and when its own check
+  // fails afterwards (verify=fail). Only the first one is a trial.
   if (type === 'free') {
+    const phEvent = req.query.verify === 'fail' ? 'trial_install_failed'
+      : req.query.rerun === '1' ? 'trial_already_active'
+      : 'trial_started';
     await phTrack({
-      req, redis, event: 'trial_started',
+      req, redis, event: phEvent,
       properties: {
-        os, source, rerun: req.query.rerun === '1' ? true : undefined,
+        os, source,
         install: entry.event === 'free_reinstall' ? 'repeat' : 'first',
         repeat_count: entry.reinstall_count,
         utm_source: attr.utm_source, utm_campaign: attr.utm_campaign, utm_term: attr.utm_term,
         landing_path: attr.landing_path,
-        $set: { os, has_trial: true },
+        $set: phEvent === 'trial_started' ? { os, has_trial: true } : undefined,
       },
     });
   }
