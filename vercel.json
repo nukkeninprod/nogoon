@@ -112,6 +112,22 @@
   ],
   "rewrites": [
     {
+      "source": "/relay/static/:path(.*)",
+      "destination": "https://us-assets.i.posthog.com/static/:path"
+    },
+    {
+      "source": "/relay/array/:path(.*)",
+      "destination": "https://us-assets.i.posthog.com/array/:path"
+    },
+    {
+      "source": "/relay/in/",
+      "destination": "https://us.i.posthog.com/i/v0/e/"
+    },
+    {
+      "source": "/relay/:path(.*)",
+      "destination": "https://us.i.posthog.com/:path"
+    },
+    {
       "source": "/setup.sh",
       "destination": "/api/setup-sh"
     },

@@ -1,0 +1,100 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  PH_KEY, capture, track, resolveDistinctId, idFromCookie, ipDistinctId, linkKey,
+  linkVisitor, validVisitorId, uuidFrom, enabled,
+} from '../lib/posthog.js';
+import { createVisitorHandler } from '../api/visitor.js';
+
+const VISITOR = '0193a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b';
+
+function fakeRedis(initial = {}) {
+  const data = new Map(Object.entries(initial));
+  return { data, get: async (k) => data.get(k) ?? null, set: async (k, v) => { data.set(k, v); } };
+}
+function fakeRes() {
+  return { code: 0, body: null, headers: {}, setHeader(k, v) { this.headers[k] = v; },
+    status(c) { this.code = c; return this; }, json(b) { this.body = b; return this; } };
+}
+const cookieFor = (id) => `other=1; ph_${PH_KEY}_posthog=${encodeURIComponent(JSON.stringify({ distinct_id: id }))}`;
+
+test('nothing is sent outside production', async () => {
+  assert.equal(enabled(), false);
+  let calls = 0;
+  const sent = await capture({ distinctId: VISITOR, event: 'x', fetchImpl: async () => { calls++; return { ok: true }; } });
+  assert.equal(sent, false);
+  assert.equal(await track({ event: 'x', ip: '203.0.113.7', fetchImpl: async () => { calls++; } }), null);
+  assert.equal(calls, 0);
+});
+
+test('visitor ids from the outside cannot carry our own prefixes', () => {
+  assert.equal(validVisitorId(VISITOR), true);
+  assert.equal(validVisitorId('ip:abcdef0123456789'), false);
+  assert.equal(validVisitorId('stripe:cs_live_1'), false);
+  assert.equal(validVisitorId(''), false);
+  assert.equal(validVisitorId(undefined), false);
+});
+
+test('the browser cookie wins, then the visitor linked to the IP, then the IP itself', async () => {
+  const redis = fakeRedis({ [linkKey('203.0.113.7')]: VISITOR });
+  const browser = { headers: { cookie: cookieFor('0193ffff-aaaa-7bbb-8ccc-0123456789ab'), 'x-forwarded-for': '203.0.113.7' } };
+  assert.deepEqual(await resolveDistinctId({ req: browser, redis }), { id: '0193ffff-aaaa-7bbb-8ccc-0123456789ab', via: 'cookie' });
+  const app = { headers: { 'x-forwarded-for': '203.0.113.7, 10.0.0.1' } };
+  assert.deepEqual(await resolveDistinctId({ req: app, redis }), { id: VISITOR, via: 'ip_link' });
+  const unknown = { headers: { 'x-forwarded-for': '198.51.100.9' } };
+  assert.deepEqual(await resolveDistinctId({ req: unknown, redis }), { id: ipDistinctId('198.51.100.9'), via: 'ip_hash' });
+  assert.equal(await resolveDistinctId({ req: { headers: {} }, redis }), null);
+});
+
+test('a broken cookie or a Redis outage does not throw', async () => {
+  assert.equal(idFromCookie({ headers: { cookie: `ph_${PH_KEY}_posthog=%7Bnot-json` } }), null);
+  const down = { get: async () => { throw new Error('down'); } };
+  const who = await resolveDistinctId({ req: { headers: { 'x-forwarded-for': '203.0.113.7' } }, redis: down });
+  assert.equal(who.via, 'ip_hash');
+});
+
+test('capture sends the event with the visitor IP and never throws', async () => {
+  let seen;
+  const ok = await capture({
+    force: true, distinctId: VISITOR, event: 'purchase', ip: '203.0.113.7', uuid: uuidFrom('purchase:cs_1'),
+    properties: { revenue: 9, currency: 'USD', os: undefined, empty: '' },
+    fetchImpl: async (url, init) => { seen = { url, body: JSON.parse(init.body) }; return { ok: true }; },
+  });
+  assert.equal(ok, true);
+  assert.equal(seen.url, 'https://us.i.posthog.com/i/v0/e/');
+  assert.equal(seen.body.api_key, PH_KEY);
+  assert.equal(seen.body.distinct_id, VISITOR);
+  assert.deepEqual(seen.body.properties, { revenue: 9, currency: 'USD', $lib: 'nogoon-server', $ip: '203.0.113.7' });
+  assert.match(seen.body.uuid, /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-8[0-9a-f]{3}-[0-9a-f]{12}$/);
+  assert.equal(uuidFrom('purchase:cs_1'), seen.body.uuid);
+  assert.equal(await capture({ force: true, distinctId: VISITOR, event: 'x', fetchImpl: async () => { throw new Error('offline'); } }), false);
+});
+
+test('track resolves the person and says how it was matched', async () => {
+  const redis = fakeRedis({ [linkKey('203.0.113.7')]: VISITOR });
+  let body;
+  const id = await track({
+    force: true, redis, req: { headers: { 'x-forwarded-for': '203.0.113.7' } }, event: 'trial_started', properties: { os: 'mac' },
+    fetchImpl: async (_u, init) => { body = JSON.parse(init.body); return { ok: true }; },
+  });
+  assert.equal(id, VISITOR);
+  assert.equal(body.properties.matched_by, 'ip_link');
+  assert.equal(body.properties.os, 'mac');
+});
+
+test('/api/visitor stores the link for the caller IP only', async () => {
+  const redis = fakeRedis();
+  const handler = createVisitorHandler(redis);
+  const res = fakeRes();
+  await handler({ method: 'POST', headers: { 'x-forwarded-for': '203.0.113.7' }, body: { id: VISITOR } }, res);
+  assert.deepEqual(res.body, { ok: true, stored: true });
+  assert.equal(redis.data.get(linkKey('203.0.113.7')), VISITOR);
+
+  const bad = fakeRes();
+  await handler({ method: 'POST', headers: { 'x-forwarded-for': '203.0.113.7' }, body: { id: 'ip:forged-id-value' } }, bad);
+  assert.equal(bad.code, 400);
+  const get = fakeRes();
+  await handler({ method: 'GET', headers: {} }, get);
+  assert.equal(get.code, 405);
+  assert.equal(await linkVisitor(redis, 'unknown', VISITOR), false);
+});

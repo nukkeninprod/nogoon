@@ -2,6 +2,7 @@ import Stripe from 'stripe';
 import { Redis } from '@upstash/redis';
 import crypto from 'crypto';
 import { reportPurchase } from '../lib/gads.js';
+import { track as phTrack, uuidFrom } from '../lib/posthog.js';
 
 // Vercel: disable automatic body parsing so we can read the raw body
 // needed for Stripe signature verification.
@@ -461,6 +462,33 @@ export default async function handler(req, res) {
       } catch (err) {
         console.error('[google-ads] report failed:', err.message);
       }
+    }
+
+    // PostHog: the purchase, under the person who opened the checkout
+    // (ph_id is put in the metadata by /api/checkout). Test-mode sessions are
+    // left out. The uuid makes a webhook retry count once.
+    if (session.payment_status === 'paid' && session.livemode !== false) {
+      const meta = session.metadata || {};
+      const buyerIp = meta.attr_ip && meta.attr_ip !== 'unknown' ? meta.attr_ip : undefined;
+      await phTrack({
+        redis,
+        // Sessions created before this change carry no ph_id: fall back to
+        // the IP, then to the session itself.
+        distinctId: meta.ph_id || (buyerIp ? undefined : `stripe:${session.id}`),
+        ip: buyerIp,
+        event: 'purchase',
+        uuid: uuidFrom(`purchase:${session.id}`),
+        timestamp: new Date((event.created || Math.floor(Date.now() / 1000)) * 1000).toISOString(),
+        properties: {
+          revenue: (session.amount_total || 0) / 100,
+          currency: String(session.currency || '').toUpperCase(),
+          os: meta.platform === 'win' ? 'win' : undefined,
+          delivery: meta.delivery, app_version: meta.app_version, country: meta.country,
+          utm_source: meta.utm_source, utm_campaign: meta.utm_campaign, utm_term: meta.utm_term,
+          from_google_ads: Boolean(meta.gclid || meta.gbraid || meta.wbraid),
+          $set: { is_customer: true },
+        },
+      });
     }
   }
 

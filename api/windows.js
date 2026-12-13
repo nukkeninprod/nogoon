@@ -1,5 +1,6 @@
 import { Redis } from '@upstash/redis';
 import { createHash, randomUUID, timingSafeEqual } from 'node:crypto';
+import { track as phTrack } from '../lib/posthog.js';
 import { WINDOWS_VERSION, WINDOWS_DOWNLOAD, validClientId, validateWindowsEvent, recordWindowsEvent, readWindowsFunnel } from '../lib/windows-funnel.js';
 
 function authorized(req) {
@@ -44,6 +45,12 @@ export function createWindowsHandler(redis) {
       if (attempts === 1) await redis.expire(key, 7200);
       if (attempts > 500) return res.status(429).json({ error: 'Too many events' });
       await recordWindowsEvent(redis, event);
+      // PostHog: app_open, install_started, install_success, install_failed,
+      // license_activated, help_*. event_id makes a retried delivery count once.
+      await phTrack({
+        req, redis, event: `app_${event.event}`, uuid: event.event_id,
+        properties: { os: 'win', mode: event.mode, app_version: event.version, app_client_id: event.client_id },
+      });
       return res.status(200).json({ ok: true });
     } catch { return res.status(503).json({ error: 'Tracking unavailable' }); }
   };
