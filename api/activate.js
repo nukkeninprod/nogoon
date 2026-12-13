@@ -1,4 +1,5 @@
 import { Redis } from '@upstash/redis';
+import { track as phTrack } from '../lib/posthog.js';
 
 let redis;
 try {
@@ -63,6 +64,9 @@ export default async function handler(req, res) {
       JSON.stringify({ ...data, used: true, activatedAt: Date.now() }),
       { ex: 86400 * 365 }
     );
+
+    // PostHog: the licence key was used, so the block is now permanent.
+    await phTrack({ req, redis, event: 'license_activated', properties: { $set: { is_permanent: true } } });
 
     return res.status(200).json({ ok: true });
   } catch (e) {

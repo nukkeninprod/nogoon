@@ -1,4 +1,5 @@
 import { Redis } from '@upstash/redis';
+import { track as phTrack } from '../lib/posthog.js';
 
 let redis;
 try {
@@ -125,6 +126,22 @@ export default async function handler(req, res) {
     } catch (e) {
       console.error('[track] Redis error:', e.message);
     }
+  }
+
+  // PostHog: the free block was installed. Same person as the page views
+  // when the visitor's connection is known (see lib/posthog.js).
+  if (type === 'free') {
+    await phTrack({
+      req, redis, event: 'trial_started',
+      properties: {
+        os, source, rerun: req.query.rerun === '1' ? true : undefined,
+        install: entry.event === 'free_reinstall' ? 'repeat' : 'first',
+        repeat_count: entry.reinstall_count,
+        utm_source: attr.utm_source, utm_campaign: attr.utm_campaign, utm_term: attr.utm_term,
+        landing_path: attr.landing_path,
+        $set: { os, has_trial: true },
+      },
+    });
   }
 
   res.setHeader('Cache-Control', 'no-store');

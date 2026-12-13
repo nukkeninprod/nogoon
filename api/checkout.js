@@ -1,4 +1,5 @@
 import Stripe from 'stripe';
+import { resolveDistinctId, capture as phCapture } from '../lib/posthog.js';
 import { Redis } from '@upstash/redis';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
@@ -95,6 +96,11 @@ export default async function handler(req, res) {
       if (/^\d+\.\d+\.\d+$/.test(req.query?.app_version || '')) metadata.app_version = req.query.app_version;
     }
 
+    // PostHog: who is paying, so the webhook can report the purchase under
+    // the same person as the page views and the trial.
+    const phWho = isTest ? null : await resolveDistinctId({ req, redis, ip });
+    if (phWho) metadata.ph_id = phWho.id;
+
     const checkoutParams = {
       mode: 'payment',
       line_items: [
@@ -135,6 +141,17 @@ export default async function handler(req, res) {
       session = await stripeClient.checkout.sessions.create({
         ...checkoutParams,
         payment_method_types: ['card'],
+      });
+    }
+
+    if (phWho) {
+      await phCapture({
+        distinctId: phWho.id, event: 'checkout_started', ip,
+        properties: {
+          from: isApp ? 'app' : 'website', os: metadata.platform === 'win' ? 'win' : undefined,
+          app_version: metadata.app_version, utm_source: attr.utm_source, utm_campaign: attr.utm_campaign,
+          matched_by: phWho.via,
+        },
       });
     }
 

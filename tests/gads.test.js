@@ -428,6 +428,8 @@ async function loadHandler(path, replacements) {
     assert.ok(source.includes(from), `${path} no longer contains: ${from}`);
     source = source.replace(from, to);
   }
+  // A data: module cannot resolve a relative import.
+  source = source.replace("'../lib/posthog.js'", JSON.stringify(new URL('../lib/posthog.js', import.meta.url).href));
   return (await import('data:text/javascript;base64,' + Buffer.from(source).toString('base64'))).default;
 }
 
