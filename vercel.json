@@ -402,6 +402,10 @@
     {
       "source": "/cleanbrowsing-alternative",
       "destination": "/cleanbrowsing-alternative.html"
+    },
+    {
+      "source": "/how-to-stop-gooning",
+      "destination": "/how-to-stop-gooning.html"
     }
   ],
   "headers": [

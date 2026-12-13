@@ -1,0 +1,86 @@
+/* How-to page: the pieces the home page does not have. Same ink, blue and
+   card language as the home page's light section. */
+.ht-intro { display:flex; flex-direction:column; gap:clamp(26px,3vw,40px); scroll-margin-top:40px; }
+.ht-lead {
+  max-width:60ch; margin:0 auto; text-align:center; text-wrap:pretty;
+  font-size:clamp(17px,1.55vw,21px); line-height:1.6; letter-spacing:-.02em; font-weight:450; color:#47566d;
+}
+.ht-lead strong { color:var(--ink); font-weight:700; }
+.ht-card {
+  width:100%; max-width:800px; margin:0 auto; overflow:hidden;
+  background:#fff; border:1px solid #dde4ee; border-radius:26px; box-shadow:0 18px 50px #1939640f;
+}
+.ht-card ol { list-style:none; margin:0; padding:0; }
+.ht-row {
+  display:grid; grid-template-columns:44px minmax(0,1fr) auto; gap:16px; align-items:center;
+  padding:19px clamp(18px,2.4vw,28px); border-top:1px solid #e9eef5;
+  color:var(--ink); text-decoration:none; transition:background .2s;
+}
+.ht-card li:first-child .ht-row { border-top:0; }
+.ht-row:hover { background:#f3f7fd; }
+.ht-num { font:700 13px/1 "JetBrains Mono",monospace; letter-spacing:.08em; color:#2065d5; }
+.ht-name { font-size:clamp(17px,1.5vw,20px); font-weight:720; letter-spacing:-.035em; }
+.ht-hint { font-size:15px; letter-spacing:-.015em; color:#66758c; text-align:right; }
+.ht-row-us { background:linear-gradient(90deg,#eef5ff,#fff 70%); }
+.ht-row-us .ht-hint { color:#2065d5; font-weight:650; }
+
+.ht-rest { display:flex; flex-direction:column; gap:clamp(30px,3.6vw,48px); }
+.ht-rest-head { text-align:center; }
+.ht-rest-head .feature-kicker { justify-content:center; --theme:#2065d5; }
+.ht-rest-head h2 {
+  margin:0; font-size:clamp(34px,4.2vw,56px); font-weight:810; line-height:1.035;
+  letter-spacing:-.055em; color:var(--ink); text-wrap:balance;
+}
+.ht-steps { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(18px,2.2vw,28px); }
+.ht-step {
+  display:flex; flex-direction:column; padding:clamp(18px,2vw,24px); scroll-margin-top:30px;
+  background:#fff; border:1px solid #dde4ee; border-radius:26px; box-shadow:0 14px 40px #1939640c;
+}
+.ht-step .feature-kicker { --theme:#2065d5; margin:0 0 12px; padding:0 6px; }
+.ht-step h3 {
+  margin:0 0 12px; padding:0 6px; font-size:clamp(25px,2.5vw,33px); font-weight:800;
+  line-height:1.08; letter-spacing:-.05em; color:var(--ink);
+}
+.ht-step p { margin:0; padding:0 6px 8px; font-size:16.5px; line-height:1.62; letter-spacing:-.015em; color:#47566d; }
+.ht-step p a { color:#2065d5; font-weight:600; text-underline-offset:3px; }
+.ht-vis {
+  position:relative; overflow:hidden; height:168px; margin-bottom:22px; border-radius:18px;
+  display:flex; align-items:center; justify-content:center; color:#dbe8fb;
+  background:radial-gradient(ellipse at 50% 125%,#1d4f9c,transparent 62%),#0c1528;
+  box-shadow:inset 0 1px #ffffff14;
+}
+.ht-honest {
+  max-width:56ch; margin:0 auto; text-align:center; font-size:clamp(16px,1.4vw,19px);
+  line-height:1.6; letter-spacing:-.02em; color:#47566d;
+}
+.ht-honest strong { color:var(--ink); }
+.ht-sub { margin:14px 0 0; font-size:14px; letter-spacing:-.01em; color:#66758c; }
+
+/* Step visuals */
+.ht-lock { display:flex; flex-direction:column; align-items:center; gap:12px; }
+.ht-lock-label { font:600 12px/1 "JetBrains Mono",monospace; letter-spacing:.09em; text-transform:uppercase; color:#8fa6c9; }
+.ht-dots { display:flex; gap:12px; }
+.ht-dots i { width:13px; height:13px; border-radius:50%; background:var(--ice); box-shadow:0 0 14px #a1eafb66; }
+.ht-chip {
+  padding:7px 13px; border-radius:999px; font-size:13px; font-weight:600; letter-spacing:-.01em;
+  color:var(--ice); background:#a1eafb14; border:1px solid #a1eafb3d;
+}
+.ht-clock { display:flex; flex-direction:column; align-items:center; gap:12px; }
+.ht-time { font:700 clamp(38px,4vw,50px)/1 "JetBrains Mono",monospace; letter-spacing:-.04em; color:#fff; }
+.ht-time small { font-size:.4em; letter-spacing:.04em; color:#8fa6c9; margin-left:6px; }
+.ht-curve { width:100%; height:100%; }
+.ht-curve text { font:600 11px "JetBrains Mono",monospace; letter-spacing:.08em; fill:#8fa6c9; text-transform:uppercase; }
+.ht-chat { display:flex; flex-direction:column; gap:9px; width:min(86%,330px); }
+.ht-chat span { padding:10px 14px; border-radius:16px; font-size:14px; line-height:1.4; letter-spacing:-.01em; }
+.ht-chat .me { align-self:flex-end; background:#2f6fea; color:#fff; border-bottom-right-radius:5px; }
+.ht-chat .them { align-self:flex-start; background:#1c2a44; color:#dbe8fb; border-bottom-left-radius:5px; }
+
+@media (max-width: 1023px) {
+  .ht-steps { grid-template-columns:minmax(0,1fr); }
+}
+@media (max-width: 560px) {
+  .ht-row { grid-template-columns:34px minmax(0,1fr); row-gap:4px; padding:16px 18px; }
+  .ht-hint { grid-column:2; text-align:left; font-size:14px; }
+  .ht-rest-head h2 { font-size:9.4vw; }
+  .ht-vis { height:152px; }
+}
