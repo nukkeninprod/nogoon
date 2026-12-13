@@ -40,6 +40,16 @@
       "permanent": true
     },
     {
+      "source": "/index-b.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/block-porn-permanently-b.html",
+      "destination": "/block-porn-permanently",
+      "permanent": true
+    },
+    {
       "source": "/blog/how-to-block-porn-forever-8-seconds",
       "destination": "/blog/how-to-block-porn-forever",
       "permanent": true
