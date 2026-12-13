@@ -1,6 +1,6 @@
 import { Redis } from '@upstash/redis';
 import { createHash, randomUUID, timingSafeEqual } from 'node:crypto';
-import { track as phTrack } from '../lib/posthog.js';
+import { track as phTrack, windowsTrial } from '../lib/posthog.js';
 import { WINDOWS_VERSION, WINDOWS_DOWNLOAD, validClientId, validateWindowsEvent, recordWindowsEvent, readWindowsFunnel } from '../lib/windows-funnel.js';
 
 function authorized(req) {
@@ -51,6 +51,9 @@ export function createWindowsHandler(redis) {
         req, redis, event: `app_${event.event}`, uuid: event.event_id,
         properties: { os: 'win', mode: event.mode, app_version: event.version, app_client_id: event.client_id },
       });
+      // A successful free install is the Windows trial: the app never calls
+      // /api/track, so report `trial_started` from here.
+      if (event.event === 'install_success' && event.mode === 'free') await windowsTrial({ req, redis, ip, event });
       return res.status(200).json({ ok: true });
     } catch { return res.status(503).json({ error: 'Tracking unavailable' }); }
   };

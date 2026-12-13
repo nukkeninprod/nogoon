@@ -150,6 +150,7 @@ export default async function handler(req, res) {
         properties: {
           from: isApp ? 'app' : 'website', os: metadata.platform === 'win' ? 'win' : undefined,
           app_version: metadata.app_version, utm_source: attr.utm_source, utm_campaign: attr.utm_campaign,
+          from_google_ads: Boolean(attr.gclid || attr.gbraid || attr.wbraid),
           matched_by: phWho.via,
         },
       });
