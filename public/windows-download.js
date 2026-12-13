@@ -16,14 +16,15 @@
     const content = windowsAnswers[question?.textContent.trim()];
     if (content && answer) { question.textContent = content[0]; answer.textContent = content[1]; }
   });
+  const downloadLabel = 'Download for Windows Free';
   buttons.forEach(button => {
     button.href = '/api/windows?action=download';
     const osIcon = button.querySelector('.os-icon');
     if (osIcon && pickerIcon) {
       osIcon.replaceWith(pickerIcon.cloneNode(true));
-      button.querySelector('span').textContent = 'Download for Windows';
+      button.querySelector('span').textContent = downloadLabel;
     } else {
-      button.innerHTML = icon + ' <span>Download for Windows Free</span>';
+      button.innerHTML = icon + ' <span>' + downloadLabel + '</span>';
     }
     button.addEventListener('click', () => {
       if (typeof window.track === 'function') window.track('windows_download_requested', { os: 'win', version: '0.2.0' });
