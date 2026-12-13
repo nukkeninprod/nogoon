@@ -169,11 +169,6 @@
     <a href="https://nogoon.io">Get Nogoon — $9 once</a>
   </div>
 
-  <!-- ═══ COPY TOAST ═══ -->
-  <div class="copy-toast" id="copy-toast">
-    <span class="toast-icon">✓</span>
-    <span>Command copied! <a href="https://nogoon.io" target="_blank">Visit nogoon.io</a> to verify the script safety before running.</span>
-  </div>
 
   <div class="glow-bg"></div>
 
@@ -235,35 +230,23 @@
 
     <p>Instead of paying $17 a month for an app that sits on top of your operating system (and can be easily uninstalled), the most effective alternative is to alter the operating system itself.</p>
 
-    <p>By using system-level DNS routing and terminal scripts, you can permanently block access to adult content directly at your computer's root level. No apps to uninstall. No background processes to force-quit. No screenshots of your bank account.</p>
+    <p>By using system-level DNS routing, you can permanently block access to adult content directly at your computer's root level. No app that has to keep running. No background processes to force-quit. No screenshots of your bank account.</p>
 
     <h2>How to install an unbreakable block in 75 seconds</h2>
 
-    <p>You don't need to be a software engineer to secure your machine. You just need to run a single command in your computer's native terminal.</p>
+    <p>You don't need to be a software engineer to secure your machine. You just need to download one app and click one button.</p>
 
-    <p><strong>On Mac (Open the 'Terminal' app):</strong></p>
+    <p style="text-align:center;margin:2rem 0"><a href="https://nogoon.io" style="display:inline-block;background:var(--blue);color:#0B1120;font-weight:700;padding:1rem 2.5rem;border-radius:10px;text-decoration:none;font-size:1.05rem">Download Nogoon free for Mac or Windows</a></p>
 
-    <div class="terminal-visual copyable" onclick="copyCmd(this,'curl -sL https://nogoon.io/setup.sh | sudo bash')">
-      <div class="dots"><span></span><span></span><span></span></div>
-      <code><span style="color:var(--muted)">$</span> curl -sL https://nogoon.io/setup.sh | sudo bash</code>
-      <button class="copy-btn">Copy</button>
-    </div>
+    <p>Open the app, click one button and approve the administrator prompt. The free block lasts 72 hours and removes itself. No credit card. No account. If it works for you, make it permanent from the app for $9, paid once.</p>
 
-    <p><strong>On Windows (Open 'PowerShell' as Administrator):</strong></p>
-
-    <pre class="copyable" onclick="copyCmd(this,'powershell -Command "irm https://nogoon.io/setup.ps1 | iex"')">powershell -Command "irm https://nogoon.io/setup.ps1 | iex"<button class="copy-btn">Copy</button></pre>
-
-    <p style="text-align:center;margin:1.5rem 0"><a href="https://nogoon.io" style="color:var(--blue);font-weight:700;font-size:1.05rem">&rarr; Copy the command from the official site</a></p>
-
-    <p>That command downloads the script, applies the system-level block, and locks it into your OS network configuration. It instantly sets up a 72-hour free trial. No credit card. No account. If it successfully stops you from bypassing it, you pay a one-time $9 fee to keep it forever.</p>
-
-    <h2>Covenant Eyes vs. Unbreakable System Scripts</h2>
+    <h2>Covenant Eyes vs. an Unbreakable System Block</h2>
 
     <table class="comp-table">
       <tr>
         <th>Feature</th>
         <th>Covenant Eyes</th>
-        <th>System-Level Script</th>
+        <th>System-Level Block</th>
       </tr>
       <tr>
         <td>Monthly Cost</td>
@@ -323,15 +306,6 @@
 
   <script>
   /* ── Click-to-Copy with Toast ── */
-  function copyCmd(el, cmd) {
-    navigator.clipboard.writeText(cmd).then(() => {
-      const btn = el.querySelector('.copy-btn');
-      if (btn) { btn.textContent = 'Copied!'; btn.classList.add('copied'); setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2000); }
-      const toast = document.getElementById('copy-toast');
-      toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 4500);
-    });
-  }
 
   /* ── Sticky Progress Bar + CTA ── */
   (function() {

@@ -16,7 +16,6 @@ const pub = (f) => path.join(root, 'public', f);
 const labels = {
   // Hand-made funnel pages, not in the generator.
   'block-porn-permanently': 'Block porn permanently',
-  'stop-gooning': 'Stop gooning',
 };
 for (const p of [...core, ...brands]) labels[p.slug] = p.label;
 
@@ -49,7 +48,7 @@ function place(html, name, block, anchor, file) {
 
 // ── Home page footer ────────────────────────────────────────────────────────
 const directory = [
-  ['Block porn', ['block-porn-permanently', 'block-porn-from-yourself', 'porn-blocker', 'best-porn-blocker', 'free-porn-blocker']],
+  ['Block porn', ['block-porn-permanently', 'block-porn-from-yourself', 'porn-blocker', 'best-porn-blocker', 'free-porn-blocker', 'remove-porn-forever']],
   ['Device and method', ['porn-blocker-for-mac', 'porn-blocker-for-windows', 'block-porn-on-chrome', 'block-porn-on-safari', 'block-porn-on-firefox', 'porn-blocker-dns', 'porn-sites-block-list']],
   ['Quit porn', ['stop-gooning', 'quit-porn', 'stop-masturbating', 'nofap', 'porn-addiction-test', 'effects-of-porn', 'quit-porn-app']],
   ['Alternatives', ['covenant-eyes-alternative', 'accountable2you-alternative', 'ever-accountable-alternative', 'truple-alternative', 'accountability-app-alternative']],
