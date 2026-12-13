@@ -189,11 +189,6 @@
     <a href="https://nogoon.io">Get Nogoon — $9 once</a>
   </div>
 
-  <!-- ═══ COPY TOAST ═══ -->
-  <div class="copy-toast" id="copy-toast">
-    <span class="toast-icon">✓</span>
-    <span>Command copied! <a href="https://nogoon.io" target="_blank">Visit nogoon.io</a> to verify the script safety before running.</span>
-  </div>
 
   <div class="glow-bg"></div>
 
@@ -294,33 +289,23 @@
       <p><strong>Bottom line:</strong> A manual hosts file edit is a productivity hack, not a recovery tool. If you are serious about stopping permanently, you need a system that takes the “undo” button out of your hands.</p>
     </div>
 
-    <!-- ═══ TERMINAL SETUP ═══ -->
-    <h2>How to automate the system block in 15 seconds</h2>
+    <!-- ═══ INSTALL ═══ -->
+    <h2>How to automate the system block in one click</h2>
 
-    <p>Instead of spending an hour hunting for Github text files and messing with your system configurations manually, you can deploy a hardened, system-level block using a single terminal command.</p>
+    <p>Instead of spending an hour hunting for Github text files and messing with your system configurations manually, you can deploy a hardened, system-level block with one app and one click.</p>
 
-    <div class="terminal-visual copyable" onclick="copyCmd(this,'curl -sL https://nogoon.io/setup.sh | sudo bash')">
-      <div class="dots"><span></span><span></span><span></span></div>
-      <code><span style="color:var(--muted)">$</span> curl -sL https://nogoon.io/setup.sh | sudo bash</code>
-      <button class="copy-btn">Copy</button>
-    </div>
+    <p style="text-align:center;margin:2rem 0"><a href="https://nogoon.io" style="display:inline-block;background:var(--blue);color:#0B1120;font-weight:700;padding:1rem 2.5rem;border-radius:10px;text-decoration:none;font-size:1.05rem">Download Nogoon free for Mac or Windows</a></p>
 
-    <p>On Windows (PowerShell Admin):</p>
-
-    <pre class="copyable" onclick="copyCmd(this,'powershell -Command "irm https://nogoon.io/setup.ps1 | iex"')">powershell -Command "irm https://nogoon.io/setup.ps1 | iex"<button class="copy-btn">Copy</button></pre>
-
-    <p style="text-align:center;margin:1.5rem 0"><a href="https://nogoon.io" style="color:var(--blue);font-weight:700;font-size:1.05rem">→ Copy the command from the official site</a></p>
-
-    <p>That command downloads the script, applies the system-level block, and locks it in. It sets up a 72-hour free trial with absolutely zero strings attached. No account needed. If it works for you, come back and pay $9 to make it permanent.</p>
+    <p>Open the app, click one button and approve the administrator prompt. The free block lasts 72 hours and removes itself. No credit card. No account. If it works for you, make it permanent from the app for $9, paid once.</p>
 
     <div class="trust-signal">
-      <strong>Full transparency:</strong> Because Nogoon modifies your system’s DNS and routing layers, we encourage you to be skeptical. Unlike SaaS apps that hide their code, Nogoon is a transparent script. Copy the script URL, paste it into ChatGPT, and ask the AI to verify exactly what it does before you hit enter.
+      <strong>Full transparency:</strong> Because Nogoon modifies your system’s DNS and routing layers, we encourage you to be skeptical. The setup script the app runs is public in Nogoon's GitHub repository, so you can read it, or paste it into ChatGPT and ask what it does, before you install.
     </div>
 
     <!-- ═══ SUCCESS PATH ═══ -->
     <div class="success-cta">
       <h3>Stop managing text files. Start recovering.</h3>
-      <p>One command. One payment. Permanent block. No account. No willpower required.</p>
+      <p>One click. One payment. Permanent block. No account. No willpower required.</p>
       <a href="https://nogoon.io" class="cta-btn-primary">Try Nogoon Free for 72 Hours</a>
     </div>
 
@@ -350,16 +335,6 @@
 
   <script>
   /* ── Click-to-Copy with Toast ── */
-  function copyCmd(el, cmd) {
-    navigator.clipboard.writeText(cmd).then(() => {
-      const btn = el.querySelector('.copy-btn');
-      if (btn) { btn.textContent = 'Copied!'; btn.classList.add('copied'); setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2000); }
-      const toast = document.getElementById('copy-toast');
-      toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 4500);
-      if (typeof gtag === 'function') gtag('event', 'copy_command', { location: 'blog', os: cmd.includes('powershell') || cmd.includes('irm') ? 'win' : 'mac' });
-    });
-  }
   // Track blog CTA clicks to nogoon.io
   document.addEventListener('click', function(e){
     const a = e.target.closest('a[href*="nogoon.io"], a.cta-btn, a.cta-btn-primary');

@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Builds the funnel landing pages: one page per search intent, all ending on
-// the same 72-hour free trial and the same $9 checkout.
+// the same app download: a 72-hour free block, $9 once to keep it.
 //
-// The page shell (styles, tracking, terminal, checkout, chat) lives in
+// The page shell (styles, tracking, download button, chat) lives in
 // funnels/template.html. The words of each page live in funnels/pages-*.mjs.
 // This script writes public/<slug>.html for every page and makes sure
 // vercel.json has the clean-URL rewrite for it.
@@ -25,7 +25,6 @@ const pages = [...core, ...brands];
 // Pages that already exist by hand and can be linked to from "related".
 const EXISTING = {
   'block-porn-permanently': 'Block porn permanently',
-  'stop-gooning': 'Stop gooning',
   'ios': 'Block porn on iPhone',
 };
 
@@ -33,7 +32,7 @@ const esc = s => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 const REQUIRED = ['slug', 'label', 'title', 'description', 'keywords', 'h1', 'h1Highlight', 'subtitle',
-  's1', 's2', 's3', 'midTitle', 'faq', 'finalTitle', 'finalText', 'finalButton', 'related'];
+  's1', 's2', 's3', 'midTitle', 'faq', 'finalTitle', 'finalText', 'related'];
 
 function check(p) {
   for (const k of REQUIRED) if (p[k] === undefined) throw new Error(`${p.slug || '?'}: missing "${k}"`);
@@ -175,7 +174,6 @@ function render(p, bySlug) {
     faq: faqHtml(items),
     finalTitle: esc(p.finalTitle),
     finalText: esc(p.finalText).replace(/\n/g, '<br>'),
-    finalButton: esc(p.finalButton),
     related: relatedHtml(p, bySlug),
   };
   const out = template.replace(/\{\{(\w+)\}\}/g, (m, k) => {

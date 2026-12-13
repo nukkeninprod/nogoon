@@ -189,11 +189,6 @@
     <a href="https://nogoon.io">Get Nogoon — $9 once</a>
   </div>
 
-  <!-- ═══ COPY TOAST ═══ -->
-  <div class="copy-toast" id="copy-toast">
-    <span class="toast-icon">✓</span>
-    <span>Command copied! <a href="https://nogoon.io" target="_blank">Visit nogoon.io</a> to verify the script safety before running.</span>
-  </div>
 
   <div class="glow-bg"></div>
 
@@ -221,7 +216,7 @@
 
     <div class="shortcut-box">
       <strong>Too busy to read?</strong>
-      Cold Turkey is a great productivity tool, but it's an app that can be uninstalled or paused. If you want a permanent, terminal-level block with no accounts and a one-time $9 fee — <a href="https://nogoon.io">go to Nogoon.io</a>.
+      Cold Turkey is a great productivity tool, but it's an app that can be uninstalled or paused. If you want a permanent, system-level block with no accounts and a one-time $9 fee — <a href="https://nogoon.io">go to Nogoon.io</a>.
     </div>
 
     <!-- ═══ 2. CORE DIFFERENCE ═══ -->
@@ -253,7 +248,7 @@
       <tr>
         <td><strong>Installation</strong></td>
         <td>Heavy .exe / .dmg installer</td>
-        <td>One terminal command.</td>
+        <td>One app, one click</td>
       </tr>
       <tr>
         <td><strong>Pricing</strong></td>
@@ -263,7 +258,7 @@
       <tr>
         <td><strong>Account Req.</strong></td>
         <td>Yes, usually requires login</td>
-        <td>No account. No data logs.</td>
+        <td>No account. No browsing logs.</td>
       </tr>
       <tr>
         <td><strong>Uninstall</strong></td>
@@ -288,28 +283,18 @@
     </ul>
 
     <!-- ═══ 5. HOW TO SWITCH ═══ -->
-    <h2>How to switch in 15 seconds</h2>
+    <h2>How to switch in one click</h2>
 
-    <p>If you are tired of app-based blockers that you keep "accidentally" bypassing, you can run the Nogoon script alongside your current setup to see the difference.</p>
+    <p>If you are tired of app-based blockers that you keep "accidentally" bypassing, you can run Nogoon alongside your current setup to see the difference.</p>
 
-    <p><strong>On Mac:</strong></p>
+    <p style="text-align:center;margin:2rem 0"><a href="https://nogoon.io" style="display:inline-block;background:var(--blue);color:#0B1120;font-weight:700;padding:1rem 2.5rem;border-radius:10px;text-decoration:none;font-size:1.05rem">Download Nogoon free for Mac or Windows</a></p>
 
-    <div class="terminal-visual copyable" onclick="copyCmd(this,'curl -sL https://nogoon.io/setup.sh | sudo bash')">
-      <div class="dots"><span></span><span></span><span></span></div>
-      <code><span style="color:var(--muted)">$</span> curl -sL https://nogoon.io/setup.sh | sudo bash</code>
-      <button class="copy-btn">Copy</button>
-    </div>
-
-    <p><strong>On Windows (PowerShell Admin):</strong></p>
-
-    <pre class="copyable" onclick="copyCmd(this,'powershell -Command "irm https://nogoon.io/setup.ps1 | iex"')">powershell -Command "irm https://nogoon.io/setup.ps1 | iex"<button class="copy-btn">Copy</button></pre>
-
-    <p style="text-align:center;margin:1.5rem 0"><a href="https://nogoon.io" style="color:var(--blue);font-weight:700;font-size:1.05rem">→ Copy the command from the official Nogoon site</a></p>
+    <p>Open the app, click one button and approve the administrator prompt. The free block lasts 72 hours and removes itself. No credit card. No account. If it works for you, make it permanent from the app for $9, paid once.</p>
 
     <!-- ═══ 6. SUCCESS PATH ═══ -->
     <div class="success-cta">
       <h3>Stop the subscription cycle.</h3>
-      <p>One command. One payment. Permanent block. No account. No app. No willpower required.</p>
+      <p>One click. One payment. Permanent block. No account. No subscription. No willpower required.</p>
       <a href="https://nogoon.io" class="cta-btn-primary">Try Nogoon Free for 72 Hours</a>
     </div>
 
@@ -339,16 +324,6 @@
 
   <script>
   /* ── Click-to-Copy with Toast ── */
-  function copyCmd(el, cmd) {
-    navigator.clipboard.writeText(cmd).then(() => {
-      const btn = el.querySelector('.copy-btn');
-      if (btn) { btn.textContent = 'Copied!'; btn.classList.add('copied'); setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2000); }
-      const toast = document.getElementById('copy-toast');
-      toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 4500);
-      if (typeof gtag === 'function') gtag('event', 'copy_command', { location: 'blog', os: cmd.includes('powershell') || cmd.includes('irm') ? 'win' : 'mac' });
-    });
-  }
   // Track blog CTA clicks to nogoon.io
   document.addEventListener('click', function(e){
     const a = e.target.closest('a[href*="nogoon.io"], a.cta-btn, a.cta-btn-primary');

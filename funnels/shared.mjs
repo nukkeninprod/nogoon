@@ -1,18 +1,18 @@
 // FAQ answers every funnel page can reuse. They restate what the home page
-// and the setup scripts already say about the product, so keep them in step
-// with public/index.html and scripts/setup.sh.
+// and the desktop app already say about the product, so keep them in step
+// with public/index.html, wizard/src and scripts/setup.sh.
 export const sharedFaq = {
   undo: {
     q: 'Can I undo it when the urge hits?',
-    a: 'The free trial reverts on its own after 72 hours. The paid version is locked at the system level: there is no off switch, and reversing it takes real terminal knowledge. That friction is the point: by the time you would have worked out how to undo it, the urge has usually passed.',
+    a: 'The free trial reverts on its own after 72 hours. The permanent version is locked at the system level: the app has no off switch, and reversing it takes real terminal knowledge. That friction is the point: by the time you would have worked out how to undo it, the urge has usually passed.',
   },
   safe: {
-    q: 'Is it safe? What does the command actually do?',
-    a: 'Three things: it sets your DNS to CleanBrowsing’s adult content filter, it adds adult sites to your system hosts blocklist, and it forces SafeSearch on Google and Bing. Nothing is installed and no data is sent anywhere. You can read the whole script before you run it.',
+    q: 'Is it safe? What does the app actually do?',
+    a: 'With your administrator approval it sets your DNS to CleanBrowsing’s adult content filter, adds adult sites to your system hosts blocklist, and forces SafeSearch on Google and Bing. The app sends installation outcomes to help us improve reliability; it does not collect your browsing history.',
   },
   slow: {
     q: 'Will it slow my computer or break YouTube, Netflix or games?',
-    a: 'No. There is no app, no background process and no VPN. It changes system DNS settings and one text file. Only adult sites are blocked; everything else works as before.',
+    a: 'No. You can close the app once the block is on. There is no VPN and nothing filtering your traffic in the background. It changes system DNS settings and one text file. Only adult sites are blocked; everything else works as before.',
   },
   phone: {
     q: 'What about my phone?',
@@ -28,10 +28,10 @@ export const sharedFaq = {
   },
   price: {
     q: 'What does it cost?',
-    a: 'The trial is free for 72 hours and you can re-run it as often as you like. The permanent version is $9, paid once. No subscription and no account.',
+    a: 'The trial is free for 72 hours and you can start it as often as you like. The permanent version is $9, paid once from inside the app. No subscription and no account.',
   },
   social: {
     q: 'Can it also block Reddit or X?',
-    a: 'Yes. After payment you can customise your command to also block Reddit, Twitter/X and Tumblr.',
+    a: 'Not yet. The app uses its built-in adult-site blocklist; optional blocking of Reddit, Twitter/X and Tumblr is not included in this version.',
   },
 };
