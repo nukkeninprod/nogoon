@@ -99,8 +99,8 @@ function directoryHtml(tracked) {
   return `    <nav class="footer-dir" aria-label="nogoon pages">\n${cols.join('\n')}\n    </nav>`;
 }
 
-// index-b.html tracks its footer clicks; index.html does not. Keep each as it is.
-for (const [file, tracked] of [['index.html', false], ['index-b.html', true]]) {
+// The home page tracks its footer clicks.
+for (const [file, tracked] of [['index.html', true]]) {
   let html = readFileSync(pub(file), 'utf8');
   // CSS comments, because the block sits inside <style>.
   const cssStart = '/* funnel-links-css:start */';
@@ -167,4 +167,4 @@ const linked = new Set([...directory.flatMap(([, s]) => s), ...Object.values(blo
 const orphans = Object.keys(labels).filter((s) => !linked.has(s));
 if (orphans.length) throw new Error(`links: no link to ${orphans.join(', ')}`);
 
-console.log(`links: home directory (${directory.flatMap(([, s]) => s).length} pages) in 2 files, ${Object.keys(blog).length} articles`);
+console.log(`links: home directory (${directory.flatMap(([, s]) => s).length} pages) in 1 file, ${Object.keys(blog).length} articles`);
