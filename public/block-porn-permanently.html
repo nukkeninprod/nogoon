@@ -32,6 +32,7 @@
   <!-- Favicon -->
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="icon" type="image/svg+xml" href="/shield.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <meta name="theme-color" content="#0B1120">
@@ -250,15 +251,7 @@
       cursor: pointer;
       text-decoration: none;
     }
-    .header-brand svg.brand-mark {
-      height: 48px;
-      width: auto;
-      display: block;
-      margin-top: -6px;
-      margin-bottom: -6px;
-      transform: scale(4.0);
-      transform-origin: center center;
-    }
+    .header-brand .brand-mark { display: block; width: 144px; height: auto; }
 
     .header-item {
       font-size: 17px;
@@ -710,10 +703,22 @@
       display: flex;
       justify-content: center;
     }
+    .disk-print {
+      display: block;
+      position: relative;
+      animation: float 3.5s ease-in-out infinite;
+    }
+    /* Match the perspective of the printed label without changing the illustration. */
+    .disk-print::after {
+      content: "";
+      position: absolute;
+      left: 20.55%; top: 46%; width: 23%; height: 25.8%;
+      transform: rotate(-6deg) skewX(4deg);
+      background: #faf9fa url(/disk-mark.svg) center / auto 96% no-repeat;
+    }
     .floppy-wrap img {
       width: 200px;
       display: block;
-      animation: float 3.5s ease-in-out infinite;
       filter: drop-shadow(0 0 40px rgba(56, 189, 248, 0.32)) drop-shadow(0 0 120px rgba(56, 189, 248, 0.18));
     }
     .download-btn-wrapper {
@@ -1033,14 +1038,7 @@
       transition: transform 0.4s ease;
     }
     .footer-logo:hover { transform: scale(1.03); }
-    .footer-logo svg.brand-mark {
-      height: 40px;
-      width: auto;
-      display: block;
-      transform: scale(4.0);
-      transform-origin: center center;
-      margin: -4px 0;
-    }
+    .footer-logo .brand-mark { display: block; width: 120px; height: auto; }
     .footer-tagline {
       color: rgba(255,255,255,0.55);
       font-size: 0.875rem;
@@ -2071,14 +2069,7 @@
       <!-- Middle: Logo -->
       <div class="header-center">
         <a href="/" class="header-brand">
-          <svg class="brand-mark" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-            <path fill="#ffffff" d="M3.4,10.9h0.9v0.4c0.2-0.3,0.4-0.4,0.7-0.4c0.5,0,0.9,0.3,0.9,1v1.8H5v-1.6c0-0.3-0.1-0.4-0.3-0.4c-0.2,0-0.4,0.2-0.4,0.5v1.5H3.4V10.9z"/>
-            <path fill="#ffffff" d="M9.2,12.1c0-0.9,0.4-1.4,1.1-1.4c0.3,0,0.5,0.1,0.6,0.3v-0.2h0.9v2.7c0,0.7-0.5,1.1-1.3,1.1c-0.7,0-1.2-0.3-1.3-1h0.9c0,0.2,0.2,0.3,0.4,0.3c0.2,0,0.3-0.1,0.3-0.4v-0.4c-0.2,0.2-0.4,0.3-0.6,0.3C9.6,13.5,9.2,13,9.2,12.1z M10.9,12.1c0-0.4-0.1-0.6-0.4-0.6c-0.2,0-0.4,0.2-0.4,0.6s0.1,0.6,0.4,0.6C10.8,12.7,10.9,12.5,10.9,12.1z"/>
-            <path fill="#ffffff" d="M12.1,12.2c0-0.9,0.5-1.4,1.4-1.4c0.8,0,1.4,0.5,1.4,1.4c0,0.9-0.5,1.4-1.4,1.4C12.7,13.6,12.1,13.1,12.1,12.2z M13.9,12.2c0-0.4-0.1-0.7-0.4-0.7s-0.4,0.2-0.4,0.7c0,0.4,0.1,0.7,0.4,0.7S13.9,12.6,13.9,12.2z"/>
-            <path fill="#ffffff" d="M15,12.2c0-0.9,0.5-1.4,1.4-1.4c0.8,0,1.4,0.5,1.4,1.4c0,0.9-0.5,1.4-1.4,1.4C15.6,13.6,15,13.1,15,12.2z M16.8,12.2c0-0.4-0.1-0.7-0.4-0.7S16,11.8,16,12.2c0,0.4,0.1,0.7,0.4,0.7S16.8,12.6,16.8,12.2z"/>
-            <path fill="#ffffff" d="M18,10.9H19v0.4c0.2-0.3,0.4-0.4,0.7-0.4c0.5,0,0.9,0.3,0.9,1v1.8h-0.9v-1.6c0-0.3-0.1-0.4-0.3-0.4c-0.2,0-0.4,0.2-0.4,0.5v1.5H18V10.9z"/>
-            <image style="overflow:visible;" width="512" height="512" href="/shield.png" transform="matrix(5.965982e-03 0 0 5.965982e-03 6.0347 10.6575)"/>
-          </svg>
+          <img src="/logo.svg" alt="nogoon" class="brand-mark">
         </a>
       </div>
 
@@ -2113,7 +2104,7 @@
       </a>
     </div>
     <p style="margin-top: 0.75rem; font-size: 0.8rem; color: #b0b0b0;">No account. No subscription. One-time.</p>
-    <div class="floppy-wrap"><img src="/floppy.png" alt="Permanent Blocker"></div>
+    <div class="floppy-wrap"><span class="disk-print"><img src="/floppy.png" alt="Permanent Blocker"></span></div>
 
 
   </div>
@@ -2522,14 +2513,7 @@
     <div class="cyber-bg" data-us-project="nqjFCHlAg41OBQKXsVqT"></div>
 
     <a href="/" class="footer-logo" aria-label="nogoon home">
-      <svg class="brand-mark" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-        <path fill="#ffffff" d="M3.4,10.9h0.9v0.4c0.2-0.3,0.4-0.4,0.7-0.4c0.5,0,0.9,0.3,0.9,1v1.8H5v-1.6c0-0.3-0.1-0.4-0.3-0.4c-0.2,0-0.4,0.2-0.4,0.5v1.5H3.4V10.9z"/>
-        <path fill="#ffffff" d="M9.2,12.1c0-0.9,0.4-1.4,1.1-1.4c0.3,0,0.5,0.1,0.6,0.3v-0.2h0.9v2.7c0,0.7-0.5,1.1-1.3,1.1c-0.7,0-1.2-0.3-1.3-1h0.9c0,0.2,0.2,0.3,0.4,0.3c0.2,0,0.3-0.1,0.3-0.4v-0.4c-0.2,0.2-0.4,0.3-0.6,0.3C9.6,13.5,9.2,13,9.2,12.1z M10.9,12.1c0-0.4-0.1-0.6-0.4-0.6c-0.2,0-0.4,0.2-0.4,0.6s0.1,0.6,0.4,0.6C10.8,12.7,10.9,12.5,10.9,12.1z"/>
-        <path fill="#ffffff" d="M12.1,12.2c0-0.9,0.5-1.4,1.4-1.4c0.8,0,1.4,0.5,1.4,1.4c0,0.9-0.5,1.4-1.4,1.4C12.7,13.6,12.1,13.1,12.1,12.2z M13.9,12.2c0-0.4-0.1-0.7-0.4-0.7s-0.4,0.2-0.4,0.7c0,0.4,0.1,0.7,0.4,0.7S13.9,12.6,13.9,12.2z"/>
-        <path fill="#ffffff" d="M15,12.2c0-0.9,0.5-1.4,1.4-1.4c0.8,0,1.4,0.5,1.4,1.4c0,0.9-0.5,1.4-1.4,1.4C15.6,13.6,15,13.1,15,12.2z M16.8,12.2c0-0.4-0.1-0.7-0.4-0.7S16,11.8,16,12.2c0,0.4,0.1,0.7,0.4,0.7S16.8,12.6,16.8,12.2z"/>
-        <path fill="#ffffff" d="M18,10.9H19v0.4c0.2-0.3,0.4-0.4,0.7-0.4c0.5,0,0.9,0.3,0.9,1v1.8h-0.9v-1.6c0-0.3-0.1-0.4-0.3-0.4c-0.2,0-0.4,0.2-0.4,0.5v1.5H18V10.9z"/>
-        <image style="overflow:visible;" width="512" height="512" href="/shield.png" transform="matrix(5.965982e-03 0 0 5.965982e-03 6.0347 10.6575)"/>
-      </svg>
+      <img src="/logo.svg" alt="nogoon" class="brand-mark">
     </a>
 
     <p class="footer-tagline">Built by someone who needed this too.</p>

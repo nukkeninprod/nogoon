@@ -1,0 +1,8 @@
+/* Shared masthead and footer for the blog, landing pages and iOS guide. */
+header .header-logo { display: block; width: 120px; height: auto; }
+footer .footer-logo { display: block; width: 104px; height: auto; margin: 0 auto .75rem; opacity: .8; }
+
+@media (max-width: 420px) {
+  header { justify-content: space-between; padding-inline: 1.25rem; }
+  header nav { position: static; }
+}
