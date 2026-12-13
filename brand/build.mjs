@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 process.chdir(fileURLToPath(new URL('../', import.meta.url)));
 const logo = readFileSync('public/logo.svg', 'utf8');
-const colorsAndShield = logo.match(/<defs>[\s\S]*?<g id="shield">[\s\S]*?<\/g>/)[0];
+const colorsAndShield = logo.match(/<defs>[\s\S]*?<g id="shield"[^>]*>[\s\S]*?<\/g>/)[0];
 const svg = (box, content) => `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="${box}">
   <title>Nogoon</title>
   ${colorsAndShield}
@@ -23,7 +23,7 @@ const png = (input, width) => execFileSync('rsvg-convert', ['-w', String(width)]
 writeFileSync('public/shield.svg', mark);
 // The illustration uses a dark keyline on its off-white paper label.
 writeFileSync('public/disk-mark.svg', svg('-7 -4 112 112',
-  '<use xlink:href="#ring" stroke="#071d3c" stroke-width="8"/><use xlink:href="#shield"/>'));
+  '<use xlink:href="#crest" stroke="#071d3c" stroke-width="8"/><use xlink:href="#shield"/>'));
 for (const size of [16, 32]) writeFileSync(`public/favicon-${size}x${size}.png`, png(mark, size));
 for (const size of [192, 512]) writeFileSync(`public/icon-${size}.png`, png(tile(34), size));
 writeFileSync('public/apple-touch-icon.png', png(tile(0), 180));
