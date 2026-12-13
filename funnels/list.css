@@ -1,0 +1,172 @@
+    /* List pages: the pieces the home page doesn't have. Everything else
+       (hero, arc, light section, install block, FAQ) is the home page's own CSS. */
+
+    /* The short version: the whole ranking on one card. */
+    .premium-mid .ls-glance { width: 100%; max-width: 56rem; margin: 0 auto; }
+    .premium-mid .ls-lead {
+      font-size: 1.25rem;
+      line-height: 1.6;
+      font-weight: 500;
+      color: #475569;
+      text-align: center;
+      max-width: 44rem;
+      margin: 0 auto 2.5rem;
+    }
+    .premium-mid .ls-card {
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 1.5rem;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+      overflow: hidden;
+    }
+    .premium-mid .ls-card-head {
+      display: grid;
+      grid-template-columns: 3.5rem minmax(0, 1fr) minmax(0, 1.2fr);
+      gap: 1rem;
+      padding: 0.9rem 1.5rem;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #94a3b8;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+    }
+    .premium-mid .ls-card ol { list-style: none; }
+    .premium-mid .ls-row {
+      display: grid;
+      grid-template-columns: 3.5rem minmax(0, 1fr) minmax(0, 1.2fr);
+      gap: 1rem;
+      align-items: center;
+      padding: 1.1rem 1.5rem;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+      color: inherit;
+      text-decoration: none;
+      transition: background 0.2s ease-out;
+    }
+    .premium-mid .ls-card li:last-child .ls-row { border-bottom: 0; }
+    .premium-mid .ls-row:hover { background: #f8fafc; }
+    .premium-mid .ls-row-num {
+      font-size: 1.75rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: #cbd5e1;
+    }
+    .premium-mid .ls-row-name { font-size: 1.0625rem; font-weight: 800; color: #0f172a; }
+    .premium-mid .ls-row-name small {
+      display: block;
+      margin-top: 0.15rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: #64748b;
+    }
+    .premium-mid .ls-row-off { font-size: 0.9375rem; font-weight: 600; color: #475569; line-height: 1.45; }
+    .premium-mid .ls-row-us { background: #eff6ff; }
+    .premium-mid .ls-row-us:hover { background: #e0edff; }
+    .premium-mid .ls-row-us .ls-row-num { color: #2563eb; }
+    .premium-mid .ls-row-us .ls-row-off { color: #1d4ed8; font-weight: 700; }
+    .premium-mid .ls-disclosure {
+      margin: 1.25rem auto 0;
+      max-width: 44rem;
+      text-align: center;
+      font-size: 0.875rem;
+      line-height: 1.6;
+      color: #64748b;
+    }
+
+    /* One entry of the list. */
+    .premium-mid .ls-rank { display: flex; align-items: center; gap: 1rem; }
+    .premium-mid .ls-num {
+      font-size: 4.5rem;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.05em;
+      color: #cbd5e1;
+    }
+    .premium-mid .ls-us .ls-num {
+      background: linear-gradient(to right, #2563eb, #4f46e5, #0ea5e9);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .premium-mid .ls-kind {
+      display: inline-block;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #475569;
+    }
+    .premium-mid .ls-off {
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-left: 4px solid #fb7185;
+      border-radius: 1rem;
+      padding: 1rem 1.25rem;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    }
+    .premium-mid .ls-us .ls-off { border-left-color: #2563eb; }
+    .premium-mid .ls-off-label {
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #94a3b8;
+      margin-bottom: 0.35rem;
+    }
+    .premium-mid .ls-off-value { font-size: 1.0625rem; font-weight: 700; line-height: 1.5; color: #0f172a; }
+    .premium-mid .ls-best { font-size: 1rem; line-height: 1.6; color: #475569; }
+    .premium-mid .ls-best strong { color: #0f172a; }
+    .premium-mid .ls-more {
+      display: inline-block;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: #0f172a !important;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 2px;
+    }
+    .premium-mid .ls-more:hover { opacity: 0.7; }
+    .premium-mid .ls-countdown {
+      text-align: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #94a3b8;
+      margin-bottom: -4rem;
+    }
+
+    /* Links to neighbouring pages, under the final call to action. */
+    .ls-related {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+      max-width: 56rem;
+      margin: 0 auto;
+      padding: 0 1.5rem 5rem;
+    }
+    .ls-related a {
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #334155;
+      text-decoration: none;
+      transition: border-color 0.2s ease-out, color 0.2s ease-out;
+    }
+    .ls-related a:hover { border-color: #0f172a; color: #0f172a; }
+
+    @media (max-width: 640px) {
+      .premium-mid .ls-lead { font-size: 1.0625rem; }
+      .premium-mid .ls-card-head { display: none; }
+      .premium-mid .ls-row { grid-template-columns: 2.5rem minmax(0, 1fr); gap: 0.25rem 0.75rem; padding: 1rem 1.1rem; }
+      .premium-mid .ls-row-off { grid-column: 2; font-size: 0.875rem; }
+      .premium-mid .ls-num { font-size: 3.5rem; }
+    }
