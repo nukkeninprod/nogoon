@@ -48,7 +48,7 @@ export function createWindowsHandler(redis) {
       // PostHog: app_open, install_started, install_success, install_failed,
       // license_activated, help_*. event_id makes a retried delivery count once.
       await phTrack({
-        req, redis, event: `app_${event.event}`, uuid: event.event_id,
+        req, redis, event: event.event.startsWith('app_') ? event.event : `app_${event.event}`, uuid: event.event_id,
         properties: { os: 'win', mode: event.mode, app_version: event.version, app_client_id: event.client_id },
       });
       // A successful free install is the Windows trial: the app never calls
