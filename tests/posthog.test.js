@@ -194,3 +194,49 @@ test('/api/track: only the first ping of the install script is a trial', async (
   assert.deepEqual(seen[0].properties.$set, { os: 'mac', has_trial: true });
   assert.equal(seen[1].properties.$set, undefined);
 });
+
+test('/api/track: the Mac app reports its own steps, and nothing else gets through', async () => {
+  const fs = await import('node:fs');
+  const calls = [];
+  const source = fs.readFileSync(new URL('../api/track.js', import.meta.url), 'utf8')
+    .replace("import { Redis } from '@upstash/redis';", 'class Redis { async get(){return null;} async set(){ globalThis.__redisWrites.push("set"); } async incr(){ globalThis.__redisWrites.push("incr"); return 1; } async expire(){} async zadd(){} async lpush(){ globalThis.__redisWrites.push("lpush"); } async ltrim(){} }')
+    .replace("'../lib/posthog.js'", JSON.stringify(new URL('../lib/posthog.js', import.meta.url).href));
+  const { default: handler } = await import('data:text/javascript;base64,' + Buffer.from(source + '\n// app').toString('base64'));
+  const realFetch = globalThis.fetch, realEnv = process.env.VERCEL_ENV;
+  globalThis.__redisWrites = [];
+  globalThis.fetch = async (_u, init) => { calls.push(JSON.parse(init.body)); return { ok: true }; };
+  process.env.VERCEL_ENV = 'production';
+  const id = '6f1d2c3b-4a59-4e6f-8a7b-9c0d1e2f3a4b';
+  try {
+    for (const query of [
+      { t: 'app', os: 'mac', e: 'app_open', v: '0.2.0', cid: 'c0ffee00-1111-4222-8333-444455556666', id },
+      { t: 'app', os: 'mac', e: 'install_started', m: 'free' },
+      { t: 'app', os: 'mac', e: 'install_success', m: 'permanent' },
+      { t: 'app', os: 'mac', e: 'install_failed', m: 'free; drop', v: 'x'.repeat(40), id: 'not-a-uuid' },
+      { t: 'app', os: 'mac', e: 'purchase' },
+      { t: 'app', os: 'mac', e: '__proto__' },
+      { t: 'app', os: 'mac', e: ['app_open', 'app_open'] },
+      { t: 'app', os: 'win', e: 'app_open' },
+      { t: 'app', os: 'mac' },
+    ]) {
+      const res = { setHeader() {}, status(n) { this.code = n; return this; }, send(v) { this.body = v; } };
+      await handler({ query, headers: { 'x-forwarded-for': '203.0.113.9' } }, res);
+      assert.equal(res.code, 200);
+      assert.equal(res.body, 'ok');
+    }
+  } finally { globalThis.fetch = realFetch; if (realEnv === undefined) delete process.env.VERCEL_ENV; else process.env.VERCEL_ENV = realEnv; }
+  assert.deepEqual(calls.map((e) => e.event), ['app_open', 'app_install_started', 'app_install_success', 'app_install_failed']);
+  assert.equal(calls[0].uuid, id);
+  assert.deepEqual(
+    { os: calls[0].properties.os, v: calls[0].properties.app_version, cid: calls[0].properties.app_client_id },
+    { os: 'mac', v: '0.2.0', cid: 'c0ffee00-1111-4222-8333-444455556666' });
+  assert.equal(calls[1].properties.mode, 'free');
+  assert.equal(calls[2].properties.mode, 'permanent');
+  // Malformed values are dropped, not passed on.
+  assert.equal(calls[3].properties.mode, undefined);
+  assert.equal(calls[3].properties.app_version, undefined);
+  assert.notEqual(calls[3].uuid, 'not-a-uuid');
+  // The admin counters (trials, sources, log) are never touched by app steps.
+  assert.deepEqual(globalThis.__redisWrites.filter((w) => w !== 'set'), []);
+  delete globalThis.__redisWrites;
+});

@@ -16,6 +16,16 @@ const ATTR_FIELDS = [
   'gclid', 'fbclid', 'rdt_cid', 'ttclid', 'referrer', 'landing_path',
 ];
 
+// Steps the Mac app reports about itself. The Windows app reports the same
+// steps to /api/windows; both end up under the same event names in PostHog.
+const APP_EVENTS = new Map([
+  ['app_open', 'app_open'],
+  ['install_started', 'app_install_started'],
+  ['install_success', 'app_install_success'],
+  ['install_failed', 'app_install_failed'],
+]);
+const text = (v, max, pattern) => (typeof v === 'string' && v.length <= max && pattern.test(v) ? v : undefined);
+
 function getClientIp(req) {
   const xff = req.headers['x-forwarded-for'];
   if (xff) return xff.split(',')[0].trim();
@@ -40,6 +50,25 @@ function deriveSource(attr) {
 export default async function handler(req, res) {
   // Old Windows clients can report verification failures/reruns as installs.
   if (req.query.os === 'win' && (req.query.verify === 'fail' || req.query.rerun === '1')) {
+    res.setHeader('Cache-Control', 'no-store');
+    return res.status(200).send('ok');
+  }
+  // t=app: a step inside the Mac app (opened, install started, succeeded or
+  // failed). PostHog only: none of the admin counters below are touched.
+  if (req.query.t === 'app') {
+    const event = typeof req.query.e === 'string' ? APP_EVENTS.get(req.query.e) : undefined;
+    if (event && req.query.os === 'mac') {
+      await phTrack({
+        req, redis, event,
+        uuid: text(req.query.id, 36, /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i),
+        properties: {
+          os: 'mac',
+          mode: text(req.query.m, 20, /^[a-z_]+$/),
+          app_version: text(req.query.v, 20, /^[0-9a-z.+-]+$/i),
+          app_client_id: text(req.query.cid, 64, /^[0-9a-z-]+$/i),
+        },
+      });
+    }
     res.setHeader('Cache-Control', 'no-store');
     return res.status(200).send('ok');
   }
