@@ -96,13 +96,13 @@ button, summary { -webkit-tap-highlight-color: transparent; }
 .premium-mid .trial .download-btn .os-icon { fill: currentColor; }
 .assurances {
   display:flex; justify-content:center; list-style:none; align-items:center;
-  gap: 18px; margin-top: clamp(18px,2.9svh,30px); color:#b9c9df;
-  font-size:clamp(13px,1.04vw,15px); line-height:1.4; letter-spacing:-.018em;
+  gap: 1em; margin-top: clamp(15px,2.2svh,22px); color:#b9c9df;
+  font-size:clamp(11.5px,.9vw,12.5px); line-height:1.4; letter-spacing:-.018em;
 }
-.assurances li { display:flex; align-items:center; gap: 7px; }
+.assurances li { display:flex; align-items:center; gap:.38em; }
 .assurances li::before {
-  content: ''; width: 9px; height: 5px; border:solid #8ce2ff; border-width:0 0 1.6px 1.6px;
-  transform: translateY(-2px) rotate(-45deg);
+  content: ''; width:.64em; height:.36em; border:solid #8ce2ff; border-width:0 0 .12em .12em;
+  transform:translateY(-.14em) rotate(-45deg);
 }
 .hero .floppy-wrap {
   position: relative; margin-top:clamp(37px,5.9svh,70px); width: var(--disk);
@@ -161,13 +161,11 @@ button, summary { -webkit-tap-highlight-color: transparent; }
   .hero h1 { font-size:8.45vw; }
   .hero .highlight { font-size:1.23em; line-height:1.2; }
   .hero .subtitle { font-size:clamp(15px,4vw,19px); }
-  .assurances { gap:12px; font-size:clamp(11px,3vw,13px); }
-  .assurances li { gap:5px; }
+  .assurances { gap:.85em; font-size:11px; }
   .hero .download-btn, .premium-mid .download-btn { padding:15px 19px; font-size:16px; }
 }
 @media (max-width: 365px) {
-  .assurances { gap:9px; }
-  .assurances li { gap:3px; }
+  .assurances { gap:.75em; font-size:10px; }
   .download-btn .save { margin-left:0; }
 }
 
@@ -318,7 +316,7 @@ body #chat-panel { --accent:#1555b8; --accent-glow:#22559550; }
   .lead span { display:block; }
   .hero .highlight { font-size:11.45vw; line-height:1.2; margin-top:.09em; }
   .hero .subtitle { margin:21px 0 29px; font-size:clamp(15px,4.4vw,19px); }
-  .assurances { margin-top:20px; }
+  .assurances { margin-top:16px; }
   .hero .floppy-wrap { margin-top:clamp(40px,7svh,65px); }
   .hero .download-btn { padding:16px 21px; font-size:17px; }
   .arc-separator-container { height:54px; }
