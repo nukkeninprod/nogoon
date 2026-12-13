@@ -1,10 +1,13 @@
 /* Nogoon home — the original animated night sky, disk and light arc. */
-:root { --ice: #a1eafb; --ink: #0c1528; }
+:root {
+  --ice: #a1eafb; --ink: #0c1528;
+  --hero-sky: radial-gradient(ellipse at 50% 102%, #103670 0%, #091932 38%, #060c1b 77%);
+}
 ::selection { color: #061225; background: #98e3ff; }
 :focus-visible { outline: 3px solid #289edd; outline-offset: 5px; }
 button, summary { -webkit-tap-highlight-color: transparent; }
 .hero-wrapper {
-  background: radial-gradient(ellipse at 50% 102%, #103670 0%, #091932 38%, #060c1b 77%);
+  background: var(--hero-sky);
   isolation: isolate;
 }
 .hero-wrapper > .cyber-bg { opacity: .63; }
@@ -102,10 +105,6 @@ button, summary { -webkit-tap-highlight-color: transparent; }
 .ask-ai { margin-top:12px; font-size:13px; line-height:1.4; color:#b9c9df; text-align:center; }
 .ask-ai a { color:inherit; text-decoration:underline; text-underline-offset:3px; }
 .ask-ai a:hover { color:#fff; }
-/* Under the buttons of the light sections and of the trial block. */
-.feature-action { display:inline-flex; flex-direction:column; align-items:center; }
-.premium-mid .feature-action .ask-ai { font-size:13px; line-height:1.4; margin:12px 0 0; color:#5d6b82; }
-.feature-action .ask-ai a:hover { color:#0f1c33; }
 .trial > .ask-ai { font-size:13px; line-height:1.4; margin:12px 0 0; color:#b9c9df; }
 .assurances li { display:flex; align-items:center; gap:.38em; }
 .assurances li::before {
@@ -226,9 +225,61 @@ button, summary { -webkit-tap-highlight-color: transparent; }
   margin: 24px 0 27px; font-size:clamp(16px,1.35vw,19px); font-weight:440;
   line-height:1.63; letter-spacing:-.018em; color:#47566d; max-width:43ch;
 }
-.feature-action .download-btn { box-shadow:0 6px 23px #1939641a; }
-.feature-action .download-btn-wrapper:hover .download-btn { box-shadow:0 8px 26px #215bb52e; }
-.feature-action .terminal-beam { display:none; }
+/* A small version of the hero sky, with the same two rotating border beams on interaction. */
+.feature-action {
+  container-type:inline-size;
+  display:flex; align-items:center; gap:clamp(12px,1.55vw,22px);
+}
+.feature-action .download-btn-wrapper {
+  display:flex; flex:none; border-radius:16px;
+  box-shadow:0 6px 16px #0e356524;
+}
+.feature-action .download-btn {
+  background:radial-gradient(ellipse at 50% 118%, #2288ffba, transparent 66%), var(--hero-sky);
+  color:#fff; border-color:#245391; white-space:nowrap;
+  box-shadow:inset 0 1px 1px #8cd9ff33, inset 0 -2px 6px #388eff36;
+}
+.feature-action .download-btn::before,
+.feature-action .download-btn::after {
+  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  transition:opacity .35s, transform .55s;
+}
+.feature-action .download-btn::before {
+  inset-inline:-6px;
+  background:radial-gradient(circle,#a6e0ff .6px,transparent 1px) 25% 63% / 49px 31px,
+             radial-gradient(circle,#74bcff6b .6px,transparent .95px) center / 6px 6px;
+  mask-image:radial-gradient(ellipse at center,transparent 35%,#000 95%);
+  opacity:.6;
+}
+.feature-action .download-btn::after {
+  inset:auto 0 -4px; height:28px;
+  background:radial-gradient(ellipse 48% 65% at 50% 121%, transparent 70%, #70cfff44 90%, #a1eaffc4 96%, transparent 100%),
+             radial-gradient(ellipse 40% 67% at 50% 100%, #50cfffcd, transparent);
+  opacity:.7;
+}
+.feature-action .terminal-beam { transition:opacity .24s; }
+.feature-action .download-btn-wrapper:not(:hover,:focus-within) .terminal-beam {
+  opacity:0; animation-play-state:paused;
+}
+.feature-action .download-btn-wrapper:is(:hover,:focus-within) .download-btn::before {
+  opacity:1; transform:translateX(6px);
+}
+.feature-action .download-btn-wrapper:is(:hover,:focus-within) .download-btn::after {
+  opacity:1; transform:translateY(-3px);
+}
+.feature-action .download-btn:focus-visible {
+  box-shadow:0 0 55px #38bdf8a6, 0 0 120px #38bdf84d;
+}
+.premium-mid .feature-action .ask-ai {
+  margin:0; font-size:13px; font-weight:500; line-height:1.55;
+  text-wrap:balance; color:#465a76;
+}
+.feature-action .ask-ai a {
+  display:grid; align-content:center; min-height:44px; padding-block:3px;
+  border-radius:4px; text-decoration-color:#8b9db6;
+  transition:color .2s, text-decoration-color .2s;
+}
+.feature-action .ask-ai a:is(:hover,:focus-visible) { color:#1451ac; text-decoration-color:currentColor; }
 .premium-mid .perspective-1000 { width:100%; max-width:485px; padding:0; }
 .premium-mid .perspective-1000 .preserve-3d {
   border-radius:19px; border:1px solid #ffffff30; height:clamp(315px,26vw,346px);
@@ -314,6 +365,7 @@ body #chat-panel { --accent:#1555b8; --accent-glow:#22559550; }
   .feature-copy, .feature-copy h2 { text-align:center; }
   .feature-copy .mark { margin:auto; }
   .feature-copy p { margin:19px auto 23px; }
+  .feature-action { justify-content:center; }
   .feature-kicker { justify-content:center; margin-bottom:13px; }
   .premium-mid .perspective-1000 { max-width:min(100%,460px); }
   .premium-mid .trial { border-radius:24px; }
@@ -341,7 +393,7 @@ body #chat-panel { --accent:#1555b8; --accent-glow:#22559550; }
   .trial { padding:46px 14px; }
   .trial > p { font-size:15px; text-wrap:balance; }
   .trial > p br { display:none; }
-  .premium-mid .trial .download-btn, .feature-action .download-btn { font-size:15px; padding:15px; }
+  .premium-mid .trial .download-btn { font-size:15px; padding:15px; }
   .trial .save { margin-left:0; }
   .premium-mid #install h2 { font-size: clamp(26px,8.05vw,38px); }
   #faq { padding: 78px 5%; }
@@ -353,14 +405,28 @@ body #chat-panel { --accent:#1555b8; --accent-glow:#22559550; }
   body #chat-panel { height:100dvh; }
 }
 @media (max-width: 364px) {
-  .hero .download-btn, .feature-action .download-btn, .premium-mid .trial .download-btn {
+  .hero .download-btn, .premium-mid .trial .download-btn {
     gap:8px; padding-inline:12px;
   }
   .premium-mid .trial .download-btn { font-size:14px; padding-inline:9px; }
   .hero .download-btn { font-size:16px; }
   .hero .subtitle { margin:16px 0 23px; }
   .hero { padding:94px 12px 64px; }
+  .feature-action { margin-inline:-7px; gap:10px; }
   .hero .floppy-wrap { margin-top:34px; }
+}
+/* Keep the OS and full download label together when the link needs two lines. */
+@container (max-width: 435px) {
+  .feature-action .download-btn { font-size:15px; padding-inline:16px; gap:9px; }
+  .feature-action .download-btn .save { margin-left:2px; }
+}
+@container (max-width: 390px) {
+  .feature-action .download-btn { font-size:14px; padding:15px 11px; gap:7px; }
+  .feature-action .download-btn .save { display:none; }
+  .premium-mid .feature-action .ask-ai { font-size:12px; }
+}
+@container (max-width: 315px) {
+  .feature-action .download-btn { font-size:13px; padding-inline:7px; gap:5px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior:auto; }
