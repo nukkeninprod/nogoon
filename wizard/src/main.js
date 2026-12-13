@@ -61,12 +61,25 @@ function getSessionNumber() {
 // Initialised once on first call to track() (after app is ready)
 let _sessionNumber = null;
 
+// On Mac the main steps also go to nogoon.io, which files them next to the
+// visit and the purchase. Fire and forget: it never blocks or fails the app.
+const SITE_EVENTS = new Set(['app_open', 'install_started', 'install_success', 'install_failed']);
+function reportToSite(eventName, params) {
+  try {
+    if (!SITE_EVENTS.has(eventName)) return;
+    const query = new URLSearchParams({ t: 'app', os: 'mac', e: eventName, v: app.getVersion(), cid: getClientId(), id: crypto.randomUUID() });
+    if (params.type) query.set('m', String(params.type));
+    fetch(`https://nogoon.io/api/track?${query}`, { signal: AbortSignal.timeout(5000) }).catch(() => {});
+  } catch { /* analytics failure is non-fatal */ }
+}
+
 async function track(eventName, params = {}) {
   if (process.platform === 'win32') {
     const names = { app_open: 'app_open', install_success: 'install_success', license_validated: 'license_activated', install_started: 'install_started', install_failed: 'install_failed' };
     if (names[eventName]) windowsTelemetry?.track(names[eventName], params.type);
     return;
   }
+  reportToSite(eventName, params);
   try {
     if (_sessionNumber === null) _sessionNumber = getSessionNumber();
     const clientId = getClientId();
@@ -199,11 +212,13 @@ ipcMain.handle('install:free', async () => {
     return { ok: false, error: `Script introuvable: ${scriptPath}` };
   }
 
+  track('install_started', { type: 'free' });
   try {
     const { stdout } = await sudoExec(`/bin/bash "${scriptPath}"`);
     track('install_success', { type: 'free' });
     return { ok: true, stdout: String(stdout || '') };
   } catch (err) {
+    track('install_failed', { type: 'free' });
     return { ok: false, error: err.message };
   }
 });
@@ -215,6 +230,7 @@ ipcMain.handle('install:permanent', async () => {
     return { ok: false, error: `Script introuvable: ${scriptPath}` };
   }
 
+  track('install_started', { type: 'permanent' });
   try {
     if (process.platform === 'darwin') {
       // If already installed (free trial active): just cancel the cleanup daemon.
@@ -230,6 +246,7 @@ ipcMain.handle('install:permanent', async () => {
     track('install_success', { type: 'permanent' });
     return { ok: true };
   } catch (err) {
+    track('install_failed', { type: 'permanent' });
     return { ok: false, error: err.message };
   }
 });
