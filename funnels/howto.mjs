@@ -159,7 +159,7 @@ step1 = swapIn(step1, 'Resisting is <span class="mark', 'Block it <span class="m
 step1 = swapIn(step1, '>never enough</span>', '>before tonight</span>');
 step1 = swapIn(step1, 'Sometimes you open a tab before you even think about it. Nogoon blocks adult sites across browsers, even in a private window.',
   'Gooning needs hours of open tabs, so take the tabs away. Nogoon blocks adult sites across browsers on your Mac or PC, even in a private window. Try it free for 72 hours.');
-step1 = swapIn(step1, `location:'section_resisting'`, `location:'howto_step1'`);
+step1 = swapIn(step1, `location:'section_resisting'`, `location:'howto_step1'`, 2); // button and its ChatGPT link
 
 const glance = `      <!-- The five steps at a glance -->
       <div class="ht-intro" id="steps">
@@ -249,7 +249,7 @@ cut('      <!-- SECTION 1: Resisting is never enough -->', '      <!-- SECTION 4
 // ── Install block and FAQ ──────────────────────────────────────────────────
 swap('<h2>Not ready to block<br>permanently yet?</h2>', '<h2>Start with step one,<br>free for 72 hours</h2>');
 swap('Try it free for 72 hours. The block lifts automatically. <br>Repeat it anytime or pay $9 once to keep it on.', 'The block lifts automatically after 72 hours. <br>Repeat it anytime or pay $9 once to keep it on.');
-swap(`location:'section_install'`, `location:'howto_install'`);
+swap(`location:'section_install'`, `location:'howto_install'`, 2); // button and its ChatGPT link
 cut('    <div class="faq-list">', '  </section>\n\n  </div> <!-- End page-content -->', `    <div class="faq-list">
 ${faq.map(f => `      <div class="faq-item">
         <button type="button" class="faq-q" aria-expanded="false">${f.q}</button>

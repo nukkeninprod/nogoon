@@ -102,6 +102,11 @@ button, summary { -webkit-tap-highlight-color: transparent; }
 .ask-ai { margin-top:12px; font-size:13px; line-height:1.4; color:#b9c9df; text-align:center; }
 .ask-ai a { color:inherit; text-decoration:underline; text-underline-offset:3px; }
 .ask-ai a:hover { color:#fff; }
+/* Under the buttons of the light sections and of the trial block. */
+.feature-action { display:inline-flex; flex-direction:column; align-items:center; }
+.premium-mid .feature-action .ask-ai { font-size:13px; line-height:1.4; margin:12px 0 0; color:#5d6b82; }
+.feature-action .ask-ai a:hover { color:#0f1c33; }
+.trial > .ask-ai { font-size:13px; line-height:1.4; margin:12px 0 0; color:#b9c9df; }
 .assurances li { display:flex; align-items:center; gap:.38em; }
 .assurances li::before {
   content: ''; width:.64em; height:.36em; border:solid #8ce2ff; border-width:0 0 .12em .12em;
