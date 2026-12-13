@@ -151,6 +151,16 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://nogoon.io/source-mac</loc>
+    <lastmod>2026-12-13</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nogoon.io/source-windows</loc>
+    <lastmod>2026-12-13</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://nogoon.io/stop-gooning</loc>
     <lastmod>2026-12-13</lastmod>
     <priority>0.8</priority>
