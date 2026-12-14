@@ -64,8 +64,9 @@ try {
   rmSync(temp, { recursive: true, force: true });
 }
 
-// Render the same logo locally for the share card and checkout preview.
+// Render the same logo locally for the installer, share card and checkout preview.
 for (const [source, output, width] of [
+  ['brand/dmg.svg', 'wizard/build/dmg-background.png', 400],
   ['og-template.html', 'public/og-image.png', 1200],
   ['brand/checkout.svg', 'public/license-key-buy.png', 800],
 ]) {

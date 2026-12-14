@@ -49,7 +49,8 @@ jobs:
       - name: Installer checksum
         shell: powershell
         run: |
-          $file = Get-Item wizard/dist/Nogoon-Setup-0.2.0.exe
+          $version = (Get-Content wizard/package.json -Raw | ConvertFrom-Json).version
+          $file = Get-Item "wizard/dist/Nogoon-Setup-$version.exe"
           $hash = (Get-FileHash $file.FullName -Algorithm SHA256).Hash.ToLower()
           "$hash  $($file.Name)" | Set-Content wizard/dist/SHA256SUMS.txt -Encoding ASCII
       - name: Upload verified installer
@@ -57,7 +58,7 @@ jobs:
         with:
           name: nogoon-windows-installer
           path: |
-            wizard/dist/Nogoon-Setup-0.2.0.exe
+            wizard/dist/Nogoon-Setup-*.exe
             wizard/dist/SHA256SUMS.txt
           if-no-files-found: error
       - name: Upload test evidence

@@ -7,7 +7,8 @@ import { execFileSync } from 'node:child_process';
 if (process.platform !== 'win32' || process.env.CI !== 'true') throw new Error('Disposable Windows CI only');
 const out = path.resolve('test-results'); fs.mkdirSync(out, { recursive: true });
 const installDir = path.join(process.env.RUNNER_TEMP, 'Nogoon-installed');
-const installer = path.resolve('wizard/dist/Nogoon-Setup-0.2.0.exe');
+const { version } = JSON.parse(fs.readFileSync('wizard/package.json', 'utf8'));
+const installer = path.resolve(`wizard/dist/Nogoon-Setup-${version}.exe`);
 const env = { ...process.env, NOGOON_NO_TRACK: '1', NOGOON_DESKTOP: '1', NOGOON_SKIP_BROWSER_CLOSE: '1' };
 delete env.ELECTRON_RUN_AS_NODE;
 const script = path.join(installDir, 'resources', 'scripts', 'setup.ps1');
@@ -32,7 +33,10 @@ async function start() {
       throw new Error('Unexpected network request in Windows CI');
     };
   });
-  const page = await app.firstWindow(); await page.waitForLoadState('domcontentloaded'); return page;
+  const page = await app.firstWindow(); await page.waitForLoadState('domcontentloaded');
+  assert.equal(await app.evaluate(({ app }) => app.getVersion()), version);
+  await page.locator('.logo-svg').evaluate(img => img.decode());
+  return page;
 }
 async function done(page, permanent) {
   await page.waitForFunction(() => ['screen-done', 'screen-error'].some(id => !document.getElementById(id).classList.contains('hidden')), null, { timeout: 120000 });
@@ -61,6 +65,8 @@ try {
   await page.locator('#license-key-input').fill('NGON-AAAA-BBBB-CCCC');
   page.once('dialog', dialog => dialog.accept()); await page.locator('#btn-activate').click(); await done(page, true);
   assert.equal(await app.evaluate(() => globalThis.__licenseConsumed), true);
+  assert.equal(await page.locator('#done-shield').isVisible(), true);
+  await page.locator('#done-shield').evaluate(img => img.decode());
   assert.equal((await page.evaluate(() => window.nogoon.checkState())).state, 'permanent');
   await page.screenshot({ path: path.join(out, 'windows-permanent.png') });
   await app.close(); app = null; cleanup();

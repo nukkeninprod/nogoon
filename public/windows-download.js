@@ -27,7 +27,7 @@
       button.innerHTML = icon + ' <span>' + downloadLabel + '</span>';
     }
     button.addEventListener('click', () => {
-      if (typeof window.track === 'function') window.track('windows_download_requested', { os: 'win', version: '0.2.0' });
+      if (typeof window.track === 'function') window.track('windows_download_requested', { os: 'win', version: '0.2.1' });
     });
   });
   const first = buttons[0];

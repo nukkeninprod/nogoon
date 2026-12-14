@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 400 340" width="400" height="340">
+  <title>Nogoon for Mac</title>
+  <defs>
+    <radialGradient id="sky" cx="47%" cy="28%" r="70%">
+      <stop stop-color="#10356b"/>
+      <stop offset=".62" stop-color="#0b1c39"/>
+      <stop offset="1" stop-color="#091225"/>
+    </radialGradient>
+    <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse">
+      <circle cx="3.5" cy="3.5" r=".7" fill="#529bed" opacity=".17"/>
+    </pattern>
+  </defs>
+  <rect width="400" height="340" fill="url(#sky)"/>
+  <rect width="400" height="340" fill="url(#dots)"/>
+  <image x="123" y="86" width="154" height="34" xlink:href="../public/logo.svg"/>
+  <text x="200" y="148" text-anchor="middle" fill="#d0e3fa" font-family="Inter, sans-serif" font-size="13" font-weight="500">Double-click the icon to install</text>
+</svg>
