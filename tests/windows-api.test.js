@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { randomUUID } from 'node:crypto';
 import { createWindowsHandler } from '../api/windows.js';
 import { recordWindowsEvent, readWindowsFunnel, validateWindowsEvent, WINDOWS_VERSION } from '../lib/windows-funnel.js';
@@ -27,11 +28,24 @@ test('failed and retried installs do not inflate successful free/permanent devic
 test('download request is versioned, cookie deduplicated and prefetch ignored', async () => {
   const redis = new MemoryRedis(), handler = createWindowsHandler(redis), first = response();
   await handler({ method: 'GET', query: { action: 'download' }, headers: {} }, first);
-  assert.equal(first.code, 302); assert.match(first.location, /v0\.2\.0\/Nogoon-Setup-0\.2\.0\.exe$/);
+  assert.equal(first.code, 302);
+  const { version } = JSON.parse(readFileSync(new URL('../wizard/package.json', import.meta.url)));
+  assert.equal(WINDOWS_VERSION, version);
+  assert.equal(first.location, `https://github.com/nukkeninprod/nogoon/releases/download/v${version}/Nogoon-Setup-${version}.exe`);
   const cookie = first.headers['Set-Cookie'].split(';')[0];
   await handler({ method: 'GET', query: { action: 'download' }, headers: { cookie } }, response());
   await handler({ method: 'GET', query: { action: 'download' }, headers: { purpose: 'prefetch' } }, response());
   assert.equal((await readWindowsFunnel(redis)).counts.download, 1);
+});
+test('Windows upgrades keep existing counters and accept queued 0.2.0 events', async () => {
+  const redis = new MemoryRedis(), client = randomUUID();
+  await redis.sadd('nogoon:windows:0.2.0:app_open', client);
+  const old = validateWindowsEvent({ ...event('app_open', randomUUID()), version: '0.2.0' });
+  assert.equal(old.version, '0.2.0');
+  await recordWindowsEvent(redis, old);
+  await recordWindowsEvent(redis, event('app_open', client));
+  assert.equal((await readWindowsFunnel(redis)).counts.app_open, 2);
+  assert.equal(validateWindowsEvent({ ...old, version: '9.9.9' }), null);
 });
 test('rejects invalid events and refuses stats when no admin secret is configured', async () => {
   assert.equal(validateWindowsEvent(event('install_success', 'not-an-id')), null);

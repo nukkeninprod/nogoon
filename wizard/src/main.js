@@ -1,4 +1,4 @@
-const { app, BrowserWindow, ipcMain, shell } = require('electron');
+const { app, BrowserWindow, dialog, ipcMain, shell } = require('electron');
 const path = require('node:path');
 const fs = require('node:fs');
 const { exec, execSync, execFile } = require('node:child_process');
@@ -106,29 +106,30 @@ async function track(eventName, params = {}) {
 }
 // ───────────────────────────────────────────────────────────────────────────
 
-// Auto-move to /Applications if running from a DMG volume
+// Install the whole signed bundle. Copying an .app into an existing .app
+// directory would nest the replacement and reopen the previous logo and code.
 function autoMoveToApplications() {
-  if (process.platform !== 'darwin') return false;
-  const appPath = app.getPath('exe');
-  // Running from DMG if path contains /Volumes/
-  if (!appPath.includes('/Volumes/')) return false;
-  // Get the .app bundle path (3 levels up from Contents/MacOS/<binary>)
-  const appBundle = path.resolve(appPath, '../../..');
-  const dest = `/Applications/${path.basename(appBundle)}`;
+  if (process.platform !== 'darwin' || !app.isPackaged || !app.getPath('exe').startsWith('/Volumes/')) return false;
   try {
-    execSync(`cp -Rf "${appBundle}" "${dest}"`, { stdio: 'ignore' });
-    execSync(`xattr -rd com.apple.quarantine "${dest}"`, { stdio: 'ignore' });
-    // Force Finder to refresh icon cache for the copied app
-    execSync(`touch "${dest}"`, { stdio: 'ignore' });
-    execSync(`/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "${dest}"`, { stdio: 'ignore' });
-    execSync(`mdimport "${dest}"`, { stdio: 'ignore' });
-    // Restart Finder so it picks up the new icon immediately
-    execSync(`killall Finder`, { stdio: 'ignore' });
-    execSync(`open "${dest}"`, { stdio: 'ignore' });
-    app.quit();
-    return true;
-  } catch (e) {
-    // If copy fails (e.g. permission), just continue normally
+    let needsQuit = false;
+    const moved = app.moveToApplicationsFolder({
+      conflictHandler(type) {
+        if (type === 'existsAndRunning') {
+          dialog.showMessageBoxSync({ type: 'info', message: 'Quit Nogoon before updating.',
+            detail: 'Then open Nogoon from the disk image again.' });
+          needsQuit = true;
+          return false;
+        }
+        return dialog.showMessageBoxSync({
+          type: 'question', message: 'Replace the existing copy of Nogoon in Applications?',
+          buttons: ['Replace', 'Run from disk image'], defaultId: 0, cancelId: 1
+        }) === 0;
+      }
+    });
+    if (needsQuit) app.quit();
+    return moved || needsQuit;
+  } catch {
+    // If macOS cannot install here, the app still runs from the disk image.
     return false;
   }
 }
