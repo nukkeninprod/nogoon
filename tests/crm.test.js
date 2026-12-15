@@ -1,0 +1,227 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createCrm, COOKIE, LINK_TTL, SESSION_TTL, customerId } from '../lib/crm.js';
+import { FakeRedis, fakeStripe, fakeSession, SAMPLE_SESSIONS } from './crm-fakes.mjs';
+
+const ORIGIN = 'https://nogoon.io';
+
+function setup({ env, sessions = SAMPLE_SESSIONS, pageSize } = {}) {
+  const clock = { t: 1797000000000 };
+  const now = () => clock.t;
+  const redis = new FakeRedis(now);
+  const sent = [];
+  const stripe = fakeStripe(sessions, { pageSize });
+  const liveEnv = { VERCEL_ENV: 'production', CRM_ALLOWED_EMAILS: 'support@nogoon.io, Owner@nogoon.io', ...env };
+  const handler = createCrm({ redis, stripe, now, env: liveEnv, sendEmail: async (m) => { sent.push(m); } });
+  async function call(method, action, { body, cookie, headers = {}, host = 'nogoon.io', ip = '203.0.113.7' } = {}) {
+    const req = {
+      method,
+      url: '/api/crm' + (action ? `?a=${action}` : ''),
+      headers: {
+        host, 'x-real-ip': ip,
+        ...(method === 'POST' ? { 'content-type': 'application/json', 'x-nogoon-crm': '1', origin: ORIGIN } : {}),
+        ...(cookie ? { cookie } : {}),
+        ...headers,
+      },
+      ...(method === 'POST' ? { body: body ?? {} } : {}),
+    };
+    for (const [k, v] of Object.entries(req.headers)) if (v === null) delete req.headers[k];
+    const res = { headers: {}, setHeader(k, v) { this.headers[k.toLowerCase()] = v; }, end(s) { this.text = s; } };
+    await handler(req, res);
+    const type = res.headers['content-type'] || '';
+    return { status: res.statusCode, headers: res.headers, text: res.text, json: type.includes('json') ? JSON.parse(res.text) : null };
+  }
+  async function signIn(email = 'support@nogoon.io') {
+    await call('POST', 'request', { body: { email } });
+    const token = sent[sent.length - 1].link.split('#t=')[1];
+    const res = await call('POST', 'verify', { body: { token } });
+    return { token, res, cookie: (res.headers['set-cookie'] || '').split(';')[0] };
+  }
+  return { call, signIn, sent, redis, stripe, clock, env: liveEnv };
+}
+
+test('a sign-in link goes only to an allowed address, and the answer never says which', async () => {
+  const { call, sent } = setup();
+  const stranger = await call('POST', 'request', { body: { email: 'someone@gmail.com' } });
+  const allowed = await call('POST', 'request', { body: { email: ' SUPPORT@nogoon.io ' } });
+  assert.deepEqual(stranger.json, { ok: true });
+  assert.deepEqual(allowed.json, { ok: true });
+  assert.equal(sent.length, 1);
+  assert.equal(sent[0].to, 'support@nogoon.io');
+  assert.match(sent[0].link, /^https:\/\/nogoon\.io\/crm#t=[A-Za-z0-9_-]{43}$/);
+});
+
+test('with no allowed address configured, nobody can sign in', async () => {
+  const { call, sent } = setup({ env: { CRM_ALLOWED_EMAILS: '' } });
+  await call('POST', 'request', { body: { email: 'support@nogoon.io' } });
+  assert.equal(sent.length, 0);
+});
+
+test('the link signs in once, with a locked-down cookie', async () => {
+  const { call, signIn } = setup();
+  const { token, res, cookie } = await signIn();
+  assert.equal(res.status, 200);
+  const set = res.headers['set-cookie'];
+  assert.ok(set.startsWith(`${COOKIE}=`));
+  for (const flag of ['HttpOnly', 'Secure', 'SameSite=Strict', 'Path=/api/crm', `Max-Age=${SESSION_TTL}`]) assert.ok(set.includes(flag), flag);
+
+  assert.deepEqual((await call('GET', 'me', { cookie })).json, { email: 'support@nogoon.io' });
+  const again = await call('POST', 'verify', { body: { token } });
+  assert.equal(again.status, 400);
+  assert.equal(again.headers['set-cookie'], undefined);
+});
+
+test('an expired or invented link is refused', async () => {
+  const { call, sent, clock } = setup();
+  await call('POST', 'request', { body: { email: 'support@nogoon.io' } });
+  const token = sent[0].link.split('#t=')[1];
+  clock.t += (LINK_TTL + 1) * 1000;
+  assert.equal((await call('POST', 'verify', { body: { token } })).status, 400);
+  assert.equal((await call('POST', 'verify', { body: { token: 'A'.repeat(43) } })).status, 400);
+  assert.equal((await call('POST', 'verify', { body: { token: '../../etc' } })).status, 400);
+});
+
+test('nothing is readable or writable without a session', async () => {
+  const { call } = setup();
+  const id = customerId('ada@example.com');
+  assert.equal((await call('GET', 'list')).status, 401);
+  assert.equal((await call('GET', 'me')).status, 401);
+  assert.equal((await call('POST', 'sync')).status, 401);
+  assert.equal((await call('POST', 'update', { body: { id, status: 'closed' } })).status, 401);
+  assert.equal((await call('GET', 'list', { cookie: `${COOKIE}=${'B'.repeat(43)}` })).status, 401);
+});
+
+test('a session ends at sign-out, at expiry, and when its address leaves the list', async () => {
+  const a = setup();
+  const s1 = await a.signIn();
+  assert.equal((await a.call('POST', 'logout', { cookie: s1.cookie })).status, 200);
+  assert.equal((await a.call('GET', 'me', { cookie: s1.cookie })).status, 401);
+
+  const s2 = await a.signIn();
+  a.clock.t += (SESSION_TTL + 1) * 1000;
+  assert.equal((await a.call('GET', 'me', { cookie: s2.cookie })).status, 401);
+
+  const b = setup();
+  const s3 = await b.signIn();
+  assert.equal((await b.call('GET', 'me', { cookie: s3.cookie })).status, 200);
+  b.env.CRM_ALLOWED_EMAILS = 'owner@nogoon.io';
+  assert.equal((await b.call('GET', 'me', { cookie: s3.cookie })).status, 401);
+});
+
+test('a write from another site is refused', async () => {
+  const { call, signIn } = setup();
+  const { cookie } = await signIn();
+  const id = customerId('ada@example.com');
+  await call('GET', 'list', { cookie });
+  const body = { id, status: 'closed' };
+  assert.equal((await call('POST', 'update', { cookie, body, headers: { origin: 'https://evil.example' } })).status, 403);
+  assert.equal((await call('POST', 'update', { cookie, body, headers: { origin: null } })).status, 403);
+  assert.equal((await call('POST', 'update', { cookie, body, headers: { 'x-nogoon-crm': null } })).status, 403);
+  assert.equal((await call('POST', 'update', { cookie, body, headers: { 'content-type': 'text/plain' } })).status, 415);
+  assert.equal((await call('POST', 'update', { cookie, body })).status, 200);
+});
+
+test('only the production site answers', async () => {
+  const preview = setup({ env: { VERCEL_ENV: 'preview' } });
+  assert.equal((await preview.call('GET', '')).status, 404);
+  assert.equal((await preview.call('POST', 'request', { body: { email: 'support@nogoon.io' } })).status, 404);
+  assert.equal(preview.sent.length, 0);
+  const prod = setup();
+  assert.equal((await prod.call('GET', '', { host: 'nogoon-abc123.vercel.app' })).status, 404);
+  assert.equal((await prod.call('GET', '')).status, 200);
+});
+
+test('sign-in links are rate limited per address and per sender', async () => {
+  const a = setup();
+  for (let i = 0; i < 6; i++) await a.call('POST', 'request', { body: { email: 'support@nogoon.io' }, ip: `198.51.100.${i}` });
+  assert.equal(a.sent.length, 3);
+  a.clock.t += 901 * 1000;
+  await a.call('POST', 'request', { body: { email: 'support@nogoon.io' } });
+  assert.equal(a.sent.length, 4);
+
+  const b = setup();
+  for (let i = 0; i < 12; i++) await b.call('POST', 'request', { body: { email: i % 2 ? 'support@nogoon.io' : 'owner@nogoon.io' } });
+  assert.equal(b.sent.length, 6); // 8 tries from one sender get through, 3 per address at most
+});
+
+test('customers are the paid, live Stripe sessions, one line per person', async () => {
+  const { call, signIn } = setup();
+  const { cookie } = await signIn();
+  const { json } = await call('GET', 'list', { cookie });
+  assert.deepEqual(json.customers.map((c) => c.email), ['alan@example.com', 'ada@example.com', 'grace@example.com']);
+  const ada = json.customers.find((c) => c.email === 'ada@example.com');
+  assert.equal(ada.purchases, 2);
+  assert.equal(ada.amount, 1800);
+  assert.equal(ada.status, 'new');
+  const grace = json.customers.find((c) => c.email === 'grace@example.com');
+  assert.equal(grace.platform, 'win');
+  assert.equal(grace.country, 'CA');
+  assert.equal(json.sync.error, false);
+  assert.equal(json.templates.length, 3);
+});
+
+test('status and notes are saved, checked, and survive a new Stripe sync', async () => {
+  const sessions = [...SAMPLE_SESSIONS];
+  const { call, signIn, clock } = setup({ sessions });
+  const { cookie } = await signIn();
+  await call('GET', 'list', { cookie });
+  const id = customerId('ada@example.com');
+
+  assert.equal((await call('POST', 'update', { cookie, body: { id, status: 'won' } })).status, 400);
+  assert.equal((await call('POST', 'update', { cookie, body: { id, notes: 'x'.repeat(4001) } })).status, 400);
+  assert.equal((await call('POST', 'update', { cookie, body: { id: 'c_0000000000000000', status: 'closed' } })).status, 404);
+  assert.equal((await call('POST', 'update', { cookie, body: { id: '../state', status: 'closed' } })).status, 400);
+
+  const saved = await call('POST', 'update', { cookie, body: { id, status: 'contacted', notes: '<b>likes it</b>' } });
+  assert.equal(saved.json.customer.status, 'contacted');
+  assert.equal(saved.json.customer.contactedAt, clock.t);
+  assert.equal(saved.json.customer.updatedBy, 'support@nogoon.io');
+
+  sessions.push(fakeSession(9, 'new@example.com'));
+  const after = await call('POST', 'sync', { cookie });
+  assert.equal(after.json.customers.length, 4);
+  const ada = after.json.customers.find((c) => c.id === id);
+  assert.equal(ada.status, 'contacted');
+  assert.equal(ada.notes, '<b>likes it</b>');
+  assert.equal(ada.purchases, 2); // the same sessions read twice are not counted twice
+});
+
+test('Stripe is read page by page, then only the recent days; a Stripe outage keeps the saved list', async () => {
+  const sessions = [...SAMPLE_SESSIONS];
+  const { call, signIn, stripe, clock } = setup({ sessions, pageSize: 2 });
+  const { cookie } = await signIn();
+  assert.equal((await call('GET', 'list', { cookie })).json.customers.length, 3);
+  assert.equal(stripe.calls.length, 3);
+  assert.ok(stripe.calls.every((c) => c.status === 'complete'));
+  assert.equal(stripe.calls[0].created, undefined);
+
+  await call('GET', 'list', { cookie });
+  assert.equal(stripe.calls.length, 3); // checked less than five minutes ago
+
+  clock.t += 6 * 60 * 1000;
+  await call('GET', 'list', { cookie });
+  assert.equal(stripe.calls.at(-1).created.gte, sessions.at(-1).created - 3 * 86400);
+
+  stripe.checkout.sessions.list = async () => { throw new Error('Stripe is down'); };
+  const down = await call('POST', 'sync', { cookie });
+  assert.equal(down.status, 200);
+  assert.equal(down.json.sync.error, true);
+  assert.equal(down.json.customers.length, 3);
+});
+
+test('the page loads nothing from outside and carries no customer data', async () => {
+  const { call } = setup();
+  const res = await call('GET', '');
+  assert.equal(res.status, 200);
+  const csp = res.headers['content-security-policy'];
+  const nonce = /script-src 'nonce-([^']+)'/.exec(csp)[1];
+  assert.ok(res.text.includes(`<script nonce="${nonce}">`));
+  assert.ok(csp.includes("default-src 'none'") && csp.includes("frame-ancestors 'none'") && !csp.includes('unsafe'));
+  assert.equal(res.headers['cache-control'], 'no-store');
+  assert.match(res.headers['x-robots-tag'], /noindex/);
+  assert.equal(res.headers['x-frame-options'], 'DENY');
+  assert.ok(!/(src|href)="https?:/.test(res.text));
+  assert.ok(!res.text.includes('innerHTML'));
+  assert.ok(!res.text.includes('example.com'));
+  assert.notEqual((await call('GET', '')).headers['content-security-policy'], csp); // a new nonce each time
+});

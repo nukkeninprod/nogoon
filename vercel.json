@@ -414,6 +414,10 @@
     {
       "source": "/source-windows",
       "destination": "/source-windows.html"
+    },
+    {
+      "source": "/crm",
+      "destination": "/api/crm"
     }
   ],
   "headers": [
