@@ -1,18 +1,22 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createCrm, COOKIE, LINK_TTL, SESSION_TTL, customerId } from '../lib/crm.js';
+import { createCrm, COOKIE, LINK_TTL, SESSION_TTL, MAILBOX, customerId, messageHtml } from '../lib/crm.js';
+import { page } from '../lib/crm-page.js';
 import { FakeRedis, fakeStripe, fakeSession, SAMPLE_SESSIONS } from './crm-fakes.mjs';
 
 const ORIGIN = 'https://nogoon.io';
 
-function setup({ env, sessions = SAMPLE_SESSIONS, pageSize } = {}) {
+function setup({ env, sessions = SAMPLE_SESSIONS, pageSize, sender = true } = {}) {
   const clock = { t: 1797000000000 };
   const now = () => clock.t;
   const redis = new FakeRedis(now);
   const sent = [];
+  const mails = [];
+  const mailer = { fail: false };
+  const sendMessage = async (m) => { if (mailer.fail) throw new Error('mail service down'); mails.push(m); return `em_${mails.length}`; };
   const stripe = fakeStripe(sessions, { pageSize });
   const liveEnv = { VERCEL_ENV: 'production', CRM_ALLOWED_EMAILS: 'support@nogoon.io, Owner@nogoon.io', ...env };
-  const handler = createCrm({ redis, stripe, now, env: liveEnv, sendEmail: async (m) => { sent.push(m); } });
+  const handler = createCrm({ redis, stripe, now, env: liveEnv, sendEmail: async (m) => { sent.push(m); }, ...(sender ? { sendMessage } : {}) });
   async function call(method, action, { body, cookie, headers = {}, host = 'nogoon.io', ip = '203.0.113.7' } = {}) {
     const req = {
       method,
@@ -37,7 +41,7 @@ function setup({ env, sessions = SAMPLE_SESSIONS, pageSize } = {}) {
     const res = await call('POST', 'verify', { body: { token } });
     return { token, res, cookie: (res.headers['set-cookie'] || '').split(';')[0] };
   }
-  return { call, signIn, sent, redis, stripe, clock, env: liveEnv };
+  return { call, signIn, sent, mails, mailer, redis, stripe, clock, env: liveEnv };
 }
 
 test('a sign-in link goes only to an allowed address, and the answer never says which', async () => {
@@ -224,4 +228,192 @@ test('the page loads nothing from outside and carries no customer data', async (
   assert.ok(!res.text.includes('innerHTML'));
   assert.ok(!res.text.includes('example.com'));
   assert.notEqual((await call('GET', '')).headers['content-security-policy'], csp); // a new nonce each time
+});
+
+// ── Sending from the CRM ─────────────────────────────────────────────────
+
+const ADA = customerId('ada@example.com');
+const pixelOf = (html) => (/src="([^"]*a=px[^"]*)"/.exec(html) || [])[1]?.replace(/&amp;/g, '&');
+const tokenOf = (html) => new URL(pixelOf(html)).searchParams.get('t');
+const MESSAGE = { subject: 'Quick question about your purchase', text: 'Hi,\n\nHow is it going?\n\nBruce' };
+
+async function signedIn(opts) {
+  const b = setup(opts);
+  const { cookie } = await b.signIn();
+  await b.call('GET', 'list', { cookie });
+  return { ...b, cookie };
+}
+
+test('a message goes to the customer once, is recorded, and a copy without the tracking image goes to the mailbox', async () => {
+  const { call, cookie, mails } = await signedIn();
+  const res = await call('POST', 'send', { cookie, body: { id: ADA, ...MESSAGE } });
+  assert.equal(res.status, 200);
+
+  assert.equal(mails.length, 2);
+  assert.equal(mails[0].to, 'ada@example.com');
+  assert.equal(mails[0].subject, MESSAGE.subject);
+  assert.equal(mails[0].text, MESSAGE.text);
+  assert.match(pixelOf(mails[0].html), /^https:\/\/nogoon\.io\/api\/crm\?a=px&t=[A-Za-z0-9_-]{43}$/);
+  assert.equal(mails[1].to, MAILBOX);
+  assert.equal(pixelOf(mails[1].html), undefined);
+  assert.ok(mails[1].text.includes('ada@example.com') && mails[1].text.includes(MESSAGE.text));
+
+  const c = res.json.customer;
+  assert.equal(c.status, 'contacted');
+  assert.ok(c.contactedAt);
+  assert.deepEqual(c.messages.map((m) => [m.subject, m.by, m.opens, m.openedAt]), [[MESSAGE.subject, 'support@nogoon.io', 0, null]]);
+  // The tracking token never reaches the page.
+  assert.ok(!res.text.includes(tokenOf(mails[0].html)));
+  const list = await call('GET', 'list', { cookie });
+  assert.ok(!list.text.includes(tokenOf(mails[0].html)));
+  assert.equal(list.json.canSend, true);
+});
+
+test('sending needs a session and a same-site request', async () => {
+  const { call, cookie, mails } = await signedIn();
+  assert.equal((await call('POST', 'send', { body: { id: ADA, ...MESSAGE } })).status, 401);
+  assert.equal((await call('POST', 'send', { cookie, body: { id: ADA, ...MESSAGE }, headers: { origin: 'https://evil.example' } })).status, 403);
+  assert.equal((await call('POST', 'send', { cookie, body: { id: ADA, ...MESSAGE }, headers: { 'x-nogoon-crm': null } })).status, 403);
+  assert.equal(mails.length, 0);
+});
+
+test('nothing is sent to an unknown customer, a "Do not contact" one, or with a broken message', async () => {
+  const { call, cookie, mails } = await signedIn();
+  const send = (body) => call('POST', 'send', { cookie, body });
+  assert.equal((await send({ id: 'c_0000000000000000', ...MESSAGE })).json.error, 'unknown_customer');
+  assert.equal((await send({ id: '../x', ...MESSAGE })).json.error, 'bad_id');
+  assert.equal((await send({ id: ADA, subject: '', text: 'x' })).json.error, 'bad_subject');
+  assert.equal((await send({ id: ADA, subject: 'a\nBcc: x@example.com', text: 'x' })).json.error, 'bad_subject');
+  assert.equal((await send({ id: ADA, subject: 'x'.repeat(151), text: 'x' })).json.error, 'bad_subject');
+  assert.equal((await send({ id: ADA, subject: 'x', text: '   ' })).json.error, 'bad_text');
+  assert.equal((await send({ id: ADA, subject: 'x', text: 'y'.repeat(5001) })).json.error, 'bad_text');
+  assert.equal((await send({ id: ADA, subject: 'x', text: 'Review us here: [review link]' })).json.error, 'placeholder');
+  await call('POST', 'update', { cookie, body: { id: ADA, status: 'closed' } });
+  const closed = await send({ id: ADA, ...MESSAGE });
+  assert.equal(closed.status, 409);
+  assert.equal(closed.json.error, 'do_not_contact');
+  assert.equal(mails.length, 0);
+});
+
+test('a double click sends once, and a later reminder keeps the status the person chose', async () => {
+  const { call, cookie, mails, clock } = await signedIn();
+  const send = () => call('POST', 'send', { cookie, body: { id: ADA, ...MESSAGE } });
+  assert.equal((await send()).status, 200);
+  const again = await send();
+  assert.equal(again.status, 409);
+  assert.equal(again.json.error, 'just_sent');
+  assert.equal(mails.filter((m) => m.to === 'ada@example.com').length, 1);
+
+  await call('POST', 'update', { cookie, body: { id: ADA, status: 'replied', notes: 'Likes it.' } });
+  clock.t += 61_000;
+  const later = await send();
+  assert.equal(later.status, 200);
+  assert.equal(later.json.customer.status, 'replied');
+  assert.equal(later.json.customer.notes, 'Likes it.');
+  assert.equal(later.json.customer.messages.length, 2);
+});
+
+test('when the mail service refuses, nothing is recorded and the person can try again', async () => {
+  const { call, cookie, mails, mailer, redis } = await signedIn();
+  mailer.fail = true;
+  const res = await call('POST', 'send', { cookie, body: { id: ADA, ...MESSAGE } });
+  assert.equal(res.status, 502);
+  assert.equal(res.json.error, 'send_failed');
+  assert.equal(await redis.hget('nogoon:crm:state', ADA), null);
+  assert.deepEqual(await redis.hgetall('nogoon:crm:px'), {});
+  mailer.fail = false;
+  assert.equal((await call('POST', 'send', { cookie, body: { id: ADA, ...MESSAGE } })).status, 200);
+  assert.equal(mails[0].to, 'ada@example.com');
+});
+
+test('a test message goes to the person signed in and changes nothing', async () => {
+  const { call, cookie, mails } = await signedIn();
+  const res = await call('POST', 'send', { cookie, body: { test: true, ...MESSAGE } });
+  assert.deepEqual(res.json, { ok: true, test: true, to: 'support@nogoon.io' });
+  assert.equal(mails.length, 1);
+  assert.equal(mails[0].to, 'support@nogoon.io');
+  assert.equal(mails[0].subject, '[Test] ' + MESSAGE.subject);
+  assert.equal(pixelOf(mails[0].html), undefined);
+  const list = await call('GET', 'list', { cookie });
+  assert.ok(list.json.customers.every((c) => c.status === 'new' && c.messages.length === 0));
+});
+
+test('without a mail service plugged in, the CRM says it cannot send', async () => {
+  const { call, cookie } = await signedIn({ sender: false });
+  const res = await call('POST', 'send', { cookie, body: { id: ADA, ...MESSAGE } });
+  assert.equal(res.status, 503);
+  assert.equal(res.json.error, 'sending_off');
+  assert.equal((await call('GET', 'list', { cookie })).json.canSend, false);
+});
+
+test('sending is capped per person per hour', async () => {
+  const sessions = Array.from({ length: 31 }, (_, i) => fakeSession(i + 1, `buyer${i}@example.com`));
+  const { call, cookie, mails } = await signedIn({ sessions });
+  let last;
+  for (let i = 0; i < 31; i++) last = await call('POST', 'send', { cookie, body: { id: customerId(`buyer${i}@example.com`), ...MESSAGE } });
+  assert.equal(last.status, 429);
+  assert.equal(mails.filter((m) => m.to !== MAILBOX).length, 30);
+});
+
+test('the tracking image counts opens of a real message only, and always answers the same', async () => {
+  const { call, cookie, mails, redis, clock } = await signedIn();
+  await call('POST', 'send', { cookie, body: { id: ADA, ...MESSAGE } });
+  const token = tokenOf(mails[0].html);
+  const px = (t, opts) => call('GET', 'px&t=' + t, opts);
+
+  clock.t += 3_600_000;
+  const firstOpen = clock.t;
+  const hit = await px(token);            // no cookie: this is the customer's mail app
+  assert.equal(hit.status, 200);
+  assert.equal(hit.headers['content-type'], 'image/gif');
+  assert.match(hit.headers['cache-control'], /no-store/);
+  assert.equal(hit.headers['set-cookie'], undefined);
+  clock.t += 5_000;
+  await px(token);
+
+  const unknown = await px('A'.repeat(43));
+  const junk = await px('../../etc');
+  for (const r of [unknown, junk]) {
+    assert.equal(r.status, 200);
+    assert.deepEqual(r.text, hit.text);
+    assert.deepEqual(r.headers, hit.headers);
+  }
+  assert.deepEqual(Object.keys(await redis.hgetall('nogoon:crm:px')), [token]);
+
+  const list = await call('GET', 'list', { cookie });
+  const m = list.json.customers.find((c) => c.id === ADA).messages[0];
+  assert.equal(m.opens, 2);
+  assert.equal(m.openedAt, firstOpen);
+});
+
+test('opens stop being counted past the cap, and a flood from one sender is ignored', async () => {
+  const { call, cookie, mails, redis } = await signedIn();
+  await call('POST', 'send', { cookie, body: { id: ADA, ...MESSAGE } });
+  const token = tokenOf(mails[0].html);
+  for (let i = 0; i < 70; i++) await call('GET', 'px&t=' + token, { ip: '198.51.100.9' });
+  assert.equal(Number(await redis.hget('nogoon:crm:px', token)), 50);   // 60 allowed through per sender, 50 counted
+  for (let i = 0; i < 5; i++) await call('GET', 'px&t=' + token, { ip: '198.51.100.' + (20 + i) });
+  assert.equal(Number(await redis.hget('nogoon:crm:px', token)), 50);
+});
+
+test('the tracking image also follows the production-only rule', async () => {
+  const { call } = setup();
+  assert.equal((await call('GET', 'px&t=' + 'A'.repeat(43), { host: 'nogoon-git-x.vercel.app' })).status, 404);
+});
+
+test('a message is escaped before it becomes HTML', () => {
+  const html = messageHtml('Hi <b>you</b> & "them"\nsecond line\n\n<script>alert(1)</script>', 'https://nogoon.io/api/crm?a=px&t=abc');
+  assert.ok(!html.includes('<b>') && !html.includes('<script>'));
+  assert.ok(html.includes('Hi &lt;b&gt;you&lt;/b&gt; &amp; &quot;them&quot;<br>second line'));
+  assert.ok(html.includes('src="https://nogoon.io/api/crm?a=px&amp;t=abc"'));
+  assert.equal((html.match(/<img /g) || []).length, 1);
+  assert.equal((messageHtml('x').match(/<img /g) || []).length, 0);
+});
+
+test('the page script does not hide a browser object it relies on', () => {
+  // A helper once named `history` broke sign-in: history.replaceState was gone.
+  const js = page('n').split('<script nonce="n">')[1].split('</script>')[0];
+  for (const name of ['history', 'location', 'document', 'navigator', 'fetch', 'alert', 'URLSearchParams']) {
+    assert.ok(!new RegExp(`\\b(function|const|let|var|class)\\s+${name}\\b`).test(js), `the page script redefines ${name}`);
+  }
 });

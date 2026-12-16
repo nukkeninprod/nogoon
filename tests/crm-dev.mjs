@@ -1,7 +1,7 @@
 // Local preview of the CRM with made-up customers and nothing real behind it:
 //   node tests/crm-dev.mjs        → http://localhost:4173/crm
 // Sign in as support@nogoon.io; the sign-in link is printed here instead of
-// being e-mailed.
+// being e-mailed, and so is every message "sent" from the page.
 
 import http from 'node:http';
 import { createCrm } from '../lib/crm.js';
@@ -13,6 +13,11 @@ const handler = createCrm({
   stripe: fakeStripe(SAMPLE_SESSIONS),
   env: { CRM_ALLOWED_EMAILS: 'support@nogoon.io' },
   sendEmail: async ({ to, link }) => console.log(`[crm-dev] sign-in link for ${to}: ${link}`),
+  sendMessage: async ({ to, subject, html }) => {
+    const px = /src="([^"]+a=px[^"]+)"/.exec(html);
+    console.log(`[crm-dev] message to ${to}: ${subject}` + (px ? `\n[crm-dev]   opened when this is fetched: ${px[1].replace(/&amp;/g, '&')}` : ''));
+    return 'dev';
+  },
 });
 
 http.createServer((req, res) => {
