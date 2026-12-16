@@ -313,6 +313,20 @@ test('a double click sends once, and a later reminder keeps the status the perso
   assert.equal(later.json.customer.messages.length, 2);
 });
 
+test('a support case can be written to and stays a support case', async () => {
+  const { call, cookie, mails } = await signedIn();
+  const list = await call('GET', 'list', { cookie });
+  assert.ok(list.json.statuses.includes('support'));
+  const set = await call('POST', 'update', { cookie, body: { id: ADA, status: 'support', notes: '[support] 2026-12-16\nissue: install failed' } });
+  assert.equal(set.status, 200);
+  const sent = await call('POST', 'send', { cookie, body: { id: ADA, ...MESSAGE } });
+  assert.equal(sent.status, 200);
+  assert.equal(sent.json.customer.status, 'support');
+  assert.equal(sent.json.customer.notes, '[support] 2026-12-16\nissue: install failed');
+  assert.equal(mails.filter((m) => m.to === 'ada@example.com').length, 1);
+  assert.match(page('n'), /support: 'Support case'/);
+});
+
 test('when the mail service refuses, nothing is recorded and the person can try again', async () => {
   const { call, cookie, mails, mailer, redis } = await signedIn();
   mailer.fail = true;
