@@ -4,7 +4,7 @@
 
 import Stripe from 'stripe';
 import { Redis } from '@upstash/redis';
-import { createCrm, LINK_TTL } from '../lib/crm.js';
+import { createCrm, LINK_TTL, MAILBOX } from '../lib/crm.js';
 
 // The body is read (and size-capped) by lib/crm.js.
 export const config = { api: { bodyParser: false } };
@@ -54,4 +54,30 @@ async function sendEmail({ to, link }) {
   if (!res.ok) throw new Error(`Resend error ${res.status}`);
 }
 
-export default createCrm({ redis, stripe, sendEmail });
+// One message to one customer, written by a person in the CRM. It leaves under
+// the name customers already know, and a reply goes to the support mailbox.
+async function sendMessage({ to, subject, text, html, key }) {
+  const res = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: {
+      'Authorization': `Bearer ${process.env.RESEND_API_KEY}`,
+      'Content-Type': 'application/json',
+      // Resend drops a second request carrying the same key, so a retry cannot
+      // deliver the same message twice.
+      ...(key ? { 'Idempotency-Key': key } : {}),
+    },
+    body: JSON.stringify({
+      from: `Bruce from Nogoon <${MAILBOX}>`,
+      to: [to],
+      reply_to: MAILBOX,
+      subject,
+      html,
+      text,
+    }),
+  });
+  if (!res.ok) throw new Error(`Resend error ${res.status}`);
+  const data = await res.json().catch(() => ({}));
+  return typeof data.id === 'string' ? data.id : '';
+}
+
+export default createCrm({ redis, stripe, sendEmail, sendMessage });
