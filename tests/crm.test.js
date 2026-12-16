@@ -161,7 +161,10 @@ test('customers are the paid, live Stripe sessions, one line per person', async 
   assert.equal(grace.platform, 'win');
   assert.equal(grace.country, 'CA');
   assert.equal(json.sync.error, false);
-  assert.equal(json.templates.length, 3);
+  assert.deepEqual(json.templates.map((t) => t.id), ['first', 'nudge', 'story', 'quote']);
+  // The first message asks for nothing, and no template can be sent with a blank left in it.
+  assert.doesNotMatch(json.templates[0].body, /review|quote|feedback/i);
+  for (const t of json.templates) assert.doesNotMatch(t.subject + t.body, /\[|porn|goon(?!\b)/i);
 });
 
 test('status and notes are saved, checked, and survive a new Stripe sync', async () => {
