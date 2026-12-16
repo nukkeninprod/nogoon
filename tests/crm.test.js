@@ -424,6 +424,62 @@ test('a message is escaped before it becomes HTML', () => {
   assert.equal((messageHtml('x').match(/<img /g) || []).length, 0);
 });
 
+// ── Assistant keys ───────────────────────────────────────────────────────
+const KEY = 'k'.repeat(43);
+const AGENT_ENV = { CRM_AGENT_KEYS: `claude:${KEY}, chatgpt:${'g'.repeat(43)}, weak:short` };
+const asAgent = (key = KEY, extra = {}) => ({ headers: { authorization: `Bearer ${key}`, origin: null, ...extra } });
+
+test('an assistant key reads the list and files a customer, under its own name', async () => {
+  const { call, redis } = setup({ env: AGENT_ENV });
+  const list = await call('GET', 'list', asAgent());
+  assert.equal(list.status, 200);
+  assert.equal(list.json.me, 'agent:claude');
+  assert.ok(list.json.customers.length > 0);
+
+  const set = await call('POST', 'update', { ...asAgent(), body: { id: ADA, status: 'support', notes: '[support] 2026-12-16' } });
+  assert.equal(set.status, 200);
+  assert.equal(set.json.customer.status, 'support');
+  assert.equal(JSON.parse(await redis.hget('nogoon:crm:state', ADA)).updatedBy, 'agent:claude');
+  const last = JSON.parse(redis.data.get('nogoon:crm:log')[0]);
+  assert.equal(last.who, 'agent:claude');
+  assert.equal(last.action, 'updated');
+  assert.equal((await call('GET', 'me', asAgent('g'.repeat(43)))).json.email, 'agent:chatgpt');
+});
+
+test('an assistant key cannot send, sync, sign out or do anything else', async () => {
+  const { call, mails } = setup({ env: AGENT_ENV });
+  await call('GET', 'list', asAgent());
+  for (const [method, action, body] of [['POST', 'send', { id: ADA, ...MESSAGE }], ['POST', 'send', { test: true, ...MESSAGE }], ['POST', 'sync', {}], ['POST', 'logout', {}], ['POST', 'request', { email: 'support@nogoon.io' }], ['GET', 'nope']]) {
+    const res = await call(method, action, { ...asAgent(), body });
+    assert.equal(res.status, 403, `${method} ${action}`);
+    assert.equal(res.json.error, 'agent_scope');
+  }
+  assert.equal(mails.length, 0);
+});
+
+test('a wrong, weak, missing or browser-borne key is refused', async () => {
+  const { call } = setup({ env: AGENT_ENV });
+  assert.equal((await call('GET', 'list', asAgent('z'.repeat(43)))).status, 401);
+  assert.equal((await call('GET', 'list', asAgent('short'))).status, 401);       // listed, but too short to count
+  assert.equal((await call('GET', 'list', { headers: { authorization: 'Basic abc' } })).status, 401);
+  // From a page: a POST carries Origin, and a signed-in browser a cookie.
+  assert.equal((await call('POST', 'update', { headers: { authorization: `Bearer ${KEY}` }, body: { id: ADA, status: 'support' } })).status, 403);
+  assert.equal((await call('GET', 'list', asAgent(KEY, { cookie: `${COOKIE}=${'B'.repeat(43)}` }))).status, 403);
+  // The custom header is still required on a write.
+  assert.equal((await call('POST', 'update', { ...asAgent(KEY, { 'x-nogoon-crm': null }), body: { id: ADA, status: 'support' } })).status, 403);
+
+  const off = setup();
+  assert.equal((await off.call('GET', 'list', asAgent())).status, 401);
+});
+
+test('guessing keys is cut off, and a valid key still works for its owner', async () => {
+  const { call } = setup({ env: AGENT_ENV });
+  for (let i = 0; i < 10; i++) assert.equal((await call('GET', 'list', asAgent('z'.repeat(43)))).status, 401);
+  assert.equal((await call('GET', 'list', asAgent('z'.repeat(43)))).status, 429);
+  assert.equal((await call('GET', 'list', asAgent(KEY))).status, 429);            // same address, still locked
+  assert.equal((await call('GET', 'list', { ...asAgent(KEY), ip: '198.51.100.9' })).status, 200);
+});
+
 test('the page script does not hide a browser object it relies on', () => {
   // A helper once named `history` broke sign-in: history.replaceState was gone.
   const js = page('n').split('<script nonce="n">')[1].split('</script>')[0];
