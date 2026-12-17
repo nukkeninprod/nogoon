@@ -9,8 +9,8 @@
 // vercel.json, listed in the sitemap and on the blog index, no broken internal link,
 // no link to an adult site, no template placeholder, no duplicate title or description.
 // Stricter rules (new or changed files): title 20-70 characters, description 110-160,
-// at least 600 words in <article>, at least two
-// links to other nogoon pages inside the article, dateModified set and not in the future.
+// at least 600 words in the article text, at least two
+// links to other nogoon pages inside that text, dateModified set and not in the future.
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -28,6 +28,20 @@ export function text(html) {
     .replace(/&[a-z#0-9]+;/gi, ' ')
     .replace(/\s+/g, ' ')
     .trim();
+}
+
+// The article text: what follows class="prose" in <article> (the header and rail before it are the
+// same on every page), without the generated "Related pages" block.
+export function body(html) {
+  const article = html.match(/<article[\s\S]*?<\/article>/)?.[0] ?? '';
+  const at = article.indexOf('class="prose"');
+  return (at < 0 ? article : article.slice(at)).replace(/<!-- funnel-links:start -->[\s\S]*?<!-- funnel-links:end -->/g, ' ');
+}
+
+// Links to other nogoon pages written in the article text, outside the "Related" lists.
+export function bodyLinks(html, slug) {
+  const inner = body(html).replace(/<div class="related">[\s\S]*?<\/div>/g, ' ');
+  return [...new Set([...inner.matchAll(/href="(\/[a-z][^"#?]*)"/g)].map((x) => x[1]))].filter((h) => h !== `/blog/${slug}`);
 }
 
 // Every path the site answers: the home page, rewrite and redirect sources, files in public/.
@@ -95,11 +109,11 @@ export function checkBlog({ strict = [], today = new Date().toISOString().slice(
       }
     }
 
-    const body = text(html);
-    if (/\b(TITLE|META_DESCRIPTION|OG_DESCRIPTION|SLUG)\b|lorem ipsum|\[insert|as an ai\b/i.test(body + title + desc)) {
+    const pageText = text(html);
+    if (/\b(TITLE|META_DESCRIPTION|OG_DESCRIPTION|SLUG)\b|lorem ipsum|\[insert|as an ai\b/i.test(pageText + title + desc)) {
       err('template placeholder or AI boilerplate left in the page');
     }
-    if (/\bTODO\b|\bFIXME\b/.test(body)) err('TODO or FIXME left in the page');
+    if (/\bTODO\b|\bFIXME\b/.test(pageText)) err('TODO or FIXME left in the page');
 
     if (!isIndex) {
       if (!vercel.rewrites.some((r) => r.source === `/blog/${slug}` && r.destination === `/blog/${slug}.html`)) {
@@ -125,14 +139,10 @@ export function checkBlog({ strict = [], today = new Date().toISOString().slice(
     if (strictSet.has(file) && !isIndex) {
       if (title.length < 20 || title.length > 70) err(`title is ${title.length} characters (20-70): "${title}"`);
       if (desc.length < 110 || desc.length > 160) err(`meta description is ${desc.length} characters (110-160)`);
-      const main = html.match(/<article[\s\S]*?<\/article>/)?.[0] ?? '';
-      const words = text(main.replace(/<!-- funnel-links:start -->[\s\S]*?<!-- funnel-links:end -->/g, ' '))
-        .split(' ')
-        .filter(Boolean).length;
-      if (words < 600) err(`only ${words} words in <article> (at least 600)`);
-      const inner = main.replace(/<div class="related">[\s\S]*?<\/div>/g, ' ');
-      const links = new Set([...inner.matchAll(/href="(\/[a-z][^"#?]*)"/g)].map((x) => x[1]).filter((h) => h !== `/blog/${slug}`));
-      if (links.size < 2) err(`only ${links.size} link(s) to other nogoon pages inside the article (at least 2)`);
+      const words = text(body(html)).split(' ').filter(Boolean).length;
+      if (words < 600) err(`only ${words} words in the article text (at least 600)`);
+      const links = bodyLinks(html, slug);
+      if (links.length < 2) err(`only ${links.length} link(s) to other nogoon pages inside the article text (at least 2)`);
       const modified = article?.dateModified;
       if (!/^\d{4}-\d{2}-\d{2}$/.test(modified || '')) err('JSON-LD dateModified is missing');
       else if (modified > today) err(`JSON-LD dateModified ${modified} is in the future`);
