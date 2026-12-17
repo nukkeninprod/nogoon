@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { checkVercel, checkLinks, checkChanges } from '../seo/guard.mjs';
-import { checkBlog } from '../seo/check.mjs';
+import { checkBlog, body, bodyLinks } from '../seo/check.mjs';
 
 const vercel = readFileSync(new URL('../vercel.json', import.meta.url), 'utf8');
 const links = readFileSync(new URL('../funnels/links.mjs', import.meta.url), 'utf8');
@@ -80,4 +80,14 @@ test('the blog as it stands passes the house rules', () => {
   const { errors, count } = checkBlog();
   assert.deepEqual(errors, []);
   assert.ok(count > 30);
+});
+
+test('only links written in the article text count, not the reader header or the related lists', () => {
+  const template = readFileSync(new URL('../public/blog/_template.html', import.meta.url), 'utf8');
+  assert.deepEqual(bodyLinks(template, 'sample'), []);
+  assert.doesNotMatch(body(template), /All articles|class="masthead"/);
+  const one = template.replace('<div class="prose">', '<div class="prose"><p>See <a href="/porn-blocker-dns">DNS blocking</a>.</p>');
+  assert.deepEqual(bodyLinks(one, 'sample'), ['/porn-blocker-dns']);
+  const two = one.replace('</a>.</p>', '</a> and <a href="/blog/how-to-block-porn-forever">this guide</a>.</p>');
+  assert.deepEqual(bodyLinks(two, 'sample'), ['/porn-blocker-dns', '/blog/how-to-block-porn-forever']);
 });
