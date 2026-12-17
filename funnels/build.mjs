@@ -11,6 +11,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { renderComparison } from './compare.mjs';
 import core from './pages-core.mjs';
 import brands from './pages-brands.mjs';
 import { sharedFaq } from './shared.mjs';
@@ -31,13 +32,22 @@ const EXISTING = {
 const esc = s => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-const REQUIRED = ['slug', 'label', 'title', 'description', 'keywords', 'h1', 'h1Highlight', 'subtitle',
-  's1', 's2', 's3', 'midTitle', 'faq', 'finalTitle', 'finalText', 'related'];
+const BASE_FIELDS = ['slug', 'label', 'title', 'description', 'keywords', 'faq'];
+const TEMPLATE_FIELDS = ['h1', 'h1Highlight', 'subtitle', 's1', 's2', 's3', 'midTitle', 'finalTitle', 'finalText', 'related'];
 
 function check(p) {
-  for (const k of REQUIRED) if (p[k] === undefined) throw new Error(`${p.slug || '?'}: missing "${k}"`);
-  for (const s of ['s1', 's2', 's3']) {
-    if (!p[s].title || !p[s].text || !p[s].punch) throw new Error(`${p.slug}: ${s} needs title, text, punch`);
+  const required = BASE_FIELDS.concat(p.ranking ? ['reviewed'] : TEMPLATE_FIELDS);
+  for (const k of required) if (p[k] === undefined) throw new Error(`${p.slug || '?'}: missing "${k}"`);
+  if (p.ranking) {
+    for (const item of p.ranking) {
+      for (const field of ['id', 'name', 'kind', 'short', 'text', 'off', 'best']) {
+        if (!item[field]) throw new Error(`${p.slug}: missing "${field}" on ${item.name || 'ranked entry'}`);
+      }
+    }
+  } else {
+    for (const s of ['s1', 's2', 's3']) {
+      if (!p[s].title || !p[s].text || !p[s].punch) throw new Error(`${p.slug}: ${s} needs title, text, punch`);
+    }
   }
   if (!/^[a-z0-9-]+$/.test(p.slug)) throw new Error(`${p.slug}: bad slug`);
   if (fs.existsSync(path.join(pub, `${p.slug}.html`)) && EXISTING[p.slug]) throw new Error(`${p.slug}: would overwrite a hand-made page`);
@@ -157,6 +167,12 @@ function relatedHtml(p, bySlug) {
 
 function render(p, bySlug) {
   const items = faqItems(p);
+  // The ranking uses the live home page shell, as in howto.mjs.
+  if (p.ranking) return renderComparison(p, {
+    home: fs.readFileSync(path.join(pub, 'index.html'), 'utf8'),
+    css: fs.readFileSync(path.join(root, 'funnels/compare.css'), 'utf8').trimEnd(),
+    meta: meta(p), faq: items, schema: jsonld(p, items), esc,
+  });
   const values = {
     meta: meta(p),
     jsonld: jsonld(p, items),

@@ -1,3 +1,5 @@
+import comparison from './pages-list.mjs';
+
 // Funnel pages that are not about another brand. One entry per search intent.
 // Every claim about nogoon here must match public/index.html and the setup
 // scripts the app runs: one click, DNS filter + hosts blocklist + forced SafeSearch, hosts
@@ -77,52 +79,7 @@ export default [
     finalText: 'Free for 72 hours. $9 once to make it permanent.\nNo subscription, no account, no off switch.',
     related: ['best-porn-blocker', 'free-porn-blocker', 'porn-blocker-for-mac', 'porn-blocker-for-windows'],
   },
-  {
-    slug: 'best-porn-blocker',
-    label: 'Best porn blocker',
-    title: 'Best Porn Blocker in 2026? Pick the One You Can’t Turn Off',
-    description: 'Extensions, apps, DNS filters, accountability software: each kind of porn blocker has a way out. Here is how each one gets switched off, and one that doesn’t.',
-    keywords: ['best porn blocker', 'best porn blockers', 'best porn blocker 2026', 'best porn blocking software', 'best porn blocker for pc', 'best porn blocker for mac'],
-    h1: 'The best porn blocker is',
-    h1Highlight: 'THE ONE STILL ON',
-    subtitle: 'Comparing features misses the point. What matters is whether the block is still there at 1am. nogoon is one click with no off switch.',
-    s1: {
-      title: 'Every review compares the wrong thing',
-      text: 'Lists rank blockers by filters, dashboards and price. None of that matters in the minute you decide to turn it off.',
-      punch: 'Judge a blocker by one test: how many seconds does it take you to disable it?',
-    },
-    s2: {
-      title: 'Most blockers lose that test',
-      text: 'Two clicks to remove an extension. One password you chose yourself. One setting changed back. The details are in the list below.',
-      punch: 'If you can undo it in under a minute, you will.',
-    },
-    s3: {
-      title: 'What passing the test looks like',
-      text: 'A DNS filter, a hosts blocklist and forced SafeSearch, set by one click and locked. No pause, no password, nothing left running.',
-      punch: 'Undoing it takes real terminal work. An urge is over long before that.',
-    },
-    shameText: '...disabled in 8 seconds',
-    extra: {
-      title: 'Five kinds of porn blocker, and how each gets switched off',
-      list: [
-        'Browser extensions. Free and quick to add. Removed in two clicks, switched off by default in private windows, and skipped by opening another browser.',
-        'Blocker apps that filter while they run. More options, but they can be quit, paused or uninstalled like any other app.',
-        'Accountability apps. Most are built to report what you view to a partner rather than to block it, and most are subscriptions.',
-        'DNS filters. They cover every browser at once, but the setting can be changed back in a few seconds.',
-        'Parental controls. Built for a parent who keeps the password. If you set it yourself, you know it.',
-      ],
-      after: ['nogoon takes the part that works (a DNS filter plus a hosts blocklist plus SafeSearch) and removes the off switch: one click sets all three and locks them. The app only does the setup, so quitting or deleting it removes nothing.'],
-    },
-    midTitle: 'Run the test yourself: 72 hours free',
-    faq: [
-      { q: 'So is nogoon the best porn blocker?', a: 'It is the best fit for one case: an adult blocking porn on their own Mac or PC who knows they would switch off a normal blocker. If you need to monitor a child’s device or want activity reports, parental-control or accountability software is the better tool.' },
-      { q: 'Why is it so cheap compared with the others?', a: 'nogoon sets the block up once and has no monitoring or reporting service to run, so there is no subscription. It is $9 once.' },
-    ],
-    sharedFaq: ['undo', 'safe', 'browsers', 'phone'],
-    finalTitle: 'Pick the one you can’t turn off',
-    finalText: 'Free for 72 hours. $9 once to make it permanent.\nNo subscription, no account, no off switch.',
-    related: ['porn-blocker', 'free-porn-blocker', 'accountability-app-alternative', 'covenant-eyes-alternative'],
-  },
+  comparison,
   {
     slug: 'free-porn-blocker',
     label: 'Free porn blocker',
