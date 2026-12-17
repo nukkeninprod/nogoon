@@ -1,5 +1,6 @@
 (() => {
   const platform = document.querySelector('.platform');
+  if (!platform) return;
   const menu = document.querySelector('.nav-toggle');
   const header = document.querySelector('.header-inner');
   const closeMenu = () => menu.setAttribute('aria-expanded', 'false');
@@ -35,9 +36,12 @@
     const chat = document.querySelector('#chat-bubble');
     if (chat.getAttribute('aria-expanded') === 'true') { chat.click(); chat.focus(); }
   });
+})();
 
-  // Let the two edges of the original digital backdrop converge on the disk.
+// Shared by the landing pages and the blog. Only the landing has a tilting disk.
+(() => {
   const canvas = document.querySelector('.signal');
+  if (!canvas) return;
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   const hero = canvas.parentElement;
@@ -104,6 +108,7 @@
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(hero);
   document.addEventListener('visibilitychange',sync);
   reduced.addEventListener('change',sync);
+  if (!disk) return;
   hero.addEventListener('pointermove', e => {
     if (reduced.matches || e.pointerType !== 'mouse') return;
     disk.style.setProperty('--tilt', (e.clientY/height-.6)*12 + 'deg');
