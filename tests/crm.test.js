@@ -247,6 +247,78 @@ async function signedIn(opts) {
   return { ...b, cookie };
 }
 
+test('a pending follow-up keeps its date, notes and first contact across edits and sync', async () => {
+  const { call, cookie, clock, mails } = await signedIn();
+  const update = (patch) => call('POST', 'update', { cookie, body: { id: ADA, ...patch } });
+  const first = await update({ status: 'contacted', notes: 'Waiting for a reply.' });
+  clock.t += 86400000;
+  const automatic = await update({ status: 'follow_up' });
+  assert.equal(automatic.json.customer.followUpDate, new Date(first.json.customer.contactedAt + 4 * 86400000).toISOString().slice(0, 10));
+  for (const date of ['2027-02-29', '2026-13-01', '2026-12-01T00:00:00Z', '<b>', 5, null]) {
+    assert.equal((await update({ status: 'follow_up', followUpDate: date })).json.error, 'bad_follow_up_date');
+  }
+  const pending = await update({ status: 'follow_up', followUpDate: '2026-12-20' });
+  assert.equal(pending.json.customer.followUpDate, '2026-12-20');
+  await update({ followUpDate: '2026-12-21' });
+  await update({ notes: 'Check the thread.' });
+  const { json } = await call('POST', 'sync', { cookie });
+  const c = json.customers.find((row) => row.id === ADA);
+  assert.ok(json.statuses.includes('follow_up'));
+  assert.equal(c.followUpDate, '2026-12-21');
+  assert.equal(c.status, 'follow_up');
+  assert.equal(c.notes, 'Check the thread.');
+  assert.equal(c.contactedAt, first.json.customer.contactedAt);
+  assert.equal(mails.length, 0);
+});
+
+test('recording an external reminder ends follow-up without sending or restarting the clock', async () => {
+  const { call, cookie, clock, mails } = await signedIn();
+  const update = (patch) => call('POST', 'update', { cookie, body: { id: ADA, ...patch } });
+  const first = await update({ status: 'contacted' });
+  clock.t += 4 * 86400000;
+  const done = (await update({ followUpSent: true })).json.customer;
+  assert.equal(done.status, 'contacted');
+  assert.equal(done.contactedAt, first.json.customer.contactedAt);
+  assert.equal(done.followedUpAt, clock.t);
+  assert.equal(done.followUpDate, null);
+  assert.equal((await update({ followUpSent: true })).status, 409);
+  assert.equal((await update({ status: 'follow_up', followUpDate: '2026-12-25' })).status, 409);
+  assert.equal(mails.length, 0);
+});
+
+test('replies, reviews, support and opt-outs clear dates and reject stale reminder actions', async () => {
+  for (const status of ['replied', 'reviewed', 'support', 'closed']) {
+    const { call, cookie, mails } = await signedIn();
+    const update = (patch) => call('POST', 'update', { cookie, body: { id: ADA, ...patch } });
+    const schedule = { status: 'follow_up', followUpDate: '2026-12-25' };
+    assert.equal((await update(schedule)).status, 200);
+    assert.equal((await update({ status })).json.customer.followUpDate, null);
+    assert.equal((await update(schedule)).status, 409);
+    assert.equal((await update({ followUpSent: true })).status, 409);
+    assert.equal((await call('POST', 'send', { cookie, body: { id: ADA, ...MESSAGE, reminder: true } })).status, 409);
+    assert.equal(mails.length, 0);
+  }
+});
+
+test('only a successful reminder completes follow-up and a second reminder is refused', async () => {
+  const { call, cookie, clock, mailer, mails } = await signedIn();
+  const send = (extra = {}) => call('POST', 'send', { cookie, body: { id: ADA, ...MESSAGE, reminder: true, ...extra } });
+  await call('POST', 'update', { cookie, body: { id: ADA, status: 'follow_up', followUpDate: '2026-12-15' } });
+  assert.equal((await send({ test: true })).status, 200);
+  mailer.fail = true;
+  assert.equal((await send()).status, 502);
+  const list = await call('GET', 'list', { cookie });
+  assert.equal(list.json.customers.find((c) => c.id === ADA).followUpDate, '2026-12-15');
+  mailer.fail = false;
+  const done = (await send()).json.customer;
+  assert.equal(done.status, 'contacted');
+  assert.equal(done.followUpDate, null);
+  assert.equal(done.followedUpAt, clock.t);
+  clock.t += 86400000;
+  assert.equal((await send()).status, 409);
+  assert.equal(mails.filter((m) => m.to === 'ada@example.com').length, 1);
+});
+
 test('a message goes to the customer once, is recorded, and a copy without the tracking image goes to the mailbox', async () => {
   const { call, cookie, mails } = await signedIn();
   const res = await call('POST', 'send', { cookie, body: { id: ADA, ...MESSAGE } });
