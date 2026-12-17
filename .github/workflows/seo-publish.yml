@@ -63,3 +63,8 @@ jobs:
         run: |
           git push origin main
           git push origin --delete "${GITHUB_REF_NAME}"
+
+      - name: Tell Bing (IndexNow)
+        # A failure here never undoes the publication.
+        continue-on-error: true
+        run: node seo/indexnow.mjs $(cat "$RUNNER_TEMP/articles.txt")

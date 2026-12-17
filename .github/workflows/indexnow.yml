@@ -1,0 +1,44 @@
+name: Tell Bing about changed pages (IndexNow)
+
+# After a merge into main, sends the pages it added or changed to IndexNow
+# (Bing, Yandex, Seznam, Naver) once Vercel serves them. Run it by hand with
+# "all" to send every URL in the sitemap. The SEO agent's own publications are
+# sent by seo-publish.yml: pushes made with GITHUB_TOKEN start no other workflow.
+on:
+  push:
+    branches: [main]
+    paths: ['public/**.html']
+  workflow_dispatch:
+    inputs:
+      all:
+        description: 'Send every URL in the sitemap'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Send to IndexNow
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          ALL: ${{ inputs.all }}
+        run: |
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            if [ "$ALL" = "true" ]; then node seo/indexnow.mjs --all; else echo "Nothing to send: tick 'all'."; fi
+          else
+            git diff --name-only --diff-filter=AM "$BEFORE" "$GITHUB_SHA" -- 'public/*.html' 'public/blog/*.html' > "$RUNNER_TEMP/files.txt"
+            cat "$RUNNER_TEMP/files.txt"
+            node seo/indexnow.mjs $(cat "$RUNNER_TEMP/files.txt")
+          fi
