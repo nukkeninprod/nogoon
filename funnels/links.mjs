@@ -149,6 +149,7 @@ const blog = {
   'how-to-make-porn-blocker-impossible-to-bypass': ['block-porn-from-yourself', 'block-porn-permanently', 'cold-turkey-alternative'],
   'how-to-quit-porn-and-masturbating': ['stop-masturbating', 'quit-porn', 'nofap'],
   'how-to-stop-watching-gay-porn': ['quit-porn', 'block-porn-from-yourself', 'porn-addiction-test'],
+  'what-is-gooning': ['how-to-stop-gooning', 'stop-gooning', 'porn-addiction-test'],
   'how-to-stop-watching-porn': ['quit-porn', 'block-porn-from-yourself', 'stop-gooning'],
   'is-porn-addiction-real-science-2026': ['porn-addiction-test', 'effects-of-porn', 'quit-porn'],
   'nogoon-vs-bark': ['canopy-alternative', 'best-porn-blocker', 'porn-blocker'],
