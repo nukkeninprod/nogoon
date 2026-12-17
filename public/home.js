@@ -119,3 +119,38 @@
     disk.style.removeProperty('--spin');
   });
 })();
+
+// Keep the story buttons in sync with touch, keyboard and window resizing.
+(() => {
+  const row = document.getElementById('story-row');
+  if (!row) return;
+  const nav = document.querySelector('#stories .story-nav');
+  const [prev, next] = nav.querySelectorAll('button');
+  const count = nav.querySelector('span');
+  const cards = [...row.children];
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let step = 0;
+  let current = 0;
+  function update() {
+    if (nav.hidden || step !== cards[1].offsetLeft - cards[0].offsetLeft) return;
+    current = Math.max(0, Math.min(cards.length - 1, Math.round(row.scrollLeft / step)));
+    prev.disabled = current === 0;
+    next.disabled = current === cards.length - 1;
+    const value = (current + 1) + ' / ' + cards.length;
+    if (count.textContent !== value) count.textContent = value;
+  }
+  function show(index) {
+    row.scrollTo({ left: index * step, behavior: reduced.matches ? 'instant' : 'smooth' });
+  }
+  prev.addEventListener('click', () => show(current - 1));
+  next.addEventListener('click', () => show(current + 1));
+  row.addEventListener('scroll', update, { passive:true });
+  new ResizeObserver(() => {
+    step = cards[1].offsetLeft - cards[0].offsetLeft;
+    nav.hidden = !step || row.scrollWidth <= row.clientWidth;
+    if (nav.hidden) return;
+    // Rotation changes the distance between cards. Keep the same story centered.
+    row.scrollTo({ left: current * step, behavior:'instant' });
+    update();
+  }).observe(row);
+})();
