@@ -1008,12 +1008,19 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="/hero-proof.css">
   <link rel="stylesheet" href="/brand.css">
   <style>
     /* ── Funnel pages: headlines run longer than the home page's, so the hero title is a step smaller ── */
     h1 { font-size: clamp(2.1rem, 6.4vw, 3.6rem); max-width: 860px; }
     /* Longer headlines must not slide under the absolutely-positioned header. */
-    .hero { padding-top: 8.5rem; padding-bottom: 3rem; }
+    .hero { padding-top: 6rem; padding-bottom: 3rem; overflow-x: clip; }
+    @media (max-width: 560px) {
+      .hero { padding-inline: 1rem; padding-top: 5.5rem; }
+      .hero h1 { font-size: clamp(1.7rem, 8.2vw, 2.1rem); }
+      .hero .subtitle { font-size: 1rem; line-height: 1.45; }
+      .hero .cta.download-btn { padding-inline: 1rem; font-size: .95rem; }
+    }
 
     /* ── Funnel page blocks (compare table, extra block, related links) ── */
     .fn-block { position: relative; z-index: 1; max-width: 860px; margin: 0 auto; padding: 2rem 1.5rem 3rem; }
@@ -1083,6 +1090,7 @@
 
   <!-- Hero -->
   <div class="hero">
+    <p class="hero-proof">Join 500+ people blocking porn</p>
     <h1>
       BlockerX alternative<br>
       <span class="highlight">WITHOUT THE PLAN</span>

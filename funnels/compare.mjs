@@ -68,9 +68,10 @@ ${css}
             </a>
           </li>`).join('\n');
 
-  replace('  <div class="hero">', '    <div class="download-btn-wrapper">', `  <div class="hero cmp-hero">
-    <div class="cmp-intro">
-      <h1><span class="lead">6 porn blockers,</span> <span class="highlight">ONE TEST.</span></h1>
+  replace('  <div class="hero">', null, `  <div class="hero cmp-hero">
+    <div class="cmp-intro">`);
+  // Keep the home page's social proof immediately before the custom heading.
+  replace('    <h1>', '    <div class="download-btn-wrapper">', `      <h1><span class="lead">6 porn blockers,</span> <span class="highlight">ONE TEST.</span></h1>
       <p class="subtitle">It’s 1 a.m. You want to turn yours off.<br>How many steps does it take?</p>
     </div>
     <div class="cmp-board">
