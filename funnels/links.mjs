@@ -134,6 +134,7 @@ const blog = {
   'best-porn-blocker-for-couples': ['accountability-app-alternative', 'covenant-eyes-alternative', 'best-porn-blocker'],
   'best-porn-blocker-for-parents': ['canopy-alternative', 'porn-blocker-dns', 'best-porn-blocker'],
   'best-way-to-quit-porn': ['quit-porn', 'block-porn-from-yourself', 'effects-of-porn'],
+  'cleanbrowsing-family-filter-setup': ['porn-blocker-dns', 'cleanbrowsing-alternative', 'porn-blocker-for-mac'],
   'covenant-eyes-alternative': ['covenant-eyes-alternative', 'accountability-app-alternative', 'truple-alternative'],
   'hosts-file-block-vs-nogoon': ['porn-sites-block-list', 'porn-blocker-dns', 'porn-blocker'],
   'how-to-actually-quit-porn': ['quit-porn', 'quit-porn-app', 'porn-addiction-test'],

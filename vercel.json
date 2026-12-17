@@ -418,6 +418,10 @@
     {
       "source": "/crm",
       "destination": "/api/crm"
+    },
+    {
+      "source": "/blog/cleanbrowsing-family-filter-setup",
+      "destination": "/blog/cleanbrowsing-family-filter-setup.html"
     }
   ],
   "headers": [
