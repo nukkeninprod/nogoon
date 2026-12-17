@@ -1,0 +1,65 @@
+name: Publish SEO agent changes
+
+# The daily SEO agent pushes its work to a claude/seo-YYYY-MM-DD branch.
+# This job publishes it only if the branch stays inside the blog (seo/guard.mjs),
+# the generated files are in step, every test passes and the blog passes seo/check.mjs.
+# Then it merges into main (Vercel deploys main) and deletes the branch.
+on:
+  push:
+    branches: ['claude/seo-20*']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: seo-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - name: The branch only touches the blog
+        run: |
+          git fetch origin main
+          node seo/guard.mjs origin/main > "$RUNNER_TEMP/articles.txt"
+          echo "Articles added or changed:"; cat "$RUNNER_TEMP/articles.txt"
+
+      - name: Merge into main
+        run: |
+          git config user.name "nogoon-seo-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B main origin/main
+          git merge --no-ff --no-edit "$GITHUB_SHA" -m "SEO agent: publish ${GITHUB_REF_NAME}"
+
+      - name: Generated files, tests and blog check
+        run: |
+          node funnels/build.mjs
+          node funnels/links.mjs
+          if ! git diff --quiet -- public/blog; then
+            git diff --stat -- public/blog
+            echo "::error::Related-page blocks are out of date: run node funnels/links.mjs before committing."
+            exit 1
+          fi
+          # Anything else the generators touch is not the agent's: leave main as it was.
+          git checkout -- .
+          npm run sitemap
+          git add public/sitemap.xml
+          git diff --cached --quiet || git commit -m "SEO agent: refresh sitemap"
+          node --test tests/*.test.js
+          node seo/check.mjs $(cat "$RUNNER_TEMP/articles.txt")
+
+      - name: Publish
+        run: |
+          git push origin main
+          git push origin --delete "${GITHUB_REF_NAME}"
