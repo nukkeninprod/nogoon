@@ -426,6 +426,10 @@
     {
       "source": "/blog/what-is-gooning",
       "destination": "/blog/what-is-gooning.html"
+    },
+    {
+      "source": "/blog/how-to-block-porn-on-your-phone",
+      "destination": "/blog/how-to-block-porn-on-your-phone.html"
     }
   ],
   "headers": [
