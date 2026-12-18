@@ -153,6 +153,7 @@ const blog = {
   'what-is-gooning': ['how-to-stop-gooning', 'stop-gooning', 'porn-addiction-test'],
   'how-to-stop-watching-porn': ['quit-porn', 'block-porn-from-yourself', 'stop-gooning'],
   'is-gooning-a-sin-how-to-quit': ['how-to-stop-gooning', 'quit-porn', 'stop-masturbating'],
+  'porn-addiction-recovery-timeline': ['quit-porn', 'porn-addiction-test', 'quit-porn-app'],
   'is-porn-addiction-real-science-2026': ['porn-addiction-test', 'effects-of-porn', 'quit-porn'],
   'nogoon-vs-bark': ['canopy-alternative', 'best-porn-blocker', 'porn-blocker'],
   'nogoon-vs-blocksite-2026': ['blocksite-alternative', 'block-porn-on-chrome', 'cold-turkey-alternative'],
