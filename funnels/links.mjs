@@ -130,6 +130,7 @@ buildSource();
 // ── Blog articles ───────────────────────────────────────────────────────────
 const blog = {
   'masturbation-addiction-signs': ['stop-masturbating', 'porn-addiction-test', 'nofap'],
+  'what-porn-does-to-the-brain': ['effects-of-porn', 'porn-addiction-test', 'quit-porn'],
   'best-apps-to-quit-porn': ['quit-porn-app', 'quit-porn', 'best-porn-blocker'],
   'best-permanent-porn-blocker-2026': ['best-porn-blocker', 'free-porn-blocker', 'block-porn-permanently'],
   'best-porn-blocker-for-couples': ['accountability-app-alternative', 'covenant-eyes-alternative', 'best-porn-blocker'],
