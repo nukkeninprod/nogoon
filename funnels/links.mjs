@@ -156,6 +156,7 @@ const blog = {
   'porn-addiction-recovery-timeline': ['quit-porn', 'porn-addiction-test', 'quit-porn-app'],
   'is-porn-addiction-real-science-2026': ['porn-addiction-test', 'effects-of-porn', 'quit-porn'],
   'is-watching-porn-cheating-couples': ['quit-porn', 'porn-addiction-test', 'accountability-app-alternative'],
+  'semen-retention-what-science-says': ['nofap', 'stop-masturbating', 'quit-porn'],
   'nogoon-vs-bark': ['canopy-alternative', 'best-porn-blocker', 'porn-blocker'],
   'nogoon-vs-blocksite-2026': ['blocksite-alternative', 'block-porn-on-chrome', 'cold-turkey-alternative'],
   'nogoon-vs-cold-turkey': ['cold-turkey-alternative', 'blocksite-alternative', 'block-porn-from-yourself'],
