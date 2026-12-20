@@ -129,6 +129,7 @@ buildSource();
 
 // ── Blog articles ───────────────────────────────────────────────────────────
 const blog = {
+  'does-porn-cause-anxiety': ['effects-of-porn', 'porn-addiction-test', 'quit-porn'],
   'what-happens-when-you-quit-masturbating': ['stop-masturbating', 'nofap', 'quit-porn'],
   'why-do-men-watch-porn-couples': ['quit-porn', 'porn-addiction-test', 'effects-of-porn'],
   'masturbation-addiction-signs': ['stop-masturbating', 'porn-addiction-test', 'nofap'],
