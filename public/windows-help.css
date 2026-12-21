@@ -160,7 +160,7 @@ dialog.ngw::backdrop {
 }
 .ngw-file { color: #d9e8ff; font-size: 14px; font-weight: 500; }
 .ngw-file svg { width: 16px; height: 16px; color: #88edff; }
-.ngw .ngw-steps, .ngw .ngw-verify { padding: 28px var(--side) 22px; }
+.ngw .ngw-steps { padding: 28px var(--side) 22px; }
 .ngw ol { list-style: none; counter-reset: ngw; }
 .ngw ol li { position: relative; counter-increment: ngw; padding: 1px 0 0 52px; }
 .ngw ol li:not(:last-child) { padding-bottom: 22px; }
@@ -228,7 +228,7 @@ dialog.ngw::backdrop {
 .ngw .ngw-example p { font-size: 14px; line-height: 1.46; }
 .ngw .ngw-example a { display: inline; color: var(--link); font-weight: 630; }
 .ngw .ngw-questions { margin-top: 9px; text-wrap: pretty; }
-.ngw .ngw-questions a, .ngw .ngw-check {
+.ngw .ngw-questions a, .ngw .ngw-release {
   color: var(--link);
   font-size: 14px;
   font-weight: 630;
@@ -237,11 +237,11 @@ dialog.ngw::backdrop {
   text-decoration-color: #93b8ec;
 }
 .ngw .ngw-questions a { white-space: nowrap; }
-.ngw .ngw-questions a:hover, .ngw .ngw-check:hover { color: #063996; text-decoration-color: currentColor; }
+.ngw .ngw-questions a:hover, .ngw .ngw-release:hover { color: #063996; text-decoration-color: currentColor; }
 .ngw .ngw-questions span { margin-inline: 5px; }
 .ngw .ngw-ask[hidden] + span { display: none; }
-.ngw .ngw-check { padding: 3px 0; }
-.ngw :is(summary,.ngw-back,.ngw-bottom a) {
+.ngw .ngw-release { display: inline-block; padding: 3px 0; }
+.ngw :is(summary,.ngw-bottom a) {
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -254,7 +254,7 @@ dialog.ngw::backdrop {
 .ngw summary svg { width: 16px; height: 16px; }
 .ngw details[open] summary svg { transform: rotate(180deg); }
 .ngw details p { font-size: 14px; margin: 0 0 8px; }
-.ngw :is(summary,a,.ngw-back):hover { color: #063996; text-decoration: underline; text-underline-offset: 3px; }
+.ngw :is(summary,a):hover { color: #063996; text-decoration: underline; text-underline-offset: 3px; }
 .ngw-bottom {
   display: flex;
   align-items: center;
@@ -268,43 +268,19 @@ dialog.ngw::backdrop {
 .ngw .ngw-bottom a { padding-block: 6px; min-height: 36px; }
 .ngw-bottom a svg { width: 18px; height: 18px; }
 .ngw-bottom a span { color: #556b87; font-weight: 500; font-size: 13px; }
-.ngw .ngw-back { margin-bottom: 14px; }
-.ngw .ngw-verify h3 { font-size: 21px; }
-.ngw .ngw-verify a { display: inline; font-weight: 650; color: var(--link); }
-.ngw .ngw-picker {
-  width: 100%;
-  margin: 16px 0 6px;
-  padding: 23px;
-  display: grid;
-  justify-items: center;
-  background: #f0f7ff;
-  border: 1.5px dashed #74a8eb;
-  border-radius: 15px;
-  color: #425f88;
-  font-size: 13px;
-}
-.ngw .ngw-picker:is(:hover,.ngw-over) { border-color: var(--link); background:#e2f0ff; }
-.ngw-picker > * { pointer-events: none; }
-.ngw-picker svg { width: 25px; height: 25px; color: #1a69ec; }
-.ngw-choose { display: block; font-size: 16px; color: var(--link); font-weight: 680; margin: 5px 0 2px; }
-.ngw code { display: block; overflow-wrap: anywhere; white-space: normal; color: #314868; font-size: 13px; }
-.ngw .ngw-info { font-size: 13px; margin-top: 14px; border-top: 1px solid #dce5f4; padding-top: 14px; }
-.ngw .ngw-status:not(:empty) { font-weight: 600; margin-top: 12px; }
-.ngw .ngw-status[data-state=match] { color: #087354; }
-.ngw .ngw-status:is([data-state=error],[data-state=mismatch]) { color: #b22524; }
 @media (max-height: 720px) and (min-width: 601px) {
   .ngw .ngw-top { padding-block: 22px; }
-  .ngw .ngw-steps, .ngw .ngw-verify { padding-block: 20px 14px; }
+  .ngw .ngw-steps { padding-block: 20px 14px; }
   .ngw ol li:not(:last-child) { padding-bottom: 16px; }
   .ngw-illustration { width: 28%; }
 }
 @media (min-width: 821px) {
-  dialog.ngw:has(.ngw-steps:not([hidden])) { width: min(940px, 100% - 32px); --side: 32px; }
-  .ngw:has(.ngw-steps:not([hidden])) .ngw-top { padding-block: 18px; }
-  .ngw:has(.ngw-steps:not([hidden])) .ngw-illustration { width: 192px; right: 13%; }
-  .ngw:has(.ngw-steps:not([hidden])) .ngw-top::after { width: 38%; right: 4%; }
-  .ngw:has(.ngw-steps:not([hidden])) .ngw-stars::before { left: 62%; }
-  .ngw:has(.ngw-steps:not([hidden])) #ngw-title { font-size: 36px; margin-block: 6px; }
+  dialog.ngw { width: min(940px, 100% - 32px); --side: 32px; }
+  .ngw .ngw-top { padding-block: 18px; }
+  .ngw .ngw-illustration { width: 192px; right: 13%; }
+  .ngw .ngw-top::after { width: 38%; right: 4%; }
+  .ngw .ngw-stars::before { left: 62%; }
+  .ngw #ngw-title { font-size: 36px; margin-block: 6px; }
 }
 @media (min-width: 821px) and (max-height: 770px) {
   .ngw .ngw-steps { padding-block: 18px; }
@@ -326,7 +302,7 @@ dialog.ngw::backdrop {
   .ngw-illustration { width: min(34%, 157px); right: 2%; top: 58%; }
   .ngw-top::after { right:-5%; width: 44%; height: 24%; top:58%; }
   .ngw-stars::before { left:64%; width:17px; }
-  .ngw .ngw-steps, .ngw .ngw-verify { padding-block: 20px 14px; }
+  .ngw .ngw-steps { padding-block: 20px 14px; }
   .ngw ol li { padding-left: 37px; }
   .ngw ol li::before { width: 26px; height: 26px; font-size: 14px; }
   .ngw ol li:not(:last-child)::after { left:12.5px; top:31px; }
