@@ -129,6 +129,7 @@ buildSource();
 
 // ── Blog articles ───────────────────────────────────────────────────────────
 const blog = {
+  'is-watching-porn-a-sin-how-to-quit': ['quit-porn', 'block-porn-from-yourself', 'porn-addiction-test'],
   'why-is-porn-so-addictive-how-to-quit': ['quit-porn', 'porn-addiction-test', 'effects-of-porn'],
   'does-porn-cause-anxiety': ['effects-of-porn', 'porn-addiction-test', 'quit-porn'],
   'porn-addiction-withdrawal-symptoms': ['quit-porn', 'porn-addiction-test', 'nofap'],
