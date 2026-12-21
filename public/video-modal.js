@@ -164,6 +164,7 @@ const NG_DEFAULT_TITLE = 'nogoon \u2014 Demo';
     if (typeof gtag === 'function') {
       const params = { event_category: 'video', event_label: trigger.dataset.videoTitle || '' };
       if (window.__modalOpenedFrom) params.modal_source = window.__modalOpenedFrom;
+      if (window.ngWebContext) Object.assign(params, window.ngWebContext(eventName, params));
       gtag('event', eventName, params);
     }
     open(trigger.dataset.videoModal, trigger.dataset.videoTitle);

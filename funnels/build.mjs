@@ -220,7 +220,7 @@ function render(p, bySlug) {
     faq: faqHtml(items),
     finalOffer: layout.finalOffer(p),
     related: relatedHtml(p, bySlug),
-    productView: standalone ? "    track('product_view');" : '',
+    productView: standalone ? "    document.addEventListener('DOMContentLoaded', () => track('product_view'), { once: true });" : '',
   };
   const out = template.replace(/\{\{(\w+)\}\}/g, (m, k) => {
     if (!(k in values)) throw new Error(`${p.slug}: template wants "${k}"`);

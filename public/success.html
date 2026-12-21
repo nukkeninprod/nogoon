@@ -2,6 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="referrer" content="origin">
+  <script>
+    // Keep private link parameters out of automatic pageviews and referrers.
+    // The history entry retains the values needed after a reload.
+    if (location.search) {
+      const query = new URLSearchParams(location.search);
+      history.replaceState({ sessionId: query.get('session_id'), fromApp: query.get('source') === 'app' }, '', location.pathname);
+    }
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>nogoon — Your command is ready</title>
   <meta name="robots" content="noindex, nofollow">
@@ -402,7 +411,7 @@
     // Google Ads does not get its purchase from this page: the server reports
     // it (lib/gads.js), so ad blockers cannot hide a sale from Google Ads.
     (function reportPurchaseOnce() {
-      var sid = new URLSearchParams(window.location.search).get('session_id') || '';
+      var sid = history.state?.sessionId || '';
       if (!/^cs_live_/.test(sid)) return; // no order, or Stripe test mode
       var key = 'ng_purchase_reported_' + sid;
       try { if (localStorage.getItem(key)) return; } catch (e) {}
@@ -411,8 +420,13 @@
         tries++;
         fetch('/api/check-payment?session=' + encodeURIComponent(sid) + '&details=1', { cache: 'no-store' })
           .then(function (r) { return r.ok ? r.json() : null; })
-          .then(function (d) {
+          .then(async function (d) {
             if (!d || !d.paid) { if (tries < 5) setTimeout(check, 1500); return; }
+            if (!d.livemode) return;
+            // A stable transaction ID deduplicates revenue without exposing
+            // the bearer link used to retrieve the license.
+            const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(sid));
+            const orderId = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('');
             try {
               if (localStorage.getItem(key)) return;
               localStorage.setItem(key, '1');
@@ -420,13 +434,14 @@
             var value = typeof d.amount === 'number' ? d.amount / 100 : 9.0;
             var currency = String(d.currency || 'usd').toUpperCase();
             gtag('event', 'purchase', {
-              'transaction_id': sid,
+              'send_to': 'G-0TPCRYPNQT',
+              'transaction_id': orderId,
               'value': value,
               'currency': currency,
               'items': [{ 'item_id': 'nogoon_permanent', 'item_name': 'nogoon permanent block', 'price': value, 'quantity': 1 }]
             });
             if (typeof rdt === 'function') {
-              rdt('track', 'Purchase', { value: value, currency: currency, transactionId: sid, itemCount: 1 });
+              rdt('track', 'Purchase', { value: value, currency: currency, transactionId: orderId, itemCount: 1 });
             }
           })
           .catch(function () { if (tries < 5) setTimeout(check, 1500); });
@@ -446,7 +461,7 @@
   </script>
   <link rel="stylesheet" href="/footer.css">
 </head>
-<body>
+<body class="ph-no-capture">
 
   <!-- Unicorn Studio background -->
   <div class="cyber-bg" data-us-project="nqjFCHlAg41OBQKXsVqT" style="width:100%; height:100%"></div>
@@ -649,9 +664,17 @@
 
   <script>
     let currentOS = 'mac';
-    const params = new URLSearchParams(window.location.search);
-    const sessionId = params.get('session_id');
-    const isAppFlow = params.get('source') === 'app';
+    const sessionId = history.state?.sessionId;
+    const isAppFlow = history.state?.fromApp;
+
+    // Only explicit outcomes. Never include a key, email address, session
+    // reference, command, or the server's error text in an analytics event.
+    function licenseEvent(action) {
+      if (!/^cs_live_/.test(sessionId || '') || !['nogoon.io', 'www.nogoon.io'].includes(location.hostname)) return;
+      try {
+        gtag('event', 'license_delivery', { send_to: 'G-0TPCRYPNQT', page_group: 'success', action });
+      } catch { /* Analytics must not interfere with license retrieval. */ }
+    }
 
     if (isAppFlow) {
       document.getElementById('app-card').style.display = '';
@@ -671,6 +694,7 @@
               if (r.ok) {
                 const { key } = await r.json();
                 valueEl.textContent = key;
+                licenseEvent('shown');
                 statusEl.textContent = '';
                 copyBtn.style.display = '';
                 document.getElementById('license-actions').style.display = '';
@@ -681,6 +705,7 @@
             if (attempts < 10) {
               setTimeout(tryFetch, 1000);
             } else {
+              licenseEvent('unavailable');
               statusEl.textContent = 'Key not found. Check your email or contact support.';
               statusEl.style.color = '#f87171';
               copyBtn.style.display = 'none';
@@ -740,6 +765,7 @@
       a.href = URL.createObjectURL(blob);
       a.download = 'nogoon-license-key.txt';
       a.click();
+      licenseEvent('save_requested');
       URL.revokeObjectURL(a.href);
     }
 
@@ -759,6 +785,7 @@
           body: JSON.stringify({ session: sessionId, email }),
         });
         if (r.ok) {
+          licenseEvent('email_sent');
           statusEl.textContent = 'Email sent! Check your inbox.';
           statusEl.style.color = '#22c55e';
           btn.textContent = 'Sent ✓';
@@ -781,6 +808,7 @@
       const key = document.getElementById('license-key-value').textContent;
       if (!key || key === '—') return;
       navigator.clipboard.writeText(key).then(() => {
+        licenseEvent('copied');
         const btn = document.getElementById('copy-license-btn');
         btn.textContent = 'Copied!';
         btn.style.background = 'rgba(34,197,94,0.15)';

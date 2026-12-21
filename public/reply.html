@@ -2,6 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="referrer" content="origin">
+  <script>
+    // Keep private link parameters out of automatic pageviews and referrers.
+    // The history entry retains the values needed after a reload.
+    if (location.search) {
+      const query = new URLSearchParams(location.search);
+      history.replaceState({ chatId: query.get('c'), secret: query.get('s') }, '', location.pathname);
+    }
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Reply — nogoon support</title>
   <meta name="robots" content="noindex, nofollow">
@@ -80,7 +89,7 @@
     })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
   </script>
 </head>
-<body>
+<body class="ph-no-capture">
   <div class="top">
     <img src="/shield.png" alt="nogoon">
     <h1>Reply to Chat</h1>
@@ -100,16 +109,15 @@
   </div>
 
   <script>
-    var params = new URLSearchParams(location.search);
-    var chatId = params.get('c');
-    var secret = params.get('s');
+    var chatId = history.state?.chatId;
+    var secret = history.state?.secret;
 
     if (!chatId || !secret) {
       document.body.innerHTML = '<p style="padding:40px;color:#ef4444;">Missing chat ID or secret in URL.</p>';
     }
 
     document.getElementById('cid').textContent = chatId;
-    document.title = chatId + ' — nogoon support';
+    // Keep the support identifier out of the analytics page title.
 
     var renderedTs = new Set();
     var lastKnownTs = 0;

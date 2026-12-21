@@ -59,10 +59,12 @@
 
   recover.addEventListener('click', async () => {
     recover.disabled = true;
+    window.ngWebEvent?.('checkout_recovery', { step: 'requested' });
     try {
       const result = await order(true);
       go(result.url);
     } catch {
+      window.ngWebEvent?.('checkout_recovery', { step: 'failed' });
       recover.hidden = true;
       status.textContent = 'Please reopen checkout from the app or contact support@nogoon.io.';
     }
@@ -81,6 +83,9 @@
     const data = await order();
     if (data.url) {
       clearTimeout(timer);
+      if (new URL(data.url, location.origin).origin === 'https://checkout.stripe.com') {
+        window.ngWebEvent?.('checkout_hosted_redirect');
+      }
       return go(data.url);
     }
     if (!window.Stripe) {
@@ -171,6 +176,15 @@
         status.hidden = true;
         find('.summary').hidden = pay.hidden = pay.disabled = false;
         track('checkout_ready', { currency: session.currency });
+        // The server owns checkout_started. This is the first usable Stripe
+        // form per order, including a refresh of the same history entry.
+        if (!history.state?.beganCheckout && window.ngWebEvent) {
+          window.ngWebEvent('begin_checkout', {
+            items: [{ item_id: 'nogoon_permanent', item_name: 'nogoon permanent block', quantity: 1 }]
+          });
+          try { history.replaceState({ ...history.state, beganCheckout: true }, ''); }
+          catch { /* Optional deduplication must not block payment. */ }
+        }
       });
       element.mount(target);
     }

@@ -46,8 +46,18 @@ test('ranking, countdown and schema describe the same six products and questions
 test('both trial buttons report distinct locations through the home tracking helper', () => {
   assert.match(page, /gtag\('config', '[^']+'\);\s*<\/script>\s*<script src="\/ph.js" defer><\/script>/);
   const hits = [];
-  const ctx = { window: {}, gtag: (type, name, data) => hits.push([type, name, data.product, data.location]) };
-  runInNewContext(page.match(/function track\(name, data\)[\s\S]*?track\('product_view'\);/)[0], ctx);
+  let onReady;
+  const ctx = {
+    window: {}, gtag: (type, name, data) => hits.push([type, name, data.product, data.location]),
+    document: { addEventListener(name, callback, options) {
+      assert.equal(name, 'DOMContentLoaded');
+      assert.equal(options.once, true);
+      onReady = callback;
+    } }
+  };
+  runInNewContext(page.match(/function track\(name, data\)[\s\S]*?track\('product_view'\).*?;/)[0], ctx);
+  assert.equal(hits.length, 0);
+  onReady();
   const downloads = [...page.matchAll(/<a class="cta download-btn"[^>]+onclick="([^"]+)"/g)];
   for (const [, onclick] of downloads) runInNewContext(onclick, ctx);
   assert.deepEqual(hits, [

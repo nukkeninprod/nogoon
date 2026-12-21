@@ -130,3 +130,32 @@ test('reloads, disabled storage, expired sessions and preview hosts are handled 
   assert.deepEqual(visit('/pricing', { storage: denied }).events.map(e => e.name), ['site_entry', 'pricing_view']);
   assert.equal(visit('https://preview.vercel.app/pricing').events.length, 0);
 });
+
+test('an OS switch and Stripe return retain the original article and paid channel', () => {
+  const storage = new Map();
+  const article = '/blog/how-to-block?gclid=private';
+  visit(article, { storage });
+  const switchOS = visit(article + '&platform=windows', { storage, referrer: 'https://nogoon.io' + article });
+  assert.deepEqual(switchOS.events.map(e => e.name), ['article_view']);
+  const checkout = visit('/checkout', { storage, referrer: 'https://checkout.stripe.com/' });
+  for (const stream of [checkout.events, checkout.mirrored]) {
+    assert.deepEqual(stream.map(e => e.name), ['checkout_view']);
+    assert.equal(stream[0].data.entry_channel, 'google_ads');
+    assert.equal(stream[0].data.entry_path, '/blog/how-to-block');
+    assert.doesNotMatch(JSON.stringify(stream), /private|stripe\.com/);
+  }
+});
+
+test('article navigation distinguishes related posts, removes queries and never labels private destinations', () => {
+  const { click, events, mirrored } = visit('/blog/first.html', { referrer: 'https://nogoon.io/blog/?q=private' });
+  const link = { hostname: 'nogoon.io', closest: s => s.includes('.related') ? {} : null, protocol: 'https:' };
+  click('a[href]', { ...link, pathname: '/blog/next.html', search: '?email=private' });
+  click('a[href]', { ...link, pathname: '/reply', search: '?s=private' });
+  for (const stream of [events, mirrored]) {
+    assert.deepEqual(stream.map(e => e.name), ['article_view', 'article_select']);
+    assert.equal(stream[1].data.target_path, '/blog/next');
+    assert.equal(stream[1].data.previous_path, '/blog');
+    assert.equal(stream[1].data.placement, 'related');
+    assert.doesNotMatch(JSON.stringify(stream), /private|email|reply/);
+  }
+});

@@ -715,7 +715,7 @@
     });
 
     // Keep the original chapter labels for analytics on the standalone page.
-    track('product_view');
+    document.addEventListener('DOMContentLoaded', () => track('product_view'), { once: true });
     if ('IntersectionObserver' in window) {
       const observer = new IntersectionObserver(entries => {
         for (const entry of entries) {
