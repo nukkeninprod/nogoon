@@ -1,6 +1,7 @@
 // Funnel pages for people searching another product by name.
 //
-// Rules for this file:
+// The BlockerX and Covenant Eyes guides use the dated sources in guide.mjs.
+// Rules for the remaining brand pages:
 // - Say only what the other product's own website says about itself, as read
 //   on FACTS_CHECKED. Anything that could not be confirmed there is left out.
 // - No prices for other products: they change, and a stale price is a false
@@ -100,47 +101,74 @@ export default [
   },
 
   // ── Accountability software ──────────────────────────────────────────────
-  brand({
+  {
     slug: 'covenant-eyes-alternative',
-    name: 'Covenant Eyes',
     label: 'Covenant Eyes alternative',
-    title: 'Covenant Eyes Alternative: Block Porn, No Monitoring',
-    description: 'Covenant Eyes (now Victory) monitors your screen and reports to an ally. To block porn on your computer with no one watching, try nogoon: $9 once.',
     keywords: ['covenant eyes alternative', 'covenant eyes alternatives', 'covenant eyes', 'covenant eyes cost', 'covenant eyes review', 'victory app', 'victory by covenant eyes'],
-    h1: 'Covenant Eyes alternative',
-    h1Highlight: 'NO MONITORING',
-    subtitle: 'Covenant Eyes, now called Victory, is built on being seen by an ally. nogoon is built on the page not loading. One click on your Mac or PC, and no one watches your screen.',
-    s1: {
-      title: 'Covenant Eyes works by being watched',
-      text: 'It takes periodic screenshots, flags explicit content and sends a report to an ally you invite. The idea is that you behave differently when someone will see.',
-      punch: 'For many people that works. It also means a monitored screen.',
+    title: '5 Covenant Eyes Alternatives for Mac and Windows Compared',
+    description: 'Compare five alternatives to Victory by Covenant Eyes by reporting, filtering, price and removal controls. See which tools involve a partner and which work solo.',
+    h1: 'Covenant Eyes alternatives',
+    h1Highlight: 'FIVE PICKS',
+    subtitle: 'Choose Accountable2You for activity reports without screenshots or nogoon for private blocking on Mac and Windows. Canopy is our pick if you want a partner to approve removal.',
+    guide: {
+      products: ['covenant-eyes', 'accountable2you', 'nogoon', 'canopy', 'cleanbrowsing', 'cold-turkey'],
+      heading: 'Covenant Eyes and five alternatives',
+      intro: 'We compared what each product does before a page opens, what it shares with another person and who controls removal. Accountable2You is included because it can replace the reporting role even though it does not block websites.',
+      sections: [
+        [
+          'What do you want your ally to see?',
+          'Imagine your ally calls on Sunday and asks how the week went. Do you want to discuss a screenshot, look at a pattern of activity alerts or talk through a difficult evening without opening a report? The answer is a useful starting point for choosing a Covenant Eyes alternative.',
+          'Victory by Covenant Eyes uses the Victory Shield app on Mac and Windows. Its Screen Accountability feature takes screenshots, and filtering is also available. An ally can be part of a conversation about the activity. If that combination is working for you, a product that only blocks websites will leave part of your routine uncovered.',
+          'Start with a simple inventory. Write down who currently receives information, who can approve changes, which computers need protection and what happens on your phone. Ask your ally which parts of the current arrangement they actually use. A weekly conversation may depend on the reports, or it may have become a habit you both want to keep independently.',
+          'If you share a home computer, consider whose activity appears on the screen. A family member’s message or a client document may be visible during an ordinary workday. Agree on what everyone using that device is comfortable sharing before choosing a monitoring tool.',
+        ],
+        [
+          'Activity reports without screenshots',
+          'Accountable2You is a close match when the conversation matters but images of your screen are a concern. It provides activity reports and configurable alerts without capturing screenshots. It offers monitoring on both Mac and Windows. The Personal plan includes the ability to assign partners by device.',
+          'A useful scenario is a person who works on a laptop and uses a separate computer for leisure. They may want an ally to receive alerts for activity on one device while keeping a different arrangement for the other. Before starting, agree on which events need immediate attention and which can wait until your next check-in.',
+          'Accountable2You does not block websites or filter content. Its desktop uninstall flow asks for a reason and emails accountability partners about removal. That notification can support a conversation, but it does not require the recipient to grant permission first. If you want someone to decide whether protection can be removed, look at approval controls as a separate feature.',
+        ],
+        [
+          'A partner who approves changes',
+          'Canopy is worth considering when the main request is for someone else to hold a boundary. With removal prevention enabled on a Mac or supported Windows computer, removing Canopy Shield involves approval. With an accountability partner connected, that partner must approve the request.',
+          'Canopy also filters content within pages. This matters when an otherwise useful website contains explicit images. If you need the rest of the site for work or school, a decision about individual content may fit better than cutting off the entire domain. Check compatibility before choosing it for a Windows computer with an ARM processor.',
+          'Covenant Eyes has a separate permission model. For an active subscription, an authorized member can obtain an uninstall code. An administrator can remove that permission and obtain the code instead. If your only concern is that you can remove protection yourself, review the account permissions with your administrator before changing products.',
+        ],
+        [
+          'A private block on your own computer',
+          'For some people the useful part of a service is the moment a website fails to load. They do not want anyone else to review their screen, manage a password or respond to a removal request. That is the situation we designed nogoon for.',
+          'After administrator approval, nogoon configures a DNS filter and adds a local hosts blocklist on your computer. Closing the app leaves those rules in place. The app does not collect your browsing history or take screenshots. It sends installation outcomes to help diagnose setup problems, and the configured DNS provider still handles network lookups.',
+          'Try the free 72-hour period over days that reflect your usual work and evening routines. Check the services you rely on and any browser you use for private browsing. A permanent setup costs $9 once. It has no automatic expiry or pause control in the app. A computer administrator can still reverse the settings manually.',
+          'If you want to keep an existing weekly call, choose a concrete question you can answer without a dashboard. For example, did you have the protection you wanted during the hardest part of the day? A private block can coexist with that conversation, but it supplies no reports for the other person to inspect.',
+        ],
+        [
+          'When is a simpler filter enough?',
+          'CleanBrowsing’s free Adult Filter is a reasonable starting point when you want domain filtering at home. Its Family Filter is stricter about mixed-content sites. A basic DNS configuration can be changed by someone who controls the settings unless the network enforces the rule. That may be acceptable if your priority is reducing accidental visits.',
+          'Cold Turkey fits a different situation. You know which websites pull you away from work and you want to lock them for a particular interval. The timer gives you a defined point when you can make changes again. If you also want to block installed applications or create recurring schedules, look at the one-time Pro option.',
+          'Neither a timer nor a basic DNS setting supplies the screenshot conversations you may be used to. If you choose one of these approaches, decide whether you also need an accountability arrangement. A lower price only helps when the new setup still performs the job you care about.',
+        ],
+        [
+          'How to change tools together',
+          'First agree on what should happen during a gap in reporting. A partner who expects regular updates may interpret a silent dashboard as a problem. Decide when the old arrangement ends, when the new one begins and whether anyone should receive a test alert.',
+          'Then check coverage device by device. A Windows laptop, shared Mac and phone can have different owners, browsers and privacy expectations. Confirm that each device has an appropriate plan and that the person responsible can handle a legitimate change. Keep removal permissions and billing decisions clear.',
+          'Review the choice after a normal week. Did useful websites remain accessible? Was the amount of information shared appropriate? Did an alert reach someone who wanted it? If the answers point in different directions, prioritize the feature that actually made the week easier for you and your ally.',
+        ],
+      ],
     },
-    s2: {
-      title: 'An ally, a subscription, an app on every device',
-      text: 'It needs a person willing to read your reports, a recurring payment, and software running on each device you use.',
-      punch: 'If all you want is porn gone from your computer, that is a lot of machinery.',
-    },
-    s3: {
-      title: 'A block with nothing to report',
-      text: 'nogoon blocks adult sites at the system level and leaves nothing running. Your screen is not captured, your browsing is not reported, and no one else is involved.',
-      punch: 'Paid for once. No account.',
-    },
-    shameText: '...it will be in Monday’s report',
-    rows: [
-      ['What it is', 'Accountability software, now sold as Victory by Covenant Eyes', US.what],
-      ['How it works', 'Periodic screenshots, explicit content flagged and reported to an ally; porn blocking is also offered', US.how],
-      ['Who is involved', 'You and an ally who receives reports', US.alone],
-      ['Your privacy', 'Your screen is monitored', US.privacy],
-      ['Devices', 'Windows, Mac, iPhone, Android', US.devices],
-      ['Payment', 'Monthly or yearly subscription, or a lifetime plan', US.pay],
+    midTitle: 'Try nogoon free for 72 hours',
+    faq: [
+      { q: 'What are the best alternatives to Covenant Eyes?', a: 'Choose Accountable2You for activity reports without screenshots, Canopy for partner-approved removal or nogoon for private desktop blocking. CleanBrowsing suits free DNS filtering, and Cold Turkey suits timed website blocks.' },
+      { q: 'Which alternative is closest to Covenant Eyes for accountability?', a: 'Accountable2You offers activity reports and alerts to partners without capturing screenshots. If you also need website filtering, you will need to address that separately.' },
+      { q: 'Is Victory Shield the same as Covenant Eyes?', a: 'Victory Shield is the app that provides monitoring and filtering for Victory by Covenant Eyes. On Mac and Windows it supports screen accountability and optional filtering.' },
+      { q: 'Can I use a blocker without an accountability partner?', a: 'Yes. nogoon works without an account or partner, and you can manage a Cold Turkey timer yourself. Neither choice requires a friend to approve each session.' },
+      { q: 'Can I block adult sites on a shared computer without sharing screenshots?', a: 'A DNS filter such as CleanBrowsing can restrict adult domains without asking a partner to review images. Check who else uses the computer before applying a rule that affects more than one person.' },
+      { q: 'Is there a one-time payment option?', a: 'nogoon offers a 72-hour free trial and a $9 one-time permanent block for Mac and Windows. Cold Turkey Pro is also a one-time purchase and is aimed at configurable blocking.' },
     ],
-    better: 'When you want another person involved, when you need phones covered as well as computers, or when you want a faith-based programme with courses and community around it. Covenant Eyes offers all of that and nogoon offers none of it.',
-    moreFaq: [
-      { q: 'Is Victory the same thing as Covenant Eyes?', a: 'Yes. The company now sells its product as Victory by Covenant Eyes, and the app that does the monitoring and blocking is called Victory Shield.' },
-    ],
-    finalTitle: 'Blocked, with no one watching',
+    sharedFaq: [],
+    finalTitle: 'Keep the block for $9 once',
+    finalText: 'Your free block ends automatically after 72 hours.\nChoose permanent blocking inside the app. No subscription.',
     related: ['accountability-app-alternative', 'accountable2you-alternative', 'ever-accountable-alternative', 'best-porn-blocker'],
-  }),
+  },
   brand({
     slug: 'accountable2you-alternative',
     name: 'Accountable2You',
@@ -257,44 +285,73 @@ export default [
   }),
 
   // ── Blockers and filters ─────────────────────────────────────────────────
-  brand({
+  {
     slug: 'blockerx-alternative',
-    name: 'BlockerX',
     label: 'BlockerX alternative',
-    title: 'BlockerX Alternative for Mac & PC: One Click, $9 Once',
-    description: 'BlockerX is a porn blocker app with accountability tools, sold as a subscription or lifetime plan. nogoon blocks porn on your computer with one click, for $9 once.',
     keywords: ['blockerx alternative', 'blockerx', 'blocker x', 'blockerx review', 'blockerx for pc', 'blockerx for mac'],
-    h1: 'BlockerX alternative',
-    h1Highlight: 'WITHOUT THE PLAN',
-    subtitle: 'BlockerX is an app with a feature list, a partner option and a plan to choose. nogoon is one click on your Mac or PC, with nothing left running and one small payment.',
-    s1: {
-      title: 'BlockerX does a lot',
-      text: 'Website filtering, keyword and image detection, custom lists, an accountability partner, a community. It runs on phones and computers.',
-      punch: 'If you want all of that in one place, it is a real option.',
+    title: '5 BlockerX Alternatives for Mac and Windows Compared',
+    description: 'Compare the BlockerX Chrome extension with five alternatives for Mac and Windows. Check pricing, partner controls and whether each block can be paused or removed.',
+    h1: 'BlockerX alternatives',
+    h1Highlight: 'FIVE PICKS',
+    subtitle: 'Choose nogoon for permanent desktop blocking or Cold Turkey for timed website lists. Canopy is our pick for filtering images within a page, and Covenant Eyes suits screenshot accountability.',
+    guide: {
+      products: ['blockerx', 'nogoon', 'cold-turkey', 'canopy', 'cleanbrowsing', 'covenant-eyes'],
+      heading: 'BlockerX and five desktop alternatives',
+      intro: 'The first row covers the BlockerX Chrome extension. Its Windows and macOS apps have their own controls. Compare the version you actually use with five alternatives for permanent blocking, a focus timer, content filtering, accountability or free DNS.',
+      sections: [
+        [
+          'Which part of BlockerX do you use?',
+          'Before switching, open your current setup and write down the last three rules that actually helped. You might have blocked an entire category, added a distracting website by hand or invited a friend to help protect your settings. Those three actions call for different replacements.',
+          'The BlockerX extension lists adult website blocking, custom sites and keywords, search filtering and the option to invite a buddy among its free features. Premium adds protected settings, scheduled focus times and an uninstall notification for your buddy. If you use custom keywords every day, check what your proposed replacement does with those words before changing anything.',
+          'The desktop apps are separate products. BlockerX describes its Windows app as a customizable system-wide blocker and its Mac app as offering cross-browser filtering and a strict mode. A description of how to manage an ordinary Chrome extension does not explain how to remove either of those applications.',
+          'The distinction also affects cost. BlockerX’s terms treat its Chrome extension, Windows app and macOS app as separate platforms for Premium purchases. Check the platform on your receipt before assuming a purchase for one will also activate another. Someone satisfied with the free extension may have no reason to switch.',
+        ],
+        [
+          'When is a permanent block a better fit?',
+          'Suppose you built a detailed list but rarely change it. Your main problem is that you open the extension settings at night and make an exception you regret the next morning. A more complicated list leaves that decision in the same place. In this case, look at how the replacement handles changes once it is active.',
+          'With nogoon you approve a computer-level setup. It adds a local blocklist and configures adult DNS filtering on your Mac or Windows PC. You can close the app and continue using your browser. The permanent version has no in-app pause button. Someone with administrator access can undo the settings manually, so the value is the extra effort involved.',
+          'The trade-off is customization. nogoon uses a built-in list of adult domains. You cannot import a personal set of keywords, set different rules for each hour or use it to block every unrelated distraction. Keep a configurable tool if your list changes from one project to the next.',
+        ],
+        [
+          'How should a focus session end?',
+          'Picture a student who wants to work on a paper from six until nine. During that period, a few specific websites and an installed game are the problem. After nine, the student wants the game back. Cold Turkey is the stronger match for that schedule.',
+          'Cold Turkey offers timed website blocking in its free edition. A timer lock prevents changes until the deadline. The Pro edition adds application blocking and scheduled blocks for a one-time purchase. A short test with an ordinary website helps you decide whether the end time is realistic before locking something you need for work.',
+          'If your problem starts when you finish the assignment, the same timer has a drawback. Your restrictions may lift just when you are most likely to go looking for adult content. In that case, separate your temporary study list from the decision about adult websites. Decide which rule should expire and which should continue overnight.',
+        ],
+        [
+          'Do you need a whole site or a single image blocked?',
+          'Imagine you rely on an online community for advice about a hobby. You want access to the discussions but sometimes encounter explicit material on the same domain. A DNS filter sees a request for the domain name. It has no way to choose between two images delivered from that same name.',
+          'Canopy filters content within pages, which makes it a candidate when you want to keep a useful site available. Its desktop removal prevention can also require approval. If you connect an accountability partner, that person must approve removal. Check the hardware requirements if your Windows laptop runs on ARM.',
+          'For the opposite situation, consider CleanBrowsing. Its free Family Filter restricts mixed-content sites such as Reddit, while its Adult Filter leaves those sites available. Either can work for a household looking for a general domain policy. A person with permission to change DNS can replace a basic configuration unless network rules enforce it.',
+        ],
+        [
+          'What do you want a buddy to do?',
+          'A notification about removal and an ongoing record of screen activity are different commitments. With the BlockerX extension, a premium uninstall notification can tell your buddy when protection is removed. If that is the only event you want to share, check whether you need a reporting service at all.',
+          'Covenant Eyes offers screenshot accountability through Victory Shield. On a Mac or Windows computer it also offers optional filtering. A person with the right permissions can retrieve an uninstall code for an active account. An account administrator can restrict that permission. This may suit someone who wants both regular conversations about activity and a separate decision about removal.',
+          'If your aim is to keep a particular website from opening without involving another person, try nogoon’s 72-hour block. If what you value is a person checking in on you, plan that part separately before replacing a buddy feature. A domain block cannot send someone a meaningful update about how your week went.',
+        ],
+        [
+          'A practical switch without losing your rules',
+          'Make a short inventory of sites you allow, keywords you restrict and scheduled sessions you depend on. Keep that list private. Next to each item, write down the replacement feature or leave it blank. A blank next to a rule you use every day matters more than a longer list of features you rarely touch.',
+          'Try the replacement on a computer you own and have permission to change. Check one ordinary browsing task in each browser, including any school portal or service you use to sign in to work. If two filters are running, a blocked page alone cannot tell you which one blocked it. Test each configuration separately where you have permission to do so.',
+          'Finally, check your billing record and the end date of any existing plan. Changing your browser setup and managing a recurring purchase are separate decisions. Keep enough time to evaluate the new configuration before making a permanent choice.',
+        ],
+      ],
     },
-    s2: {
-      title: 'All of that is an app to run and a plan to pay for',
-      text: 'On a computer it means installing an app and choosing between a yearly subscription and a lifetime plan.',
-      punch: 'For one job, blocking porn on this computer, that is more than you need.',
-    },
-    s3: {
-      title: 'One click, nothing left running',
-      text: 'nogoon sets a DNS filter, a hosts blocklist and forced SafeSearch, locks them and is done. There is no account, no settings screen and no plan to choose.',
-      punch: '$9, once.',
-    },
-    shameText: '...app closed',
-    rows: [
-      ['What it is', 'A porn blocker app with accountability tools', US.what],
-      ['How it works', 'Filters sites, keywords and images; can alert an accountability partner', US.how],
-      ['On your computer', 'A Windows or macOS app, plus a Chrome extension', US.onComputer],
-      ['Who is involved', 'You, and an accountability partner if you add one', US.alone],
-      ['Devices', 'Android, iOS, Chrome, Windows, macOS', US.devices],
-      ['Payment', 'Yearly subscription or a lifetime plan', US.pay],
+    midTitle: 'Try nogoon free for 72 hours',
+    faq: [
+      { q: 'What are the best alternatives to BlockerX?', a: 'Choose nogoon for permanent desktop blocking or Cold Turkey for timed website lists. Canopy filters within pages, Covenant Eyes offers screenshot accountability, and CleanBrowsing provides free home DNS filtering.' },
+      { q: 'Can I replace the free BlockerX extension without a subscription?', a: 'CleanBrowsing offers free domain filters and Cold Turkey includes timed website blocks in its free edition. For a permanent computer-level setup, nogoon offers 72 hours free and a $9 one-time activation.' },
+      { q: 'Does a BlockerX Chrome purchase include the Windows app?', a: 'BlockerX’s terms list Chrome and Windows as separate platforms for Premium. Check the purchase record for the platform you bought before installing another version.' },
+      { q: 'Will my BlockerX keywords work in nogoon?', a: 'nogoon uses a built-in adult-domain list and does not import custom keyword rules. If your main goal is filtering specific words, the BlockerX extension may be a better fit.' },
+      { q: 'Can a partner approve removal instead of receiving an alert?', a: 'Canopy documents a partner approval step for removal when protection is configured with an accountability partner. A BlockerX extension uninstall notification tells a buddy about removal.' },
+      { q: 'Does nogoon replace my phone blocker too?', a: 'The desktop app is for Mac and Windows. You will need a separate plan for managing what happens on your phone.' },
     ],
-    better: 'When you want one tool across your phone and your computer, with an accountability partner and a community built in. BlockerX covers Android and iOS; nogoon’s paid block does not.',
-    finalTitle: 'The block, without the plan',
+    sharedFaq: [],
+    finalTitle: 'Keep the block for $9 once',
+    finalText: 'Your free block ends automatically after 72 hours.\nChoose permanent blocking inside the app. No subscription.',
     related: ['porn-blocker', 'best-porn-blocker', 'accountability-app-alternative', 'free-porn-blocker'],
-  }),
+  },
   brand({
     slug: 'canopy-alternative',
     name: 'Canopy',

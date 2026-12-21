@@ -27,7 +27,7 @@ function diagram(id) {
     : `<span class="cmp-symbol">${icon(id)}</span>${visual[id]}`;
 }
 
-export function renderComparison(page, { home, css, meta, faq, schema, esc }) {
+export function renderComparison(page, { home, css, meta, faq, schema, esc, guide, guideCss }) {
   let html = home;
   function replace(start, end, content) {
     const a = html.indexOf(start);
@@ -39,22 +39,14 @@ export function renderComparison(page, { home, css, meta, faq, schema, esc }) {
   }
 
   const entries = page.ranking.map((item, index) => ({ ...item, rank: index + 1 }));
-  const list = {
-    '@context': 'https://schema.org', '@type': 'ItemList', name: page.title,
-    itemListElement: entries.map(({ rank, name, id }) => ({
-      '@type': 'ListItem', position: rank, name, url: `https://nogoon.io/${page.slug}#${id}`,
-    })),
-  };
   replace('  <!-- Primary Meta -->', '  <!-- Favicon -->', meta + '\n\n');
   replace('  <!-- Structured Data -->', '  <link rel="preconnect"', `${schema}
-  <script type="application/ld+json">
-${JSON.stringify(list, null, 2).replace(/</g, '\\u003c')}
-  </script>
 
 `);
   // No Tailwind utilities or full-size disk in the first viewport here.
   replace('  <link rel="preload" href="/floppy.png"', '  <!-- Google tag', `  <style>
 ${css}
+${guideCss}
   </style>
 
 `);
@@ -71,8 +63,8 @@ ${css}
   replace('  <div class="hero">', null, `  <div class="hero cmp-hero">
     <div class="cmp-intro">`);
   // Keep the home page's social proof immediately before the custom heading.
-  replace('    <h1>', '    <div class="download-btn-wrapper">', `      <h1><span class="lead">6 porn blockers,</span> <span class="highlight">ONE TEST.</span></h1>
-      <p class="subtitle">It’s 1 a.m. You want to turn yours off.<br>How many steps does it take?</p>
+  replace('    <h1>', '    <div class="download-btn-wrapper">', `      <h1><span class="lead">6 porn blockers,</span> <span class="highlight">RANKED.</span></h1>
+      <p class="subtitle">${esc(page.subtitle)}</p>
     </div>
     <div class="cmp-board">
       <div class="cmp-caption">
@@ -110,12 +102,12 @@ ${rows}
         </article>`).join('\n');
 
   replace('  <!-- ============================================================\n       PREMIUM MID SECTION', '      <!-- SECTION 4: Install / Pricing -->', `  <div class="premium-mid" id="how-it-works">
-    <div class="pm-header">
-      <h2 class="pm-headline">What keeps the block <span class="pm-gradient">IN PLACE?</span></h2>
-      <p class="cmp-method">We make nogoon. We ranked these setups for someone managing their own computer, from easiest to hardest to turn off. We’re independent of the other five companies.</p>
-      <p class="cmp-date">Based on official product guides reviewed in ${esc(page.reviewed)}</p>
-    </div>
     <main>
+${guide}
+      <div class="pm-header">
+        <h2 class="pm-headline">What keeps the block <span class="pm-gradient">IN PLACE?</span></h2>
+        <p class="cmp-method">The countdown starts with the easiest setup to change and ends with our pick for the hardest to switch off on your own.</p>
+      </div>
       <div class="cmp-reviews">
 ${reviews}
       </div>

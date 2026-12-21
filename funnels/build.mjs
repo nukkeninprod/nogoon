@@ -12,6 +12,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renderComparison } from './compare.mjs';
+import { guideSchema, guideHtml } from './guide.mjs';
 import core from './pages-core.mjs';
 import brands from './pages-brands.mjs';
 import { sharedFaq } from './shared.mjs';
@@ -21,6 +22,7 @@ const pub = path.join(root, 'public');
 const SITE = 'https://nogoon.io';
 const template = fs.readFileSync(path.join(root, 'funnels/template.html'), 'utf8');
 
+const guideCss = fs.readFileSync(path.join(root, 'funnels/guide.css'), 'utf8').trimEnd();
 const pages = [...core, ...brands];
 
 // Pages that already exist by hand and can be linked to from "related".
@@ -33,10 +35,10 @@ const esc = s => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 const BASE_FIELDS = ['slug', 'label', 'title', 'description', 'keywords', 'faq'];
-const TEMPLATE_FIELDS = ['h1', 'h1Highlight', 'subtitle', 's1', 's2', 's3', 'midTitle', 'finalTitle', 'finalText', 'related'];
+const TEMPLATE_FIELDS = ['h1', 'h1Highlight', 'subtitle', 'midTitle', 'finalTitle', 'finalText', 'related'];
 
 function check(p) {
-  const required = BASE_FIELDS.concat(p.ranking ? ['reviewed'] : TEMPLATE_FIELDS);
+  const required = BASE_FIELDS.concat(p.ranking ? ['guide', 'subtitle'] : TEMPLATE_FIELDS);
   for (const k of required) if (p[k] === undefined) throw new Error(`${p.slug || '?'}: missing "${k}"`);
   if (p.ranking) {
     for (const item of p.ranking) {
@@ -44,7 +46,7 @@ function check(p) {
         if (!item[field]) throw new Error(`${p.slug}: missing "${field}" on ${item.name || 'ranked entry'}`);
       }
     }
-  } else {
+  } else if (!p.guide) {
     for (const s of ['s1', 's2', 's3']) {
       if (!p[s].title || !p[s].text || !p[s].punch) throw new Error(`${p.slug}: ${s} needs title, text, punch`);
     }
@@ -99,15 +101,16 @@ function jsonld(p, items) {
       acceptedAnswer: { '@type': 'Answer', text: f.a },
     })),
   };
-  return `  <!-- Structured Data -->
-  <script type="application/ld+json">
-${JSON.stringify(data, null, 2).replace(/</g, '\\u003c').split('\n').map(l => '  ' + l).join('\n')}
-  </script>`;
+  const schemas = [data];
+  if (p.guide) schemas.push(...guideSchema(p, `${SITE}/${p.slug}`));
+  return '  <!-- Structured Data -->\n' + schemas.map(item => `  <script type="application/ld+json">
+${JSON.stringify(item, null, 2).replace(/</g, '\\u003c').split('\n').map(l => '  ' + l).join('\n')}
+  </script>`).join('\n');
 }
 
-function faqHtml(items) {
+function faqHtml(items, interactive) {
   return items.map(f => `      <div class="faq-item">
-        <div class="faq-q">${esc(f.q)}</div>
+        ${interactive ? `<button type="button" class="faq-q" aria-expanded="false">${esc(f.q)}</button>` : `<div class="faq-q">${esc(f.q)}</div>`}
         <div class="faq-a">
           <p>${esc(f.a)}</p>
         </div>
@@ -167,11 +170,12 @@ function relatedHtml(p, bySlug) {
 
 function render(p, bySlug) {
   const items = faqItems(p);
+  const guide = p.guide ? guideHtml(p, esc) : '';
   // The ranking uses the live home page shell, as in howto.mjs.
   if (p.ranking) return renderComparison(p, {
     home: fs.readFileSync(path.join(pub, 'index.html'), 'utf8'),
     css: fs.readFileSync(path.join(root, 'funnels/compare.css'), 'utf8').trimEnd(),
-    meta: meta(p), faq: items, schema: jsonld(p, items), esc,
+    guide, guideCss, meta: meta(p), faq: items, schema: jsonld(p, items), esc,
   });
   const values = {
     meta: meta(p),
@@ -179,20 +183,30 @@ function render(p, bySlug) {
     h1: esc(p.h1),
     h1Highlight: esc(p.h1Highlight),
     subtitle: esc(p.subtitle),
-    s1Title: esc(p.s1.title), s1Text: esc(p.s1.text), s1Punch: esc(p.s1.punch),
-    s2Title: esc(p.s2.title), s2Text: esc(p.s2.text), s2Punch: esc(p.s2.punch),
-    s3Title: esc(p.s3.title), s3Text: esc(p.s3.text), s3Punch: esc(p.s3.punch),
+    ...(!p.guide && {
+      s1Title: esc(p.s1.title), s1Text: esc(p.s1.text), s1Punch: esc(p.s1.punch),
+      s2Title: esc(p.s2.title), s2Text: esc(p.s2.text), s2Punch: esc(p.s2.punch),
+      s3Title: esc(p.s3.title), s3Text: esc(p.s3.text), s3Punch: esc(p.s3.punch),
+    }),
+    guide,
+    guideStyle: guide ? `\n  <style>\n${guideCss}\n  </style>` : '',
+    guideJump: guide ? '    <a class="guide-jump" href="#comparison">Compare options <span aria-hidden="true">↓</span></a>\n' : '',
     shameText: esc(p.shameText || '...and nothing stopped you'),
     blockedText: esc(p.blockedText || '✓ Blocked — nothing here'),
     compare: compareHtml(p),
     extra: extraHtml(p),
     midTitle: esc(p.midTitle),
-    faq: faqHtml(items),
+    faq: faqHtml(items, p.guide),
+    guideExpand: guide ? `\n        q.setAttribute('aria-expanded', String(!wasOpen));` : '',
     finalTitle: esc(p.finalTitle),
     finalText: esc(p.finalText).replace(/\n/g, '<br>'),
     related: relatedHtml(p, bySlug),
   };
-  const out = template.replace(/\{\{(\w+)\}\}/g, (m, k) => {
+  // Keep the normal shell and all three existing CTAs. A guide takes the
+  // place of the story illustrations on the five non-ranked comparisons.
+  const layout = template.replace(/\{\{storyStart\}\}([\s\S]*?)\{\{storyEnd\}\}/,
+    (_, story) => guide ? '  <main>\n{{guide}}\n  </main>\n\n' : story);
+  const out = layout.replace(/\{\{(\w+)\}\}/g, (m, k) => {
     if (!(k in values)) throw new Error(`${p.slug}: template wants "${k}"`);
     return values[k];
   });

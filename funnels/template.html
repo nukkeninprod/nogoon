@@ -970,7 +970,7 @@
     .fn-related { position: relative; z-index: 1; max-width: 860px; margin: 0 auto; padding: 0 1.5rem 3rem; text-align: center; font-size: 0.9rem; color: var(--muted); line-height: 2; }
     .fn-related a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; margin: 0 0.5rem; white-space: nowrap; }
     .fn-related a:hover { color: var(--text); }
-  </style>
+  </style>{{guideStyle}}
   <!-- Google tag (gtag.js) — Google Ads + GA4 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17897044845"></script>
   <script>
@@ -1032,9 +1032,9 @@
       </a>
     </div>
     <span class="cta-sub">Free for 72 hours. Then $9 once. No account, no subscription.</span>
-  </div>
+{{guideJump}}  </div>
 
-  <!-- Story sections -->
+{{storyStart}}  <!-- Story sections -->
   <div class="story-sections">
 
     <!-- Section 1 -->
@@ -1101,7 +1101,7 @@
 
   </div>
 
-{{compare}}{{extra}}  <!-- Mid-page CTA -->
+{{compare}}{{extra}}{{storyEnd}}  <!-- Mid-page CTA -->
   <div class="mid-cta" style="text-align: center; padding: 4rem 1.5rem 5rem; position: relative; z-index: 1;">
     <h2 style="margin-bottom: 1rem;">{{midTitle}}</h2>
     <div style="font-size: 2rem; color: var(--muted); margin-bottom: 1.5rem; animation: bounce 2s infinite;">↓</div>
@@ -1149,7 +1149,7 @@
     document.querySelectorAll('.faq-q').forEach(q => {
       q.addEventListener('click', () => {
         const wasOpen = q.parentElement.classList.contains('open');
-        q.parentElement.classList.toggle('open');
+        q.parentElement.classList.toggle('open');{{guideExpand}}
         if (!wasOpen) track('faq_open', { question: q.textContent.trim().slice(0, 50) });
       });
     });
