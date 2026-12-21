@@ -24,7 +24,7 @@ test('the three directories expose all the tracked links even without JavaScript
 });
 
 test('the compact and full footer keep their navigation and back-to-top target', () => {
-  for (const slug of ['index', 'about', 'ios', 'block-porn-permanently', 'porn-blocker']) {
+  for (const slug of ['index', 'about', 'pricing', 'ios', 'block-porn-permanently', 'porn-blocker']) {
     const html = read(slug + '.html');
     assert.match(html, /href="\/footer.css"/);
     assert.equal(html.split('id="top"').length, 2, slug);

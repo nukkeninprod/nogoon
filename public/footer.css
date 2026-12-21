@@ -10,7 +10,10 @@ footer {
   position: relative;
   z-index: 1;
   isolation: isolate;
+  /* Contain the logo margins without letting focus scroll the oversized sky. */
+  display: flow-root;
   overflow: hidden;
+  overflow: clip;
   color: #e4edff;
   background: #060c1b;
   font: 400 14px/1.5 Inter, system-ui, sans-serif;
