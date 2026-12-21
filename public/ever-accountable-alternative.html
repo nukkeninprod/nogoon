@@ -96,952 +96,14 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-
-    :root {
-      --bg: #0B1120;
-      --card: #111827;
-      --border: rgba(161, 234, 251, 0.15);
-      --text: #fafafa;
-      --muted: #94a3b8;
-      --accent: #00555A;
-      --accent-glow: rgba(0, 85, 90, 0.25);
-      --red: #ef4444;
-      --blue: #A1EAFB;
-    }
-
-    body {
-      font-family: 'Inter', -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* ── Unicorn Studio background ── */
-    .cyber-bg {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-      width: 100%;
-      height: 100%;
-    }
-
-    .hero, section, .story-sections, .final-cta, footer, #faq, header {
-      position: relative;
-      z-index: 1;
-    }
-
-    /* ── Header ── */
-    header {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 10;
-      padding: 1.5rem 2rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: transparent;
-      border-bottom: none;
-    }
-
-
-    header nav {
-      position: absolute;
-      right: 2rem;
-      display: flex;
-      align-items: center;
-      gap: 1.25rem;
-    }
-    header nav a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: .85rem;
-      transition: color .2s;
-    }
-    header nav a:hover {
-      color: var(--text);
-    }
-
-    /* ── Hero ── */
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 2rem 1.5rem;
-      position: relative;
-      gap: 0.25rem;
-    }
-
-    .hero::before {
-      content: '';
-      position: absolute;
-      top: -50%;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 600px;
-      height: 600px;
-      background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.4rem 1rem;
-      border: 1px solid var(--border);
-      border-radius: 100px;
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-bottom: 2rem;
-      backdrop-filter: blur(10px);
-    }
-
-    .badge .dot {
-      width: 6px;
-      height: 6px;
-      background: var(--accent);
-      border-radius: 50%;
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.4; }
-    }
-
-    h1 {
-      font-size: clamp(2.4rem, 8vw, 4.5rem);
-      font-weight: 900;
-      line-height: 1.08;
-      letter-spacing: -0.03em;
-      margin-bottom: 1.25rem;
-      max-width: 750px;
-      color: var(--text);
-    }
-
-    h1 .highlight {
-      background: linear-gradient(135deg, #A1EAFB, #d4f5fd);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      letter-spacing: 0.04em;
-    }
-
-    .subtitle {
-      font-size: clamp(1.05rem, 3vw, 1.3rem);
-      color: #b0b0b0 ;
-      max-width: 520px;
-      line-height: 1.6;
-      margin-bottom: 1.75rem;
-    }
-
-    .arrow-hint {
-      color: var(--muted);
-      font-size: 1.8rem;
-      margin-bottom: 0.75rem;
-      animation: bounce 2s infinite;
-      user-select: none;
-    }
-
-    @keyframes bounce {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(6px); }
-    }
-
-    /* ── Terminal preview ── */
-    .terminal {
-      background: var(--card);
-      border: 1px solid rgba(0, 85, 90, 0.4);
-      border-radius: 12px;
-      padding: 1.25rem 1.5rem;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.85rem;
-      text-align: left;
-      max-width: 550px;
-      width: 100%;
-      margin-bottom: 2.5rem;
-      position: relative;
-      box-shadow:
-        0 0 20px rgba(161, 234, 251, 0.08),
-        0 0 60px rgba(161, 234, 251, 0.05),
-        0 4px 40px rgba(0, 85, 90, 0.15);
-    }
-
-    .terminal .copy-btn {
-      position: absolute;
-      top: 1rem;
-      right: 1rem;
-      background: #ffffff;
-      border: 1px solid #ffffff;
-      color: #000000;
-      font-weight: 700;
-      padding: 0.4rem 0.9rem;
-      border-radius: 6px;
-      font-size: 0.78rem;
-      font-family: 'Inter', sans-serif;
-      cursor: pointer;
-      transition: all 0.2s;
-      z-index: 2;
-      box-shadow: 0 0 0 0 rgba(255,255,255,0);
-    }
-
-    .terminal .copy-btn:hover {
-      background: #f0f0f0;
-      border-color: #ffffff;
-      box-shadow: 0 0 18px rgba(255,255,255,0.25);
-    }
-
-    .terminal .copy-btn.copied {
-      background: #00555A;
-      color: #fff;
-      border-color: #00555A;
-    }
-
-    .terminal-bar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 1rem;
-      min-height: 14px;
-    }
-
-    .terminal-title {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.7rem;
-      color: var(--muted);
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .terminal-dots {
-      display: flex;
-      gap: 6px;
-    }
-
-    .terminal-dots span {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-    }
-
-    .terminal-dots span:nth-child(1) { background: #ff5f57; }
-    .terminal-dots span:nth-child(2) { background: #ffbd2e; }
-    .terminal-dots span:nth-child(3) { background: #28c840; }
-
-    .terminal-win-bar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      width: 100%;
-    }
-
-    .terminal-win-bar .win-icon {
-      width: 14px;
-      height: 14px;
-      opacity: 0.5;
-    }
-
-    .terminal-win-bar .win-title {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.7rem;
-      color: var(--muted);
-      flex: 1;
-    }
-
-    .terminal-win-bar .win-controls {
-      display: flex;
-      gap: 10px;
-      font-size: 0.75rem;
-      color: #555;
-    }
-
-    .terminal code {
-      color: #fff;
-      word-break: break-all;
-      line-height: 1.6;
-      cursor: pointer;
-      display: block;
-      padding: 0.25rem 0.4rem;
-      margin: -0.25rem -0.4rem;
-      border-radius: 6px;
-      transition: background 0.15s ease;
-      position: relative;
-    }
-
-    .terminal code:hover {
-      background: rgba(161, 234, 251, 0.08);
-    }
-
-    .terminal code:active {
-      background: rgba(161, 234, 251, 0.16);
-    }
-
-    .terminal .prompt {
-      color: var(--muted);
-    }
-
-    /* ── CTA Buttons ── */
-    .cta-row {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      flex-wrap: wrap;
-      justify-content: center;
-      margin-top: 0.25rem;
-    }
-
-    .cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.75rem;
-      background: #ffffff;
-      color: #000000;
-      font-weight: 700;
-      font-size: 1.05rem;
-      padding: 0.9rem 2.2rem;
-      border-radius: 12px;
-      border: none;
-      cursor: pointer;
-      text-decoration: none;
-      transition: all 0.2s;
-      position: relative;
-      z-index: 1;
-    }
-
-    .cta:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 30px var(--accent-glow);
-    }
-
-    /* ── Download button (same as the home page) ── */
-    @property --angle {
-      syntax: '<angle>';
-      initial-value: 0deg;
-      inherits: false;
-    }
-    @keyframes border-beam {
-      0% { --angle: 65deg; animation-timing-function: cubic-bezier(0.5, 0.15, 0.5, 0.85); }
-      50% { --angle: 245deg; animation-timing-function: cubic-bezier(0.5, 0.15, 0.5, 0.85); }
-      100% { --angle: 425deg; }
-    }
-    .animate-border-beam { animation: border-beam 3.2s linear infinite; }
-    .terminal-beam {
-      position: absolute;
-      inset: var(--inset);
-      border-radius: inherit;
-      pointer-events: none;
-      background: conic-gradient(from var(--angle), transparent 45%, var(--terminal-teal) 65%, color-mix(in oklch, var(--terminal-teal), white 70%) 78%, white 83%, transparent 88%);
-    }
-    .terminal-beam.glow { filter: blur(12px); opacity: 0.7; }
-    .download-btn-wrapper {
-      --terminal-teal: #38bdf8;
-      --inset: -1.5px;
-      position: relative;
-      display: inline-block;
-      border-radius: 14px;
-      cursor: pointer;
-      margin-bottom: 1rem;
-    }
-    .cta.download-btn {
-      background: #ffffff;
-      border: 1px solid #ffffff;
-      color: #000000;
-      font-weight: 700;
-      font-size: 1.05rem;
-      padding: 0.9rem 2.2rem;
-      border-radius: 12px;
-      cursor: pointer;
-      text-decoration: none;
-      transition: box-shadow 0.2s;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.75rem;
-      position: relative;
-      overflow: hidden;
-      z-index: 1;
-      box-shadow: 0 0 30px rgba(56, 189, 248, 0.25);
-    }
-    .download-btn-wrapper:hover .cta.download-btn {
-      box-shadow: 0 0 55px rgba(56, 189, 248, 0.65), 0 0 120px rgba(56, 189, 248, 0.3);
-    }
-
-    .cta-secondary {
-      background: transparent;
-      border: 1px solid rgba(161, 234, 251, 0.35);
-      color: rgba(161, 234, 251, 0.9);
-      font-weight: 600;
-      font-size: 1.05rem;
-      padding: 0.9rem 2rem;
-      border-radius: 12px;
-      cursor: pointer;
-      text-decoration: none;
-      transition: all 0.2s;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .cta-secondary:hover {
-      background: rgba(161, 234, 251, 0.06);
-      border-color: rgba(161, 234, 251, 0.6);
-      transform: translateY(-2px);
-    }
-
-    .cta-secondary svg {
-      width: 20px;
-      height: 20px;
-      flex-shrink: 0;
-    }
-
-    .cta-sub {
-      display: block;
-      font-size: 0.8rem;
-      color: #b0b0b0;
-      margin-top: 0.75rem;
-      text-align: center;
-    }
-
-    /* ── How it works ── */
-    section {
-      padding: 5rem 1.5rem;
-      max-width: 800px;
-      margin: 0 auto;
-    }
-
-    h2 {
-      font-size: clamp(1.5rem, 5vw, 2.5rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 3rem;
-      text-align: center;
-    }
-
-    .steps {
-      display: flex;
-      flex-direction: column;
-      gap: 2rem;
-    }
-
-    .step {
-      display: flex;
-      gap: 1.25rem;
-      align-items: flex-start;
-    }
-
-    .step-num {
-      flex-shrink: 0;
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: var(--accent-glow);
-      border: 1px solid rgba(0, 85, 90, 0.4);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 1rem;
-      color: #A1EAFB;
-    }
-
-    .step-text h3 {
-      font-size: 1.1rem;
-      font-weight: 700;
-      margin-bottom: 0.3rem;
-    }
-
-    .step-text p {
-      color: var(--muted);
-      font-size: 0.95rem;
-      line-height: 1.5;
-    }
-
-    /* ── Comparison ── */
-    .comparison {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5rem;
-      margin-top: 2rem;
-    }
-
-    .comp-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.5rem;
-    }
-
-    .comp-card.bad {
-      border-color: rgba(239, 68, 68, 0.2);
-    }
-
-    .comp-card.good {
-      border-color: rgba(0, 85, 90, 0.4);
-      background: linear-gradient(135deg, rgba(0, 85, 90, 0.08), transparent);
-    }
-
-    .comp-card h3 {
-      font-size: 1rem;
-      margin-bottom: 1rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .comp-card ul {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-    }
-
-    .comp-card ul li {
-      font-size: 0.85rem;
-      color: var(--muted);
-      display: flex;
-      align-items: flex-start;
-      gap: 0.5rem;
-      line-height: 1.4;
-    }
-
-    .comp-card.bad ul li::before {
-      content: '✘';
-      color: var(--red);
-      flex-shrink: 0;
-    }
-
-    .comp-card.good ul li::before {
-      content: '✓';
-      color: #A1EAFB;
-      flex-shrink: 0;
-    }
-
-    /* ── FAQ ── */
-    .faq-list {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .faq-item {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-    }
-
-    .faq-q {
-      padding: 1.25rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.95rem;
-      user-select: none;
-    }
-
-    .faq-q::after {
-      content: '+';
-      font-size: 1.3rem;
-      color: var(--muted);
-      transition: transform 0.2s;
-    }
-
-    .faq-item.open .faq-q::after {
-      transform: rotate(45deg);
-    }
-
-    .faq-a {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.3s ease;
-    }
-
-    .faq-item.open .faq-a {
-      max-height: 300px;
-    }
-
-    .faq-a p {
-      padding: 0 1.25rem 1.25rem;
-      color: var(--muted);
-      font-size: 0.9rem;
-      line-height: 1.6;
-    }
-
-    /* ── Social proof ── */
-    .proof {
-      text-align: center;
-      padding: 3rem 1.5rem;
-    }
-
-    .proof-num {
-      font-size: clamp(2.5rem, 8vw, 4rem);
-      font-weight: 900;
-      color: #A1EAFB;
-    }
-
-    .proof-label {
-      color: var(--muted);
-      font-size: 1rem;
-      margin-top: 0.25rem;
-    }
-
-    /* ── Final CTA ── */
-    .final-cta {
-      text-align: center;
-      padding: 5rem 1.5rem 6rem;
-    }
-
-    .final-cta h2 {
-      margin-bottom: 1rem;
-    }
-
-    .final-cta p {
-      color: var(--muted);
-      margin-bottom: 2rem;
-      font-size: 1.05rem;
-    }
-
-    /* ── OS Tabs ── */
-    .os-tabs {
-      display: flex;
-      gap: 0.5rem;
-      margin-bottom: 0.75rem;
-    }
-
-    .os-tab {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 0.4rem 1rem;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      font-family: 'Inter', sans-serif;
-      cursor: pointer;
-      transition: all 0.2s;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-
-    .os-tab svg {
-      width: 16px;
-      height: 16px;
-      fill: currentColor;
-    }
-
-    .os-tab.active {
-      background: rgba(0, 85, 90, 0.15);
-      border-color: rgba(161, 234, 251, 0.4);
-      color: #A1EAFB;
-    }
-
-    /* ── Responsive ── */
-    @media (max-width: 600px) {
-      .comparison {
-        grid-template-columns: 1fr;
-      }
-
-      .terminal {
-        font-size: 0.75rem;
-      }
-    }
-
-    /* ── Story sections ── */
-    .story-section {
-      display: flex;
-      align-items: center;
-      gap: 4rem;
-      padding: 6rem 2rem;
-      max-width: 960px;
-      margin: 0 auto;
-      opacity: 1;
-      transform: translateY(0);
-      transition: opacity 0.8s ease, transform 0.8s ease;
-    }
-    .story-section.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    .story-section:nth-child(even) {
-      flex-direction: row-reverse;
-    }
-    .story-text {
-      flex: 1;
-    }
-    .story-text h2 {
-      font-size: clamp(1.5rem, 4vw, 2.2rem);
-      font-weight: 800;
-      margin-bottom: 1rem;
-      line-height: 1.15;
-      text-align: left;
-    }
-    .story-text p {
-      color: var(--muted);
-      font-size: 1.05rem;
-      line-height: 1.7;
-      text-align: left;
-    }
-    .story-illustration {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 260px;
-    }
-
-    /* Illustration 1: Browser tab typing animation */
-    .illust-browser {
-      width: 100%;
-      max-width: 340px;
-      background: #152238;
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
-    }
-    .illust-browser-bar {
-      background: #1a2d48;
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .illust-browser-dots {
-      display: flex;
-      gap: 5px;
-    }
-    .illust-browser-dots span {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-    }
-    .illust-browser-dots span:nth-child(1) { background: #ff5f57; }
-    .illust-browser-dots span:nth-child(2) { background: #ffbd2e; }
-    .illust-browser-dots span:nth-child(3) { background: #28c840; }
-    .illust-url-bar {
-      flex: 1;
-      background: #1E293B;
-      border-radius: 6px;
-      padding: 5px 10px;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.75rem;
-      color: #999;
-      overflow: hidden;
-      white-space: nowrap;
-    }
-    .illust-url-bar .typed-text {
-      color: #ccc;
-      border-right: 2px solid #A1EAFB;
-      padding-right: 2px;
-      animation: blink-cursor 0.8s infinite;
-    }
-    @keyframes blink-cursor {
-      0%, 100% { border-color: #A1EAFB; }
-      50% { border-color: transparent; }
-    }
-    .illust-browser-body {
-      padding: 2rem;
-      text-align: center;
-      min-height: 120px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .illust-browser-body .shame-text {
-      color: #555;
-      font-size: 0.85rem;
-      font-style: italic;
-      opacity: 0;
-      animation: fade-shame 6s infinite;
-    }
-    @keyframes fade-shame {
-      0%, 40% { opacity: 0; }
-      55%, 80% { opacity: 1; }
-      100% { opacity: 0; }
-    }
-
-    /* Illustration 2: App icon with trash animation */
-    .illust-app-stack {
-      position: relative;
-      width: 200px;
-      height: 200px;
-    }
-    .illust-app-icon {
-      width: 80px;
-      height: 80px;
-      border-radius: 18px;
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2rem;
-      box-shadow: 0 8px 30px rgba(0,0,0,0.3);
-    }
-    .illust-app-icon.blocker {
-      background: linear-gradient(135deg, #e74c3c, #c0392b);
-      animation: app-drag 4s ease-in-out infinite;
-    }
-    @keyframes app-drag {
-      0%, 30% { transform: translate(-50%, -50%) rotate(0deg); opacity: 1; }
-      60% { transform: translate(60px, 60px) rotate(15deg); opacity: 0.6; }
-      70% { transform: translate(60px, 60px) rotate(15deg) scale(0.3); opacity: 0; }
-      71%, 100% { transform: translate(-50%, -50%) rotate(0deg); opacity: 0; }
-    }
-    .illust-trash {
-      position: absolute;
-      bottom: 5px;
-      right: 15px;
-      font-size: 2rem;
-      opacity: 0.3;
-      animation: trash-glow 4s ease-in-out infinite;
-    }
-    @keyframes trash-glow {
-      0%, 50% { opacity: 0.3; }
-      65% { opacity: 1; transform: scale(1.15); }
-      80%, 100% { opacity: 0.3; transform: scale(1); }
-    }
-    .illust-app-back {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      opacity: 0;
-      animation: app-reappear 4s ease-in-out infinite;
-    }
-    @keyframes app-reappear {
-      0%, 75% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
-      90%, 100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-    }
-    .illust-app-back .blocker { animation: none; opacity: 1; transform: none; position: static; }
-
-    /* Illustration 3: Search bar with fading results */
-    .illust-rewire {
-      width: 100%;
-      max-width: 300px;
-    }
-    .illust-search-bar {
-      background: #1a2d48;
-      border-radius: 10px;
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
-      border: 1px solid #1e3a5f;
-    }
-    .illust-search-bar .search-icon {
-      color: #555;
-      font-size: 1rem;
-    }
-    .illust-search-bar .search-text {
-      color: #777;
-      font-size: 0.85rem;
-      font-family: 'Inter', sans-serif;
-    }
-    .illust-results {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .illust-result-line {
-      height: 10px;
-      background: #e74c3c;
-      border-radius: 5px;
-      animation: result-fade 3s ease-in-out infinite;
-    }
-    .illust-result-line:nth-child(1) { width: 85%; animation-delay: 0s; }
-    .illust-result-line:nth-child(2) { width: 70%; animation-delay: 0.15s; }
-    .illust-result-line:nth-child(3) { width: 60%; animation-delay: 0.3s; }
-    .illust-result-line:nth-child(4) { width: 40%; animation-delay: 0.45s; }
-    @keyframes result-fade {
-      0%, 20% { opacity: 0.7; background: #e74c3c; }
-      50% { opacity: 0.15; background: #333; }
-      80%, 100% { opacity: 0; background: #333; width: 0; }
-    }
-    .illust-blocked-msg {
-      text-align: center;
-      margin-top: 1rem;
-      font-size: 0.8rem;
-      color: #28c840;
-      font-weight: 600;
-      opacity: 0;
-      animation: blocked-appear 3s ease-in-out infinite;
-    }
-    @keyframes blocked-appear {
-      0%, 40% { opacity: 0; }
-      60%, 90% { opacity: 1; }
-      100% { opacity: 0; }
-    }
-
-    @media (max-width: 700px) {
-      .story-section, .story-section:nth-child(even) {
-        flex-direction: column;
-        gap: 2rem;
-        padding: 4rem 1.5rem;
-        text-align: center;
-      }
-      .story-text h2, .story-text p {
-        text-align: center;
-      }
-    }
-  </style>
+  <link rel="preload" href="/floppy.png" as="image">
+  <link rel="stylesheet" href="/home.css">
   <link rel="stylesheet" href="/hero-proof.css">
   <link rel="stylesheet" href="/footer.css">
-  <link rel="stylesheet" href="/brand.css">
-  <style>
-    /* ── Funnel pages: headlines run longer than the home page's, so the hero title is a step smaller ── */
-    h1 { font-size: clamp(2.1rem, 6.4vw, 3.6rem); max-width: 860px; }
-    /* Longer headlines must not slide under the absolutely-positioned header. */
-    .hero { padding-top: 6rem; padding-bottom: 3rem; overflow-x: clip; }
-    @media (max-width: 560px) {
-      .hero { padding-inline: 1rem; padding-top: 5.5rem; }
-      .hero h1 { font-size: clamp(1.7rem, 8.2vw, 2.1rem); }
-      .hero .subtitle { font-size: 1rem; line-height: 1.45; }
-      .hero .cta.download-btn { padding-inline: 1rem; font-size: .95rem; }
-    }
+  <link rel="stylesheet" href="/landing.css">
+  <link rel="stylesheet" href="/funnels.css">
+  <script defer src="/landing.js"></script>
 
-    /* ── Funnel page blocks (compare table, extra block, related links) ── */
-    .fn-block { position: relative; z-index: 1; max-width: 860px; margin: 0 auto; padding: 2rem 1.5rem 3rem; }
-    .fn-block h2 { font-size: clamp(1.5rem, 4vw, 2.2rem); font-weight: 800; line-height: 1.15; margin-bottom: 1.25rem; text-align: center; }
-    .fn-block p { color: var(--muted); font-size: 1.05rem; line-height: 1.7; }
-    .fn-block p + p { margin-top: 0.8rem; }
-    .fn-block a { color: var(--blue); }
-    .fn-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; background: rgba(17, 24, 39, 0.75); }
-    .fn-table { width: 100%; border-collapse: collapse; font-size: 0.98rem; min-width: 520px; }
-    .fn-table th, .fn-table td { padding: 0.9rem 1.1rem; text-align: left; vertical-align: top; line-height: 1.5; border-bottom: 1px solid var(--border); }
-    .fn-table tr:last-child td { border-bottom: 0; }
-    .fn-table thead th { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; }
-    .fn-table tbody th { color: var(--muted); font-weight: 600; width: 26%; }
-    .fn-table td { color: #d7dee8; }
-    .fn-table td.fn-us { color: #fff; font-weight: 600; background: rgba(0, 85, 90, 0.18); }
-    .fn-note { font-size: 0.85rem !important; margin-top: 0.9rem; text-align: center; }
-    @media (max-width: 640px) {
-      /* Keep all three columns on screen: the nogoon column is the point of the table. */
-      .fn-table { min-width: 0; font-size: 0.82rem; }
-      .fn-table th, .fn-table td { padding: 0.65rem 0.55rem; }
-      .fn-table tbody th { width: 22%; }
-      .fn-table thead th { font-size: 0.68rem; letter-spacing: 0.03em; }
-    }
-    .fn-list { list-style: none; display: grid; gap: 0.7rem; margin-top: 1rem; }
-    .fn-list li { border: 1px solid var(--border); border-radius: 12px; padding: 0.85rem 1.1rem; color: #d7dee8; line-height: 1.5; background: rgba(17, 24, 39, 0.75); }
-    .fn-related { position: relative; z-index: 1; max-width: 860px; margin: 0 auto; padding: 0 1.5rem 3rem; text-align: center; font-size: 0.9rem; color: var(--muted); line-height: 2; }
-    .fn-related a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; margin: 0 0.5rem; white-space: nowrap; }
-    .fn-related a:hover { color: var(--text); }
-  </style>
   <!-- Google tag (gtag.js) — Google Ads + GA4 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17897044845"></script>
   <script>
@@ -1065,124 +127,164 @@
     })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
   </script>
 </head>
-<body>
+<body class="landing funnel">
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute"><symbol id="apple-icon" viewBox="0 0 24 24"><path d="M17.08 1c.12 1.26-.44 2.56-1.24 3.48-.81.96-2.14 1.7-3.41 1.61-.16-1.2.45-2.5 1.22-3.36C14.5 1.76 15.92 1.06 17.08 1ZM20.9 16.9c-.35 1-.86 1.96-1.47 2.87-.95 1.39-1.95 2.88-3.47 2.91-1.49.03-1.97-.88-3.69-.88-1.71 0-2.25.85-3.64.91-1.47.05-2.58-1.5-3.54-2.87-1.93-2.82-3.43-7.98-1.43-11.45 1-1.73 2.77-2.83 4.68-2.86 1.46-.02 2.85.99 3.74.99.87 0 2.55-1.2 4.3-1.02.73.03 2.78.3 4.1 2.24-.1.07-2.43 1.43-2.41 4.29.03 3.4 2.79 4.77 2.83 4.87Z"/></symbol></svg>
 
-  <!-- Unicorn Studio background -->
-  <div class="cyber-bg" data-us-project="nqjFCHlAg41OBQKXsVqT" style="width:100%; height:100%"></div>
+  <!-- Hero Wrapper -->
+  <div class="hero-wrapper">
+    <!-- Unicorn Studio background -->
+    <div class="cyber-bg" aria-hidden="true" data-us-project="nqjFCHlAg41OBQKXsVqT"></div>
 
-  <!-- Header -->
-  <header>
-    <a href="/">
-      <img src="/logo.svg" alt="nogoon" class="header-logo">
-    </a>
-    <nav>
-      <a href="/">Home</a>
-      <a href="/blog">Blog</a>
+    <canvas class="signal" aria-hidden="true"></canvas>
+    <header class="new-header">
+    <nav class="header-inner" aria-label="Main navigation">
+      <details class="platform">
+        <summary aria-label="Select operating system"><svg class="os-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><use href="#apple-icon"/></svg><span>macOS</span><svg class="chevron" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="platform-list">
+          <a data-os="mac" href="?platform=mac"><svg class="os-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><use href="#apple-icon"/></svg>macOS</a>
+          <a data-os="windows" href="?platform=windows"><svg class="os-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M2 2h9v9H2zm11 0h9v9h-9zM2 13h9v9H2zm11 0h9v9h-9z"/></svg>Windows</a>
+        </div>
+      </details>
+
+      <!-- Middle: Logo -->
+      <div class="header-center">
+        <a href="/" class="header-brand" aria-label="Nogoon home">
+          <img src="/logo.svg" alt="nogoon" class="brand-mark">
+        </a>
+      </div>
+
+      <!-- Right: Links -->
+      <button class="nav-toggle" type="button" aria-controls="nav-links" aria-expanded="false" aria-label="Navigation menu"><span></span><span></span></button>
+      <div class="header-right" id="nav-links">
+        <a href="#how-it-works" class="header-item" onclick="if(typeof track==='function')track('nav_click',{location:'header',label:'how_it_works'})">How it works</a>
+        <a href="/pricing" class="header-item" onclick="if(typeof track==='function')track('nav_click',{location:'header',label:'pricing'})">Pricing</a>
+        <a href="#faq" class="header-item" onclick="if(typeof track==='function')track('nav_click',{location:'header',label:'faq'})">FAQ</a>
+        <a href="/about" class="header-item" onclick="if(typeof track==='function')track('nav_click',{location:'header',label:'about'})">About us</a>
+        <a href="/blog" class="header-item" onclick="if(typeof track==='function')track('nav_click',{location:'header',label:'blog'})">Blog<svg width="14" height="14" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
     </nav>
   </header>
 
   <!-- Hero -->
   <div class="hero">
     <p class="hero-proof">Join 500+ people blocking porn</p>
-    <h1>
-      Not a weekly report.<br>
-      <span class="highlight">A BLOCK</span>
-    </h1>
-
-    <p class="subtitle">
-      Ever Accountable sends your partner a report of what you viewed. nogoon makes adult sites not load on your Mac or PC, and tells no one.
-    </p>
-
-    
-
-    <div class="download-btn-wrapper">
-      <div aria-hidden="true" class="terminal-beam glow animate-border-beam"></div>
-      <div aria-hidden="true" class="terminal-beam animate-border-beam"></div>
-      <a class="cta download-btn" href="https://pub-a2492cfac08a428b86bea0af43d3bd94.r2.dev/Nogoon-0.1.0-universal.dmg" onclick="if(typeof track==='function')track('download_click',{location:'hero'})">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-        Download for Mac Free
-      </a>
+    <h1><span class="lead">Not a weekly report.</span> <span class="highlight">A BLOCK</span></h1>
+    <p class="subtitle">Ever Accountable sends your partner a report of what you viewed. nogoon makes adult sites not load on your Mac or PC, and tells no one.</p>
+    <div class="hero-download">
+      <div class="download-btn-wrapper">
+        <div aria-hidden="true" class="terminal-beam glow animate-border-beam"></div>
+        <div aria-hidden="true" class="terminal-beam animate-border-beam"></div>
+        <a class="cta download-btn" id="btn-download-mac" href="https://pub-a2492cfac08a428b86bea0af43d3bd94.r2.dev/Nogoon-0.1.0-universal.dmg" onclick="if(typeof track==='function')track('download_click',{location:'hero'})"><svg class="os-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><use href="#apple-icon"/></svg><span>Download for Mac Free</span><svg class="save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></a>
+      </div>
+      <div class="hero-download-meta">
+        <p class="ask-ai"><a href="https://chatgpt.com/?q=I'm%20about%20to%20install%20Nogoon%20(nogoon.io)%2C%20a%20porn%20blocker%20app%20for%20Mac.%20It%20asks%20for%20my%20administrator%20password.%20According%20to%20its%20website%2C%20the%20app%20does%20three%20things%3A%20(1)%20sets%20my%20DNS%20to%20CleanBrowsing's%20adult%20content%20filter%2C%20(2)%20adds%20adult%20sites%20to%20my%20system%20hosts%20blocklist%2C%20(3)%20forces%20SafeSearch%20on%20Google%20and%20Bing.%20Does%20any%20of%20this%20sound%20malicious%20or%20harmful%2C%20or%20is%20it%20what%20a%20legitimate%20porn%20blocker%20would%20do%3F%20Answer%20briefly." target="_blank" rel="noopener" onclick="if(typeof track==='function')track('click_ask_gpt',{location:'hero'})">Ask ChatGPT if it&rsquo;s safe</a></p>
+        <ul class="assurances">
+          <li>No account</li>
+          <li>No subscription</li>
+        </ul>
+      </div>
     </div>
-    <span class="cta-sub">Free for 72 hours. Then $9 once. No account, no subscription.</span>
-    <div class="offer-links">
-      <a href="/terms.html#refunds">30-day money-back guarantee</a>
-      <a href="mailto:support@nogoon.io">24/7 support</a>
+    <div class="hero-product" role="group" aria-label="Free for 72 hours. Then $9 once.">
+      <div class="hero-license">
+        <p class="hero-price">
+          <strong><span>$</span>9</strong>
+          <span class="hero-terms">One-time payment<small>Try it free for 72 hours</small></span>
+          <svg class="license-seal" viewBox="0 0 100 48" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="iridescent" x1="0" y1="0" x2="1" y2=".6">
+                <stop stop-color="#1caaff"/><stop offset=".18" stop-color="#c5ffff"/>
+                <stop offset=".47" stop-color="#409cff"/><stop offset=".72" stop-color="#79fff6"/>
+                <stop offset="1" stop-color="#a4bdff"/>
+              </linearGradient>
+              <path id="loop" d="M50 24C35 4 29 5 23 5A19 19 0 1 0 23 43C43 43 57 5 77 5A19 19 0 1 1 77 43C65 43 60 36 50 24Z"/>
+            </defs>
+            <use href="#loop" stroke="#00115c" stroke-width="10" y="2"/>
+            <use href="#loop" stroke="url(#iridescent)" stroke-width="8"/>
+            <use href="#loop" stroke="#eafcff" stroke-width="1" opacity=".8" y="-2.6"/>
+          </svg>
+        </p>
+        <div class="offer-links">
+          <a href="/terms.html#refunds">30-day money-back guarantee</a>
+          <a href="mailto:support@nogoon.io">24/7 support</a>
+        </div>
+      </div>
+      <div class="floppy-wrap">
+        <div class="disk"><span class="disk-print"><img src="/floppy.png" width="1184" height="1040" fetchpriority="high" alt="Permanent Blocker"></span></div>
+        <svg class="orbit-art" viewBox="0 0 640 290" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="ribbon">
+              <stop stop-color="#1b5bff" stop-opacity=".5"/><stop offset=".13" stop-color="#aeeeff"/>
+              <stop offset=".33" stop-color="#338eff"/><stop offset=".57" stop-color="#dfffff"/>
+              <stop offset=".8" stop-color="#2692ff"/><stop offset=".935" stop-color="#a9fbff"/>
+              <stop offset="1" stop-color="#2978ff" stop-opacity=".54"/>
+            </linearGradient>
+            <radialGradient id="beam">
+              <stop stop-color="#fff"/><stop offset=".14" stop-color="#a4ebff" stop-opacity=".89"/>
+              <stop offset=".45" stop-color="#3082ff" stop-opacity=".66"/><stop offset="1" stop-color="#0555ff" stop-opacity="0"/>
+            </radialGradient>
+            <g id="spark">
+              <circle r="33" fill="url(#beam)"/><ellipse rx="49" ry="3" fill="url(#beam)"/>
+              <path d="M0-21C1-2 2-1 35 0C2 1 1 2 0 21C-1 2-2 1-35 0C-2-1-1-2 0-21" fill="white"/>
+              <circle r="3" fill="white"/>
+            </g>
+            <ellipse id="plane" cx="320" cy="145" rx="279" ry="80"/>
+          </defs>
+          <g transform="rotate(-13 320 145)">
+            <g fill="none" stroke="url(#ribbon)">
+              <ellipse cx="320" cy="145" rx="310" ry="104" opacity=".5" stroke-dasharray="1 9" stroke-linecap="round" stroke-width="2"/>
+              <ellipse cx="320" cy="145" rx="295" ry="93" opacity=".37"/>
+              <ellipse cx="320" cy="145" rx="240" ry="71" opacity=".3"/>
+              <use href="#plane" stroke-width="8" opacity=".14" style="filter:blur(4px)"/>
+              <use href="#plane" stroke-width="1.5"/>
+            </g>
+            <use href="#spark" transform="translate(82 187) scale(.93)"/>
+            <use href="#spark" transform="translate(527 91) scale(.76)"/>
+            <use href="#spark" transform="translate(460 214) scale(.48)"/>
+            <circle class="runner" fill="url(#beam)" r="15"/>
+          </g>
+        </svg>
+      </div>
     </div>
+    <a class="guide-jump" href="#comparison">See the comparison <span aria-hidden="true">↓</span></a>
   </div>
-
-  <!-- Story sections -->
-  <div class="story-sections">
-
-    <!-- Section 1 -->
-    <div class="story-section">
-      <div class="story-text">
-        <h2>Ever Accountable is about being seen</h2>
-        <p>It shares the screens, apps and websites you viewed with an accountability partner, in a weekly report with alerts in between.</p>
-        <p style="margin-top: 0.8rem; color: #fff; font-weight: 600;">By default it does not block porn. It reports it.</p>
-      </div>
-      <div class="story-illustration">
-        <div class="illust-browser">
-          <div class="illust-browser-bar">
-            <div class="illust-browser-dots"><span></span><span></span><span></span></div>
-            <div class="illust-url-bar"><span class="typed-text" id="typedUrl"></span></div>
-          </div>
-          <div class="illust-browser-body">
-            <span class="shame-text">...it will be in the weekly report</span>
-          </div>
-        </div>
-      </div>
+  <div class="arc-separator-container" aria-hidden="true">
+    <div class="ambient-glow"></div>
+    <div class="particles">
+      <div class="particle" style="--delay: 0s;    --x: -40px; --y: -80px;"></div>
+      <div class="particle" style="--delay: 1.2s;  --x: 25px;  --y: -110px;"></div>
+      <div class="particle" style="--delay: 2.5s;  --x: -15px; --y: -60px;"></div>
+      <div class="particle" style="--delay: 0.8s;  --x: 55px;  --y: -90px;"></div>
+      <div class="particle" style="--delay: 1.9s;  --x: -70px; --y: -100px;"></div>
+      <div class="particle" style="--delay: 3.1s;  --x: 5px;   --y: -75px;"></div>
     </div>
-
-    <!-- Section 2 -->
-    <div class="story-section">
-      <div class="story-text">
-        <h2>The report comes after the relapse</h2>
-        <p>Accountability helps when the thought of the report is enough. When it isn’t, the page loads and the hard conversation follows.</p>
-        <p style="margin-top: 0.8rem; color: #fff; font-weight: 600;">It can be uninstalled, too; your partners are told by email.</p>
-      </div>
-      <div class="story-illustration">
-        <div class="illust-app-stack">
-          <div class="illust-app-icon blocker">🛡️</div>
-          <div class="illust-trash">🗑️</div>
-          <div class="illust-app-back">
-            <div style="width: 80px; height: 80px; border-radius: 18px; background: linear-gradient(135deg, #e74c3c, #c0392b); display: flex; align-items: center; justify-content: center; font-size: 2rem; box-shadow: 0 8px 30px rgba(0,0,0,0.3);">🛡️</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Section 3 -->
-    <div class="story-section">
-      <div class="story-text">
-        <h2>Blocked before, not reported after</h2>
-        <p>nogoon blocks adult sites at the system level. Nothing you browse is recorded, nobody is notified, and deleting the app doesn’t remove the block.</p>
-        <p style="margin-top: 0.8rem; color: #fff; font-weight: 600;">Paid for once. No account.</p>
-      </div>
-      <div class="story-illustration">
-        <div class="illust-rewire">
-          <div class="illust-search-bar">
-            <span class="search-icon">🔍</span>
-            <span class="search-text">p o r ...</span>
-          </div>
-          <div class="illust-results">
-            <div class="illust-result-line"></div>
-            <div class="illust-result-line"></div>
-            <div class="illust-result-line"></div>
-            <div class="illust-result-line"></div>
-          </div>
-          <div class="illust-blocked-msg">✓ Blocked — nothing here</div>
-        </div>
-      </div>
-    </div>
-
+    <svg class="arc-svg" viewBox="0 0 100 20" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="arc-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%"   stop-color="rgba(161, 234, 251, 0)" />
+          <stop offset="25%"  stop-color="rgba(161, 234, 251, 0.4)" />
+          <stop offset="50%"  stop-color="rgba(161, 234, 251, 1)" />
+          <stop offset="75%"  stop-color="rgba(161, 234, 251, 0.4)" />
+          <stop offset="100%" stop-color="rgba(161, 234, 251, 0)" />
+        </linearGradient>
+      </defs>
+      <!-- Solid fill matching the next section's background (--bg of .page-content: #f5f5f4) -->
+      <path d="M 0 18 Q 50 2, 100 18 L 100 50 L 0 50 Z" fill="#f5f5f4" />
+      <!-- The glowing stroke -->
+      <path d="M 0 18 Q 50 2, 100 18" fill="none" stroke="url(#arc-gradient)" stroke-width="4" vector-effect="non-scaling-stroke" />
+    </svg>
   </div>
+  </div> <!-- End hero wrapper -->
 
+
+  <main>
+    <div class="premium-mid">
   <!-- Comparison -->
-  <div class="fn-block">
-    <h2>Ever Accountable or nogoon?</h2>
+  <section class="fn-block layout" id="comparison">
+    <div class="eyeline">Side by side</div>
+    <h2 id="compare-title">Ever Accountable or nogoon?</h2>
     <div class="fn-table-wrap">
-      <table class="fn-table">
-        <thead><tr><th scope="col"></th><th scope="col">Ever Accountable</th><th scope="col">nogoon</th></tr></thead>
+      <table class="fn-table" aria-labelledby="compare-title">
+        <thead><tr><th scope="col">Feature</th><th scope="col">Ever Accountable</th><th scope="col">nogoon</th></tr></thead>
         <tbody>
           <tr><th scope="row">What it is</th><td>Accountability software</td><td class="fn-us">A run-once app that blocks adult sites</td></tr>
           <tr><th scope="row">How it works</th><td>Shares your activity with a partner in a weekly report, with alerts</td><td class="fn-us">Sets a DNS filter, a hosts blocklist and forced SafeSearch, then locks them</td></tr>
@@ -1194,81 +296,273 @@
       </table>
     </div>
     <p class="fn-note">What this table says about Ever Accountable comes from its own website, read in December 2026. Check there for current details.</p>
-  </div>
+  </section>
 
-  <!-- Mid-page CTA -->
-  <div class="mid-cta" style="text-align: center; padding: 4rem 1.5rem 5rem; position: relative; z-index: 1;">
-    <h2 style="margin-bottom: 1rem;">Try the hard block free for 72 hours</h2>
-    <div style="font-size: 2rem; color: var(--muted); margin-bottom: 1.5rem; animation: bounce 2s infinite;">↓</div>
-    <div class="download-btn-wrapper">
-      <div aria-hidden="true" class="terminal-beam glow animate-border-beam"></div>
-      <div aria-hidden="true" class="terminal-beam animate-border-beam"></div>
-      <a class="cta download-btn" href="https://pub-a2492cfac08a428b86bea0af43d3bd94.r2.dev/Nogoon-0.1.0-universal.dmg" onclick="if(typeof track==='function')track('download_click',{location:'mid'})">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-        Download for Mac Free
-      </a>
+    <div id="how-it-works">
+      <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+        <symbol id="lock" viewBox="0 0 24 24">
+        <path fill="currentColor" fill-rule="evenodd" d="M5 10h1V7a6 6 0 1 1 12 0v3h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Zm3 0h8V7a4 4 0 1 0-8 0Z"/></symbol>
+        <symbol id="demo-pointer" viewBox="0 0 42 46">
+          <path d="M4 3l34 19-16 3-8 15Z" stroke-linejoin="round" fill="white" stroke="#041431" stroke-width="2.5"/>
+        </symbol>
+        <symbol id="demo-enter" viewBox="0 0 24 24">
+          <path d="M4 12h16m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </symbol>
+        <symbol id="demo-check" viewBox="0 0 24 24">
+          <path d="m5 12 4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </symbol>
+      </svg>
+      <div class="chapters layout">
+        <section class="chapter">
+          <div class="scene scene-1">
+            <div class="stage" aria-hidden="true">
+              <div class="browser-demo">
+                <div class="web-window regular fx">
+                  <div class="web-bar">
+                    <i class="traffic"></i>
+                    <div class="url-box"><span class="typed-url fx">adult-site.example</span><svg><use href="#demo-enter"/></svg></div>
+                    <svg class="hand fx"><use href="#demo-pointer"/></svg>
+                    <i class="tap fx"></i>
+                  </div>
+                  <div class="web-body">
+                    <div class="blank-tab fx"><span>+</span>New tab</div>
+                    <div class="verdict fx"><img src="/shield.svg" alt=""><b>Site blocked.</b></div>
+                  </div>
+                </div>
+                <div class="web-window private fx">
+                  <div class="web-bar">
+                    <div class="incognito">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+                        <path d="m5 11 2.8-7 4.2 1 4.2-1 2.8 7M1 11h22M10 17q2-2 4 0"/>
+                        <circle cx="6.5" cy="17" r="3.5"/><circle cx="17.5" cy="17" r="3.5"/>
+                      </svg>
+                      Private
+                    </div>
+                    <div class="url-box"><span class="typed-url fx">adult-site.example</span><svg><use href="#demo-enter"/></svg></div>
+                    <svg class="hand fx"><use href="#demo-pointer"/></svg>
+                    <i class="tap fx"></i>
+                  </div>
+                  <div class="web-body">
+                    <div class="blank-tab fx"><span>+</span>Private tab</div>
+                    <div class="verdict fx"><img src="/shield.svg" alt=""><b>Still blocked.</b></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="demo-toggle" aria-label="Pause animation" hidden>
+              <svg viewBox="0 0 32 32" aria-hidden="true">
+                <circle class="demo-progress" cx="16" cy="16" r="15" pathLength="100"/>
+                <path class="pause-icon" d="M11 10h3.5v12H11zm6.5 0H21v12h-3.5z"/>
+                <path class="play-icon" d="M12 9.5 23 16l-11 6.5z"/>
+              </svg>
+            </button>
+          </div>
+          <div class="feature-copy" data-section="resisting">
+            <div class="feature-kicker"><span>01</span> System-wide blocking</div>
+            <h2>Ever Accountable is about being seen</h2>
+            <p>It shares the screens, apps and websites you viewed with an accountability partner, in a weekly report with alerts in between.</p>
+            <strong class="takeaway">By default it does not block porn. It reports it.</strong>
+          </div>
+        </section>
+        <section class="chapter">
+          <div class="scene scene-2">
+            <div class="stage" aria-hidden="true">
+              <div class="limiter-demo">
+                <div class="clock-trace"></div>
+                <div class="limit-panel">
+                  <div class="limit-glyph fx">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                      <circle cx="12" cy="13.5" r="8"/><path d="M10 2h4M12 2v3m6.3 2 1.6-1.6M12 9v5l3 2"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <b>Typical limiter</b>
+                    <div class="limiter-state"><span class="on fx">Protection on</span><span class="off fx">Protection paused</span></div>
+                  </div>
+                  <div class="limit-switch fx"><i class="fx"></i></div>
+                </div>
+                <div class="system-lock fx">
+                  <div class="shield-orbit"><img src="/shield.svg" alt=""><i><svg><use href="#lock"/></svg></i></div>
+                  <b>Still blocked.</b>
+                  <span>Nogoon is closed</span>
+                </div>
+                <div class="app-panel fx">
+                  <div class="app-bar">
+                    <img src="/logo.svg" alt="">
+                    <svg class="close-x fx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+                  </div>
+                  <div class="app-lock"><svg><use href="#lock"/></svg>Permanent block</div>
+                </div>
+                <svg class="hand fx"><use href="#demo-pointer"/></svg>
+                <i class="tap switch-click fx"></i>
+                <i class="tap close-click fx"></i>
+              </div>
+            </div>
+            <button type="button" class="demo-toggle" aria-label="Pause animation" hidden>
+              <svg viewBox="0 0 32 32" aria-hidden="true">
+                <circle class="demo-progress" cx="16" cy="16" r="15" pathLength="100"/>
+                <path class="pause-icon" d="M11 10h3.5v12H11zm6.5 0H21v12h-3.5z"/>
+                <path class="play-icon" d="M12 9.5 23 16l-11 6.5z"/>
+              </svg>
+            </button>
+          </div>
+          <div class="feature-copy" data-section="apps">
+            <div class="feature-kicker"><span>02</span> Permanent protection</div>
+            <h2>The report comes after the relapse</h2>
+            <p>Accountability helps when the thought of the report is enough. When it isn’t, the page loads and the hard conversation follows.</p>
+            <strong class="takeaway">It can be uninstalled, too; your partners are told by email.</strong>
+          </div>
+        </section>
+        <section class="chapter">
+          <div class="scene scene-3">
+            <div class="stage" aria-hidden="true">
+              <div class="setup-demo">
+                <div class="manual-editor fx">
+                  <div class="editor-bar"><i class="traffic"></i>Manual setup</div>
+                  <div class="file">
+                    <div class="file-name">hosts</div>
+                    <div class="file-line fx"><i>0.0.0.0</i>adult-site.example</div>
+                    <div class="file-line fx"><i>0.0.0.0</i>another-site.example</div>
+                    <div class="file-line fx"><i>0.0.0.0</i>one-more.example</div>
+                    <div class="file-line fx"><span>…</span></div>
+                  </div>
+                </div>
+                <div class="setup-prompt fx">
+                  <img src="/shield.svg" alt="">
+                  <b>Set up protection?</b>
+                  <span>Blocklist + DNS filter</span>
+                  <div class="approve fx">Allow</div>
+                  <svg class="hand fx"><use href="#demo-pointer"/></svg>
+                  <i class="tap fx"></i>
+                </div>
+                <div class="stack fx">
+                  <div class="plate network fx">
+                    <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="24"/><ellipse cx="32" cy="32" rx="11" ry="24"/><path d="M9 32h46M13 19h38M13 45h38"/></svg>
+                  </div>
+                  <div class="plate list fx">
+                    <svg viewBox="0 0 64 64"><path d="M22 15h32M22 32h32M22 49h32M10 15h1M10 32h1M10 49h1"/></svg>
+                  </div>
+                  <div class="plate protected fx"><img src="/shield.svg" alt=""></div>
+                  <div class="layer-name block-label fx"><i><svg><use href="#demo-check"/></svg></i>Blocklist</div>
+                  <div class="layer-name dns-label fx"><i><svg><use href="#demo-check"/></svg></i>DNS filter</div>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="demo-toggle" aria-label="Pause animation" hidden>
+              <svg viewBox="0 0 32 32" aria-hidden="true">
+                <circle class="demo-progress" cx="16" cy="16" r="15" pathLength="100"/>
+                <path class="pause-icon" d="M11 10h3.5v12H11zm6.5 0H21v12h-3.5z"/>
+                <path class="play-icon" d="M12 9.5 23 16l-11 6.5z"/>
+              </svg>
+            </button>
+          </div>
+          <div class="feature-copy" data-section="blocking">
+            <div class="feature-kicker"><span>03</span> Automatic setup</div>
+            <h2>Blocked before, not reported after</h2>
+            <p>nogoon blocks adult sites at the system level. Nothing you browse is recorded, nobody is notified, and deleting the app doesn’t remove the block.</p>
+            <strong class="takeaway">Paid for once. No account.</strong>
+          </div>
+        </section>
+      </div>
     </div>
-    <span class="cta-sub">Free for 72 hours. Make it permanent from the app for $9, once.</span>
-  </div>
+      <section id="install" data-section="install">
+        <div class="trial layout">
+          <div class="offer-copy">
+            <div class="eyeline">Free trial</div>
+            <h2>Try the hard block free for 72 hours</h2>
+            <p>The block lifts automatically after 72 hours. Repeat it for free or pay $9 once to keep it on.</p>
+            <div class="download-btn-wrapper">
+              <div aria-hidden="true" class="terminal-beam glow animate-border-beam"></div>
+              <div aria-hidden="true" class="terminal-beam animate-border-beam"></div>
+              <a class="cta download-btn" href="https://pub-a2492cfac08a428b86bea0af43d3bd94.r2.dev/Nogoon-0.1.0-universal.dmg" onclick="if(typeof track==='function')track('download_click',{location:'mid'})"><svg class="os-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><use href="#apple-icon"/></svg><span>Download for Mac Free</span><svg class="save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></a>
+            </div>
+            <p class="ask-ai"><a href="https://chatgpt.com/?q=I'm%20about%20to%20install%20Nogoon%20(nogoon.io)%2C%20a%20porn%20blocker%20app%20for%20Mac.%20It%20asks%20for%20my%20administrator%20password.%20According%20to%20its%20website%2C%20the%20app%20does%20three%20things%3A%20(1)%20sets%20my%20DNS%20to%20CleanBrowsing's%20adult%20content%20filter%2C%20(2)%20adds%20adult%20sites%20to%20my%20system%20hosts%20blocklist%2C%20(3)%20forces%20SafeSearch%20on%20Google%20and%20Bing.%20Does%20any%20of%20this%20sound%20malicious%20or%20harmful%2C%20or%20is%20it%20what%20a%20legitimate%20porn%20blocker%20would%20do%3F%20Answer%20briefly." target="_blank" rel="noopener" onclick="if(typeof track==='function')track('click_ask_gpt',{location:'mid'})">Ask ChatGPT if it&rsquo;s safe</a></p>
 
-  <!-- FAQ -->
-  <section id="faq">
-    <h2>FAQ</h2>
-    <div class="faq-list">
+            <p class="trial-note">
+              No account. No subscription.
+            </p>
+          </div>
+          <div class="pass" aria-hidden="true">
+            <div class="pass-orbit"></div>
+            <div class="license">
+              <img src="/logo.svg" width="112" height="25" alt="">
+              <svg class="infinity" viewBox="0 0 100 48">
+                <defs>
+                  <linearGradient id="foil" x2="1" y2=".5">
+                    <stop stop-color="#489dff"/><stop offset=".26" stop-color="#c5ffff"/>
+                    <stop offset=".53" stop-color="#1b9bfd"/><stop offset=".75" stop-color="#7dfbea"/><stop offset="1" stop-color="#99bbff"/>
+                  </linearGradient>
+                </defs>
+                <path d="M50 24C35 4 29 5 23 5A19 19 0 1 0 23 43C43 43 57 5 77 5A19 19 0 1 1 77 43C65 43 60 36 50 24Z" fill="none" stroke="url(#foil)" stroke-width="7"/>
+              </svg>
+              <b>Permanent block</b>
+              <span>One payment</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section id="faq">
+    <div class="faq-intro">
+      <div class="eyeline">FAQ</div>
+      <h2>Frequently asked <span class="mark">questions</span></h2>
+      <a href="/about" onclick="track('nav_click',{location:'faq',label:'about'})">About nogoon <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+    </div>
+      <div class="faq-list">
       <div class="faq-item">
-        <div class="faq-q">When is Ever Accountable the better choice?</div>
+        <button type="button" class="faq-q" aria-expanded="false">When is Ever Accountable the better choice?</button>
         <div class="faq-a">
           <p>When you want a partner in the loop on every device you own, phones and tablets included, or when you want coaching alongside the software. Ever Accountable offers both; nogoon is only a block for computers.</p>
         </div>
       </div>
       <div class="faq-item">
-        <div class="faq-q">Is nogoon affiliated with Ever Accountable?</div>
+        <button type="button" class="faq-q" aria-expanded="false">Is nogoon affiliated with Ever Accountable?</button>
         <div class="faq-a">
           <p>No. nogoon is an independent product and Ever Accountable is a trademark of its owner. What this page says about it comes from its own website as read in December 2026.</p>
         </div>
       </div>
       <div class="faq-item">
-        <div class="faq-q">Can I undo it when the urge hits?</div>
+        <button type="button" class="faq-q" aria-expanded="false">Can I undo it when the urge hits?</button>
         <div class="faq-a">
           <p>The free trial reverts on its own after 72 hours. The permanent version is locked at the system level: the app has no off switch, and reversing it takes real terminal knowledge. That friction is the point: by the time you would have worked out how to undo it, the urge has usually passed.</p>
         </div>
       </div>
       <div class="faq-item">
-        <div class="faq-q">Is it safe? What does the app actually do?</div>
+        <button type="button" class="faq-q" aria-expanded="false">Is it safe? What does the app actually do?</button>
         <div class="faq-a">
           <p>With your administrator approval it sets your DNS to CleanBrowsing’s adult content filter, adds adult sites to your system hosts blocklist, and forces SafeSearch on Google and Bing. The app sends installation outcomes to help us improve reliability; it does not collect your browsing history.</p>
         </div>
       </div>
       <div class="faq-item">
-        <div class="faq-q">Will it slow my computer or break YouTube, Netflix or games?</div>
+        <button type="button" class="faq-q" aria-expanded="false">Will it slow my computer or break YouTube, Netflix or games?</button>
         <div class="faq-a">
           <p>No. You can close the app once the block is on. There is no VPN and nothing filtering your traffic in the background. It changes system DNS settings and one text file. Only adult sites are blocked; everything else works as before.</p>
         </div>
       </div>
       <div class="faq-item">
-        <div class="faq-q">What about my phone?</div>
+        <button type="button" class="faq-q" aria-expanded="false">What about my phone?</button>
         <div class="faq-a">
           <p>nogoon works on Mac and Windows computers. For an iPhone there is a free profile at nogoon.io/ios; on Android, use the Digital Wellbeing settings.</p>
         </div>
       </div>
+      </div>
+    </section>
+  <section id="buy" class="premium-mid layout">
+    <div>
+      <h2>Blocked, not reported</h2>
+      <p>Free for 72 hours. $9 once to make it permanent.<br>No subscription, no account, no off switch.</p>
+    </div>
+    <div class="feature-action">
+              <div class="download-btn-wrapper">
+                <div aria-hidden="true" class="terminal-beam glow animate-border-beam"></div>
+                <div aria-hidden="true" class="terminal-beam animate-border-beam"></div>
+                <a class="cta download-btn" href="https://pub-a2492cfac08a428b86bea0af43d3bd94.r2.dev/Nogoon-0.1.0-universal.dmg" onclick="if(typeof track==='function')track('download_click',{location:'footer'})"><svg class="os-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><use href="#apple-icon"/></svg><span>Download for Mac Free</span><svg class="save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></a>
+              </div>
     </div>
   </section>
-
-  <!-- Final CTA -->
-  <div class="final-cta" id="buy">
-    <h2>Blocked, not reported</h2>
-    <p>Free for 72 hours. $9 once to make it permanent.<br>No subscription, no account, no off switch.</p>
-    <div class="download-btn-wrapper">
-      <div aria-hidden="true" class="terminal-beam glow animate-border-beam"></div>
-      <div aria-hidden="true" class="terminal-beam animate-border-beam"></div>
-      <a class="cta download-btn" href="https://pub-a2492cfac08a428b86bea0af43d3bd94.r2.dev/Nogoon-0.1.0-universal.dmg" onclick="if(typeof track==='function')track('download_click',{location:'footer'})">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-        Download for Mac Free
-      </a>
-    </div>
-    <span class="cta-sub">Free for 72 hours • $9 once to keep it • macOS & Windows</span>
-  </div>
-
+    <nav class="fn-next layout" aria-label="Related guides">
+      <h2 class="eyeline">Keep reading</h2>
   <!-- Related pages -->
   <div class="fn-related">
     <a href="/accountability-app-alternative">Accountability app alternative</a>
@@ -1277,7 +571,9 @@
     <a href="/porn-blocker">Porn blocker</a>
   </div>
 
-  <!-- Footer -->
+    </nav>
+  </main>
+
   <footer id="footer">
     <a class="footer-logo" href="/" aria-label="Nogoon home">
       <img src="/logo.svg" alt="Nogoon" width="608" height="134" loading="lazy">
@@ -1355,6 +651,7 @@
       q.addEventListener('click', () => {
         const wasOpen = q.parentElement.classList.contains('open');
         q.parentElement.classList.toggle('open');
+        q.setAttribute('aria-expanded', String(!wasOpen));
         if (!wasOpen) track('faq_open', { question: q.textContent.trim().slice(0, 50) });
       });
     });
@@ -1362,6 +659,7 @@
     // Analytics helper
     function track(name, data) {
       const payload = Object.assign({ product: 'app' }, data || {});
+      if ('source' in payload) { payload.cta = payload.source; delete payload.source; }
       if (window.va) window.va('event', { name, data: payload });
       if (window.ngWebContext) Object.assign(payload, window.ngWebContext(name, payload));
       if (typeof gtag === 'function') gtag('event', name, payload);
@@ -1377,16 +675,18 @@
       });
     });
 
-    // Scroll reveal for story sections
-    const storyObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          storyObserver.unobserve(entry.target);
+    // Keep the original chapter labels for analytics on the standalone page.
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          track('section_view', { section: entry.target.dataset.section });
+          observer.unobserve(entry.target);
         }
-      });
-    }, { threshold: 0.15 });
-    document.querySelectorAll('.story-section').forEach(s => storyObserver.observe(s));
+      }, { threshold: 0.35 });
+      document.querySelectorAll('[data-section]').forEach(section => observer.observe(section));
+    }
 
     // Scroll depth tracking
     const depths = [25, 50, 75, 100];
@@ -1395,28 +695,6 @@
       const pct = Math.round((window.scrollY + window.innerHeight) / document.body.scrollHeight * 100);
       depths.forEach(d => { if (pct >= d && !firedDepths.has(d)) { firedDepths.add(d); track('scroll_depth', { percent: d }); } });
     }, { passive: true });
-
-    // Typing animation for browser illustration
-    (function typeLoop() {
-      const el = document.getElementById('typedUrl');
-      if (!el) return;
-      const text = 'por';
-      let i = 0;
-      function typeChar() {
-        if (i <= text.length) {
-          el.textContent = text.slice(0, i);
-          i++;
-          setTimeout(typeChar, 400 + Math.random() * 200);
-        } else {
-          setTimeout(() => {
-            el.textContent = '';
-            i = 0;
-            setTimeout(typeChar, 1500);
-          }, 2500);
-        }
-      }
-      typeChar();
-    })();
 
   </script>
 
@@ -1733,5 +1011,6 @@
 
 <script src="/attr-capture.js" defer></script>
 <script src="/windows-download.js"></script>
+<script src="/home.js"></script>
 </body>
 </html>

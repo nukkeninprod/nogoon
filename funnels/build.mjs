@@ -2,8 +2,8 @@
 // Builds the funnel landing pages: one page per search intent, all ending on
 // the same app download: a 72-hour free block, $9 once to keep it.
 //
-// The page shell (styles, tracking, download button, chat) lives in
-// funnels/template.html. The words of each page live in funnels/pages-*.mjs.
+// template.html owns the shell and tracking. landing-layout.mjs reuses the
+// home page markup. Copy lives in pages-*.mjs and permanent.mjs.
 // This script writes public/<slug>.html for every page and makes sure
 // vercel.json has the clean-URL rewrite for it.
 //
@@ -16,6 +16,8 @@ import { guideSchema, guideHtml } from './guide.mjs';
 import core from './pages-core.mjs';
 import brands from './pages-brands.mjs';
 import { sharedFaq } from './shared.mjs';
+import { landingLayout } from './landing-layout.mjs';
+import permanent from './permanent.mjs';
 import { homeFooter } from './footer.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -30,12 +32,12 @@ const salesCss = fs.readFileSync(path.join(root, 'funnels/sales.css'), 'utf8').t
 const focusCss = fs.readFileSync(path.join(root, 'funnels/guide-focus.css'), 'utf8').trimEnd();
 const pages = [...core, ...brands];
 
-// Pages that already exist by hand and can be linked to from "related".
+// Links to pages outside the core and brands lists.
 const EXISTING = {
   'blog/how-to-block-porn-on-mac-permanently': 'Mac setup guide',
   'blog/how-to-block-porn-on-windows-11': 'Windows 11 and 10 setup guide',
   'blog/how-to-block-porn-forever': 'How to make a computer block last',
-  'block-porn-permanently': 'Block porn permanently',
+  [permanent.slug]: permanent.label,
   'ios': 'Block porn on iPhone',
 };
 
@@ -116,9 +118,9 @@ ${JSON.stringify(item, null, 2).replace(/</g, '\\u003c').split('\n').map(l => ' 
   </script>`).join('\n');
 }
 
-function faqHtml(items, interactive) {
+function faqHtml(items) {
   return items.map(f => `      <div class="faq-item">
-        ${interactive ? `<button type="button" class="faq-q" aria-expanded="false">${esc(f.q)}</button>` : `<div class="faq-q">${esc(f.q)}</div>`}
+        <button type="button" class="faq-q" aria-expanded="false">${esc(f.q)}</button>
         <div class="faq-a">
           <p>${esc(f.a)}</p>
         </div>
@@ -131,17 +133,18 @@ function compareHtml(p) {
   if (!c) return '';
   const rows = c.rows.map(([label, them, us]) => `          <tr><th scope="row">${esc(label)}</th><td>${esc(them)}</td><td class="fn-us">${esc(us)}</td></tr>`).join('\n');
   return `  <!-- Comparison -->
-  <div class="fn-block">
-    <h2>${esc(c.title)}</h2>
+  <section class="fn-block layout" id="comparison">
+    <div class="eyeline">Side by side</div>
+    <h2 id="compare-title">${esc(c.title)}</h2>
     <div class="fn-table-wrap">
-      <table class="fn-table">
-        <thead><tr><th scope="col"></th><th scope="col">${esc(c.them)}</th><th scope="col">nogoon</th></tr></thead>
+      <table class="fn-table" aria-labelledby="compare-title">
+        <thead><tr><th scope="col">Feature</th><th scope="col">${esc(c.them)}</th><th scope="col">nogoon</th></tr></thead>
         <tbody>
 ${rows}
         </tbody>
       </table>
     </div>${c.note ? `\n    <p class="fn-note">${esc(c.note)}</p>` : ''}
-  </div>
+  </section>
 
 `;
 }
@@ -154,10 +157,10 @@ function extraHtml(p) {
   const after = (x.after || []).map(t => `    <p style="margin-top: 1rem;">${esc(t)}</p>`).join('\n');
   const link = x.link ? `\n    <p style="margin-top: 1rem;"><a href="${esc(x.link.href)}" rel="noopener nofollow" target="_blank">${esc(x.link.text)}</a></p>` : '';
   return `  <!-- Extra block -->
-  <div class="fn-block">
+  <section class="fn-block fn-extra layout" id="details">
     <h2>${esc(x.title)}</h2>
 ${paras}${list}${after ? '\n' + after : ''}${link}
-  </div>
+  </section>
 
 `;
 }
@@ -183,6 +186,9 @@ function guideLinks({ startLabel }) {
   return `    <div class="guide-actions">${jump('choice-1', startLabel)}${compare}</div>\n`;
 }
 
+const home = fs.readFileSync(path.join(pub, 'index.html'), 'utf8');
+const layout = landingLayout(home, esc);
+
 function render(p, bySlug) {
   const items = faqItems(p);
   const guide = p.guide ? guideHtml(p, esc) : '';
@@ -192,43 +198,31 @@ function render(p, bySlug) {
   const guideCss = extra ? baseGuideCss + '\n' + extra : baseGuideCss;
   // The ranking uses the live home page shell, as in howto.mjs.
   if (p.ranking) return renderComparison(p, {
-    home: fs.readFileSync(path.join(pub, 'index.html'), 'utf8'),
+    home,
     css: fs.readFileSync(path.join(root, 'funnels/compare.css'), 'utf8').trimEnd(),
     guide, guideCss, related: relatedHtml(p, bySlug), meta: meta(p), faq: items, schema: jsonld(p, items), esc,
   });
+  const standalone = p === permanent;
+  const jump = p.guide ? guideLinks(p.guide) : p.compare
+    ? '    <a class="guide-jump" href="#comparison">See the comparison <span aria-hidden="true">↓</span></a>\n'
+    : p.extra ? `    <a class="guide-jump" href="#details">${p.extra.list ? 'See the checklist' : 'Read the guide'} <span aria-hidden="true">↓</span></a>\n` : '';
   const values = {
     footer,
-    meta: meta(p),
-    jsonld: jsonld(p, items),
-    h1: esc(p.h1),
-    h1Highlight: esc(p.h1Highlight),
-    subtitle: esc(p.subtitle),
-    ...(!p.guide && {
-      s1Title: esc(p.s1.title), s1Text: esc(p.s1.text), s1Punch: esc(p.s1.punch),
-      s2Title: esc(p.s2.title), s2Text: esc(p.s2.text), s2Punch: esc(p.s2.punch),
-      s3Title: esc(p.s3.title), s3Text: esc(p.s3.text), s3Punch: esc(p.s3.punch),
-    }),
-    guide,
+    meta: standalone ? p.meta : meta(p),
+    jsonld: (standalone ? p.schema + '\n' : '') + jsonld(p, items),
+    hero: layout.hero(p, jump),
     guideStyle: guide ? `\n  <style>\n${guideCss}\n  </style>` : '',
-    guideJump: guide ? guideLinks(p.guide) : '',
-    shameText: esc(p.shameText || '...and nothing stopped you'),
-    blockedText: esc(p.blockedText || '✓ Blocked — nothing here'),
+    content: guide || layout.story(p, standalone),
     compare: compareHtml(p),
     extra: extraHtml(p),
-    midTitle: esc(p.midTitle),
-    faq: faqHtml(items, p.guide),
-    guideExpand: guide ? `\n        q.setAttribute('aria-expanded', String(!wasOpen));` : '',
-    finalTitle: esc(p.finalTitle),
-    finalText: esc(p.finalText).replace(/\n/g, '<br>'),
+    install: layout.install(p, standalone),
+    faqIntro: layout.faqIntro,
+    faq: faqHtml(items),
+    finalOffer: layout.finalOffer(p),
     related: relatedHtml(p, bySlug),
+    productView: standalone ? "    track('product_view');" : '',
   };
-  // Keep the normal shell and all three existing CTAs. A guide takes the
-  // place of the story illustrations on the non-ranked comparisons.
-  // Trim the empty hero spacer in new guides without reformatting older pages.
-  const shell = p.guide?.focus || salesGuide ? template.replace(/^[ \t]+$/gm, '') : template;
-  const layout = shell.replace(/\{\{storyStart\}\}([\s\S]*?)\{\{storyEnd\}\}/,
-    (_, story) => guide ? '  <main>\n{{guide}}\n  </main>\n\n' : story);
-  const out = layout.replace(/\{\{(\w+)\}\}/g, (m, k) => {
+  const out = template.replace(/\{\{(\w+)\}\}/g, (m, k) => {
     if (!(k in values)) throw new Error(`${p.slug}: template wants "${k}"`);
     return values[k];
   });
@@ -241,7 +235,8 @@ const bySlug = Object.fromEntries(pages.map(p => [p.slug, p]));
 if (Object.keys(bySlug).length !== pages.length) throw new Error('duplicate slug');
 pages.forEach(check);
 
-for (const p of pages) fs.writeFileSync(path.join(pub, `${p.slug}.html`), render(p, bySlug));
+const generated = [...pages, permanent];
+for (const p of generated) fs.writeFileSync(path.join(pub, `${p.slug}.html`), render(p, bySlug));
 
 // Clean-URL rewrites: /slug -> /slug.html (the sitemap script reads these too).
 const vercelPath = path.join(root, 'vercel.json');
@@ -256,4 +251,4 @@ for (const p of pages) {
 }
 if (added) fs.writeFileSync(vercelPath, JSON.stringify(vercel, null, 2) + '\n');
 
-console.log(`funnels: ${pages.length} pages written, ${added} rewrites added`);
+console.log(`funnels: ${generated.length} pages written, ${added} rewrites added`);
