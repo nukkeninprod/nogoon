@@ -140,6 +140,10 @@
       "destination": "/success.html"
     },
     {
+      "source": "/pricing",
+      "destination": "/pricing.html"
+    },
+    {
       "source": "/about",
       "destination": "/about.html"
     },
