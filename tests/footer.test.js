@@ -63,3 +63,22 @@ test('mobile folding keeps the focused group open when resizing from desktop', (
   mq.change();
   assert.deepEqual(groups.map(g => g.open), [true, false]);
 });
+
+test('offer links are available from the footer, download heroes and purchase confirmation', () => {
+  const checkOffer = (section, file) => {
+    const links = section.match(/<div class="offer-links">([\s\S]*?)<\/div>/)?.[1];
+    assert.ok(links, file);
+    assert.match(links, /href="\/terms\.html#refunds"[^>]*>30-day money-back guarantee<\/a>/, file);
+    assert.match(links, /href="mailto:support@nogoon.io"[^>]*>24\/7 support<\/a>/, file);
+  };
+  for (const file of files) checkOffer(footer(read(file)), file);
+  const pages = ['index', 'pricing', 'how-to-stop-gooning', 'block-porn-permanently',
+    ...[...core, ...brands].map(p => p.slug)];
+  for (const page of pages) {
+    const hero = read(page + '.html').split('class="cta download-btn')[1];
+    checkOffer(hero.split(/class="floppy-wrap"|<section|<main|<footer|class="story-sections"/)[0], page);
+  }
+  const receipt = read('success.html');
+  checkOffer(receipt, 'success');
+  assert.match(receipt, /href="\/terms\.html#refunds" target="_blank" rel="noopener noreferrer"/);
+});

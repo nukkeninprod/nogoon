@@ -235,3 +235,64 @@ footer .footer-up {
   html { scroll-behavior: auto; }
   .footer-dir a:is(:hover, :focus-visible), .footer-up:hover svg { translate: none; }
 }
+
+/* Purchase and support links shared by the footer, download and receipt. */
+.offer-links {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  max-width: 100%;
+  gap: 0 1.65em;
+  margin-top: 12px;
+  font: 520 clamp(11px, 3.2vw, 13px)/1.4 Inter, system-ui, sans-serif;
+  letter-spacing: -.02em;
+}
+.offer-links a {
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  gap: .45em;
+  min-height: 34px;
+  color: #e0efff;
+  text-decoration: none;
+}
+.offer-links a::before {
+  content: "";
+  flex: none;
+  width: 1.45em;
+  height: 1.45em;
+  background: linear-gradient(135deg, #aefff9, #62caff);
+  mask: var(--symbol) center / contain no-repeat;
+}
+.offer-links a[href^="/terms"] {
+  --symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M12 2 3.5 5v6c0 5 4 9 8.5 11 4.5-2 8.5-6 8.5-11V5Z M8.5 11.5l2.4 2.4 4.7-5'/%3E%3C/svg%3E");
+}
+.offer-links a[href^="mailto:"] {
+  --symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M3 14v-3a9 9 0 0 1 18 0v5a5 5 0 0 1-5 5h-3M5 11h2v7H5a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2Zm14 0h-2v7h2a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2Z'/%3E%3C/svg%3E");
+}
+.offer-links a:is(:hover, :focus-visible) {
+  color: white;
+  text-decoration: underline;
+  text-decoration-color: #83eaff;
+  text-underline-offset: .3em;
+}
+.offer-links a:focus-visible { outline: 2px solid #90e7ff; outline-offset: 3px; border-radius: 4px; }
+footer > .offer-links {
+  width: var(--foot-width);
+  margin: 0 auto clamp(26px, 3.4vw, 48px);
+  font-size: clamp(12px, 1.17vw, 15px);
+}
+footer > .offer-links::before, footer > .offer-links::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #70bbff66);
+}
+footer > .offer-links::after { transform: scaleX(-1); }
+@media (max-width: 570px) {
+  footer > .offer-links::before, footer > .offer-links::after { display: none; }
+  .offer-links { column-gap: 1.15em; }
+}

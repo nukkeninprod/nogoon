@@ -20,8 +20,20 @@ test('The home and guide headers link to Pricing in the shared navigation', () =
 test('Pricing shows the live one-time offer and trial', () => {
   assert.ok(pricing.includes('data-once="9"'));
   assert.ok(pricing.includes('free for 72 hours'));
-  assert.ok(pricing.includes('All sales are final'));
-  assert.doesNotMatch(pricing, /\$29\b|30.day money.back|price-toggle/i);
+  assert.doesNotMatch(pricing, /\$29\b|price-toggle/i);
+});
+
+test('the 30-day guarantee starts at purchase and gives a direct refund contact', () => {
+  const terms = read('public/terms.html');
+  assert.match(terms, /id="refunds"/);
+  for (const html of [terms, pricing, read('public/index.html')]) {
+    const content = html.split('<footer')[0];
+    assert.match(content, /30-day money-back guarantee/i);
+    assert.match(content, /within 30 days of purchase/i);
+    assert.match(content, /full refund/i);
+    assert.ok(content.includes('mailto:support@nogoon.io?subject=Refund%20request'));
+    assert.doesNotMatch(content, /all sales are final|refunds are not available/i);
+  }
 });
 
 test('Pricing uses the home installer, platform selector and tracked downloads', () => {

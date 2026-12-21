@@ -353,6 +353,8 @@
     }
 
     @media (max-width: 500px) {
+      /* Leave the support link above the floating chat launcher. */
+      .container > .offer-links { margin-bottom: 48px; }
       .card { padding: 2rem 1.25rem; }
       .actions { flex-direction: column; }
       .btn { justify-content: center; }
@@ -442,6 +444,7 @@
         a.appendChild(r);
     })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
   </script>
+  <link rel="stylesheet" href="/footer.css">
 </head>
 <body>
 
@@ -638,6 +641,10 @@
 
       <p class="footer-note"><strong>One-time link.</strong> This command works once. Save the .txt to keep it.</p>
     </div><!-- /web-card -->
+    <div class="offer-links">
+      <a href="/terms.html#refunds" target="_blank" rel="noopener noreferrer">30-day money-back guarantee</a>
+      <a href="mailto:support@nogoon.io">24/7 support</a>
+    </div>
   </div>
 
   <script>
