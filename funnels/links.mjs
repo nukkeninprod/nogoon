@@ -95,6 +95,7 @@ buildSource();
 
 // ── Blog articles ───────────────────────────────────────────────────────────
 const blog = {
+  'does-porn-cause-erectile-dysfunction': ['effects-of-porn', 'quit-porn', 'porn-addiction-test'],
   'k9-web-protection-alternatives': ['porn-blocker-dns', 'porn-blocker-for-mac', 'porn-blocker-for-windows'],
   'is-watching-porn-a-sin-how-to-quit': ['quit-porn', 'block-porn-from-yourself', 'porn-addiction-test'],
   'why-is-porn-so-addictive-how-to-quit': ['quit-porn', 'porn-addiction-test', 'effects-of-porn'],
