@@ -1,0 +1,23 @@
+.guide #costs { margin-top: clamp(52px,7vw,98px); scroll-margin-top: 40px }
+.guide-chapter ol {
+  margin: 20px 0; padding-inline-start: 1.65em; color: #364863;
+  font-size: clamp(17px,1.27vw,19px); line-height: 1.68; overflow-wrap: anywhere;
+}
+.guide-chapter li { padding-left: .4em }
+.guide-chapter li + li { margin-top: .9em }
+.guide-chapter li::marker { color: #1b60d9; font-weight: 750 }
+.guide-chapter .guide-links { margin-top: 15px; font-size: 14px; gap: 7px 18px }
+.guide-scroll:focus-visible { outline: 3px solid #236dee; outline-offset: 3px }
+.guide td code { font: 500 14px/1.85 "JetBrains Mono", monospace; color: #143c85; user-select: all }
+.guide td { overflow-wrap: anywhere }
+@media (min-width: 481px) {
+  .guide table[aria-labelledby="comparison-title"] th:nth-child(3) { width: 25% }
+  .guide table[aria-labelledby="comparison-title"] th:nth-child(4) { width: 28% }
+  .guide table[aria-labelledby="cost-title"] th:nth-child(4) { width: 24% }
+}
+@media (max-width: 480px) {
+  .guide-scroll { --label: clamp(105px,32vw,134px) }
+  .guide td code { font-size: clamp(11px,3vw,13px) }
+  .guide td { padding-inline: 8px }
+}
+@media (max-height: 710px) { .guide-reading nav { position: static } }

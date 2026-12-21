@@ -30,6 +30,9 @@ const pages = [...core, ...brands];
 
 // Pages that already exist by hand and can be linked to from "related".
 const EXISTING = {
+  'blog/how-to-block-porn-on-mac-permanently': 'Mac setup guide',
+  'blog/how-to-block-porn-on-windows-11': 'Windows 11 and 10 setup guide',
+  'blog/how-to-block-porn-forever': 'How to make a computer block last',
   'block-porn-permanently': 'Block porn permanently',
   'ios': 'Block porn on iPhone',
 };
@@ -174,7 +177,9 @@ function relatedHtml(p, bySlug) {
 function render(p, bySlug) {
   const items = faqItems(p);
   const guide = p.guide ? guideHtml(p, esc) : '';
-  const guideCss = p.guide?.focus ? baseGuideCss + '\n' + focusCss : baseGuideCss;
+  const extra = p.guide?.resolvers ? fs.readFileSync(path.join(root, 'funnels/dns.css'), 'utf8').trimEnd() :
+    p.guide?.focus ? focusCss : '';
+  const guideCss = extra ? baseGuideCss + '\n' + extra : baseGuideCss;
   // The ranking uses the live home page shell, as in howto.mjs.
   if (p.ranking) return renderComparison(p, {
     home: fs.readFileSync(path.join(pub, 'index.html'), 'utf8'),

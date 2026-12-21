@@ -1,0 +1,57 @@
+/* Scoped to the three five-column setup guides. Keep the blog's native
+   article typography, accessible table structure and sticky reader rail. */
+.post h1 span { white-space: nowrap }
+@media (min-width: 700px) { .post h1 span:last-child { display: block } }
+@media (max-width: 359px) { .post h1 span { white-space: normal } }
+.post .intro p { max-width: 72ch; text-wrap: pretty }
+.meta time { display: inline-flex; align-items: center; gap: .6em }
+.meta time::before { content: ""; width: .44em; height: .44em; border-radius: 50%; background: #81ebff; box-shadow: 0 0 0 4px #81ebff18 }
+.prose > h2:first-child { margin-top: 0 }
+.prose h2, .prose .table-wrap { scroll-margin-top: 5.5rem }
+.prose .method-note, .prose .method-docs { color: #536782; font-size: 14px; line-height: 1.6; margin-top: 14px }
+.method-docs { display: flex; flex-wrap: wrap; gap: 5px 18px }
+.method-docs a::after { content: " ↗"; font-size: .85em }
+.prose ol { list-style: decimal; padding: 0 0 0 2.25em; counter-reset: step }
+.prose ol > li { position: relative; counter-increment: step; padding-left: 0 }
+.prose ol > li::marker { color: transparent }
+.prose ol > li::before {
+  content: counter(step); position: absolute; top: .1em; left: -2.85em;
+  width: 2em; line-height: 2; text-align: center; border-radius: 50%;
+  font-size: .76em; font-weight: 700; color: #164ebc; background: #eaf3ff;
+}
+.prose ol > li + li { margin-top: 1em }
+.prose .table-wrap { margin-bottom: 12px; scroll-padding-inline-start: 124px }
+.table-wrap:focus-visible { outline: 3px solid #236dee; outline-offset: 3px }
+.method-table {
+  width: 100%; min-width: 666px; table-layout: fixed; border-spacing: 0;
+  text-align: left; font-size: 14px; line-height: 1.5; letter-spacing: -.01em;
+}
+.method-table th, .method-table td { vertical-align: top; padding: 15px 11px }
+.method-table th { font-weight: 650 }
+.method-table thead th { background: #10254a; color: white; vertical-align: middle }
+.method-table th:first-child { width: 124px; position: sticky; left: 0; border-right: 1px solid #d5e0f433 }
+.method-table th:nth-child(2) { width: 14% }
+.method-table th:nth-child(3) { width: 13% }
+.method-table th:nth-child(4) { width: 30% }
+.method-table tbody tr:nth-child(odd) { background: #f5f9ff }
+.method-table tbody tr:nth-child(even) { background: white }
+.method-table tbody th { background: inherit; border-right-color: #dfebfb }
+.method-table tbody tr + tr > * { border-top: 1px solid #e1e9f4 }
+.method-table tbody tr:hover { background: #e9f4ff }
+.prose .method-table th a { font-weight: 650 }
+.prose { container-type: inline-size }
+.table-tip { display: none }
+@container (max-width: 667px) {
+  .table-tip { display: block; text-align: right; color: #536782; font-size: 13px }
+  .prose .table-wrap { margin-top: 8px }
+}
+@media (max-width: 760px) {
+  .prose .table-wrap { scroll-snap-type: x proximity; scroll-padding-inline-start: 107px }
+  .method-table th:first-child { width: 107px }
+  .method-table thead th:not(:first-child) { scroll-snap-align: start }
+  .method-table th, .method-table td { padding: 13px 9px }
+}
+@media (forced-colors: active) {
+  .prose ol > li::before { display: none }
+  .prose ol > li::marker { color: CanvasText }
+}
