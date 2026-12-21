@@ -148,6 +148,9 @@
     const wallet = checkout.createExpressCheckoutElement({
       buttonHeight: 48,
       layout: { maxColumns: 3, maxRows: 1 },
+      // Desktop browsers outside Safari require this opt-in. Keep Apple Pay out of overflow.
+      paymentMethods: { applePay: 'always' },
+      paymentMethodOrder: ['apple_pay'],
     });
     wallet.on('ready', (event) => {
       find('#divider').hidden = !event.availablePaymentMethods;
