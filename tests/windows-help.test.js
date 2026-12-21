@@ -78,7 +78,7 @@ test('Windows setup opens from Downloads, offers both modes, and uses the same C
     assert.match(steps[0], /Downloads.*double-click.*Nogoon-Setup-/);
     assert.doesNotMatch(steps[0], /Ctrl|Check file|ngw-check|<button/);
     assert.match(steps[2], /Block permanently.*\$9 once.*Block 72 hours \(free\)/);
-    assert.match(html, /Why does Windows show this\?[\s\S]*?isn’t digitally signed[\s\S]*?Ask ChatGPT if it’s safe[\s\S]*?mailto:support@nogoon.io/);
+    assert.match(html, /Why does Windows show this\?[\s\S]*?SmartScreen may not recognize it yet\.<\/p>[\s\S]*?Ask ChatGPT if it’s safe[\s\S]*?mailto:support@nogoon.io/);
   }
   for (const [view, scope, location] of [
     [landing, landing.dialog, 'windows_help'], [help, help.example, 'windows_install_page'],
@@ -153,7 +153,8 @@ test('Windows opens one guide on request, preserving the download URL and the cu
   assert.equal(dialog['aria-labelledby'], 'ngw-title');
   assert.ok(dialog.innerHTML.includes(WINDOWS_DOWNLOAD.split('/').pop()));
   assert.ok(dialog.innerHTML.includes('releases/tag/v' + WINDOWS_VERSION));
-  assert.match(dialog.innerHTML, /isn’t digitally signed/);
+  assert.match(dialog.innerHTML, /SmartScreen may not recognize it yet\.<\/p>/);
+  assert.doesNotMatch(dialog.innerHTML, /digitally signed/i);
   assert.doesNotMatch(dialog.innerHTML, /Run anyway|your download has started/i);
   assert.equal(p.events[0].version, WINDOWS_VERSION);
   assert.deepEqual(p.events.map(e => e.name), ['windows_download_requested', 'windows_help_shown']);
