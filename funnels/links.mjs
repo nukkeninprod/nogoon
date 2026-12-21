@@ -131,7 +131,7 @@ const blog = {
   'covenant-eyes-alternative': ['covenant-eyes-alternative', 'accountability-app-alternative', 'truple-alternative'],
   'hosts-file-block-vs-nogoon': ['porn-sites-block-list', 'porn-blocker-dns', 'porn-blocker'],
   'how-to-actually-quit-porn': ['quit-porn', 'quit-porn-app', 'porn-addiction-test'],
-  'how-to-block-porn-forever': ['porn-blocker-for-mac', 'porn-blocker-for-windows', 'porn-blocker-dns', 'porn-blocker-you-cant-turn-off', 'porn-blocker-without-subscription', 'free-porn-blocker'],
+  'how-to-block-porn-forever': ['block-porn-from-yourself', 'porn-blocker-for-mac', 'porn-blocker-for-windows', 'porn-blocker-dns', 'porn-blocker-you-cant-turn-off', 'porn-blocker-without-subscription', 'free-porn-blocker'],
   'how-to-block-porn-on-chrome-permanently': ['block-porn-on-chrome', 'blocksite-alternative', 'porn-blocker'],
   'how-to-block-porn-on-firefox-permanently': ['block-porn-on-firefox', 'porn-blocker-dns', 'porn-blocker'],
   'how-to-block-porn-on-kids-computer-without-them-knowing': ['porn-blocker-dns', 'cleanbrowsing-alternative', 'canopy-alternative'],

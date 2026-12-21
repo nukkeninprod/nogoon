@@ -166,6 +166,9 @@ export function guideHtml(page, esc) {
   const sourceLinks = (sources, prefix = '') => Object.entries(sources).map(([label, url]) =>
     `<a href="${esc(url)}" aria-label="${esc(prefix + label)}">${esc(label)}</a>`).join(' ');
   const { resolvers, methods } = page.guide;
+  const disclosure = resolvers ? 'These are public filters for home use. Setup times are estimates. No DNS service blocks every adult page.'
+    : methods ? 'Setup times are our estimates for one computer with the necessary permissions. Prices are in US dollars unless marked otherwise.'
+    : 'The links under each product lead to its official documentation. Platform coverage here refers to desktop computers.';
   const table = (heading, headings, data, keys) => {
     const cell = value => Array.isArray(value)
       ? value.map(address => `<code>${esc(address)}</code>`).join('<br>')
@@ -178,7 +181,7 @@ export function guideHtml(page, esc) {
             ${keys.map(key => `<td>${cell(row[key])}</td>`).join('')}
           </tr>`;
     }).join('\n');
-    return `<p class="guide-swipe">${focus || resolvers ? 'Swipe to compare all five columns' : 'Scroll across for pricing and removal'} →</p>
+    return `<p class="guide-swipe">${focus || methods ? 'Swipe to compare all five columns' : 'Scroll across for pricing and removal'} →</p>
       <div class="guide-scroll" tabindex="0" role="region" aria-labelledby="${heading}">
         <table aria-labelledby="${heading}">
           <thead><tr>${headings.map(label => `<th scope="col">${label}</th>`).join('')}</tr></thead>
@@ -188,17 +191,19 @@ ${rows}
         </table>
       </div>`;
   };
+  const methodTable = (heading, label) => table(heading,
+    [label, 'Cost', 'Setup time', 'What it covers', 'What undoes it'], methods, ['cost', 'time', 'coverage', 'off']);
   const comparison = resolvers
     ? table('comparison-title', ['Service', 'IPv4', 'IPv6', 'What it blocks', 'Cost'],
       resolvers.map(r => ({ ...r, cost: '$0' })), ['ipv4', 'ipv6', 'blocks', 'cost'])
+    : methods ? methodTable('comparison-title', 'Option')
     : table('comparison-title', ['Product', ...columns.map(key => labels[key])], entries(page), columns);
-  const costs = methods ? `
+  const costs = resolvers && methods ? `
       <div class="guide-head" id="costs">
         <h2 id="cost-title">Compare the cost of seven methods</h2>
         <p>Setup times are our estimates for one laptop with the necessary permissions. Prices are in US dollars except for the local Cold Turkey quote.</p>
       </div>
-      ${table('cost-title', ['Method', 'Cost', 'Setup time', 'What it covers', 'What undoes it'],
-        methods, ['cost', 'time', 'coverage', 'off'])}` : '';
+      ${methodTable('cost-title', 'Method')}` : '';
   const paragraph = p => {
     if (typeof p === 'string') return `<p>${esc(p)}</p>`;
     const body = p.steps
@@ -218,12 +223,12 @@ ${rows}
         <p>${esc(page.guide.intro)}</p>
       </div>
       ${comparison}
-      <p class="guide-disclosure">We make nogoon and are not affiliated with the other providers. ${resolvers ? 'These are public filters for home use. Setup times are estimates. No DNS service blocks every adult page.' : 'The links under each product lead to its official documentation. Platform coverage here refers to desktop computers.'}</p>
+      <p class="guide-disclosure">We make nogoon and are not affiliated with the other providers. ${disclosure}</p>
       <div class="guide-reading">
         <nav aria-label="In this guide">
           <strong>In this guide</strong>
           ${page.guide.sections.map(([title], i) => `<a href="#choice-${i + 1}">${esc(title)}</a>`).join('\n          ')}
-          ${methods ? '<a href="#costs">Compare all seven methods</a>\n          ' : ''}<a href="#faq">Frequently asked questions</a>
+          ${costs ? '<a href="#costs">Compare all seven methods</a>\n          ' : ''}<a href="#faq">Frequently asked questions</a>
         </nav>
         <div>
 ${sections}
