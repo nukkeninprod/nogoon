@@ -506,6 +506,10 @@
     {
       "source": "/porn-blocker-you-cant-turn-off",
       "destination": "/porn-blocker-you-cant-turn-off.html"
+    },
+    {
+      "source": "/blog/does-porn-cause-erectile-dysfunction",
+      "destination": "/blog/does-porn-cause-erectile-dysfunction.html"
     }
   ],
   "headers": [
