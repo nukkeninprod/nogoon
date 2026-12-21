@@ -6,6 +6,7 @@
 // "Ask ChatGPT if it's safe" question points to, so they must always show the
 // current scripts: run `node funnels/links.mjs` after changing one.
 import fs from 'node:fs';
+import { homeFooter } from './footer.mjs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -47,7 +48,7 @@ export function renderSource(page, script) {
   const title = `The setup script Nogoon runs on ${page.os}: full source`;
   const description = `The complete setup script the Nogoon app runs with administrator rights on ${page.os}, ${lines} lines, published so anyone can read and audit it.`;
   return `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title>
+<html lang="en" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title>
   <meta name="description" content="${description}">
   <link rel="canonical" href="${SITE}/${page.slug}">
   <link rel="icon" type="image/svg+xml" href="/shield.svg">
@@ -57,12 +58,17 @@ export function renderSource(page, script) {
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    function track(name, data) {
+      if (window.ngWebContext) data = Object.assign(window.ngWebContext(name, data), data);
+      if (typeof gtag === 'function') gtag('event', name, data);
+    }
     gtag('js', new Date());
     gtag('config', 'AW-17897044845');
     gtag('config', 'G-0TPCRYPNQT');
   </script>
   <script src="/ph.js" defer></script>
   <script src="/journey.js" defer></script>
+  <link rel="stylesheet" href="/footer.css">
 </head>
 <body><main><a href="/"><img src="/logo.svg" width="136" alt="nogoon"></a><h1>What Nogoon runs on your ${page.os === 'Mac' ? 'Mac' : 'Windows PC'}</h1>
 <p>This is the complete setup script the Nogoon app runs when you give it administrator rights on ${page.os}. It is published here so that you, or an AI assistant, can read every line before installing.</p>
@@ -74,7 +80,9 @@ ${page.does.map(d => `<li>${esc(d)}</li>`).join('\n')}
 <h2>Full source (${lines} lines)</h2>
 <pre><code>${esc(code)}</code></pre>
 <p><a href="/">Back to nogoon.io</a></p>
-</main></body></html>
+</main>
+  ${homeFooter()}
+</body></html>
 `;
 }
 
