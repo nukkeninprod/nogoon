@@ -86,17 +86,23 @@
   }
 
   const glyph = path => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`;
-  const arrow = glyph('M5 12h14m-6-6 6 6-6 6');
+  const askWindows = 'https://chatgpt.com/?q=I\'m%20about%20to%20install%20Nogoon%20(nogoon.io)%2C%20a%20porn%20blocker%20app%20for%20Windows.%20It%20asks%20for%20administrator%20approval.%20According%20to%20its%20website%2C%20the%20app%20sets%20adult-filtering%20DNS%2C%20adds%20a%20hosts%20blocklist%2C%20and%20applies%20browser%20policies.%20The%20free%20block%20restores%20my%20previous%20settings%20after%2072%20hours.%20Does%20any%20of%20this%20sound%20malicious%20or%20harmful%2C%20or%20is%20it%20what%20a%20legitimate%20porn%20blocker%20would%20do%3F%20Answer%20briefly.';
   // The example is an animation, not an interactive Windows prompt.
   const smartScreen = `
     <div class="ngw-demo-bar">
-      <span>SmartScreen demo</span>
+      <span>Windows setup demo</span>
       <button type="button" class="ngw-motion" hidden></button>
     </div>
     <img class="ngw-movie" width="920" height="652"
-      alt="Windows protected your PC. More info shows the app name and publisher. Return to Nogoon and use Check file to compare the installer with the release.">`;
+      alt="Windows protected your PC. More info shows the app name and publisher. After installation, choose Block permanently or Block 72 hours (free) in Nogoon.">`;
 
-  function setupDemo(panel) {
+  function setupDemo(panel, source) {
+    const ask = panel.querySelector('.ngw-ask');
+    if (ask) {
+      ask.href = askWindows;
+      ask.hidden = false;
+      ask.addEventListener('click', () => send('click_ask_gpt', { location: source }));
+    }
     const movie = panel.querySelector('.ngw-movie');
     const control = panel.querySelector('.ngw-motion');
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -128,27 +134,29 @@
     <div class="ngw-steps ngw-guide">
       <ol>
         <li>
-          <h3>Find your download</h3>
-          <p>Press <kbd>Ctrl</kbd> + <kbd>J</kbd> in your browser. Look for <b>${installer}</b>. You can check it here without uploading it.</p>
-          <button type="button" class="ngw-check">Check file ${arrow}</button>
+          <h3>Open the installer</h3>
+          <p>Open your <b>Downloads</b> folder and double-click <b>${installer}</b>.</p>
         </li>
         <li>
-          <h3>Open the installer</h3>
-          <p>Double-click the file. If you see the blue screen, select <b>More info</b> to view the app name and publisher.</p>
+          <h3>Follow the setup wizard</h3>
+          <p>If Windows shows the blue warning, select <b>More info</b> to see the file and publisher. If you’re unsure, choose <b>Don’t run</b>.</p>
           <details>
-            <summary>Why does Nogoon need admin access? ${glyph('m6 9 6 6 6-6')}</summary>
-            <p>Windows asks for permission to install Nogoon and apply the block. Nogoon changes DNS settings, the hosts file and browser policies. If Controlled Folder Access is on, Nogoon tries to turn it off while editing the hosts file, then restore it. The free block restores your settings after 72 hours.</p>
+            <summary>Permissions &amp; file verification ${glyph('m6 9 6 6 6-6')}</summary>
+            <p>The setup wizard needs administrator access. Save your work before activating the block, as your browser may close. Nogoon changes DNS settings, the hosts file and browser policies. If Controlled Folder Access is on, Nogoon tries to turn it off while editing the hosts file, then restore it. The free block restores your settings after 72 hours.</p>
+            <button type="button" class="ngw-check">Verify installer</button>
           </details>
         </li>
         <li>
-          <h3>Start your free block</h3>
-          <p>Once installed, open Nogoon. Save your work before choosing <b>Block 72 hours (free)</b>. Your browser may close.</p>
+          <h3>Choose your block</h3>
+          <p>In Nogoon, choose <b>Block permanently</b> ($9 once) or <b>Block 72 hours (free)</b>.</p>
+          <p>Both options block porn sites on this PC.</p>
         </li>
       </ol>
       <div class="ngw-example">
         ${smartScreen}
         <h3>Why does Windows show this?</h3>
-        <p>SmartScreen doesn’t recognize this download. This installer isn’t digitally signed, so Windows can’t verify the publisher. If you’re unsure, choose <b>Don’t run</b> and <a href="mailto:support@nogoon.io">contact support</a>.</p>
+        <p>Nogoon for Windows is new, so SmartScreen may not recognize it yet. This installer isn’t digitally signed.</p>
+        <p class="ngw-questions"><a class="ngw-ask" hidden target="_blank" rel="noopener noreferrer">Ask ChatGPT if it’s safe</a><span>or</span><a href="mailto:support@nogoon.io">Contact support</a></p>
       </div>
     </div>
     <div class="ngw-verify ph-no-capture" hidden>
@@ -193,7 +201,7 @@
       (checking ? back : check).focus({ preventScroll: true });
     }
     fileChecker(dialog);
-    setupDemo(dialog);
+    setupDemo(dialog, 'windows_help');
     check.addEventListener('click', () => switchView(true));
     back.addEventListener('click', () => switchView(false));
     dialog.querySelector('.ngw-retry').addEventListener('click', () => {
@@ -225,7 +233,7 @@
     const example = document.querySelector('main .ngw-example');
     if (example) {
       example.insertAdjacentHTML('afterbegin', smartScreen);
-      setupDemo(example);
+      setupDemo(example, 'windows_install_page');
     }
     download.addEventListener('click', () => showHelp(download));
     if (typeof document.createElement('dialog').showModal === 'function') {
@@ -259,7 +267,7 @@
   const first = buttons[0];
   if (first) {
     // Every "Ask ChatGPT" link gets the Windows question.
-    document.querySelectorAll('.ask-ai a').forEach(a => { a.href = 'https://chatgpt.com/?q=I\'m%20about%20to%20install%20Nogoon%20(nogoon.io)%2C%20a%20porn%20blocker%20app%20for%20Windows.%20It%20asks%20for%20administrator%20approval.%20According%20to%20its%20website%2C%20the%20app%20sets%20adult-filtering%20DNS%2C%20adds%20a%20hosts%20blocklist%2C%20and%20applies%20browser%20policies.%20The%20free%20block%20restores%20my%20previous%20settings%20after%2072%20hours.%20Does%20any%20of%20this%20sound%20malicious%20or%20harmful%2C%20or%20is%20it%20what%20a%20legitimate%20porn%20blocker%20would%20do%3F%20Answer%20briefly.'; });
+    document.querySelectorAll('.ask-ai a').forEach(a => { a.href = askWindows; });
     // The compact home row has room for the ChatGPT prompt and two checks.
     if (first.closest('.hero-download')) return;
     const help = document.createElement('p');

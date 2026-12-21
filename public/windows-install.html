@@ -95,23 +95,28 @@
       <div class="ngw-guide">
         <ol>
           <li>
-            <h3>Find your download</h3>
-            <p>Press <kbd>Ctrl</kbd> + <kbd>J</kbd> in your browser. Look for <b>Nogoon-Setup-0.2.1.exe</b>. You can check it here without uploading it.</p>
-            <button class="ngw-check" type="button" data-check-file hidden>Check file →</button>
+            <h3>Open the installer</h3>
+            <p>Open your <b>Downloads</b> folder and double-click <b>Nogoon-Setup-0.2.1.exe</b>.</p>
           </li>
           <li>
-            <h3>Open the installer</h3>
-            <p>Double-click the file. If you see the blue screen, select <b>More info</b> to view the app name and publisher.</p>
-            <p>The setup wizard needs administrator permission to install Nogoon.</p>
+            <h3>Follow the setup wizard</h3>
+            <p>If Windows shows the blue warning, select <b>More info</b> to see the file and publisher. If you’re unsure, choose <b>Don’t run</b>.</p>
+            <details>
+              <summary>Permissions &amp; file verification <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <p>The setup wizard needs administrator access. Save your work before activating the block, as your browser may close. Nogoon changes DNS settings, the hosts file and browser policies. If Controlled Folder Access is on, Nogoon tries to turn it off while editing the hosts file, then restore it. The free block restores your settings after 72 hours.</p>
+              <button type="button" class="ngw-check" data-check-file hidden>Verify installer</button>
+            </details>
           </li>
           <li>
             <h3>Choose your block</h3>
-            <p>Save your work first, as your browser may close. Open Nogoon and choose <b>Block 72 hours (free)</b> or enter your license key.</p>
+            <p>In Nogoon, choose <b>Block permanently</b> ($9 once) or <b>Block 72 hours (free)</b>.</p>
+            <p>Both options block porn sites on this PC.</p>
           </li>
         </ol>
         <div class="ngw-example">
           <h3>Why does Windows show this?</h3>
-          <p>SmartScreen doesn’t recognize this download. This installer isn’t digitally signed, so Windows can’t verify the publisher. Compare your copy with our <a href="https://github.com/nukkeninprod/nogoon/releases/tag/v0.2.1" target="_blank" rel="noopener noreferrer">GitHub release</a>. If you’re unsure, choose <b>Don’t run</b> and <a href="mailto:support@nogoon.io">contact support</a>.</p>
+          <p>Nogoon for Windows is new, so SmartScreen may not recognize it yet. This installer isn’t digitally signed.</p>
+          <p class="ngw-questions"><a class="ngw-ask" hidden target="_blank" rel="noopener noreferrer">Ask ChatGPT if it’s safe</a><span>or</span><a href="mailto:support@nogoon.io">Contact support</a></p>
         </div>
       </div>
     </section>
