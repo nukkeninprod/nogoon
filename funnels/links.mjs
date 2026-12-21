@@ -1,16 +1,17 @@
 // Links the hand-made pages to the funnel pages:
-// - a page directory in the footer of the home page and two guides
+// - one directory in every public footer, including the blog template
 // - a "Related pages" block at the end of each blog article
 //
 // Run with: node funnels/links.mjs
 // Safe to run again: each block sits between markers and is replaced in place.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import core from './pages-core.mjs';
 import brands from './pages-brands.mjs';
 import { buildHowto, SLUG as HOWTO, LABEL as HOWTO_LABEL } from './howto.mjs';
 import { buildSource } from './source.mjs';
+import { homeFooter } from './footer.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const pub = (f) => path.join(root, 'public', f);
@@ -93,6 +94,22 @@ buildHowto();
 // The two pages that show the setup scripts follow the scripts.
 buildSource();
 
+// Copy the refreshed footer even when a new label was added after the last
+// build. The template and source renderer also include it on standalone builds.
+const footer = homeFooter();
+const otherPages = [
+  'about.html', 'pricing.html', 'ios.html', 'block-porn-permanently.html',
+  'privacy.html', 'terms.html', 'windows-install.html',
+  ...[...core, ...brands].filter(p => !p.ranking).map(p => p.slug + '.html'),
+  ...readdirSync(pub('blog')).filter(f => f.endsWith('.html')).map(f => 'blog/' + f),
+];
+for (const file of otherPages) {
+  const html = readFileSync(pub(file), 'utf8');
+  const blocks = html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/g);
+  if (blocks?.length !== 1) throw new Error(`links: expected one footer in ${file}`);
+  if (blocks[0] !== footer) writeFileSync(pub(file), html.replace(blocks[0], () => footer));
+}
+
 // ── Blog articles ───────────────────────────────────────────────────────────
 const blog = {
   'does-porn-cause-erectile-dysfunction': ['effects-of-porn', 'quit-porn', 'porn-addiction-test'],
@@ -161,4 +178,4 @@ const linked = new Set([...directory.flatMap(([, s]) => s), ...Object.values(blo
 const orphans = Object.keys(labels).filter((s) => !linked.has(s));
 if (orphans.length) throw new Error(`links: no link to ${orphans.join(', ')}`);
 
-console.log(`links: home directory (${directory.flatMap(([, s]) => s).length} pages) in ${directoryFiles.join(', ')} and ${HOWTO}.html, ${Object.keys(blog).length} articles`);
+console.log(`links: home directory (${directory.flatMap(([, s]) => s).length} pages) in ${directoryFiles.join(', ')} and ${HOWTO}.html, ${otherPages.length} other pages including the blog template, 2 source pages, ${Object.keys(blog).length} articles`);

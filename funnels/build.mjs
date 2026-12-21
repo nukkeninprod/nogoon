@@ -16,12 +16,14 @@ import { guideSchema, guideHtml } from './guide.mjs';
 import core from './pages-core.mjs';
 import brands from './pages-brands.mjs';
 import { sharedFaq } from './shared.mjs';
+import { homeFooter } from './footer.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const pub = path.join(root, 'public');
 const SITE = 'https://nogoon.io';
 const template = fs.readFileSync(path.join(root, 'funnels/template.html'), 'utf8');
 
+const footer = homeFooter();
 const baseGuideCss = fs.readFileSync(path.join(root, 'funnels/guide.css'), 'utf8').trimEnd();
 const focusCss = fs.readFileSync(path.join(root, 'funnels/guide-focus.css'), 'utf8').trimEnd();
 const pages = [...core, ...brands];
@@ -180,6 +182,7 @@ function render(p, bySlug) {
     guide, guideCss, related: relatedHtml(p, bySlug), meta: meta(p), faq: items, schema: jsonld(p, items), esc,
   });
   const values = {
+    footer,
     meta: meta(p),
     jsonld: jsonld(p, items),
     h1: esc(p.h1),
