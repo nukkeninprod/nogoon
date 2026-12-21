@@ -103,6 +103,9 @@
       button.type = 'button';
       button.textContent = name;
       button.addEventListener('click', () => {
+        if (key !== selected && typeof window.ngWebEvent === 'function') {
+          window.ngWebEvent('blog_filter', { topic: key });
+        }
         selected = key;
         history.replaceState(null, '', key === 'all' ? location.pathname + location.search : '#' + key);
         update();
@@ -219,7 +222,12 @@
 
   document.addEventListener('click', event => {
     const a = event.target.closest('a[href*="nogoon.io"], a.cta-btn, a.cta-btn-primary');
-    if (a && typeof track === 'function') track('click_blog_cta', { href: a.getAttribute('href') || '', text: a.textContent.trim().slice(0, 60) });
+    if (!a || !['nogoon.io', 'www.nogoon.io'].includes(a.hostname) || a.pathname !== '/' || typeof track !== 'function') return;
+    if (a.matches('[onclick*="track("]')) return;
+    const position = a.matches('.cta-btn-primary') ? 'bottom' : a.closest('header') ? 'header' : 'article';
+    track('click_blog_cta', {
+      href: a.getAttribute('href').split(/[?#]/)[0], text: a.textContent.trim().slice(0, 60), cta_position: position
+    });
   });
   if (document.querySelector('.post-list')) library();
   else reader();
