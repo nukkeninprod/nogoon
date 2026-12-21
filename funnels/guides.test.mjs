@@ -215,7 +215,8 @@ test('the five steps precede nine options in order of who controls them', () => 
 test('browser guides distinguish policies and link to current extension listings', () => {
   const [ff, chrome, safari] = browsers.map(body);
   assert.match(ff, /On Windows,.*DNSOverHTTPS.*Enabled = 0.*Locked = 1/);
-  assert.match(ff, /no Firefox-specific setting in the Mac script/);
+  assert.match(ff, /On Mac, the setup script writes the same Firefox policy/);
+  assert.match(ff, /A Mac app downloaded before its next release does not include it yet/);
   assert.match(ff, /mozilla\.cloudflare-dns\.com/);
   assert.match(chrome, /On Mac,.*DnsOverHttpsMode = off.*On Windows,.*DnsOverHttpsMode = off/);
   assert.match(safari, /macOS 27[\s\S]*Limit Adult Websites[\s\S]*Tahoe 26[\s\S]*Limit Adult Websites/);

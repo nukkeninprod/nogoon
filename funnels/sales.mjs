@@ -208,7 +208,7 @@ function browserGuide(browser) {
   ];
   const policy = firefox ? [
     'On Windows, the installer also writes the Firefox DNSOverHTTPS policy with Enabled = 0 and Locked = 1. This tells Firefox to use system DNS and locks that browser setting. It does not prevent an administrator from making system changes.',
-    'On Mac, the installer writes DNS preferences for Chrome, Edge and Brave. There is no Firefox-specific setting in the Mac script we reviewed on December 21, 2026. The system filter and hosts entries are still present. Check Firefox on the Mac separately before counting on DNS coverage.',
+    'On Mac, the setup script writes the same Firefox policy, plus DNS preferences for Chrome, Edge and Brave. The Firefox policy was added to the Mac script on December 21, 2026. A Mac app downloaded before its next release does not include it yet. The system filter and hosts entries are present either way. Check Firefox on the Mac separately before counting on DNS coverage.',
   ] : safari ? [
     'On Mac, the installer sets no separate Safari policy, adds no Safari extension and does not create a Screen Time passcode. Safari relies on the Mac’s system lookups for this form of blocking.',
     'Use the trial to check a normal day on your Mac. Open your school or work portal, try a video meeting and check any health resources you need. A domain filter cannot tell which article on a site you meant to read.',
