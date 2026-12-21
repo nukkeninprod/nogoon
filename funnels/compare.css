@@ -176,3 +176,10 @@
   .cmp-hero .download-btn { padding-block:12px; }
   .cmp-action { margin-top:15px; }
 }
+
+.fn-related {
+  display:flex; flex-wrap:wrap; justify-content:center; gap:12px 28px;
+  max-width:860px; margin:auto; padding:0 24px 48px; text-align:center;
+}
+.fn-related a { font-size:15px; color:#184f9f; text-decoration:underline; text-underline-offset:4px; }
+.fn-related a:hover, .fn-related a:focus-visible { color:#102344; }

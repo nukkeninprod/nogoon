@@ -1,4 +1,4 @@
-// Source review for the six desktop comparisons. A row describes one setup,
+// Source review for the desktop comparisons. A row describes one setup,
 // not every tier or platform offered by that provider.
 export const reviewed = '2026-12-21';
 const published = '2026-12-13';
@@ -75,21 +75,66 @@ export const products = {
   },
 };
 
+// Keep the plan and the account permissions explicit when comparing several
+// configurations of the same product. The HTML anchors still use product IDs.
+const billing = 'https://support.canopy.us/portal/en/kb/articles/how-much-does-canopy-cost-can-i-try-it-for-free';
+const setups = {
+  'blockerx-lifetime': {
+    id: 'blockerx', price: 'Chrome extension Lifetime, $199.97 once',
+    off: 'Chrome manages extension access. A buddy can protect settings and receive removal notifications.',
+  },
+  'cloudflare-home': {
+    id: 'cloudflare', off: 'The person managing the DNS setting controls the filter.',
+  },
+  'cleanbrowsing-home': {
+    id: 'cleanbrowsing', off: 'The person managing the DNS setting controls the filter.',
+    sources: { Filters: products.cleanbrowsing.sources.Filters, Setup: 'https://cleanbrowsing.org/setup' },
+  },
+  'screen-time-locked': {
+    id: 'screen-time', off: 'Changing locked settings requires the Screen Time passcode.',
+  },
+  'family-safety-managed': {
+    id: 'family-safety', off: 'A family organizer manages the member’s web filter.',
+  },
+  'canopy-partner': {
+    id: 'canopy', price: 'Essential, $99.99/year for one device',
+    off: 'With an accountability partner connected, removal needs their approval.',
+    sources: { ...products.canopy.sources, Billing: billing },
+  },
+  'covenant-eyes-admin': {
+    id: 'covenant-eyes', off: 'On an active plan, an uninstall code is required. The admin controls who can obtain it.',
+  },
+};
+
+// The cost example cites two subscriptions outside the no-subscription list.
+export const victoryCosts = {
+  'Covenant Eyes plans': products['covenant-eyes'].sources.Pricing,
+  'Victory Shield coverage': products['covenant-eyes'].sources.Coverage,
+};
+export const canopyCosts = {
+  'Canopy plans': products.canopy.sources.Pricing,
+  'Annual billing': billing,
+  'Content filtering': products.canopy.sources.Filtering,
+};
+
 function entries(page) {
-  const ids = page.ranking ? page.ranking.map(item => item.id) : page.guide.products;
+  const keys = page.ranking ? page.ranking.map(item => item.id) : page.guide.products;
+  const rows = keys.map(key => {
+    const setup = setups[key] ?? { id: key };
+    if (!products[setup.id]) throw new Error(`${page.slug}: unknown product ${key}`);
+    return { ...products[setup.id], ...setup };
+  });
+  const ids = rows.map(row => row.id);
   if (new Set(ids).size !== ids.length || ids.length < 5 || ids.length > 7 || !ids.includes('nogoon')) {
     throw new Error(`${page.slug}: invalid product selection`);
   }
-  return ids.map(id => {
-    if (!products[id]) throw new Error(`${page.slug}: unknown product ${id}`);
-    return { id, ...products[id] };
-  });
+  return rows;
 }
 
 export function guideSchema(page, url) {
   const publisher = { '@type': 'Organization', name: 'nogoon', url: 'https://nogoon.io/' };
   const article = {
-    '@type': 'Article', headline: page.title, datePublished: published, dateModified: reviewed,
+    '@type': 'Article', headline: page.title, datePublished: page.guide.published ?? published, dateModified: reviewed,
     author: publisher, publisher, mainEntityOfPage: url, image: 'https://nogoon.io/og-image.png',
   };
   const crumbs = {
@@ -109,18 +154,30 @@ export function guideSchema(page, url) {
 
 export function guideHtml(page, esc) {
   const date = new Date(reviewed).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
-  const rows = entries(page).map(({ id, name, type, platform, price, off, sources }) => {
-    const links = Object.entries(sources).map(([label, url]) =>
-      `<a href="${esc(url)}" aria-label="${esc(name + ' ' + label)}">${esc(label)}</a>`).join(' ');
+  // Put the deciding factor beside the sticky product name on a phone.
+  const labels = { type: 'Type of blocking', platform: 'Mac / Windows', price: 'Pricing (USD)', off: 'What turns it off?' };
+  const { focus } = page.guide;
+  const columns = Object.keys(labels);
+  if (focus) {
+    if (!columns.includes(focus)) throw new Error(`${page.slug}: unknown comparison column ${focus}`);
+    columns.unshift(...columns.splice(columns.indexOf(focus), 1));
+  }
+  const sourceLinks = (sources, prefix = '') => Object.entries(sources).map(([label, url]) =>
+    `<a href="${esc(url)}" aria-label="${esc(prefix + label)}">${esc(label)}</a>`).join(' ');
+  const rows = entries(page).map(row => {
+    const { id, name, sources } = row;
+    const links = sourceLinks(sources, name + ' ');
     return `          <tr${page.ranking ? '' : ` id="${id}"`}${id === 'nogoon' ? ' class="guide-us"' : ''}>
             <th scope="row">${esc(name)}<div class="guide-links">${links}</div></th>
-            <td>${esc(type)}</td><td>${esc(platform)}</td><td>${esc(price)}</td><td>${esc(off)}</td>
+            ${columns.map(key => `<td>${esc(row[key])}</td>`).join('')}
           </tr>`;
   }).join('\n');
+  const paragraph = p => typeof p === 'string' ? `<p>${esc(p)}</p>` :
+    `<p>${esc(p.text)}</p>\n        <div class="guide-links">${sourceLinks(p.sources)}</div>`;
   const sections = page.guide.sections.map(([title, ...paragraphs], i) =>
     `      <div class="guide-chapter" id="choice-${i + 1}">
         <h2>${esc(title)}</h2>
-        ${paragraphs.map(p => `<p>${esc(p)}</p>`).join('\n        ')}
+        ${paragraphs.map(paragraph).join('\n        ')}
       </div>`).join('\n');
   return `    <div class="guide" id="comparison">
       <div class="guide-head">
@@ -128,10 +185,10 @@ export function guideHtml(page, esc) {
         <h2 id="comparison-title">${esc(page.guide.heading)}</h2>
         <p>${esc(page.guide.intro)}</p>
       </div>
-      <p class="guide-swipe">Scroll across for pricing and removal →</p>
+      <p class="guide-swipe">${focus ? 'Swipe to compare all five columns' : 'Scroll across for pricing and removal'} →</p>
       <div class="guide-scroll" tabindex="0" role="region" aria-labelledby="comparison-title">
         <table aria-labelledby="comparison-title">
-          <thead><tr><th scope="col">Product</th><th scope="col">Type of blocking</th><th scope="col">Mac / Windows</th><th scope="col">Pricing (USD)</th><th scope="col">What turns it off?</th></tr></thead>
+          <thead><tr><th scope="col">Product</th>${columns.map(key => `<th scope="col">${labels[key]}</th>`).join('')}</tr></thead>
           <tbody>
 ${rows}
           </tbody>

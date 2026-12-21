@@ -1,0 +1,10 @@
+/* Keep the question together and the deciding column visible beside the product. */
+body > .hero .highlight { display:inline-block; text-wrap:balance; }
+.guide tbody td:first-of-type { font-weight:550; color:#1e375c; }
+.guide tbody .guide-us td:first-of-type { color:#103e81; }
+.guide-chapter .guide-links { margin:10px 0 24px; gap:5px 16px; font-size:14px; }
+@media (min-width:481px) {
+  .guide th:nth-child(2) { width:24%; }
+  .guide th:nth-child(3) { width:17%; }
+  .guide th:nth-child(4) { width:16%; }
+}

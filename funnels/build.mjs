@@ -22,7 +22,8 @@ const pub = path.join(root, 'public');
 const SITE = 'https://nogoon.io';
 const template = fs.readFileSync(path.join(root, 'funnels/template.html'), 'utf8');
 
-const guideCss = fs.readFileSync(path.join(root, 'funnels/guide.css'), 'utf8').trimEnd();
+const baseGuideCss = fs.readFileSync(path.join(root, 'funnels/guide.css'), 'utf8').trimEnd();
+const focusCss = fs.readFileSync(path.join(root, 'funnels/guide-focus.css'), 'utf8').trimEnd();
 const pages = [...core, ...brands];
 
 // Pages that already exist by hand and can be linked to from "related".
@@ -38,7 +39,7 @@ const BASE_FIELDS = ['slug', 'label', 'title', 'description', 'keywords', 'faq']
 const TEMPLATE_FIELDS = ['h1', 'h1Highlight', 'subtitle', 'midTitle', 'finalTitle', 'finalText', 'related'];
 
 function check(p) {
-  const required = BASE_FIELDS.concat(p.ranking ? ['guide', 'subtitle'] : TEMPLATE_FIELDS);
+  const required = BASE_FIELDS.concat(p.ranking ? ['guide', 'subtitle', 'related'] : TEMPLATE_FIELDS);
   for (const k of required) if (p[k] === undefined) throw new Error(`${p.slug || '?'}: missing "${k}"`);
   if (p.ranking) {
     for (const item of p.ranking) {
@@ -171,11 +172,12 @@ function relatedHtml(p, bySlug) {
 function render(p, bySlug) {
   const items = faqItems(p);
   const guide = p.guide ? guideHtml(p, esc) : '';
+  const guideCss = p.guide?.focus ? baseGuideCss + '\n' + focusCss : baseGuideCss;
   // The ranking uses the live home page shell, as in howto.mjs.
   if (p.ranking) return renderComparison(p, {
     home: fs.readFileSync(path.join(pub, 'index.html'), 'utf8'),
     css: fs.readFileSync(path.join(root, 'funnels/compare.css'), 'utf8').trimEnd(),
-    guide, guideCss, meta: meta(p), faq: items, schema: jsonld(p, items), esc,
+    guide, guideCss, related: relatedHtml(p, bySlug), meta: meta(p), faq: items, schema: jsonld(p, items), esc,
   });
   const values = {
     meta: meta(p),
@@ -203,8 +205,10 @@ function render(p, bySlug) {
     related: relatedHtml(p, bySlug),
   };
   // Keep the normal shell and all three existing CTAs. A guide takes the
-  // place of the story illustrations on the five non-ranked comparisons.
-  const layout = template.replace(/\{\{storyStart\}\}([\s\S]*?)\{\{storyEnd\}\}/,
+  // place of the story illustrations on the non-ranked comparisons.
+  // Trim the empty hero spacer in new guides without reformatting older pages.
+  const shell = p.guide?.focus ? template.replace(/^[ \t]+$/gm, '') : template;
+  const layout = shell.replace(/\{\{storyStart\}\}([\s\S]*?)\{\{storyEnd\}\}/,
     (_, story) => guide ? '  <main>\n{{guide}}\n  </main>\n\n' : story);
   const out = layout.replace(/\{\{(\w+)\}\}/g, (m, k) => {
     if (!(k in values)) throw new Error(`${p.slug}: template wants "${k}"`);
