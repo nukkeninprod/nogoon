@@ -1165,9 +1165,16 @@ figcaption svg {
 }
 .trial {
   text-align: center;
+  /* Cover fractional-pixel gaps between two dark panels over the white page. */
+  box-shadow: 0 2px var(--night);
   background: radial-gradient(ellipse at 50% 0, #154a9e85, transparent 70%), var(--night);
   color: white;
   padding: var(--space) 22px clamp(35px, 4.5vw, 80px);
+}
+/* Let the final CTA fade into the footer sky without a horizontal seam. */
+#footer::before {
+  -webkit-mask-image: linear-gradient(transparent, #000 22%);
+  mask-image: linear-gradient(transparent, #000 22%);
 }
 .trial h2 {
   font-size: clamp(52px, 6.6vw, 102px);
