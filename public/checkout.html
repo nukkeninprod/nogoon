@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="origin">
+  <title>Checkout · Nogoon</title>
+  <link rel="icon" href="/shield.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/checkout.css">
+  <script>
+    // Remove the app handoff before loading analytics. Refresh keeps the same order.
+    if (location.hash) history.replaceState({ order: location.hash.slice(1) }, '', location.pathname);
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    function track(name, data) {
+      if (window.ngWebContext) data = Object.assign(window.ngWebContext(name, data), data);
+      gtag('event', name, data);
+    }
+    gtag('js', new Date());
+    gtag('config', 'AW-17897044845');
+    gtag('config', 'G-0TPCRYPNQT');
+  </script>
+  <script src="/ph.js" defer></script>
+  <script src="/journey.js" defer></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0TPCRYPNQT"></script>
+  <script async src="https://js.stripe.com/endive/stripe.js"></script>
+  <script src="/checkout.js" defer></script>
+</head>
+<body>
+<main>
+<section class="left"><div class="order">
+<img class="logo" src="/logo.svg" alt="Nogoon">
+<div class="price">Permanent block · One license</div>
+<div class="amt"><span id="price">$9.00</span> <small>One-time payment</small></div>
+<div class="art" aria-hidden="true"><div class="orbit"></div><div class="spark"></div><div class="spark low"></div>
+<div class="license"><img class="brand" src="/logo.svg" alt=""><b>Permanent<br>license</b><img class="mark" src="/shield.svg" alt=""><div class="serial">•••• – •••• – ••••<i></i></div></div></div>
+<h1>Pay once. No subscription.</h1>
+<p class="note">Your license key appears after payment. Enter it in Nogoon to activate your permanent block.</p>
+<div class="assure"><span><svg viewBox="0 0 24 24"><path d="M12 2 3.5 5v6c0 5 4 9 8.5 11 4.5-2 8.5-6 8.5-11V5Z M8 12l3 3 5-6"/></svg><a href="/terms.html#refunds" target="_blank" rel="noopener">30-day money-back guarantee</a></span><span><svg viewBox="0 0 24 24"><path d="M3 16v-5a9 9 0 0 1 18 0v5q0 5-6 5h-3M3 12h4v6H5a2 2 0 0 1-2-2ZM21 12h-4v6h2a2 2 0 0 0 2-2Z"/></svg><a href="mailto:support@nogoon.io">24/7 support</a></span></div>
+</div></section>
+<section><div class="pay">
+  <div class="cap">
+    <h2>Checkout</h2>
+    <span class="safe"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Secure payment</span>
+  </div>
+  <p id="status" role="status">Loading secure checkout…</p>
+  <noscript>Enable JavaScript to pay securely with Stripe.</noscript>
+  <div id="elements" class="ph-no-capture">
+    <div id="currency"></div>
+    <div id="express"></div>
+    <div class="bar" id="divider" hidden>or pay another way</div>
+    <form id="form">
+      <div id="contact"></div>
+      <div id="payment"></div>
+      <div class="summary" hidden>Total due today <b id="total"></b></div>
+      <button class="paybtn" disabled hidden>Pay</button>
+    </form>
+  </div>
+  <p id="error" role="alert"></p>
+  <button class="paybtn" id="recover" hidden>Continue on Stripe</button>
+  <div class="legal">Powered by <strong>stripe</strong> · <a href="/terms.html" target="_blank" rel="noopener">Terms</a> · <a href="/privacy.html" target="_blank" rel="noopener">Privacy</a></div>
+</div></section>
+</main>
+</body></html>

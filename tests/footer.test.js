@@ -8,7 +8,7 @@ import brands from '../funnels/pages-brands.mjs';
 const root = new URL('../public/', import.meta.url);
 const read = file => readFileSync(new URL(file, root), 'utf8');
 const footer = html => html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/)?.[0];
-const privateScreens = new Set(['reply.html', 'success.html', 'windows-stats.html']);
+const privateScreens = new Set(['reply.html', 'success.html', 'checkout.html', 'windows-stats.html']);
 const files = ['', 'blog/'].flatMap(dir => readdirSync(new URL(dir, root))
   .filter(name => name.endsWith('.html')).map(name => dir + name))
   .filter(file => !privateScreens.has(file));
