@@ -96,7 +96,7 @@
       <div class="ngw-example">
         ${smartScreen}
         <h3>Why does Windows show this?</h3>
-        <p>Nogoon for Windows is new, so SmartScreen may not recognize it yet. This installer isn’t digitally signed.</p>
+        <p>Nogoon for Windows is new, so SmartScreen may not recognize it yet.</p>
         <p class="ngw-questions"><a class="ngw-ask" hidden target="_blank" rel="noopener noreferrer">Ask ChatGPT if it’s safe</a><span>or</span><a href="mailto:support@nogoon.io">Contact support</a></p>
       </div>
     </div>
