@@ -52,7 +52,7 @@ function place(html, name, block, anchor, file) {
 
 // ── Home page footer ────────────────────────────────────────────────────────
 const directory = [
-  ['Block porn', ['block-porn-permanently', 'block-porn-from-yourself', 'porn-blocker', 'best-porn-blocker', 'free-porn-blocker', 'remove-porn-forever']],
+  ['Block porn', ['block-porn-permanently', 'block-porn-from-yourself', 'porn-blocker', 'best-porn-blocker', 'free-porn-blocker', 'porn-blocker-without-subscription', 'porn-blocker-you-cant-turn-off', 'remove-porn-forever']],
   ['Device and method', ['porn-blocker-for-mac', 'porn-blocker-for-windows', 'block-porn-on-chrome', 'block-porn-on-safari', 'block-porn-on-firefox', 'porn-blocker-dns', 'porn-sites-block-list']],
   ['Quit porn', [HOWTO, 'stop-gooning', 'quit-porn', 'stop-masturbating', 'nofap', 'porn-addiction-test', 'effects-of-porn', 'quit-porn-app']],
   ['Alternatives', ['covenant-eyes-alternative', 'accountable2you-alternative', 'ever-accountable-alternative', 'truple-alternative', 'accountability-app-alternative']],
@@ -102,8 +102,10 @@ function directoryHtml(tracked) {
   return `    <nav class="footer-dir" aria-label="nogoon pages">\n${cols.join('\n')}\n    </nav>`;
 }
 
-// The home page tracks its footer clicks.
-for (const [file, tracked] of [['index.html', true]]) {
+// The ranking copied the previous home footer during build. Refresh both
+// copies here so a new directory entry only needs one build → links pass.
+const directoryFiles = ['index.html', ...core.filter(p => p.ranking).map(p => p.slug + '.html')];
+for (const file of directoryFiles) {
   let html = readFileSync(pub(file), 'utf8');
   // CSS comments, because the block sits inside <style>.
   const cssStart = '/* funnel-links-css:start */';
@@ -117,7 +119,7 @@ for (const [file, tracked] of [['index.html', true]]) {
     if (html.split(anchor).length !== 2) throw new Error(`links: expected one "${anchor.trim()}" in ${file}`);
     html = html.replace(anchor, `    ${css}\n${anchor}`);
   }
-  html = place(html, 'funnel-links', directoryHtml(tracked), '<nav class="footer-links"', file);
+  html = place(html, 'funnel-links', directoryHtml(true), '<nav class="footer-links"', file);
   writeFileSync(pub(file), html);
 }
 
@@ -193,4 +195,4 @@ const linked = new Set([...directory.flatMap(([, s]) => s), ...Object.values(blo
 const orphans = Object.keys(labels).filter((s) => !linked.has(s));
 if (orphans.length) throw new Error(`links: no link to ${orphans.join(', ')}`);
 
-console.log(`links: home directory (${directory.flatMap(([, s]) => s).length} pages) in 1 file, ${Object.keys(blog).length} articles`);
+console.log(`links: home directory (${directory.flatMap(([, s]) => s).length} pages) in ${directoryFiles.join(', ')} and ${HOWTO}.html, ${Object.keys(blog).length} articles`);

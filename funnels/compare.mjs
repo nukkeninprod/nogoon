@@ -27,7 +27,7 @@ function diagram(id) {
     : `<span class="cmp-symbol">${icon(id)}</span>${visual[id]}`;
 }
 
-export function renderComparison(page, { home, css, meta, faq, schema, esc, guide, guideCss }) {
+export function renderComparison(page, { home, css, meta, faq, schema, esc, guide, guideCss, related }) {
   let html = home;
   function replace(start, end, content) {
     const a = html.indexOf(start);
@@ -125,6 +125,9 @@ ${faq.map(f => `      <div class="faq-item">
       </div>`).join('\n')}
     </div>
 `);
+  const endContent = '  </div> <!-- End page-content -->';
+  replace(endContent, null, related + endContent);
+
   // The chat launcher can stick below the hero without covering the phone CTA.
   const launcher = html.match(/<button [^>]+id="chat-bubble"[\s\S]*?<\/button>/)?.[0];
   if (!launcher) throw new Error('compare: missing chat launcher');
