@@ -1780,13 +1780,8 @@
   <link rel="stylesheet" href="/hero-proof.css">
   <link rel="preload" href="/floppy.png" as="image">
 
-  <!-- Tailwind CDN for the premium mid section. Preflight is disabled
-       so it cannot reset the rest of the landing's typography. -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { corePlugins: { preflight: false } };
-  </script>
-
+  <link rel="stylesheet" href="/landing.css">
+  <script defer src="/landing.js"></script>
 
   <!-- Google tag (gtag.js) Google Ads + GA4 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17897044845"></script>
@@ -1818,7 +1813,7 @@
     })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
   </script>
 </head>
-<body>
+<body class="landing">
   <svg width="0" height="0" aria-hidden="true" style="position:absolute"><symbol id="apple-icon" viewBox="0 0 24 24"><path d="M17.08 1c.12 1.26-.44 2.56-1.24 3.48-.81.96-2.14 1.7-3.41 1.61-.16-1.2.45-2.5 1.22-3.36C14.5 1.76 15.92 1.06 17.08 1ZM20.9 16.9c-.35 1-.86 1.96-1.47 2.87-.95 1.39-1.95 2.88-3.47 2.91-1.49.03-1.97-.88-3.69-.88-1.71 0-2.25.85-3.64.91-1.47.05-2.58-1.5-3.54-2.87-1.93-2.82-3.43-7.98-1.43-11.45 1-1.73 2.77-2.83 4.68-2.86 1.46-.02 2.85.99 3.74.99.87 0 2.55-1.2 4.3-1.02.73.03 2.78.3 4.1 2.24-.1.07-2.43 1.43-2.41 4.29.03 3.4 2.79 4.77 2.83 4.87Z"/></symbol></svg>
 
   <!-- Hero Wrapper -->
@@ -1866,20 +1861,60 @@
       Install the app. Click one button. Done.
     </p>
 
-    <div class="download-btn-wrapper">
-      <div aria-hidden="true" class="terminal-beam glow animate-border-beam"></div>
-      <div aria-hidden="true" class="terminal-beam animate-border-beam"></div>
-      <a class="cta download-btn" id="btn-download-mac" href="https://pub-a2492cfac08a428b86bea0af43d3bd94.r2.dev/Nogoon-0.1.0-universal.dmg" onclick="if(typeof track==='function')track('download_click',{location:'hero'})"><svg class="os-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><use href="#apple-icon"/></svg><span>Download for Mac Free</span><svg class="save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></a>
+    <p class="hero-price">
+      <strong><span>$</span>9</strong>
+      <span class="hero-terms">One-time payment<small>Try it free for 72 hours</small></span>
+    </p>
+
+    <div class="hero-download">
+      <div class="download-btn-wrapper">
+        <div aria-hidden="true" class="terminal-beam glow animate-border-beam"></div>
+        <div aria-hidden="true" class="terminal-beam animate-border-beam"></div>
+        <a class="cta download-btn" id="btn-download-mac" href="https://pub-a2492cfac08a428b86bea0af43d3bd94.r2.dev/Nogoon-0.1.0-universal.dmg" onclick="if(typeof track==='function')track('download_click',{location:'hero'})"><svg class="os-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><use href="#apple-icon"/></svg><span>Download for Mac Free</span><svg class="save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></a>
+      </div>
+      <div class="hero-download-meta">
+        <p class="ask-ai"><a href="https://chatgpt.com/?q=I'm%20about%20to%20install%20Nogoon%20(nogoon.io)%2C%20a%20porn%20blocker%20app%20for%20Mac.%20It%20asks%20for%20my%20administrator%20password.%20According%20to%20its%20website%2C%20the%20app%20does%20three%20things%3A%20(1)%20sets%20my%20DNS%20to%20CleanBrowsing's%20adult%20content%20filter%2C%20(2)%20adds%20adult%20sites%20to%20my%20system%20hosts%20blocklist%2C%20(3)%20forces%20SafeSearch%20on%20Google%20and%20Bing.%20Does%20any%20of%20this%20sound%20malicious%20or%20harmful%2C%20or%20is%20it%20what%20a%20legitimate%20porn%20blocker%20would%20do%3F%20Answer%20briefly." target="_blank" rel="noopener" onclick="if(typeof track==='function')track('click_ask_gpt',{location:'hero'})">Ask ChatGPT if it&rsquo;s safe</a></p>
+        <ul class="assurances">
+          <li>No account</li>
+          <li>No subscription</li>
+        </ul>
+      </div>
     </div>
-    <p class="ask-ai"><a href="https://chatgpt.com/?q=I'm%20about%20to%20install%20Nogoon%20(nogoon.io)%2C%20a%20porn%20blocker%20app%20for%20Mac.%20It%20asks%20for%20my%20administrator%20password.%20According%20to%20its%20website%2C%20the%20app%20does%20three%20things%3A%20(1)%20sets%20my%20DNS%20to%20CleanBrowsing's%20adult%20content%20filter%2C%20(2)%20adds%20adult%20sites%20to%20my%20system%20hosts%20blocklist%2C%20(3)%20forces%20SafeSearch%20on%20Google%20and%20Bing.%20Does%20any%20of%20this%20sound%20malicious%20or%20harmful%2C%20or%20is%20it%20what%20a%20legitimate%20porn%20blocker%20would%20do%3F%20Answer%20briefly." target="_blank" rel="noopener" onclick="if(typeof track==='function')track('click_ask_gpt',{location:'hero'})">Ask ChatGPT if it&rsquo;s safe</a></p>
-    <ul class="assurances">
-      <li>72 hours free</li>
-      <li>No account</li>
-      <li>No subscription</li>
-    </ul>
     <div class="floppy-wrap">
       <div class="disk"><span class="disk-print"><img src="/floppy.png" width="1184" height="1040" fetchpriority="high" alt="Permanent Blocker"></span></div>
-      <div class="halo" aria-hidden="true"></div>
+      <svg class="orbit-art" viewBox="0 0 640 290" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="ribbon">
+            <stop stop-color="#1b5bff" stop-opacity=".5"/><stop offset=".13" stop-color="#aeeeff"/>
+            <stop offset=".33" stop-color="#338eff"/><stop offset=".57" stop-color="#dfffff"/>
+            <stop offset=".8" stop-color="#2692ff"/><stop offset=".935" stop-color="#a9fbff"/>
+            <stop offset="1" stop-color="#2978ff" stop-opacity=".54"/>
+          </linearGradient>
+          <radialGradient id="beam">
+            <stop stop-color="#fff"/><stop offset=".14" stop-color="#a4ebff" stop-opacity=".89"/>
+            <stop offset=".45" stop-color="#3082ff" stop-opacity=".66"/><stop offset="1" stop-color="#0555ff" stop-opacity="0"/>
+          </radialGradient>
+          <g id="spark">
+            <circle r="33" fill="url(#beam)"/><ellipse rx="49" ry="3" fill="url(#beam)"/>
+            <path d="M0-21C1-2 2-1 35 0C2 1 1 2 0 21C-1 2-2 1-35 0C-2-1-1-2 0-21" fill="white"/>
+            <circle r="3" fill="white"/>
+          </g>
+          <ellipse id="plane" cx="320" cy="145" rx="279" ry="80"/>
+        </defs>
+        <g transform="rotate(-13 320 145)">
+          <g fill="none" stroke="url(#ribbon)">
+            <ellipse cx="320" cy="145" rx="310" ry="104" opacity=".5" stroke-dasharray="1 9" stroke-linecap="round" stroke-width="2"/>
+            <ellipse cx="320" cy="145" rx="295" ry="93" opacity=".37"/>
+            <ellipse cx="320" cy="145" rx="240" ry="71" opacity=".3"/>
+            <use href="#plane" stroke-width="8" opacity=".14" style="filter:blur(4px)"/>
+            <use href="#plane" stroke-width="1.5"/>
+          </g>
+          <use href="#spark" transform="translate(82 187) scale(.93)"/>
+          <use href="#spark" transform="translate(527 91) scale(.76)"/>
+          <use href="#spark" transform="translate(460 214) scale(.48)"/>
+          <circle class="runner" fill="url(#beam)" r="15"/>
+        </g>
+      </svg>
     </div>
   </div>
 
@@ -1914,13 +1949,9 @@
 
   <div class="page-content">
 
-  <!-- ============================================================
-       PREMIUM MID SECTION (ported from idea.html)
-       Sits between the hero and the FAQ. Uses Tailwind utilities
-       (preflight disabled) + scoped .premium-mid styles.
-       ============================================================ -->
-  <div class="premium-mid" id="how-it-works">
+  <main class="premium-mid" id="how-it-works">
     <div class="pm-header">
+      <div class="eyeline">How it works</div>
       <h2 class="pm-headline">
         Millions of porn sites,
         <span class="pm-gradient">
@@ -1928,8 +1959,8 @@
         </span>
       </h2>
 
-      <div class="marquee-wrapper overflow-hidden w-full max-w-7xl mx-auto py-6">
-        <div class="marquee-content items-center" aria-hidden="true">
+      <div class="marquee-wrapper">
+        <div class="marquee-content" aria-hidden="true">
           <div class="domains">
             <span>OnlyFans</span><span>XVideos</span><span>xHamster</span><span>Brazzers</span><span>RedTube</span><span>Chaturbate</span><span>Pornhub</span>
           </div>
@@ -1939,255 +1970,208 @@
         </div>
       </div>
     </div>
-
-    <!-- Main feature sections -->
-    <main class="max-w-6xl mx-auto px-6 py-12 flex flex-col gap-32 relative" style="z-index:2;">
-
-      <!-- SECTION 1: Resisting is never enough -->
-      <section data-section="resisting" class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
-        <!-- Left Text Content -->
-        <div class="feature-copy z-10">
-          <div class="feature-kicker"><span>01</span> System-wide blocking</div>
-          <h2>
-            Resisting is <span class="mark relative whitespace-nowrap">
-              <span class="relative z-10">never enough</span>
-              <span class="absolute -bottom-2 left-0 w-full h-3 bg-blue-100/80 -z-10 transform -rotate-1"></span>
-            </span>
-          </h2>
-          <p class="text-xl text-slate-600 leading-relaxed font-medium">
-            Sometimes you open a tab before you even think about it. Nogoon blocks adult sites across browsers, even in a private window.
-          </p>
-          <div class="feature-action">
-            <div class="download-btn-wrapper">
-              <div aria-hidden="true" class="terminal-beam glow animate-border-beam"></div>
-              <div aria-hidden="true" class="terminal-beam animate-border-beam"></div>
-              <a class="cta download-btn" href="https://pub-a2492cfac08a428b86bea0af43d3bd94.r2.dev/Nogoon-0.1.0-universal.dmg" onclick="if(typeof track==='function')track('download_click',{location:'section_resisting'})"><svg class="os-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><use href="#apple-icon"/></svg><span>Download for Mac Free</span><svg class="save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></a>
-            </div>
-            <p class="ask-ai"><a href="https://chatgpt.com/?q=I'm%20about%20to%20install%20Nogoon%20(nogoon.io)%2C%20a%20porn%20blocker%20app%20for%20Mac.%20It%20asks%20for%20my%20administrator%20password.%20According%20to%20its%20website%2C%20the%20app%20does%20three%20things%3A%20(1)%20sets%20my%20DNS%20to%20CleanBrowsing's%20adult%20content%20filter%2C%20(2)%20adds%20adult%20sites%20to%20my%20system%20hosts%20blocklist%2C%20(3)%20forces%20SafeSearch%20on%20Google%20and%20Bing.%20Does%20any%20of%20this%20sound%20malicious%20or%20harmful%2C%20or%20is%20it%20what%20a%20legitimate%20porn%20blocker%20would%20do%3F%20Answer%20briefly." target="_blank" rel="noopener" onclick="if(typeof track==='function')track('click_ask_gpt',{location:'section_resisting'})">Ask ChatGPT if it&rsquo;s safe</a></p>
-          </div>
-        </div>
-
-        <!-- Right Visual Content (3D Mock Browser) -->
-        <div aria-hidden="true" class="relative w-full max-w-lg mx-auto perspective-1000 z-10 pt-10 lg:pt-0">
-          <div class="absolute inset-0 bg-gradient-to-tr from-blue-400 to-indigo-500 rounded-[2rem] blur-2xl opacity-20 transform rotate-3"></div>
-          <div class="relative bg-slate-900 rounded-2xl shadow-2xl border border-slate-700/50 overflow-hidden flex flex-col h-80 preserve-3d animate-float-3d ring-1 ring-white/10">
-            <div class="bg-slate-800/80 backdrop-blur px-4 py-3 flex items-center gap-3 border-b border-slate-700/80 relative z-20">
-              <div class="flex gap-2">
-                <div class="w-3.5 h-3.5 rounded-full bg-rose-500 border border-rose-600"></div>
-                <div class="w-3.5 h-3.5 rounded-full bg-amber-500 border border-amber-600"></div>
-                <div class="w-3.5 h-3.5 rounded-full bg-emerald-500 border border-emerald-600"></div>
-              </div>
-              <div class="flex-1 ml-4 bg-slate-900/80 rounded-lg py-2 px-4 flex items-center border border-slate-700/50 shadow-inner">
-                <svg class="w-4 h-4 text-slate-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"></path></svg>
-                <span class="text-sm font-mono text-slate-200 flex items-center tracking-wide">
-                  <span class="typing-effect"></span><span class="cursor"></span>
-                </span>
-              </div>
-            </div>
-            <div class="browser-body flex-1 relative overflow-hidden">
-              <div class="attempt"><span></span>Checking site…</div>
-              <div class="block-screen absolute inset-0 bg-slate-900/95 backdrop-blur-xl flex flex-col items-center justify-center p-6 text-center z-30">
-                <div class="w-16 h-16 bg-blue-500/10 rounded-full flex items-center justify-center mb-4 border border-blue-500/20">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><line x1="9" y1="9" x2="15" y2="15"></line><line x1="15" y1="9" x2="9" y2="15"></line></svg>
+      <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+        <symbol id="lock" viewBox="0 0 24 24">
+        <path fill="currentColor" fill-rule="evenodd" d="M5 10h1V7a6 6 0 1 1 12 0v3h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Zm3 0h8V7a4 4 0 1 0-8 0Z"/></symbol>
+        <symbol id="demo-pointer" viewBox="0 0 42 46">
+          <path d="M4 3l34 19-16 3-8 15Z" stroke-linejoin="round" fill="white" stroke="#041431" stroke-width="2.5"/>
+        </symbol>
+        <symbol id="demo-enter" viewBox="0 0 24 24">
+          <path d="M4 12h16m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </symbol>
+        <symbol id="demo-check" viewBox="0 0 24 24">
+          <path d="m5 12 4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </symbol>
+      </svg>
+      <div class="chapters layout">
+        <section class="chapter">
+          <div class="scene scene-1">
+            <div class="stage" aria-hidden="true">
+              <div class="browser-demo">
+                <div class="web-window regular fx">
+                  <div class="web-bar">
+                    <i class="traffic"></i>
+                    <div class="url-box"><span class="typed-url fx">adult-site.example</span><svg><use href="#demo-enter"/></svg></div>
+                    <svg class="hand fx"><use href="#demo-pointer"/></svg>
+                    <i class="tap fx"></i>
+                  </div>
+                  <div class="web-body">
+                    <div class="blank-tab fx"><span>+</span>New tab</div>
+                    <div class="verdict fx"><img src="/shield.svg" alt=""><b>Site blocked.</b></div>
+                  </div>
                 </div>
-                <h3 class="text-white font-bold text-xl mb-2 tracking-tight">Access Restricted</h3>
-                <p class="text-slate-400 text-sm font-medium">This site is on your blocklist.</p>
+                <div class="web-window private fx">
+                  <div class="web-bar">
+                    <div class="incognito">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+                        <path d="m5 11 2.8-7 4.2 1 4.2-1 2.8 7M1 11h22M10 17q2-2 4 0"/>
+                        <circle cx="6.5" cy="17" r="3.5"/><circle cx="17.5" cy="17" r="3.5"/>
+                      </svg>
+                      Private
+                    </div>
+                    <div class="url-box"><span class="typed-url fx">adult-site.example</span><svg><use href="#demo-enter"/></svg></div>
+                    <svg class="hand fx"><use href="#demo-pointer"/></svg>
+                    <i class="tap fx"></i>
+                  </div>
+                  <div class="web-body">
+                    <div class="blank-tab fx"><span>+</span>Private tab</div>
+                    <div class="verdict fx"><img src="/shield.svg" alt=""><b>Still blocked.</b></div>
+                  </div>
+                </div>
               </div>
+            </div>
+            <button type="button" class="demo-toggle" aria-label="Pause animation" hidden>
+              <svg viewBox="0 0 32 32" aria-hidden="true">
+                <circle class="demo-progress" cx="16" cy="16" r="15" pathLength="100"/>
+                <path class="pause-icon" d="M11 10h3.5v12H11zm6.5 0H21v12h-3.5z"/>
+                <path class="play-icon" d="M12 9.5 23 16l-11 6.5z"/>
+              </svg>
+            </button>
+          </div>
+          <div class="feature-copy" data-section="resisting">
+            <div class="feature-kicker"><span>01</span> System-wide blocking</div>
+            <h2>
+              Resisting is <span class="mark">never enough</span>
+            </h2>
+            <p>
+              Sometimes you open a tab before you even think about it. Nogoon blocks adult sites across browsers, even in a private window.
+            </p>
+            <div class="feature-action">
+              <div class="download-btn-wrapper">
+                <div aria-hidden="true" class="terminal-beam glow animate-border-beam"></div>
+                <div aria-hidden="true" class="terminal-beam animate-border-beam"></div>
+                <a class="cta download-btn" href="https://pub-a2492cfac08a428b86bea0af43d3bd94.r2.dev/Nogoon-0.1.0-universal.dmg" onclick="if(typeof track==='function')track('download_click',{location:'section_resisting'})"><svg class="os-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><use href="#apple-icon"/></svg><span>Download for Mac Free</span><svg class="save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></a>
+              </div>
+              <p class="ask-ai"><a href="https://chatgpt.com/?q=I'm%20about%20to%20install%20Nogoon%20(nogoon.io)%2C%20a%20porn%20blocker%20app%20for%20Mac.%20It%20asks%20for%20my%20administrator%20password.%20According%20to%20its%20website%2C%20the%20app%20does%20three%20things%3A%20(1)%20sets%20my%20DNS%20to%20CleanBrowsing's%20adult%20content%20filter%2C%20(2)%20adds%20adult%20sites%20to%20my%20system%20hosts%20blocklist%2C%20(3)%20forces%20SafeSearch%20on%20Google%20and%20Bing.%20Does%20any%20of%20this%20sound%20malicious%20or%20harmful%2C%20or%20is%20it%20what%20a%20legitimate%20porn%20blocker%20would%20do%3F%20Answer%20briefly." target="_blank" rel="noopener" onclick="if(typeof track==='function')track('click_ask_gpt',{location:'section_resisting'})">Ask ChatGPT if it&rsquo;s safe</a></p>
             </div>
           </div>
-        </div>
-      </section>
-
-      <!-- SECTION 2: Limiters do not work -->
-      <section data-section="apps" class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center relative">
-
-
-        <!-- Visual Column Left (Deactivation Limiter) -->
-        <div aria-hidden="true" class="order-2 lg:order-1 relative w-full max-w-md mx-auto perspective-1000 z-10 pt-10 lg:pt-0">
-          <div class="absolute inset-0 bg-gradient-to-tr from-rose-400 to-orange-500 rounded-[2rem] blur-3xl opacity-20 transform -rotate-3 animate-blob animation-delay-4000"></div>
-
-          <div class="relative bg-slate-900 rounded-xl overflow-hidden flex flex-col h-72 preserve-3d animate-combined-3d-opposite ring-1 ring-white/10 border-2">
-            <div class="bg-slate-800/80 backdrop-blur px-4 py-3 flex items-center justify-between border-b border-slate-700/80">
-              <div class="flex gap-2">
-                <div class="w-3 h-3 rounded-full bg-rose-500/80 border border-rose-600"></div>
-                <div class="w-3 h-3 rounded-full bg-amber-500/80 border border-amber-600"></div>
-                <div class="w-3 h-3 rounded-full bg-emerald-500/80 border border-emerald-600"></div>
-              </div>
-              <div class="text-xs font-semibold tracking-wide text-slate-400">Standard Blocker Limiter</div>
-              <div class="w-12"></div>
-            </div>
-
-            <div class="flex-1 flex flex-col items-center justify-center p-6 relative">
-              <div class="w-16 h-16 bg-slate-800 rounded-2xl flex items-center justify-center mb-4 shadow-inner border border-slate-700">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-              </div>
-              <h3 class="text-white font-bold text-lg mb-1">Web Protection</h3>
-
-              <div class="mt-6 w-full max-w-[240px] bg-slate-800/50 rounded-xl border border-slate-700/80 p-4 flex items-center justify-between relative">
-                <div class="relative h-5 w-24">
-                  <span class="absolute inset-0 text-sm font-semibold text-blue-400 animate-status-on flex items-center gap-1.5">
-                    <span class="w-2 h-2 rounded-full bg-blue-400 animate-pulse"></span> Active
-                  </span>
-                  <span class="absolute inset-0 text-sm font-semibold text-rose-400 animate-status-off flex items-center gap-1.5">
-                    <span class="w-2 h-2 rounded-full bg-rose-500"></span> Disabled
-                  </span>
-                </div>
-
-                <div class="w-12 h-6 rounded-full relative animate-switch-bg transition-colors duration-300">
-                  <div class="absolute top-[2px] left-0 w-5 h-5 bg-white rounded-full shadow animate-switch-knob transition-transform duration-300"></div>
-                  <div class="absolute top-0 right-0 z-50 pointer-events-none animate-cursor-click">
-                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M5.5 3.21V20.8c0 .45.54.67.85.35l4.86-4.86a.5.5 0 0 1 .35-.15h6.82c.45 0 .67-.54.35-.85L6.35 2.86a.5.5 0 0 0-.85.35Z" fill="white" stroke="#0f172a" stroke-width="1.5" stroke-linejoin="round"/>
+        </section>
+        <section class="chapter">
+          <div class="scene scene-2">
+            <div class="stage" aria-hidden="true">
+              <div class="limiter-demo">
+                <div class="clock-trace"></div>
+                <div class="limit-panel">
+                  <div class="limit-glyph fx">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                      <circle cx="12" cy="13.5" r="8"/><path d="M10 2h4M12 2v3m6.3 2 1.6-1.6M12 9v5l3 2"/>
                     </svg>
                   </div>
+                  <div>
+                    <b>Typical limiter</b>
+                    <div class="limiter-state"><span class="on fx">Protection on</span><span class="off fx">Protection paused</span></div>
+                  </div>
+                  <div class="limit-switch fx"><i class="fx"></i></div>
                 </div>
+                <div class="system-lock fx">
+                  <div class="shield-orbit"><img src="/shield.svg" alt=""><i><svg><use href="#lock"/></svg></i></div>
+                  <b>Still blocked.</b>
+                  <span>Nogoon is closed</span>
+                </div>
+                <div class="app-panel fx">
+                  <div class="app-bar">
+                    <img src="/logo.svg" alt="">
+                    <svg class="close-x fx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+                  </div>
+                  <div class="app-lock"><svg><use href="#lock"/></svg>Permanent block</div>
+                </div>
+                <svg class="hand fx"><use href="#demo-pointer"/></svg>
+                <i class="tap switch-click fx"></i>
+                <i class="tap close-click fx"></i>
               </div>
+            </div>
+            <button type="button" class="demo-toggle" aria-label="Pause animation" hidden>
+              <svg viewBox="0 0 32 32" aria-hidden="true">
+                <circle class="demo-progress" cx="16" cy="16" r="15" pathLength="100"/>
+                <path class="pause-icon" d="M11 10h3.5v12H11zm6.5 0H21v12h-3.5z"/>
+                <path class="play-icon" d="M12 9.5 23 16l-11 6.5z"/>
+              </svg>
+            </button>
+          </div>
+          <div class="feature-copy" data-section="apps">
+            <div class="feature-kicker"><span>02</span> Permanent protection</div>
+            <h2>
+              Limiters <span class="mark">do not work</span>
+            </h2>
+            <p>
+              A pause button is all it takes to let a site back in. With Nogoon’s permanent block, there’s no switch to flip. You can even close the app.
+            </p>
 
-              <div class="mt-5 text-[11px] font-medium text-slate-500 underline decoration-slate-600 underline-offset-4  transition-colors">
-                Uninstall limiter
+            <div class="feature-action">
+              <div class="download-btn-wrapper">
+                <div aria-hidden="true" class="terminal-beam glow animate-border-beam"></div>
+                <div aria-hidden="true" class="terminal-beam animate-border-beam"></div>
+                <a class="cta download-btn" href="https://pub-a2492cfac08a428b86bea0af43d3bd94.r2.dev/Nogoon-0.1.0-universal.dmg" onclick="if(typeof track==='function')track('download_click',{location:'section_apps'})"><svg class="os-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><use href="#apple-icon"/></svg><span>Download for Mac Free</span><svg class="save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></a>
               </div>
+              <p class="ask-ai"><a href="https://chatgpt.com/?q=I'm%20about%20to%20install%20Nogoon%20(nogoon.io)%2C%20a%20porn%20blocker%20app%20for%20Mac.%20It%20asks%20for%20my%20administrator%20password.%20According%20to%20its%20website%2C%20the%20app%20does%20three%20things%3A%20(1)%20sets%20my%20DNS%20to%20CleanBrowsing's%20adult%20content%20filter%2C%20(2)%20adds%20adult%20sites%20to%20my%20system%20hosts%20blocklist%2C%20(3)%20forces%20SafeSearch%20on%20Google%20and%20Bing.%20Does%20any%20of%20this%20sound%20malicious%20or%20harmful%2C%20or%20is%20it%20what%20a%20legitimate%20porn%20blocker%20would%20do%3F%20Answer%20briefly." target="_blank" rel="noopener" onclick="if(typeof track==='function')track('click_ask_gpt',{location:'section_apps'})">Ask ChatGPT if it&rsquo;s safe</a></p>
             </div>
           </div>
-        </div>
-
-        <!-- Text Column Right -->
-        <div class="order-1 lg:order-2 feature-copy z-10">
-          <div class="feature-kicker"><span>02</span> Permanent protection</div>
-          <h2>
-            Limiters <span class="mark relative whitespace-nowrap">
-              <span class="relative z-10">do not work</span>
-              <span class="absolute -bottom-2 left-0 w-full h-3 bg-rose-100 -z-10 transform -rotate-1"></span>
-            </span>
-          </h2>
-          <p class="text-xl text-slate-600 leading-relaxed font-medium">
-            A pause button is all it takes to let a site back in. With Nogoon’s permanent block, there’s no switch to flip. You can even close the app.
-          </p>
-
-          <div class="feature-action">
-            <div class="download-btn-wrapper">
-              <div aria-hidden="true" class="terminal-beam glow animate-border-beam"></div>
-              <div aria-hidden="true" class="terminal-beam animate-border-beam"></div>
-              <a class="cta download-btn" href="https://pub-a2492cfac08a428b86bea0af43d3bd94.r2.dev/Nogoon-0.1.0-universal.dmg" onclick="if(typeof track==='function')track('download_click',{location:'section_apps'})"><svg class="os-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><use href="#apple-icon"/></svg><span>Download for Mac Free</span><svg class="save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></a>
-            </div>
-            <p class="ask-ai"><a href="https://chatgpt.com/?q=I'm%20about%20to%20install%20Nogoon%20(nogoon.io)%2C%20a%20porn%20blocker%20app%20for%20Mac.%20It%20asks%20for%20my%20administrator%20password.%20According%20to%20its%20website%2C%20the%20app%20does%20three%20things%3A%20(1)%20sets%20my%20DNS%20to%20CleanBrowsing's%20adult%20content%20filter%2C%20(2)%20adds%20adult%20sites%20to%20my%20system%20hosts%20blocklist%2C%20(3)%20forces%20SafeSearch%20on%20Google%20and%20Bing.%20Does%20any%20of%20this%20sound%20malicious%20or%20harmful%2C%20or%20is%20it%20what%20a%20legitimate%20porn%20blocker%20would%20do%3F%20Answer%20briefly." target="_blank" rel="noopener" onclick="if(typeof track==='function')track('click_ask_gpt',{location:'section_apps'})">Ask ChatGPT if it&rsquo;s safe</a></p>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 3: Blocking them all is hard (Manual Interactive Step Terminal) -->
-      <section data-section="blocking" class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center relative">
-
-
-        <!-- Text Column Left -->
-        <div class="feature-copy z-10">
-          <div class="feature-kicker"><span>03</span> Automatic setup</div>
-          <h2>
-            Blocking them all <span class="mark relative whitespace-nowrap">
-              <span class="relative z-10">is hard</span>
-              <span class="absolute -bottom-2 left-0 w-full h-3 bg-emerald-100 -z-10 transform -rotate-1"></span>
-            </span>
-          </h2>
-          <p class="text-xl text-slate-600 leading-relaxed font-medium">
-            You could edit your hosts file one site at a time. Or let Nogoon set up the blocklist and DNS filter together, with your approval.
-          </p>
-
-          <div class="feature-action">
-            <div class="download-btn-wrapper">
-              <div aria-hidden="true" class="terminal-beam glow animate-border-beam"></div>
-              <div aria-hidden="true" class="terminal-beam animate-border-beam"></div>
-              <a class="cta download-btn" href="https://pub-a2492cfac08a428b86bea0af43d3bd94.r2.dev/Nogoon-0.1.0-universal.dmg" onclick="if(typeof track==='function')track('download_click',{location:'section_blocking'})"><svg class="os-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><use href="#apple-icon"/></svg><span>Download for Mac Free</span><svg class="save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></a>
-            </div>
-            <p class="ask-ai"><a href="https://chatgpt.com/?q=I'm%20about%20to%20install%20Nogoon%20(nogoon.io)%2C%20a%20porn%20blocker%20app%20for%20Mac.%20It%20asks%20for%20my%20administrator%20password.%20According%20to%20its%20website%2C%20the%20app%20does%20three%20things%3A%20(1)%20sets%20my%20DNS%20to%20CleanBrowsing's%20adult%20content%20filter%2C%20(2)%20adds%20adult%20sites%20to%20my%20system%20hosts%20blocklist%2C%20(3)%20forces%20SafeSearch%20on%20Google%20and%20Bing.%20Does%20any%20of%20this%20sound%20malicious%20or%20harmful%2C%20or%20is%20it%20what%20a%20legitimate%20porn%20blocker%20would%20do%3F%20Answer%20briefly." target="_blank" rel="noopener" onclick="if(typeof track==='function')track('click_ask_gpt',{location:'section_blocking'})">Ask ChatGPT if it&rsquo;s safe</a></p>
-          </div>
-        </div>
-
-        <!-- Visual Column Right (Terminal) -->
-        <div aria-hidden="true" class="relative w-full max-w-md mx-auto perspective-1000 z-10 pt-10 lg:pt-0">
-          <div class="absolute inset-0 bg-gradient-to-tr from-emerald-400 to-cyan-500 rounded-[2rem] blur-3xl opacity-20 transform -rotate-2 animate-blob animation-delay-2000"></div>
-
-          <div class="relative bg-slate-900 rounded-xl overflow-hidden flex flex-col h-72 preserve-3d animate-terminal-3d ring-1 ring-white/10 border-2">
-
-            <!-- App Header -->
-            <div class="bg-slate-800/90 backdrop-blur px-4 py-3 flex items-center justify-between border-b border-slate-700/80 z-20">
-              <div class="flex gap-2">
-                <div class="w-3 h-3 rounded-full bg-rose-500/80 border border-rose-600"></div>
-                <div class="w-3 h-3 rounded-full bg-amber-500/80 border border-amber-600"></div>
-                <div class="w-3 h-3 rounded-full bg-emerald-500/80 border border-emerald-600"></div>
-              </div>
-              <div class="text-xs font-mono tracking-widest text-slate-400">admin@local-machine:~</div>
-              <div class="w-12"></div>
-            </div>
-
-            <!-- App Body (Terminal Content with Step-by-Step Manual Block) -->
-            <div class="flex-1 bg-slate-950 p-4 font-mono text-[10px] sm:text-xs text-emerald-500/80 leading-relaxed relative overflow-hidden flex flex-col">
-              <div class="terminal-sequence h-full flex flex-col justify-start relative">
-                <!-- Phase 1: Terminal prompt -->
-                <div class="terminal-prompt space-y-1">
-                  <div class="flex items-center">
-                    <span class="text-slate-400 mr-2">admin@local-machine:~$</span>
-                    <span class="animate-type-cmd text-emerald-400"></span><span class="cursor"></span>
-                  </div>
-                  <div class="animate-show-pw opacity-0 text-slate-500">
-                    [sudo] password for admin: <span class="text-emerald-500">••••••••</span>
+        </section>
+        <section class="chapter">
+          <div class="scene scene-3">
+            <div class="stage" aria-hidden="true">
+              <div class="setup-demo">
+                <div class="manual-editor fx">
+                  <div class="editor-bar"><i class="traffic"></i>Manual setup</div>
+                  <div class="file">
+                    <div class="file-name">hosts</div>
+                    <div class="file-line fx"><i>0.0.0.0</i>adult-site.example</div>
+                    <div class="file-line fx"><i>0.0.0.0</i>another-site.example</div>
+                    <div class="file-line fx"><i>0.0.0.0</i>one-more.example</div>
+                    <div class="file-line fx"><span>…</span></div>
                   </div>
                 </div>
-
-                <!-- Phase 2: Nano Editor View (swaps in) -->
-                <div class="absolute inset-0 bg-slate-950 flex flex-col opacity-0 animate-show-editor p-1 z-10 border border-slate-800 rounded-md">
-                  <div class="bg-slate-800 text-slate-300 px-2 py-0.5 text-[9px] font-bold flex justify-between rounded-t">
-                    <span>GNU nano 5.4</span>
-                    <span>/etc/hosts</span>
-                  </div>
-                  <div class="flex-1 p-2 text-slate-400 text-[10px] leading-tight space-y-1 font-mono">
-                    <div>## Host Database Configuration</div>
-                    <div>127.0.0.1   localhost</div>
-                    <div>255.255.255.255 broadcasthost</div>
-                    <div>::1         localhost</div>
-                    <div class="text-emerald-400 flex items-center pt-2">
-                      <span>127.0.0.1&nbsp;&nbsp;&nbsp;&nbsp;</span>
-                      <span class="animate-type-block"></span><span class="cursor bg-emerald-400"></span>
-                    </div>
-                  </div>
-                  <div class="bg-slate-800/80 text-slate-400 text-[8px] grid grid-cols-4 gap-1 p-1 rounded-b font-mono">
-                    <div>^G Get Help</div><div>^O WriteOut</div><div>^R ReadFile</div><div>^Y Prev Pg</div>
-                    <div>^X Exit</div><div>^J Justify</div><div>^W Where Is</div><div>^V Next Pg</div>
-                  </div>
+                <div class="setup-prompt fx">
+                  <img src="/shield.svg" alt="">
+                  <b>Set up protection?</b>
+                  <span>Blocklist + DNS filter</span>
+                  <div class="approve fx">Allow</div>
+                  <svg class="hand fx"><use href="#demo-pointer"/></svg>
+                  <i class="tap fx"></i>
                 </div>
-
-                <!-- Phase 3: Flush cache screen -->
-                <div class="absolute inset-0 bg-slate-950 opacity-0 animate-show-flush flex flex-col justify-start space-y-1 z-20">
-                  <div class="flex items-center">
-                    <span class="text-slate-400 mr-2">admin@local-machine:~$</span>
-                    <span class="text-emerald-400">sudo dscacheutil -flushcache</span>
+                <div class="stack fx">
+                  <div class="plate network fx">
+                    <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="24"/><ellipse cx="32" cy="32" rx="11" ry="24"/><path d="M9 32h46M13 19h38M13 45h38"/></svg>
                   </div>
-                  <div class="text-slate-400 mt-2">
-                    Cache flushed successfully.<br>
-                    Testing manual block directive... Done.<br>
-                    <span class="text-emerald-500">Routing rule active on pornhub.com.</span>
+                  <div class="plate list fx">
+                    <svg viewBox="0 0 64 64"><path d="M22 15h32M22 32h32M22 49h32M10 15h1M10 32h1M10 49h1"/></svg>
                   </div>
-                </div>
-
-                <!-- Phase 4: Error Card (SNI/DoH bypass warning) -->
-                <div class="absolute inset-0 flex items-center justify-center z-30 opacity-0 pointer-events-none animate-show-bypass">
-                  <div class="bg-slate-900 border border-rose-500/50 rounded-lg p-5 text-center shadow-[0_0_30px_rgba(244,63,94,0.25)] mx-2">
-                    <svg class="w-8 h-8 text-rose-500 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
-                    </svg>
-                    <div class="text-rose-400 font-bold tracking-widest text-xs mb-2 uppercase">Manual Block Bypassed</div>
-                    <div class="text-slate-300 text-[10px] leading-relaxed text-left space-y-1">
-                      <div>⚠️ <span class="font-bold text-rose-300">HTTPS SNI</span> bypass detected.</div>
-                      <div>⚠️ Alternative DNS over HTTPS <span class="font-bold text-rose-300">(DoH)</span> active.</div>
-                      <div>⚠️ <span class="font-bold text-rose-300">Other subdomains</span> are still accessible.</div>
-                    </div>
-                  </div>
+                  <div class="plate protected fx"><img src="/shield.svg" alt=""></div>
+                  <div class="layer-name block-label fx"><i><svg><use href="#demo-check"/></svg></i>Blocklist</div>
+                  <div class="layer-name dns-label fx"><i><svg><use href="#demo-check"/></svg></i>DNS filter</div>
                 </div>
               </div>
             </div>
+            <button type="button" class="demo-toggle" aria-label="Pause animation" hidden>
+              <svg viewBox="0 0 32 32" aria-hidden="true">
+                <circle class="demo-progress" cx="16" cy="16" r="15" pathLength="100"/>
+                <path class="pause-icon" d="M11 10h3.5v12H11zm6.5 0H21v12h-3.5z"/>
+                <path class="play-icon" d="M12 9.5 23 16l-11 6.5z"/>
+              </svg>
+            </button>
           </div>
-        </div>
-      </section>
+          <div class="feature-copy" data-section="blocking">
+            <div class="feature-kicker"><span>03</span> Automatic setup</div>
+            <h2>
+              Blocking them all <span class="mark">is hard</span>
+            </h2>
+            <p>
+              You could edit your hosts file one site at a time. Or let Nogoon set up the blocklist and DNS filter together, with your approval.
+            </p>
 
+            <div class="feature-action">
+              <div class="download-btn-wrapper">
+                <div aria-hidden="true" class="terminal-beam glow animate-border-beam"></div>
+                <div aria-hidden="true" class="terminal-beam animate-border-beam"></div>
+                <a class="cta download-btn" href="https://pub-a2492cfac08a428b86bea0af43d3bd94.r2.dev/Nogoon-0.1.0-universal.dmg" onclick="if(typeof track==='function')track('download_click',{location:'section_blocking'})"><svg class="os-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><use href="#apple-icon"/></svg><span>Download for Mac Free</span><svg class="save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></a>
+              </div>
+              <p class="ask-ai"><a href="https://chatgpt.com/?q=I'm%20about%20to%20install%20Nogoon%20(nogoon.io)%2C%20a%20porn%20blocker%20app%20for%20Mac.%20It%20asks%20for%20my%20administrator%20password.%20According%20to%20its%20website%2C%20the%20app%20does%20three%20things%3A%20(1)%20sets%20my%20DNS%20to%20CleanBrowsing's%20adult%20content%20filter%2C%20(2)%20adds%20adult%20sites%20to%20my%20system%20hosts%20blocklist%2C%20(3)%20forces%20SafeSearch%20on%20Google%20and%20Bing.%20Does%20any%20of%20this%20sound%20malicious%20or%20harmful%2C%20or%20is%20it%20what%20a%20legitimate%20porn%20blocker%20would%20do%3F%20Answer%20briefly." target="_blank" rel="noopener" onclick="if(typeof track==='function')track('click_ask_gpt',{location:'section_blocking'})">Ask ChatGPT if it&rsquo;s safe</a></p>
+            </div>
+          </div>
+        </section>
+      </div>
       <div id="stories" role="region" aria-labelledby="stories-title" data-section="stories">
+        <div class="eyeline">Verified buyers</div>
         <h2 id="stories-title">In their <span>own words.</span></h2>
         <div class="story-row" id="story-row">
           <figure>
@@ -2225,35 +2209,51 @@
           </button>
         </div>
       </div>
-
-      <!-- SECTION 4: Install / Pricing -->
       <section id="install" data-section="install">
-        <div class="trial">
-          <div class="cyber-bg" aria-hidden="true" data-us-project="nqjFCHlAg41OBQKXsVqT" style="inset: -50% -25%; width: 150%; height: 200%;"></div>
+        <div class="trial layout">
+          <div class="offer-copy">
+            <div class="eyeline">Free trial</div>
+            <h2>Not ready to block<br><span class="ice">permanently yet?</span></h2>
+            <p>Try it free for <b>72 hours.</b> The block lifts automatically. <br>Repeat it anytime or pay <b>$9 once</b> to keep it on.</p>
+            <div class="download-btn-wrapper">
+              <div aria-hidden="true" class="terminal-beam glow animate-border-beam"></div>
+              <div aria-hidden="true" class="terminal-beam animate-border-beam"></div>
+              <a class="cta download-btn" href="https://pub-a2492cfac08a428b86bea0af43d3bd94.r2.dev/Nogoon-0.1.0-universal.dmg" onclick="if(typeof track==='function')track('download_click',{location:'section_install'})"><svg class="os-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><use href="#apple-icon"/></svg><span>Download for Mac Free</span><svg class="save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></a>
+            </div>
+            <p class="ask-ai"><a href="https://chatgpt.com/?q=I'm%20about%20to%20install%20Nogoon%20(nogoon.io)%2C%20a%20porn%20blocker%20app%20for%20Mac.%20It%20asks%20for%20my%20administrator%20password.%20According%20to%20its%20website%2C%20the%20app%20does%20three%20things%3A%20(1)%20sets%20my%20DNS%20to%20CleanBrowsing's%20adult%20content%20filter%2C%20(2)%20adds%20adult%20sites%20to%20my%20system%20hosts%20blocklist%2C%20(3)%20forces%20SafeSearch%20on%20Google%20and%20Bing.%20Does%20any%20of%20this%20sound%20malicious%20or%20harmful%2C%20or%20is%20it%20what%20a%20legitimate%20porn%20blocker%20would%20do%3F%20Answer%20briefly." target="_blank" rel="noopener" onclick="if(typeof track==='function')track('click_ask_gpt',{location:'section_install'})">Ask ChatGPT if it&rsquo;s safe</a></p>
 
-          <div class="trial-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3.5 5v6c0 5 4 9 8.5 11 4.5-2 8.5-6 8.5-11V5Z"/><path d="m8 12 2.5 2.5L16 9"/></svg>
+            <p class="trial-note">
+              No account. No subscription.
+            </p>
           </div>
-          <h2>Not ready to block<br>permanently yet?</h2>
-          <p>Try it free for 72 hours. The block lifts automatically. <br>Repeat it anytime or pay $9 once to keep it on.</p>
-          <div class="download-btn-wrapper">
-            <div aria-hidden="true" class="terminal-beam glow animate-border-beam"></div>
-            <div aria-hidden="true" class="terminal-beam animate-border-beam"></div>
-            <a class="cta download-btn" href="https://pub-a2492cfac08a428b86bea0af43d3bd94.r2.dev/Nogoon-0.1.0-universal.dmg" onclick="if(typeof track==='function')track('download_click',{location:'section_install'})"><svg class="os-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><use href="#apple-icon"/></svg><span>Download for Mac Free</span><svg class="save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></a>
+          <div class="pass" aria-hidden="true">
+            <div class="pass-orbit"></div>
+            <div class="license">
+              <img src="/logo.svg" width="112" height="25" alt="">
+              <svg class="infinity" viewBox="0 0 100 48">
+                <defs>
+                  <linearGradient id="foil" x2="1" y2=".5">
+                    <stop stop-color="#489dff"/><stop offset=".26" stop-color="#c5ffff"/>
+                    <stop offset=".53" stop-color="#1b9bfd"/><stop offset=".75" stop-color="#7dfbea"/><stop offset="1" stop-color="#99bbff"/>
+                  </linearGradient>
+                </defs>
+                <path d="M50 24C35 4 29 5 23 5A19 19 0 1 0 23 43C43 43 57 5 77 5A19 19 0 1 1 77 43C65 43 60 36 50 24Z" fill="none" stroke="url(#foil)" stroke-width="7"/>
+              </svg>
+              <b>Permanent block</b>
+              <span>One payment</span>
+            </div>
           </div>
-          <p class="ask-ai"><a href="https://chatgpt.com/?q=I'm%20about%20to%20install%20Nogoon%20(nogoon.io)%2C%20a%20porn%20blocker%20app%20for%20Mac.%20It%20asks%20for%20my%20administrator%20password.%20According%20to%20its%20website%2C%20the%20app%20does%20three%20things%3A%20(1)%20sets%20my%20DNS%20to%20CleanBrowsing's%20adult%20content%20filter%2C%20(2)%20adds%20adult%20sites%20to%20my%20system%20hosts%20blocklist%2C%20(3)%20forces%20SafeSearch%20on%20Google%20and%20Bing.%20Does%20any%20of%20this%20sound%20malicious%20or%20harmful%2C%20or%20is%20it%20what%20a%20legitimate%20porn%20blocker%20would%20do%3F%20Answer%20briefly." target="_blank" rel="noopener" onclick="if(typeof track==='function')track('click_ask_gpt',{location:'section_install'})">Ask ChatGPT if it&rsquo;s safe</a></p>
-
-          <p class="trial-note">
-            No account. No subscription.
-          </p>
         </div>
       </section>
-    </main>
-  </div>
+  </main>
 
   <!-- FAQ -->
   <section id="faq">
-    <h2>Frequently asked questions</h2>
+    <div class="faq-intro">
+      <div class="eyeline">FAQ</div>
+      <h2>Frequently asked <span class="mark">questions</span></h2>
+      <a href="/about" onclick="track('nav_click',{location:'faq',label:'about'})">About nogoon <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+    </div>
     <div class="faq-list">
       <div class="faq-item">
         <button type="button" class="faq-q" aria-expanded="false">What happens after the free 72 hours?</button>
