@@ -5,6 +5,11 @@
   const header = document.querySelector('.header-inner');
   const closeMenu = () => menu.setAttribute('aria-expanded', 'false');
   const current = document.querySelector('.hero .download-btn').pathname === '/api/windows' ? 'windows' : 'mac';
+  // Only carry an explicit OS choice across pages. Keep the canonical link otherwise.
+  const pricing = header.querySelector('a[href="/pricing"]');
+  if (pricing && new URLSearchParams(location.search).has('platform')) {
+    pricing.search = '?platform=' + current;
+  }
   const selected = platform.querySelector('[data-os="' + current + '"]');
   const summary = platform.querySelector('summary');
 
@@ -34,7 +39,7 @@
     if (menu.getAttribute('aria-expanded') === 'true') { closeMenu(); menu.focus(); }
     if (platform.open) { platform.open = false; summary.focus(); }
     const chat = document.querySelector('#chat-bubble');
-    if (chat.getAttribute('aria-expanded') === 'true') { chat.click(); chat.focus(); }
+    if (chat?.getAttribute('aria-expanded') === 'true') { chat.click(); chat.focus(); }
   });
 })();
 

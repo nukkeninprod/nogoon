@@ -1,0 +1,40 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
+const pricing = read('public/pricing.html');
+
+test('The home and guide headers link to Pricing in the shared navigation', () => {
+  for (const page of ['index', 'best-porn-blocker', 'how-to-stop-gooning']) {
+    const nav = read('public/' + page + '.html').match(/id="nav-links">([\s\S]*?)<\/div>/)?.[1];
+    assert.equal(nav?.match(/href="\/pricing"/g)?.length, 1, page);
+    assert.ok(nav.includes("track('nav_click',{location:'header',label:'pricing'})"), page);
+  }
+  const { rewrites } = JSON.parse(read('vercel.json'));
+  assert.equal(rewrites.find(rule => rule.source === '/pricing')?.destination, '/pricing.html');
+  assert.ok(pricing.includes('rel="canonical" href="https://nogoon.io/pricing"'));
+  assert.ok(read('public/sitemap.xml').includes('<loc>https://nogoon.io/pricing</loc>'));
+});
+
+test('Pricing shows the live one-time offer and trial', () => {
+  assert.ok(pricing.includes('data-once="9"'));
+  assert.ok(pricing.includes('free for 72 hours'));
+  assert.ok(pricing.includes('All sales are final'));
+  assert.doesNotMatch(pricing, /\$29\b|30.day money.back|price-toggle/i);
+});
+
+test('Pricing uses the home installer, platform selector and tracked downloads', () => {
+  const installer = read('public/index.html').match(/class="cta download-btn"[^>]*href="([^"]+)"/)?.[1];
+  assert.ok(installer);
+  const links = pricing.match(/<a [^>]*\bdownload-btn\b[^>]*>/g);
+  assert.equal(links?.length, 2);
+  for (const [i, location] of ['pricing_hero', 'pricing_bottom'].entries()) {
+    assert.ok(links[i].includes('href="' + installer + '"'));
+    assert.ok(links[i].includes("track('download_click',{location:'" + location + "'})"));
+  }
+  assert.ok(pricing.includes('src="/windows-download.js"'));
+  assert.ok(pricing.includes('src="/home.js"'));
+  assert.match(pricing, /function track\(name, data\)[\s\S]*?gtag\('event', name, payload\)/);
+  assert.match(pricing, /gtag\('config', '[^']+'\);\s*<\/script>\s*<script src="\/ph.js" defer><\/script>/);
+});
