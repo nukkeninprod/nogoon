@@ -349,6 +349,11 @@ fi
 defaults write com.google.Chrome  DnsOverHttpsMode -string "off" 2>/dev/null || true
 defaults write com.microsoft.Edge DnsOverHttpsMode -string "off" 2>/dev/null || true
 defaults write com.brave.Browser  DnsOverHttpsMode -string "off" 2>/dev/null || true
+# Firefox reads enterprise policies from /Library/Preferences/org.mozilla.firefox
+# (github.com/mozilla/policy-templates, mac/README.md).
+defaults write /Library/Preferences/org.mozilla.firefox EnterprisePoliciesEnabled -bool TRUE 2>/dev/null || true
+defaults write /Library/Preferences/org.mozilla.firefox DNSOverHTTPS__Enabled -bool FALSE 2>/dev/null || true
+defaults write /Library/Preferences/org.mozilla.firefox DNSOverHTTPS__Locked -bool TRUE 2>/dev/null || true
 echo -e "  ${GREEN}✓${NC} DNS-over-HTTPS disabled in browsers (filter can't be bypassed)"
 
 # ── Step 4: Flush DNS ──────────────────────────────────────────────────────

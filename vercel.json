@@ -136,6 +136,10 @@
       "destination": "/api/setup-ps1"
     },
     {
+      "source": "/checkout",
+      "destination": "/checkout.html"
+    },
+    {
       "source": "/success",
       "destination": "/success.html"
     },
@@ -513,6 +517,13 @@
     }
   ],
   "headers": [
+    {
+      "source": "/checkout(\\.html)?",
+      "headers": [
+        { "key": "Content-Security-Policy", "value": "frame-ancestors 'none'; base-uri 'self'; object-src 'none'" },
+        { "key": "Referrer-Policy", "value": "origin" }
+      ]
+    },
     {
       "source": "/nogoon-ios.mobileconfig",
       "headers": [

@@ -1,4 +1,5 @@
 import Stripe from 'stripe';
+import { randomUUID } from 'node:crypto';
 import { resolveDistinctId, capture as phCapture } from '../lib/posthog.js';
 import { Redis } from '@upstash/redis';
 
@@ -63,8 +64,70 @@ async function loadAttrByIp(ip) {
   }
 }
 
+// Keep the Elements API version local to this integration. The hosted flow,
+// existing webhook and older desktop builds keep their original defaults.
+const elementsOptions = { apiVersion: '2026-12-16.endive' };
+const checkoutKey = token => 'nogoon:checkout:' + token;
+const publishableKey = () => process.env.STRIPE_PUBLISHABLE_KEY?.trim();
+
+async function resumeCheckout(req, res) {
+  const { token, hosted } = req.body || {};
+  if (typeof token !== 'string' || !/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(token)) {
+    return res.status(400).json({ error: 'Invalid checkout link' });
+  }
+  const id = await redis.get(checkoutKey(token));
+  if (!id) return res.status(410).json({ error: 'Checkout expired' });
+  const session = await stripe.checkout.sessions.retrieve(id, {}, elementsOptions);
+  if (session.status === 'complete') {
+    return res.status(200).json({ url: '/success?session_id=' + encodeURIComponent(id) + '&source=app' });
+  }
+  if (session.status !== 'open') return res.status(410).json({ error: 'Checkout expired' });
+  if (session.url) return res.status(200).json({ url: session.url });
+  if (hosted === true) {
+    // Explicit recovery only. Never leave two payable links for the same order.
+    await stripe.checkout.sessions.expire(id, {}, elementsOptions);
+    const replacement = await stripe.checkout.sessions.create({
+      ...orderParams(session.metadata, true, false),
+      success_url: 'https://nogoon.io/success?session_id={CHECKOUT_SESSION_ID}&source=app',
+      cancel_url: 'https://nogoon.io/',
+    }, { idempotencyKey: 'hosted-' + id });
+    await redis.set(checkoutKey(token), replacement.id, { ex: 86400 });
+    return res.status(200).json({ url: replacement.url });
+  }
+  if (!session.client_secret || !publishableKey()?.startsWith('pk_live_')) {
+    return res.status(503).json({ error: 'Checkout unavailable' });
+  }
+  return res.status(200).json({ clientSecret: session.client_secret, publishableKey: publishableKey() });
+}
+
+function orderParams(metadata, isApp, isTest) {
+  const product = isApp ? {
+    name: 'Nogoon — Permanent Block License Key',
+    description: 'One license for one computer. Pay once, no subscription.',
+    images: ['https://nogoon.io/license-key-buy.png?v=2'],
+  } : {
+    name: 'Permanent Blocker Script',
+    description: "One-time setup. Block it permanently on macOS & Windows. No subscription. No app to manage. Just execute a script and it's done.",
+    images: ['https://nogoon.io/page-success.png'],
+  };
+  if (isTest) product.name = '[TEST] Permanent Blocker Script';
+  return {
+    mode: 'payment',
+    line_items: [{
+      price_data: { currency: 'usd', unit_amount: isTest ? 100 : 900, product_data: product },
+      quantity: 1,
+    }],
+    metadata,
+    payment_intent_data: { metadata },
+  };
+}
+
 export default async function handler(req, res) {
   try {
+    res.setHeader?.('Cache-Control', 'private, no-store');
+    if (req.method === 'POST' && req.query?.resume === '1') {
+      return await resumeCheckout(req, res);
+    }
     const proto = req.headers['x-forwarded-proto'] || 'https';
     const host = req.headers['x-forwarded-host'] || req.headers.host;
     const baseUrl = `${proto}://${host}`;
@@ -101,47 +164,37 @@ export default async function handler(req, res) {
     const phWho = isTest ? null : await resolveDistinctId({ req, redis, ip });
     if (phWho) metadata.ph_id = phWho.id;
 
-    const checkoutParams = {
-      mode: 'payment',
-      line_items: [
-        {
-          price_data: {
-            currency: 'usd',
-            product_data: {
-              name: isTest
-                ? '[TEST] Permanent Blocker Script'
-                : (isApp ? 'Nogoon — Permanent Block License Key' : 'Permanent Blocker Script'),
-              description: isApp
-                ? "One-time licence key to enter in order to block permanently. No subscription. No app to manage. Just enter it once and it's done for good."
-                : "One-time setup. Block it permanently on macOS & Windows. No subscription. No app to manage. Just execute a script and it's done.",
-              images: [isApp
-                ? 'https://nogoon.io/license-key-buy.png?v=2'
-                : 'https://nogoon.io/page-success.png'],
-            },
-            unit_amount: isTest ? 100 : 900, // $1.00 in test, $9.00 in prod
-          },
-          quantity: 1,
-        },
-      ],
+    const checkoutParams = orderParams(metadata, isApp, isTest);
+    const hosted = {
+      ...checkoutParams,
       success_url: `${baseUrl}/success?session_id={CHECKOUT_SESSION_ID}${wantsJson ? '&source=app' : ''}`,
       cancel_url: `${baseUrl}/`,
-      metadata,
-      payment_intent_data: { metadata },
     };
-
-    // Omit payment_method_types so Stripe Checkout uses the payment methods
-    // configured in the Dashboard. Fall back to card-only if Stripe rejects it.
-    let paymentMethodsMode = 'dashboard';
-    let session;
-    try {
-      session = await stripeClient.checkout.sessions.create(checkoutParams);
-    } catch (dashboardErr) {
-      paymentMethodsMode = 'card_fallback';
-      console.warn('Dashboard payment methods failed; falling back to card:', dashboardErr.message);
-      session = await stripeClient.checkout.sessions.create({
-        ...checkoutParams,
-        payment_method_types: ['card'],
-      });
+    let session, url;
+    const paymentMethodsMode = 'dashboard';
+    // The desktop app needs a real session ID before it opens the browser.
+    // Only an opaque reference crosses that boundary, never the client secret.
+    if (isApp && !isTest && process.env.VERCEL_ENV !== 'preview' && publishableKey()?.startsWith('pk_live_') && redis &&
+        req.query?.hosted !== '1' && process.env.NOGOON_HOSTED_ONLY !== '1') {
+      try {
+        const token = randomUUID();
+        const elements = await stripe.checkout.sessions.create({
+          ...checkoutParams,
+          ui_mode: 'elements',
+          integration_identifier: 'nogoon_checkout_lywhcxnz',
+          return_url: 'https://nogoon.io/success?session_id={CHECKOUT_SESSION_ID}&source=app',
+        }, elementsOptions);
+        if (!elements.client_secret) throw new Error('Missing Stripe client secret');
+        await redis.set(checkoutKey(token), elements.id, { ex: 86400 });
+        session = elements;
+        url = 'https://nogoon.io/checkout#' + token;
+      } catch (error) {
+        console.warn('[checkout] using hosted checkout', error.type || error.name, error.code, error.param);
+      }
+    }
+    if (!session) {
+      session = await stripeClient.checkout.sessions.create(hosted);
+      url = session.url;
     }
 
     if (phWho) {
@@ -157,13 +210,13 @@ export default async function handler(req, res) {
     }
 
     if (wantsJson) {
-      res.status(200).json({ url: session.url, sessionId: session.id, paymentMethodsMode });
+      res.status(200).json({ url, sessionId: session.id, paymentMethodsMode });
       return;
     }
 
-    res.redirect(303, session.url);
+    res.redirect(303, url);
   } catch (err) {
-    console.error(err);
+    console.error('[checkout]', err.type || err.name, err.code, err.param);
     res.status(500).json({ error: 'Failed to create checkout session' });
   }
 }
