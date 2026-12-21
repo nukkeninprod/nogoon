@@ -148,9 +148,16 @@ swap('</head>', `  <style>\n${css}\n  </style>\n</head>`);
 
 // ── Header and hero ────────────────────────────────────────────────────────
 swap('>How it works</a>', '>The 5 steps</a>');
-swap('<span class="lead">Block porn <span>on your PC</span></span>', '<span class="lead">How to stop <span>gooning</span></span>');
-swap('<span class="highlight">PERMANENTLY</span>', '<span class="highlight">FOR GOOD</span>');
-swap('Install the app. Click one button. Done.', 'Five steps that don’t depend on willpower. The first one is right here.');
+cut('    <h1>', '    <div class="download-btn-wrapper">', `    <h1>
+      <span class="lead">How to stop <span>gooning</span></span>
+      <span class="highlight">FOR GOOD</span>
+    </h1>
+
+    <p class="subtitle">
+      Five steps that don’t depend on willpower. The first one is right here.
+    </p>
+
+`);
 swap(`track('download_click',{location:'hero'})`, `track('download_click',{location:'howto_hero'})`);
 swap(`track('click_ask_gpt',{location:'hero'})`, `track('click_ask_gpt',{location:'howto_hero'})`);
 

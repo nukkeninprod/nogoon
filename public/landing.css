@@ -58,90 +58,94 @@
   --accent-ink: #1466de;
 }
 .landing { -webkit-font-smoothing: antialiased; }
+/* Keep the action on the left and the permanent license on the right. */
 .landing .hero-wrapper {
-  background: radial-gradient(ellipse at 50% 92%, #1552c8a8, transparent 43%),
-              radial-gradient(ellipse at 50% 100%, #103670, #091932 42%, var(--night) 76%);
+  background:
+    radial-gradient(ellipse 42% 72% at 75% 59%, #0c53c8a8, transparent 80%),
+    radial-gradient(ellipse 73% 80% at 72% 113%, #105cd9, #072c68 46%, transparent 85%),
+    var(--night);
 }
-.landing .hero-wrapper > .cyber-bg { opacity: .46; }
+.landing .hero-wrapper > .cyber-bg { opacity: .43; mask-image: linear-gradient(110deg, #0003 25%, #000 80%); }
 .landing .hero-wrapper::after {
-  background: radial-gradient(ellipse at 50% 82%, #2eafff2e, transparent 30%);
-  pointer-events: none;
+  background: radial-gradient(ellipse 52% 28% at 45% 108%, #1c95ff69, transparent);
+}
+.landing .hero-wrapper .signal { mask-image: linear-gradient(128deg, #0007 35%, black 70%); }
+.landing .hero {
+  width: min(86%, 1190px);
+  margin-inline: auto;
+  padding: clamp(119px, 15svh, 174px) 0 clamp(98px, 12svh, 145px);
+  min-height: min(100svh, 950px);
+  display: grid;
+  grid-template-columns: 52% 48%;
+  grid-template-rows: repeat(4, auto);
+  align-content: center;
+  justify-items: start;
+  text-align: left;
+}
+@media (min-width: 901px) {
+  .landing .header-inner { width: min(86%, 1190px); grid-template-columns: auto 1fr auto; gap: clamp(32px, 4vw, 70px); }
+  .landing .header-center { grid-area: 1 / 1; }
+  .landing .header-right { grid-area: 1 / 2; gap: clamp(22px, 2.45vw, 38px); }
+  .landing .platform { grid-area: 1 / 3; }
+  .landing .platform-list { right: 0; }
 }
 .landing .hero-proof {
-  font-size: clamp(11px, .9vw, 13px);
-  padding: .48em .92em;
-  gap: .56em;
-  margin-bottom: clamp(6px, .85svh, 9px);
+  font-size: clamp(12px, 1.03vw, 14px);
+  margin: 0 0 clamp(20px, 3svh, 30px);
+  padding: .55em 1em;
+  gap: .72em;
+  align-self: end;
 }
-/* The price and trial sit together above either platform's free download. */
-.landing .hero .subtitle { margin: clamp(12px, 1.8svh, 21px) 0 0; }
-.hero-price {
-  display: flex;
-  align-items: center;
-  gap: .95em;
-  margin: clamp(18px, 2.45svh, 34px) 0 clamp(7px, 1svh, 12px);
-  font-size: clamp(17px, min(1.63vw, 2.65svh), 23px);
-  line-height: 1.2;
-  letter-spacing: -.032em;
-  text-align: left;
-  color: #f7fbff;
+.landing .hero-proof::before { background: linear-gradient(white, #a5e8ff); }
+.landing .hero h1 {
+  font-size: min(6.7vw, max(80px, 11.7svh), 96px);
+  font-weight: 790;
+  letter-spacing: -.042em;
+  word-spacing: .02em;
+  line-height: 1.04;
+  padding-bottom: .07em;
 }
-.hero-price strong {
-  font-size: 3.05em;
-  font-weight: 810;
-  letter-spacing: -.065em;
-  line-height: .96;
-  color: white;
-  filter: drop-shadow(0 2px 14px #4fc4ff52);
+.landing .hero .highlight {
+  margin: 0 -.055em 0 -.035em;
+  padding: 0 .055em .13em .035em;
+  margin-bottom: -.13em;
+  font: inherit;
+  letter-spacing: -.04em;
+  background: linear-gradient(169deg, #f8ffff 8%, #a9f4ff 41%, #73c5ff 64%, #588fff 99%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 6px 25px #328cff3b);
 }
-.hero-price strong span {
-  font-size: .59em;
-  vertical-align: .4em;
-  margin-right: .095em;
-  font-weight: 700;
-  color: #8bdfff;
+.landing .hero .subtitle {
+  margin: clamp(18px, 2.7svh, 30px) 0 clamp(30px, 4.5svh, 45px);
+  max-width: min(93%, 24em);
+  color: #c3d2eb;
+  font-size: clamp(17px, 1.56vw, 22px);
+  font-weight: 445;
+  line-height: 1.5;
+  letter-spacing: -.022em;
+  text-wrap: balance;
 }
-.hero-terms {
-  position: relative;
-  padding-left: .95em;
-  font-weight: 680;
-}
-.hero-terms::before {
-  content: "";
-  position: absolute;
-  inset: -.12em auto -.12em 0;
-  width: 1px;
-  background: linear-gradient(transparent, #8ddfffaa 32%, #8ddfffaa 68%, transparent);
-}
-.hero-terms small {
-  display: block;
-  margin-top: .24em;
-  font-size: .81em;
-  font-weight: 485;
-  letter-spacing: -.018em;
-  color: #b7dafa;
-}
-@media (max-width: 740px) {
-  .hero-price { font-size: clamp(16px, 4.65vw, 20px); }
-}
-@media (max-height: 800px) {
-  .hero-price { margin-top: 16px; }
-}
-/* The button sets the width. Its supporting text scales to the same edges. */
 .hero-download {
   width: fit-content;
-  min-width: min(100%, 322px);
   max-width: 100%;
+  min-width: min(100%, clamp(334px, 28vw, 384px));
 }
 .hero-download .download-btn-wrapper { display: flex; }
-.hero-download .download-btn { width: 100%; justify-content: center; }
+.landing .hero .download-btn {
+  width: 100%;
+  justify-content: center;
+  padding: 19px 24px;
+  font-size: clamp(18px, 1.47vw, 21px);
+  letter-spacing: -.034em;
+}
 .hero-download-meta {
   container-type: inline-size;
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  margin-top: 15px;
+  margin-top: 16px;
 }
 .landing .hero .hero-download-meta :is(.ask-ai, .assurances) {
   margin: 0;
@@ -152,29 +156,180 @@
 .hero-download-meta .assurances { gap: .9em; }
 .hero-download-meta .ask-ai { order: 1; }
 .hero-download-meta .ask-ai a { padding-block: 5px; }
-/* Allow room for the price without moving the artwork out of the first screen. */
-@media (min-width: 741px) {
-  .landing .hero {
-    padding-top: clamp(90px, 11.7svh, 154px);
-    --disk: clamp(128px, 37svh - 140px, 265px);
-  }
-  .landing .hero .floppy-wrap { margin-top: clamp(25px, 3.8svh, 50px); }
+
+/* The disk and foil price panel scale as one illustration. */
+.hero-product {
+  grid-area: 1 / 2 / 5 / 3;
+  place-self: center end;
+  width: min(94%, max(395px, 60svh), 492px);
+  position: relative;
+  container-type: inline-size;
+  isolation: isolate;
+  display: grid;
+  justify-items: center;
 }
-@media (max-width: 740px) and (max-height: 760px) {
-  .landing .hero { --disk: clamp(112px, 18svh, 138px); }
-  .landing .hero .floppy-wrap { margin-top: 23px; }
+.hero-product::before, .hero-product::after {
+  position: absolute;
+  content: "";
+  pointer-events: none;
+  z-index: -1;
 }
-.hero .floppy-wrap { isolation: isolate; }
-.hero .disk { position: relative; z-index: 1; }
+.hero-product::before {
+  width: 172%;
+  aspect-ratio: 1;
+  top: 31%;
+  translate: 0 -50%;
+  background: radial-gradient(closest-side, #3dcfffaa 5%, #1a86ff77 32%, #0044ff20 70%, transparent);
+}
+.hero-product::after {
+  width: 150%;
+  height: 130%;
+  top: -19%;
+  background: radial-gradient(#8bd7ff66 .85px, transparent 1.15px) 0 0 / 8px 8px;
+  mask-image: radial-gradient(closest-side, #0000 15%, #0009 56%, #0000 95%);
+}
+.landing .hero .floppy-wrap {
+  isolation: isolate;
+  width: 70%;
+  margin: 0;
+  perspective: 1050px;
+}
+.landing .hero .disk { position: relative; z-index: 1; width: 100%; rotate: -5deg; }
+.landing .hero .disk img {
+  filter: drop-shadow(1px 2px 1px #8adfff9c) drop-shadow(0 18px 26px #000b3bb0) drop-shadow(0 0 40px #4cdfff5c);
+}
 .orbit-art {
   position: absolute;
-  width: min(274%, 96vw);
+  width: 195%;
   height: auto;
   left: 50%;
-  top: 54%;
+  top: 53%;
   translate: -50% -50%;
   overflow: visible;
   pointer-events: none;
+}
+.hero-license {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  width: 95%;
+  margin-top: 6cqw;
+  border-radius: 5cqw;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(114deg, #091c43 2%, #102e65 58%, #164cab) padding-box,
+    linear-gradient(130deg, #d6ffff, #609cfd 14%, #3b77ff 26%, #6dd6ff 56%, #91dfff 63%, #3d74f2 90%) border-box;
+  box-shadow: inset 0 2px 2px #adfaff3b, inset 0 0 0 4px #80b5ff11,
+    0 4px 0 #092363, 0 5px 0 #3373f6, 0 24px 54px -12px #010935c9, 0 0 64px #268cff47;
+}
+.hero-license::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    repeating-radial-gradient(ellipse 72% 120% at 122% 119%, transparent 0 1.3cqw, #74edff55 1.36cqw 1.44cqw),
+    radial-gradient(ellipse at 87% 46%, #2989ff99, transparent 56%);
+  mask-image: linear-gradient(90deg, transparent 37%, #000 92%);
+}
+.hero-license::after {
+  content: "";
+  position: absolute;
+  left: 9%;
+  top: -1px;
+  width: 58%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, white, transparent);
+  filter: drop-shadow(0 0 6px #8dffff);
+}
+.hero-price {
+  display: flex;
+  align-items: center;
+  gap: 4.6cqw;
+  padding: 4.8cqw 6.2cqw 4.4cqw;
+  letter-spacing: -.04em;
+  font-size: 4.6cqw;
+  line-height: 1.24;
+  text-align: left;
+  color: #fff;
+}
+.hero-price strong {
+  font-size: 3.2em;
+  font-weight: 790;
+  line-height: 1;
+  letter-spacing: -.07em;
+  filter: drop-shadow(0 2px 14px #4fc4ff52);
+}
+.hero-price strong span {
+  font-size: .56em;
+  margin-right: .07em;
+  vertical-align: .48em;
+  color: #9cecff;
+}
+.hero-terms { font-weight: 690; }
+.hero-terms small {
+  display: block;
+  margin-top: .2em;
+  font-size: .78em;
+  font-weight: 480;
+  letter-spacing: -.02em;
+  color: #b7dafa;
+}
+.license-seal {
+  margin-left: auto;
+  width: 13.75cqw;
+  height: auto;
+  filter: drop-shadow(0 2px 10px #2eb9ff91);
+}
+.hero-license .offer-links {
+  margin: 0;
+  gap: 0;
+  justify-content: space-between;
+  padding: 2.1cqw 6cqw;
+  border-top: 1px solid #70bfff4f;
+  border-bottom-left-radius: inherit;
+  border-bottom-right-radius: inherit;
+  background: #04132d70;
+  font-size: 3.18cqw;
+}
+.hero-license .offer-links a { min-height: 32px; }
+@media (min-width: 761px) and (max-width: 1050px) {
+  .landing .hero, .landing .header-inner { width: 90%; }
+  .hero-product { width: 94%; }
+  .landing .hero h1 { font-size: 6.85vw; }
+  .landing .hero .subtitle { max-width: 94%; }
+  .orbit-art { width: 178%; }
+  .hero-license { width: 100%; }
+  .hero-license .offer-links { font-size: 3.5cqw; padding-inline: 5cqw; }
+  .hero-terms small { font-size: .85em; }
+  .landing .hero .download-btn { padding-inline: 15px; }
+  .hero-download .save { margin-left: 4px; }
+}
+@media (max-width: 760px) {
+  .landing .hero-wrapper {
+    background: radial-gradient(ellipse at 50% 85%, #134dab, #0b254f 29%, #060c1b 66%);
+  }
+  .landing .hero { display: flex; text-align: center; width: 100%; padding: 100px 16px 76px; }
+  .landing .hero-proof { align-self: center; margin-bottom: 16px; }
+  .landing .hero h1 { font-size: min(13.45vw, 77px); }
+  .landing .hero .subtitle { max-width: 24em; font-size: clamp(15px, 4.14vw, 19px); margin: 14px auto 19px; }
+  .hero-product { display: contents; }
+  .hero-product::before, .hero-product::after { display: none; }
+  .hero-license { width: min(100%, 375px); margin-top: 0; background: none; border: 0; box-shadow: none; border-radius: 0; }
+  .hero-license::before, .hero-license::after, .license-seal { display: none; }
+  .hero-price { padding: 0; gap: 15px; font-size: 17px; justify-content: center; }
+  .hero-price strong { font-size: 2.85em; }
+  .hero-terms { border-left: 1px solid #8ddfff66; padding-left: 15px; }
+  .hero-terms small { font-size: .84em; }
+  .hero-license .offer-links { margin: 5px 0 12px; font-size: clamp(11px, 3.2vw, 13px); padding: 0; border: 0; background: none; }
+  .hero-download { width: min(100%, 375px); }
+  .landing .hero .download-btn { padding: 17px 10px; font-size: clamp(16px, 4.75vw, 19px); gap: 9px; }
+  .landing .hero .floppy-wrap { order: 1; margin: clamp(32px, 5svh, 58px) auto 0; width: clamp(145px, 22svh, 204px); }
+}
+@media (max-width: 365px) {
+  .landing .hero { padding: 86px 12px 64px; }
+  .landing .hero-proof { font-size: 11px; }
 }
 .runner { opacity: 0; offset-path: ellipse(279px 80px at 320px 145px); }
 @keyframes revolve { to { offset-distance: 100%; } }
@@ -1058,12 +1213,4 @@
 @keyframes confirm-dns { 0%, 56% { opacity: 0; translate: -5cqw 0; } 61%, 100% { opacity: 1; translate: none; } }
 @keyframes confirm-list { 0%, 64% { opacity: 0; translate: -5cqw 0; } 69%, 100% { opacity: 1; translate: none; } }
 
-/* Keep both reassurance rows aligned with the actual platform button. */
-.hero-download > .offer-links {
-  container-type: inline-size;
-  justify-content: space-between;
-  margin: 0 0 clamp(14px, 1.9svh, 22px);
-  column-gap: 0;
-}
-.hero-download > .offer-links a { font-size: clamp(11px, 3.65cqi, 14px); }
 .landing .faq-a a { color: #1056b9; text-underline-offset: .18em; }
