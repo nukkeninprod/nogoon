@@ -1,3 +1,4 @@
+import { dnsGuide } from './dns.mjs';
 import comparison from './pages-list.mjs';
 import { victoryCosts, canopyCosts } from './guide.mjs';
 
@@ -147,7 +148,7 @@ export default [
     sharedFaq: [],
     finalTitle: 'Keep the block for $9 once',
     finalText: 'Try it on your computer for 72 hours.\nThe trial ends automatically. No subscription.',
-    related: ['porn-blocker-you-cant-turn-off', 'free-porn-blocker', 'best-porn-blocker', 'porn-blocker'],
+    related: ['porn-blocker-dns', 'porn-blocker-you-cant-turn-off', 'free-porn-blocker', 'best-porn-blocker', 'porn-blocker'],
   },
   {
     slug: 'porn-blocker-you-cant-turn-off',
@@ -215,7 +216,7 @@ export default [
     sharedFaq: [],
     finalTitle: 'Decide once, keep the block',
     finalText: 'Start with 72 hours free on your computer.\nChoose permanent mode for $9 once.',
-    related: ['porn-blocker-without-subscription', 'block-porn-from-yourself', 'best-porn-blocker', 'remove-porn-forever'],
+    related: ['blog/how-to-block-porn-forever', 'porn-blocker-without-subscription', 'block-porn-from-yourself', 'best-porn-blocker', 'remove-porn-forever'],
   },
   {
     slug: 'free-porn-blocker',
@@ -277,7 +278,7 @@ export default [
     sharedFaq: [],
     finalTitle: 'Keep the block for $9 once',
     finalText: 'Your free block ends automatically after 72 hours.\nChoose permanent blocking inside the app. No subscription.',
-    related: ['porn-blocker', 'best-porn-blocker', 'porn-blocker-for-mac', 'porn-blocker-for-windows', 'porn-blocker-without-subscription', 'porn-blocker-you-cant-turn-off'],
+    related: ['porn-blocker-dns', 'porn-blocker', 'best-porn-blocker', 'porn-blocker-for-mac', 'porn-blocker-for-windows', 'porn-blocker-without-subscription', 'porn-blocker-you-cant-turn-off'],
   },
   {
     slug: 'porn-blocker-for-mac',
@@ -340,7 +341,7 @@ export default [
     sharedFaq: [],
     finalTitle: 'Keep the block for $9 once',
     finalText: 'Your free block ends automatically after 72 hours.\nChoose permanent blocking inside the app. No subscription.',
-    related: ['block-porn-on-safari', 'block-porn-on-chrome', 'porn-blocker', 'porn-blocker-for-windows'],
+    related: ['blog/how-to-block-porn-on-mac-permanently', 'block-porn-on-safari', 'block-porn-on-chrome', 'porn-blocker', 'porn-blocker-for-windows'],
   },
   {
     slug: 'porn-blocker-for-windows',
@@ -402,7 +403,7 @@ export default [
     sharedFaq: [],
     finalTitle: 'Keep the block for $9 once',
     finalText: 'Your free block ends automatically after 72 hours.\nChoose permanent blocking inside the app. No subscription.',
-    related: ['block-porn-on-chrome', 'porn-blocker', 'free-porn-blocker', 'porn-blocker-for-mac'],
+    related: ['blog/how-to-block-porn-on-windows-11', 'block-porn-on-chrome', 'porn-blocker', 'free-porn-blocker', 'porn-blocker-for-mac'],
   },
 
   // ── Wants a specific method ──────────────────────────────────────────────
@@ -515,38 +516,24 @@ export default [
   {
     slug: 'porn-blocker-dns',
     label: 'Porn-blocking DNS',
-    title: 'Porn-Blocking DNS You Can’t Switch Back in 10 Seconds',
-    description: 'A DNS filter blocks porn in every browser, until you change the setting back. nogoon sets a filtering DNS on your Mac or PC, adds a hosts blocklist, and locks it.',
-    keywords: ['porn blocking dns', 'porn blocker dns', 'block porn dns', 'how to block porn on wifi', 'how to block porn on router', 'dns porn filter', 'adult content dns filter'],
-    h1: 'A porn-blocking DNS',
-    h1Highlight: 'THAT STAYS SET',
-    subtitle: 'A DNS filter is the right idea: it covers every browser at once. The weak point is how easily it is changed back. One click sets it and locks it down.',
-    s1: {
-      title: 'DNS filtering works',
-      text: 'Point your computer at a filtering DNS and adult sites stop resolving, in every browser, with nothing installed.',
-      punch: 'That is why nogoon uses one too.',
-    },
-    s2: {
-      title: 'It also takes ten seconds to undo',
-      text: 'Network settings, DNS, delete two numbers. A router filter is skipped by joining another wifi or a phone hotspot. Browsers can use their own encrypted DNS and never ask yours.',
-      punch: 'A DNS setting on its own is a suggestion.',
-    },
-    s3: {
-      title: 'DNS, plus the parts that hold it in place',
-      text: 'nogoon sets the filtering DNS on the computer itself, adds a hosts blocklist that works whatever the DNS is, blocks the browsers’ encrypted-DNS shortcuts, forces SafeSearch, and locks the hosts file.',
-      punch: 'It follows your laptop to any network.',
-    },
-    shameText: '...DNS set back to automatic',
-    midTitle: 'Try the locked-down version free for 72 hours',
+    title: 'Porn-Blocking DNS: The Cheapest Way to Block Porn on a Laptop',
+    description: 'Compare free adult DNS filters and copy the right IPv4 and IPv6 addresses. Follow the steps for Windows 11, Windows 10 and macOS, then check your browser.',
+    keywords: ['porn blocking dns', 'porn blocker dns', 'block porn dns', 'adult content dns filter', 'free porn blocker for laptop'],
+    h1: 'The cheapest way to block porn on a laptop',
+    h1Highlight: 'FREE FILTERED DNS',
+    subtitle: 'The cheapest way to block porn sites on a laptop is a free DNS filter such as Cloudflare for Families or CleanBrowsing Adult Filter. Setup costs $0 and takes about five minutes, but someone with permission can change it in the same setting.',
+    guide: dnsGuide,
+    midTitle: 'Try DNS, a hosts list and SafeSearch together',
     faq: [
-      { q: 'Which DNS does nogoon use?', a: 'CleanBrowsing’s adult content filter (185.228.168.10 and 185.228.169.11), set on your computer’s network interfaces.' },
-      { q: 'Does it set up my router or my whole wifi?', a: 'No. It protects the computer you install it on, on any network. To cover every device at home, also set a family-safe DNS on your router; the two work together.' },
-      { q: 'I already changed my DNS by hand. What does this add?', a: 'A hosts blocklist that still applies if the DNS is changed, a lock on that file, blocked encrypted-DNS endpoints so browsers can’t route around the filter, and forced SafeSearch.' },
+      { q: 'What is the cheapest way to block all porn sites on my laptop?', a: 'Start with free Cloudflare for Families or CleanBrowsing Adult Filter for $0. Allow about five minutes to set up DNS, and remember that no filter catches every adult site.' },
+      { q: 'What is the best DNS to block porn?', a: 'Choose Cloudflare for Families for a free adult and malware filter with a category test. Pick CleanBrowsing Adult Filter if you also want Google and Bing SafeSearch, or OpenDNS FamilyShield for a preset home policy.' },
+      { q: 'Is Cloudflare 1.1.1.3 free?', a: 'Yes, the adult and malware profile is free. Its second IPv4 address is 1.0.0.3.' },
+      { q: 'Can a DNS filter be bypassed?', a: 'Yes, it can be changed in the same setting.' },
     ],
-    sharedFaq: ['undo', 'safe', 'vpn', 'phone'],
-    finalTitle: 'Set it once. Leave it set.',
-    finalText: 'Free for 72 hours. $9 once to make it permanent.\nNo subscription, no account, no off switch.',
-    related: ['porn-sites-block-list', 'cleanbrowsing-alternative', 'porn-blocker', 'block-porn-on-chrome'],
+    sharedFaq: [],
+    finalTitle: 'Prefer a one-click setup?',
+    finalText: 'Free for 72 hours. Repeat for free or pay $9 once to keep it.\nNo account or subscription.',
+    related: ['blog/how-to-block-porn-on-windows-11', 'blog/how-to-block-porn-on-mac-permanently', 'blog/how-to-block-porn-forever', 'porn-blocker-for-mac', 'porn-blocker-for-windows', 'porn-blocker-you-cant-turn-off', 'porn-blocker-without-subscription', 'free-porn-blocker'],
   },
   {
     slug: 'porn-sites-block-list',

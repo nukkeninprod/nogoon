@@ -118,6 +118,7 @@ export const canopyCosts = {
 };
 
 function entries(page) {
+  if (page.guide.methods) return page.guide.methods;
   const keys = page.ranking ? page.ranking.map(item => item.id) : page.guide.products;
   const rows = keys.map(key => {
     const setup = setups[key] ?? { id: key };
@@ -164,16 +165,47 @@ export function guideHtml(page, esc) {
   }
   const sourceLinks = (sources, prefix = '') => Object.entries(sources).map(([label, url]) =>
     `<a href="${esc(url)}" aria-label="${esc(prefix + label)}">${esc(label)}</a>`).join(' ');
-  const rows = entries(page).map(row => {
-    const { id, name, sources } = row;
-    const links = sourceLinks(sources, name + ' ');
-    return `          <tr${page.ranking ? '' : ` id="${id}"`}${id === 'nogoon' ? ' class="guide-us"' : ''}>
+  const { resolvers, methods } = page.guide;
+  const table = (heading, headings, data, keys) => {
+    const cell = value => Array.isArray(value)
+      ? value.map(address => `<code>${esc(address)}</code>`).join('<br>')
+      : esc(value);
+    const rows = data.map(row => {
+      const { id, name, sources } = row;
+      const links = sourceLinks(sources, name + ' ');
+      return `          <tr${page.ranking || !id ? '' : ` id="${id}"`}${id === 'nogoon' ? ' class="guide-us"' : ''}>
             <th scope="row">${esc(name)}<div class="guide-links">${links}</div></th>
-            ${columns.map(key => `<td>${esc(row[key])}</td>`).join('')}
+            ${keys.map(key => `<td>${cell(row[key])}</td>`).join('')}
           </tr>`;
-  }).join('\n');
-  const paragraph = p => typeof p === 'string' ? `<p>${esc(p)}</p>` :
-    `<p>${esc(p.text)}</p>\n        <div class="guide-links">${sourceLinks(p.sources)}</div>`;
+    }).join('\n');
+    return `<p class="guide-swipe">${focus || resolvers ? 'Swipe to compare all five columns' : 'Scroll across for pricing and removal'} →</p>
+      <div class="guide-scroll" tabindex="0" role="region" aria-labelledby="${heading}">
+        <table aria-labelledby="${heading}">
+          <thead><tr>${headings.map(label => `<th scope="col">${label}</th>`).join('')}</tr></thead>
+          <tbody>
+${rows}
+          </tbody>
+        </table>
+      </div>`;
+  };
+  const comparison = resolvers
+    ? table('comparison-title', ['Service', 'IPv4', 'IPv6', 'What it blocks', 'Cost'],
+      resolvers.map(r => ({ ...r, cost: '$0' })), ['ipv4', 'ipv6', 'blocks', 'cost'])
+    : table('comparison-title', ['Product', ...columns.map(key => labels[key])], entries(page), columns);
+  const costs = methods ? `
+      <div class="guide-head" id="costs">
+        <h2 id="cost-title">Compare the cost of seven methods</h2>
+        <p>Setup times are our estimates for one laptop with the necessary permissions. Prices are in US dollars except for the local Cold Turkey quote.</p>
+      </div>
+      ${table('cost-title', ['Method', 'Cost', 'Setup time', 'What it covers', 'What undoes it'],
+        methods, ['cost', 'time', 'coverage', 'off'])}` : '';
+  const paragraph = p => {
+    if (typeof p === 'string') return `<p>${esc(p)}</p>`;
+    const body = p.steps
+      ? `<ol>\n${p.steps.map(step => `          <li>${esc(step)}</li>`).join('\n')}\n        </ol>`
+      : `<p>${esc(p.text)}</p>`;
+    return `${body}\n        <div class="guide-links">${sourceLinks(p.sources)}</div>`;
+  };
   const sections = page.guide.sections.map(([title, ...paragraphs], i) =>
     `      <div class="guide-chapter" id="choice-${i + 1}">
         <h2>${esc(title)}</h2>
@@ -185,21 +217,13 @@ export function guideHtml(page, esc) {
         <h2 id="comparison-title">${esc(page.guide.heading)}</h2>
         <p>${esc(page.guide.intro)}</p>
       </div>
-      <p class="guide-swipe">${focus ? 'Swipe to compare all five columns' : 'Scroll across for pricing and removal'} →</p>
-      <div class="guide-scroll" tabindex="0" role="region" aria-labelledby="comparison-title">
-        <table aria-labelledby="comparison-title">
-          <thead><tr><th scope="col">Product</th>${columns.map(key => `<th scope="col">${labels[key]}</th>`).join('')}</tr></thead>
-          <tbody>
-${rows}
-          </tbody>
-        </table>
-      </div>
-      <p class="guide-disclosure">We make nogoon and are not affiliated with the other providers. The links under each product lead to its official documentation. Platform coverage here refers to desktop computers.</p>
+      ${comparison}
+      <p class="guide-disclosure">We make nogoon and are not affiliated with the other providers. ${resolvers ? 'These are public filters for home use. Setup times are estimates. No DNS service blocks every adult page.' : 'The links under each product lead to its official documentation. Platform coverage here refers to desktop computers.'}</p>
       <div class="guide-reading">
         <nav aria-label="In this guide">
           <strong>In this guide</strong>
           ${page.guide.sections.map(([title], i) => `<a href="#choice-${i + 1}">${esc(title)}</a>`).join('\n          ')}
-          <a href="#faq">Frequently asked questions</a>
+          ${methods ? '<a href="#costs">Compare all seven methods</a>\n          ' : ''}<a href="#faq">Frequently asked questions</a>
         </nav>
         <div>
 ${sections}
@@ -209,6 +233,6 @@ ${sections}
             <p>The 72-hour trial ends automatically. Permanent mode has no built-in pause or expiry. An administrator can still reverse it by changing system settings manually.</p>
           </div>
         </div>
-      </div>
+      </div>${costs}
     </div>`;
 }

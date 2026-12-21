@@ -4,6 +4,12 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const questions = {
+  'porn-blocker-dns': [
+    'What is the cheapest way to block all porn sites on my laptop?',
+    'What is the best DNS to block porn?',
+    'Is Cloudflare 1.1.1.3 free?',
+    'Can a DNS filter be bypassed?',
+  ],
   'best-porn-blocker': [
     'What is the best porn blocker?',
     "Is there a porn blocker that I can't turn off or bypass myself?",
@@ -45,10 +51,14 @@ for (const [slug, targets] of Object.entries(questions)) {
     assert.ok(html.includes('<time datetime="' + Article.dateModified + '">Reviewed December 2026</time>'));
     assert.equal(sentences(html.match(/<\/h1>\s*<p class="subtitle">([^<]+)<\/p>/)[1].trim()), 2);
     assert.ok(html.includes(identity) && html.includes('not affiliated'));
-    const rows = [...html.match(/<tbody>([\s\S]+?)<\/tbody>/)[1].matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)];
+    const tables = [...html.matchAll(/<table\b[\s\S]*?<\/table>/g)].map(m => m[0]);
+    assert.equal(tables.length, slug === 'porn-blocker-dns' ? 2 : 1);
+    // For DNS the ItemList describes the methods, after the address reference.
+    const comparison = tables.at(-1);
+    const rows = [...comparison.match(/<tbody>([\s\S]+?)<\/tbody>/)[1].matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)];
     assert.ok(rows.length >= 5 && rows.length <= 7);
     assert.equal(rows.length, ItemList.itemListElement.length);
-    assert.equal(html.match(/<th scope="col">/g).length, 5);
+    assert.equal(comparison.match(/<th scope="col">/g).length, 5);
     for (const [i, [, row]] of rows.entries()) {
       const item = ItemList.itemListElement[i];
       assert.equal(item.position, i + 1);
@@ -60,7 +70,9 @@ for (const [slug, targets] of Object.entries(questions)) {
     for (const question of targets) {
       const answer = FAQPage.mainEntity.find(q => q.name === question).acceptedAnswer.text;
       assert.ok(html.includes('>' + question + '</button>') && html.includes('<p>' + answer + '</p>'));
-      assert.ok([2, 3].includes(sentences(answer)));
+      if (question === 'Can a DNS filter be bypassed?') {
+        assert.equal(answer, 'Yes, it can be changed in the same setting.');
+      } else assert.ok([2, 3].includes(sentences(answer)));
     }
     if (slug === 'free-porn-blocker') {
       assert.deepEqual(ItemList.itemListElement.map(i => i.name),
@@ -109,4 +121,25 @@ test('the two decision guides are linked in related sections, the directory, rew
     assert.ok(read('public/sitemap.xml').includes('<loc>https://nogoon.io/' + slug + '</loc>'));
     assert.deepEqual(rewrites.filter(r => r.source === '/' + slug).map(r => r.destination), ['/' + slug + '.html']);
   }
+});
+
+test('DNS address pairs stay together and the three operating systems have separate steps', () => {
+  const html = page('porn-blocker-dns');
+  const tables = [...html.matchAll(/<table\b[\s\S]*?<\/table>/g)].map(m => m[0]);
+  assert.deepEqual(tables.map(t => [...t.matchAll(/<th scope="col">([^<]+)</g)].map(m => m[1])), [
+    ['Service', 'IPv4', 'IPv6', 'What it blocks', 'Cost'],
+    ['Method', 'Cost', 'Setup time', 'What it covers', 'What undoes it'],
+  ]);
+  const rows = [...tables[0].matchAll(/<th scope="row">([^<]+)[\s\S]*?<\/tr>/g)];
+  assert.deepEqual(rows.map(([row, name]) => [name, ...[...row.matchAll(/<code>([^<]+)<\/code>/g)].map(m => m[1])]), [
+    ['Cloudflare for Families', '1.1.1.3', '1.0.0.3', '2606:4700:4700::1113', '2606:4700:4700::1003'],
+    ['CleanBrowsing Adult Filter', '185.228.168.10', '185.228.169.11', '2a0d:2a00:1::1', '2a0d:2a00:2::1'],
+    ['OpenDNS FamilyShield', '208.67.222.123', '208.67.220.123', '2620:119:35::123', '2620:119:53::123'],
+  ]);
+  for (const os of ['Windows 11', 'Windows 10', 'macOS']) {
+    const section = html.split('<h2>Set up DNS on ' + os + '</h2>')[1].split('<h2>')[0];
+    assert.match(section, /<ol>[\s\S]+IPv4[\s\S]+IPv6[\s\S]+<\/ol>/);
+    assert.ok(section.includes('https://developers.cloudflare.com/1.1.1.1/setup/'));
+  }
+  assert.ok(tables[1].includes('$19 × 12 = $228 or $209 annually'));
 });
