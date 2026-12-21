@@ -129,6 +129,7 @@ buildSource();
 
 // ── Blog articles ───────────────────────────────────────────────────────────
 const blog = {
+  'why-is-porn-so-addictive-how-to-quit': ['quit-porn', 'porn-addiction-test', 'effects-of-porn'],
   'does-porn-cause-anxiety': ['effects-of-porn', 'porn-addiction-test', 'quit-porn'],
   'porn-addiction-withdrawal-symptoms': ['quit-porn', 'porn-addiction-test', 'nofap'],
   'what-happens-when-you-quit-masturbating': ['stop-masturbating', 'nofap', 'quit-porn'],
