@@ -154,6 +154,14 @@ test('test mode, legacy checkout and missing configuration keep hosted checkout'
   }
 });
 
+test('express checkout requests Apple Pay on supported desktop browsers and prioritizes it', () => {
+  const options = read('public/checkout.js').match(/createExpressCheckoutElement\((\{[^;]+\})\)/)?.[1];
+  assert.ok(options);
+  const wallet = runInNewContext('(' + options + ')');
+  assert.equal(wallet.paymentMethods.applePay, 'always');
+  assert.equal(wallet.paymentMethodOrder[0], 'apple_pay');
+});
+
 test('checkout screen protects handoff before analytics and delegates payment fields to Stripe', () => {
   const html = read('public/checkout.html');
   assert.ok(html.indexOf('history.replaceState') < html.indexOf('/ph.js'));
