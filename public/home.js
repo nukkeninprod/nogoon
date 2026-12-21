@@ -6,9 +6,10 @@
   const closeMenu = () => menu.setAttribute('aria-expanded', 'false');
   const current = document.querySelector('.hero .download-btn').pathname === '/api/windows' ? 'windows' : 'mac';
   // Only carry an explicit OS choice across pages. Keep the canonical link otherwise.
-  const pricing = header.querySelector('a[href="/pricing"]');
-  if (pricing && new URLSearchParams(location.search).has('platform')) {
-    pricing.search = '?platform=' + current;
+  if (new URLSearchParams(location.search).has('platform')) {
+    header.querySelectorAll('a[href="/pricing"], a[href="/about"]').forEach(link => {
+      link.search = '?platform=' + current;
+    });
   }
   const selected = platform.querySelector('[data-os="' + current + '"]');
   const summary = platform.querySelector('summary');
