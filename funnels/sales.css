@@ -1,0 +1,25 @@
+/* The method comparison is the only table here. Reserve space for coverage. */
+@media (min-width: 481px) {
+  .guide table[aria-labelledby="comparison-title"] th:nth-child(3) { width: 13% }
+  .guide table[aria-labelledby="comparison-title"] th:nth-child(4) { width: 26% }
+}
+.guide-actions { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 5px }
+.guide-actions .guide-jump { padding-inline: 8px; font-size: clamp(13px, 4vw, 14px) }
+.guide-links a[href^="#choice-"] { font-weight: 700 }
+.guide-reading nav { gap: 12px }
+.guide-reading nav a { text-wrap: pretty }
+.guide-chapter p, .guide-chapter li { overflow-wrap: anywhere }
+.guide-chapter ol { padding: 0; counter-reset: step }
+.guide-chapter li { position: relative; padding-inline-start: 2.45em; counter-increment: step }
+.guide-chapter li::marker { color: transparent }
+.guide-chapter li::before {
+  content: counter(step); position: absolute; inset: .13em auto auto 0;
+  display: grid; place-items: center; width: 1.9em; height: 1.9em;
+  font-size: .79em; font-weight: 720; font-variant-numeric: tabular-nums;
+  background: #e7f2ff; color: #1554be; border-radius: 50%;
+}
+@media (max-width: 380px) {
+  /* Leave room for the floating support button on short screens. */
+  .guide-actions { padding-right: 22px }
+}
+@media (max-height: 790px) { .guide-reading nav { position: static } }

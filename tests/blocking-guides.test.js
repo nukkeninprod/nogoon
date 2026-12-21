@@ -3,6 +3,14 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
+const addedQuestions = {
+  'blog/how-to-block-porn-on-windows-11': [
+    'How do I block porn on my PC?',
+    'How do I block adult websites on my computer?',
+  ],
+  'blog/how-to-block-porn-forever': ['How do I block pornography on my computer?'],
+  'blog/how-to-block-porn-on-mac-permanently': ['How do I block adult websites on a Mac?'],
+};
 const pages = [
   ['blog/how-to-block-porn-on-mac-permanently', 'How do I block porn on a Mac?', '2026-05-11', 4],
   ['blog/how-to-block-porn-on-windows-11', 'How do I block porn on Windows?', '2026-05-11', 5],
@@ -39,7 +47,10 @@ for (const [slug, question, published, methods] of pages) {
     assert.ok(article.includes('not affiliated'));
     assert.doesNotMatch(html, /unbreakable|always fails for adults|in 15 seconds/i);
     assert.ok(FAQPage.mainEntity.some(x => x.name === question));
-    assert.equal(FAQPage.mainEntity.length, 4);
+    if (slug.endsWith('windows-11')) assert.match(answer, /\bPC\b/);
+    const names = FAQPage.mainEntity.map(q => q.name);
+    assert.equal(names.length, 4 + addedQuestions[slug].length);
+    for (const q of addedQuestions[slug]) assert.ok(names.includes(q), q);
     for (const q of FAQPage.mainEntity) {
       assert.ok(unescape(article).includes('<h3>' + q.name + '</h3>'));
       assert.ok(unescape(article).includes('<p>' + q.acceptedAnswer.text + '</p>'));

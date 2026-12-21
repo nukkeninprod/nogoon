@@ -25,6 +25,8 @@ const template = fs.readFileSync(path.join(root, 'funnels/template.html'), 'utf8
 
 const footer = homeFooter();
 const baseGuideCss = fs.readFileSync(path.join(root, 'funnels/guide.css'), 'utf8').trimEnd();
+const methodCss = fs.readFileSync(path.join(root, 'funnels/dns.css'), 'utf8').trimEnd();
+const salesCss = fs.readFileSync(path.join(root, 'funnels/sales.css'), 'utf8').trimEnd();
 const focusCss = fs.readFileSync(path.join(root, 'funnels/guide-focus.css'), 'utf8').trimEnd();
 const pages = [...core, ...brands];
 
@@ -174,10 +176,18 @@ function relatedHtml(p, bySlug) {
 `;
 }
 
+function guideLinks({ startLabel }) {
+  const jump = (id, label) => `<a class="guide-jump" href="#${id}">${esc(label)} <span aria-hidden="true">↓</span></a>`;
+  const compare = jump('comparison', 'Compare options');
+  if (!startLabel) return `    ${compare}\n`;
+  return `    <div class="guide-actions">${jump('choice-1', startLabel)}${compare}</div>\n`;
+}
+
 function render(p, bySlug) {
   const items = faqItems(p);
   const guide = p.guide ? guideHtml(p, esc) : '';
-  const extra = p.guide?.resolvers ? fs.readFileSync(path.join(root, 'funnels/dns.css'), 'utf8').trimEnd() :
+  const salesGuide = p.guide?.methods && !p.guide.resolvers;
+  const extra = p.guide?.methods ? methodCss + (salesGuide ? '\n' + salesCss : '') :
     p.guide?.focus ? focusCss : '';
   const guideCss = extra ? baseGuideCss + '\n' + extra : baseGuideCss;
   // The ranking uses the live home page shell, as in howto.mjs.
@@ -200,7 +210,7 @@ function render(p, bySlug) {
     }),
     guide,
     guideStyle: guide ? `\n  <style>\n${guideCss}\n  </style>` : '',
-    guideJump: guide ? '    <a class="guide-jump" href="#comparison">Compare options <span aria-hidden="true">↓</span></a>\n' : '',
+    guideJump: guide ? guideLinks(p.guide) : '',
     shameText: esc(p.shameText || '...and nothing stopped you'),
     blockedText: esc(p.blockedText || '✓ Blocked — nothing here'),
     compare: compareHtml(p),
@@ -215,7 +225,7 @@ function render(p, bySlug) {
   // Keep the normal shell and all three existing CTAs. A guide takes the
   // place of the story illustrations on the non-ranked comparisons.
   // Trim the empty hero spacer in new guides without reformatting older pages.
-  const shell = p.guide?.focus ? template.replace(/^[ \t]+$/gm, '') : template;
+  const shell = p.guide?.focus || salesGuide ? template.replace(/^[ \t]+$/gm, '') : template;
   const layout = shell.replace(/\{\{storyStart\}\}([\s\S]*?)\{\{storyEnd\}\}/,
     (_, story) => guide ? '  <main>\n{{guide}}\n  </main>\n\n' : story);
   const out = layout.replace(/\{\{(\w+)\}\}/g, (m, k) => {
