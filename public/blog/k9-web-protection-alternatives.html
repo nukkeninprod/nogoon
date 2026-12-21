@@ -38,8 +38,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/blog/blog.css">
+  <link rel="stylesheet" href="/blog/k9-guide.css">
   <script defer src="/home.js"></script>
   <script defer src="/blog/blog.js"></script>
+  <script defer src="/blog/k9-guide.js"></script>
   <!-- Google tag (gtag.js) — Google Ads + GA4 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17897044845"></script>
   <script>
@@ -65,109 +67,193 @@
     })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
   </script>
 </head>
-<body class="post">
+<body class="post k9">
   <div id="progress-bar" aria-hidden="true"></div>
   <main>
   <article>
     <div class="sky">
-    <canvas class="signal" aria-hidden="true"></canvas>
-    <header>
-      <nav class="masthead" aria-label="Main navigation">
-        <a class="back" href="/blog/"><span aria-hidden="true"></span>All articles</a>
-        <a class="wordmark" href="/" aria-label="Nogoon home"><img src="/logo.svg" width="144" height="32" alt="Nogoon"></a>
-        <a class="try" href="https://nogoon.io">Try<span> Nogoon</span> Free</a>
-      </nav>
-    </header>
-      <div class="intro">
-        <a class="topic" href="/blog/">Blog</a>
-        <h1>K9 Web Protection is gone: what to use instead</h1>
-        <div class="meta">December 21, 2026 · 5 min read</div>
+      <canvas class="signal" aria-hidden="true"></canvas>
+      <header class="frame">
+        <a class="wordmark" href="/" aria-label="Nogoon home"><img src="/logo.svg" width="144" height="32" alt="nogoon"></a>
+        <nav aria-label="Main navigation">
+          <a href="/about">About</a>
+          <a href="/blog/">All articles</a>
+          <a href="#resource-page" class="share"><svg aria-hidden="true"><use href="/blog/symbols.svg#link"/></svg> Share guide</a>
+        </nav>
+      </header>
+      <div class="hero-guide frame">
+        <div class="opening">
+          <div class="eyebrow"><a class="topic" href="/blog/#compare">Comparisons</a> <span>5 min read</span></div>
+          <h1>K9 Web Protection <br>is gone. <span>What now?</span></h1>
+          <p>Symantec ended support for K9 on June 30, 2019. Here’s how to replace it on your home Wi-Fi, a child’s account or your own computer.</p>
+          <div class="actions">
+            <a class="find" href="#choose">Find my filter <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v18m-8-8 8 8 8-8"/></svg></a>
+            <a href="#compare">Compare all 5 <span aria-hidden="true">↘</span></a>
+          </div>
+          <p class="byline">By nogoon <span>·</span> <time datetime="2026-12-21">December 21, 2026</time></p>
+        </div>
+        <div class="compass" aria-hidden="true">
+          <img src="/blog/k9-compass.svg" alt="" width="680" height="580" fetchpriority="high">
+        </div>
       </div>
     </div>
 
-    <div class="reading-grid">
-      <aside class="rail" aria-label="Article navigation">
+    <div class="guide-nav">
+      <div class="frame">
         <details class="contents" hidden>
-          <summary>On this page</summary>
+          <summary>In this guide</summary>
           <nav aria-label="Table of contents"></nav>
         </details>
-        <a href="https://nogoon.io" class="mobile-trial" hidden>Try Nogoon Free</a>
-        <div id="sticky-cta">
-          <img src="/shield.svg" alt="" width="34" height="36">
-          <span>Ready to block permanently?</span>
-          <a href="https://nogoon.io">Get Nogoon — $9 once</a>
+        <a class="mobile-trial" href="#resource-page" hidden>Share guide</a>
+        <button type="button" class="print" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H3a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h18a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1h-3M6 14h12v8H6zM17 12h1"/></svg>
+          Print guide
+        </button>
+      </div>
+    </div>
+    <div class="prose">
+      <section id="choose" class="frame block finder">
+        <div class="question">
+          <div class="chapter">01 <span>Start here</span></div>
+          <h2>Who needs <em>the filter?</em></h2>
+          <p>When a parent and a child share a laptop, they may need different rules. Choose who you want to protect and see where to start.</p>
+          <nav aria-label="Choose who needs filtering" class="picker">
+            <a class="choice" href="#home">
+              <svg aria-hidden="true" viewBox="0 0 32 32"><path d="M2 12q14-13 28 0M6.5 17q9.5-9 19 0M11 22q5-5 10 0"/><circle cx="16" cy="26" r="1" fill="currentColor"/></svg>
+              <span>Everyone at home<small>One rule for the whole Wi-Fi network</small></span>
+            </a>
+            <a class="choice" href="#child">
+              <svg aria-hidden="true"><use href="/blog/symbols.svg#people"/></svg>
+              <span>My child<small>Separate limits on a Mac or PC</small></span>
+            </a>
+            <a class="choice" href="#personal">
+              <svg aria-hidden="true"><use href="/blog/symbols.svg#browser"/></svg>
+              <span>Just me<small>A block on my own computer</small></span>
+            </a>
+          </nav>
         </div>
-      </aside>
+        <div class="answers" aria-live="polite" aria-atomic="false">
+          <div id="home" class="answer">
+            <div class="answer-head">
+              <span class="overline">Home Wi-Fi</span>
+              <h3>Cloudflare <br>for Families</h3>
+              <div class="art wifi" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="instructions">
+              <p>For a free filter across devices, change the DNS settings on your router. DNS looks up a site’s address. A filtered service can block that lookup for adult sites.</p>
+              <ol>
+                <li>Write down the old settings so you can restore them. Open the <a href="https://developers.cloudflare.com/1.1.1.1/setup/router/">router setup instructions</a>.</li>
+                <li>Choose adult content and malware filtering. Enter both IPv4 addresses below. If you also use IPv6, follow the same guide for those addresses.
+                  <div class="addresses"><code>1.1.1.3</code><code>1.0.0.3</code></div>
+                </li>
+                <li>Reconnect to Wi-Fi and <a href="#test">test the filter</a>. Only devices using the router’s DNS settings get this protection.</li>
+              </ol>
+              <p><strong>Prefer to set up just one laptop?</strong> Follow Cloudflare’s <a href="https://developers.cloudflare.com/1.1.1.1/setup/macos/">Mac</a> or <a href="https://developers.cloudflare.com/1.1.1.1/setup/windows/">Windows</a> instructions instead.</p>
+            </div>
+          </div>
+          <div id="child" class="answer">
+            <div class="answer-head">
+              <span class="overline">Child’s account</span>
+              <h3>Built-in <br>family controls</h3>
+              <div class="art family" aria-hidden="true"><i></i><i></i></div>
+            </div>
+            <div class="instructions">
+              <p>Give your child a separate account. You can then change the sites they can open without changing what’s available when you sign in.</p>
+              <h4>Mac · Screen Time</h4>
+              <p>In System Settings, open Screen Time. If you use Family Sharing, choose your child. Under Content &amp; Privacy, open App Store, Media, Web &amp; Games. Select <strong>Limit Adult Websites</strong>. <a href="https://support.apple.com/guide/mac-help/change-app-store-media-web-games-settings-mchlbcf0dfe2/mac">Apple’s instructions</a> also show how to allow individual school sites.</p>
+              <h4>Windows · Microsoft Family Safety</h4>
+              <p>In <a href="https://support.microsoft.com/en-us/family-safety/filter-websites-and-searches-using-microsoft-family-safety">Family Safety</a>, choose your child, then Edge. Turn on <strong>Filter inappropriate websites and searches</strong>. Check that your child is signed in to Edge with the right Microsoft account. These web filters only work in Edge.</p>
+              <p>On a school laptop, ask the school’s technology team which settings it manages before changing anything.</p>
+            </div>
+          </div>
+          <div id="personal" class="answer">
+            <div class="answer-head">
+              <span class="overline">Your Mac or PC</span>
+              <h3>One decision. <br>No in-app switch.</h3>
+              <img src="/shield.svg" alt="" width="118" height="118">
+            </div>
+            <div class="instructions">
+              <p>If you can change the router settings, you can also turn its filter off. If you’d rather make that decision once, we built nogoon for Mac and Windows.</p>
+              <p>With your administrator password, nogoon sets the computer’s DNS to CleanBrowsing’s Adult filter, adds adult sites to the hosts file and enforces SafeSearch on Google and Bing.</p>
+              <p>It works across browsers, including private windows, without a VPN or collecting browsing history. The permanent block has no off switch in the app. Undoing it requires editing system settings by hand.</p>
+              <p>Restart the <a href="/free-porn-blocker">free 72-hour block</a> whenever you want. Permanent blocking costs <strong>$9 once</strong>, with no account or subscription. It covers dedicated adult sites. Reddit and X stay available.</p>
+              <a class="cta-btn-primary" href="https://nogoon.io">Try nogoon free <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
 
-      <div class="prose">
+      <section class="band" id="compare">
+        <div class="frame block">
+          <div class="chapter">02 <span>Compare the options</span></div>
+          <h2>Five ways to <em>replace K9.</em></h2>
+          <p>We make nogoon. You can use any of the four free alternatives without installing our app.</p>
+          <div class="table-wrap">
+            <table class="comp-table" aria-label="K9 replacements by use case and scope">
+              <thead>
+                <tr><th scope="col">Filter</th><th scope="col">Best fit</th><th scope="col">What to check</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><a href="#home">Cloudflare for Families</a><small>Free</small></td><td>One rule on your home Wi-Fi</td><td>Choose 1.1.1.3 for adult filtering. Standard 1.1.1.1 leaves it off.</td></tr>
+                <tr><td><a href="#cleanbrowsing">CleanBrowsing</a><small>Free home filters</small></td><td>Deciding whether to block sites like Reddit</td><td>The Family filter blocks Reddit. The Adult filter allows it.</td></tr>
+                <tr><td><a href="#child">Apple Screen Time</a><small>Included with macOS</small></td><td>Website limits on a child’s Mac</td><td>Select the right family member before editing the site list.</td></tr>
+                <tr><td><a href="#child">Microsoft Family Safety</a><small>Free web filtering</small></td><td>A child using Edge on Windows</td><td>The web filter requires the right Microsoft account in Edge.</td></tr>
+                <tr><td><a href="#personal">nogoon</a><small>72 hours free · $9 once for permanent blocking</small></td><td>A limit on your own Mac or PC</td><td>No in-app off switch for the permanent block. Reddit and X remain accessible.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div id="cleanbrowsing">
+            <h3>What if my child needs Reddit for homework?</h3>
+            <p>A DNS filter can block a whole site, but it can’t screen individual posts on a site you allow. Of <a href="https://cleanbrowsing.org/filters">CleanBrowsing’s free home filters</a>, Adult allows Reddit and enforces SafeSearch on Google and Bing. Family also blocks Reddit and domains associated with proxies and VPNs. Our <a href="/blog/cleanbrowsing-family-filter-setup">setup guide</a> walks through the Family option.</p>
+          </div>
+        </div>
+      </section>
 
-    <div class="shortcut-box">
-      <strong>What should I use instead of K9?</strong>
-      For a free filter on home Wi-Fi, start with Cloudflare for Families or CleanBrowsing. For a child’s account, try Screen Time on a Mac or Microsoft Family Safety on a Windows PC. If you’re setting a limit for yourself, nogoon offers a desktop block with no off switch in the app.
-    </div>
+      <section id="test" class="frame block verify">
+        <div class="preview" aria-hidden="true">
+          <div class="screen">
+            <div class="screen-bar"><i></i><i></i><i></i><span>example.com</span></div>
+            <svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="36"/><path d="m23 40 11 11 23-25"/></svg>
+            <strong>Test site blocked</strong>
+            <small>Example result</small>
+          </div>
+        </div>
+        <div>
+          <div class="chapter">03 <span>Check your setup</span></div>
+          <h2>Test it <em>safely.</em></h2>
+          <p>You can check a filter without opening an adult site. Test in the browser and account that will actually be used.</p>
+          <h3>Cloudflare for Families</h3>
+          <p>Open <a href="https://nudity.testcategory.com/" target="_blank" rel="noopener noreferrer">Cloudflare’s adult-category test page</a>. The adult filter should block it. This <a href="https://developers.cloudflare.com/1.1.1.1/setup/">official test</a> is specific to Cloudflare.</p>
+          <h3>Screen Time or Family Safety</h3>
+          <p>Temporarily add <strong>example.com</strong> to the blocked list. Try it from your child’s account, then remove the entry. Open a school link too, to check that homework still works.</p>
+          <h3>Away from home</h3>
+          <p>Repeat the check on a hotspot. A laptop away from home no longer uses your router. A browser with its own DNS provider may also give different results.</p>
+        </div>
+      </section>
 
-    <p>Symantec stopped offering K9 Web Protection for download in 2019. Technical support ended on <strong>June 30, 2019</strong>. You can read <a href="https://web.archive.org/web/20190603224226/https://support.symantec.com/en_US/K9WebProtection.html">Symantec’s original notice</a> in the Internet Archive. If a school handout or a resource page sent you looking for a K9 license, you can skip that step.</p>
+      <section id="resource-page" class="editor">
+        <div class="frame block">
+          <div>
+            <div class="chapter">04 <span>For resource editors</span></div>
+            <h2>Still linking <em>to K9?</em></h2>
+            <p>If your school, library or community page still says “Download K9,” here’s a short update you can share with readers.</p>
+            <p>Symantec withdrew K9 from download in 2019. Technical support ended June 30, 2019. <a href="https://web.archive.org/web/20190603224226/https://support.symantec.com/en_US/K9WebProtection.html">Read the original notice</a>.</p>
+          </div>
+          <div class="note">
+            <h3>Suggested update</h3>
+            <p id="snippet">K9 Web Protection was discontinued in 2019. This <a href="https://nogoon.io/blog/k9-web-protection-alternatives">guide to K9 alternatives</a> compares free filters for home Wi-Fi, Mac and Windows. It also explains how to test your setup.</p>
+            <div class="copy-buttons" hidden>
+              <button type="button" data-copy="text">Copy text</button>
+              <button type="button" data-copy="html">Copy HTML</button>
+              <button type="button" data-copy="url">Copy link</button>
+            </div>
+            <div role="status" id="copy-status"></div>
+            <textarea hidden readonly aria-label="Copy manually"></textarea>
+          </div>
+        </div>
+      </section>
 
-    <p>We make nogoon. You can use any of the free options below without installing our app.</p>
-
-    <h2>Which filter fits your household?</h2>
-    <p>Picture a laptop that a parent uses for work and a child uses for homework. Should both people see the same restrictions? If yes, a home network filter can save setup time. If the child needs a short list of approved sites and the parent needs broader access, start with separate accounts.</p>
-
-    <div class="table-wrap">
-      <table class="comp-table" aria-label="K9 replacements by use case and scope">
-        <tbody>
-          <tr><th scope="col">What you need</th><th scope="col">Where to start</th><th scope="col">What to check</th></tr>
-          <tr><td>One rule for home Wi-Fi</td><td>Cloudflare for Families, free</td><td>Devices must use the home network’s DNS settings.</td></tr>
-          <tr><td>A choice about sites like Reddit</td><td>CleanBrowsing, free for home use</td><td>The Family filter blocks Reddit. The Adult filter allows it.</td></tr>
-          <tr><td>Website limits on a Mac</td><td>Apple Screen Time, built in</td><td>Choose the right family member before editing the list.</td></tr>
-          <tr><td>A child’s Windows account</td><td>Microsoft Family Safety, free</td><td>Check the account signed in to Edge.</td></tr>
-          <tr><td>A limit on your own Mac or PC</td><td>nogoon, 72 hours free or $9 once for permanent blocking</td><td>The block covers dedicated adult sites. Reddit and X remain accessible.</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h2 id="home">Free filtering on home Wi-Fi</h2>
-    <p>A DNS service looks up the address of a site when a device asks for it. A filtering service can refuse that lookup for domains in a blocked category. That makes DNS useful for blocking whole sites. It can’t pick out a single post on a site you otherwise allow.</p>
-
-    <h3>Cloudflare for Families</h3>
-    <p>Cloudflare offers several settings with similar names. For adult content and malware filtering, use <strong>1.1.1.3</strong> and <strong>1.0.0.3</strong> as the two IPv4 addresses. The standard 1.1.1.1 setting leaves adult filtering off.</p>
-    <ol>
-      <li>Write down the current DNS settings so you can restore them if needed.</li>
-      <li>Follow Cloudflare’s instructions for your <a href="https://developers.cloudflare.com/1.1.1.1/setup/router/">router</a>, <a href="https://developers.cloudflare.com/1.1.1.1/setup/macos/">Mac</a> or <a href="https://developers.cloudflare.com/1.1.1.1/setup/windows/">Windows PC</a>. Choose the adult content and malware option for IPv6 as well if your network uses it.</li>
-      <li>Reconnect the device to Wi-Fi and run the test below in the browser you use every day.</li>
-    </ol>
-
-    <h3>CleanBrowsing</h3>
-    <p>Choose between <a href="https://cleanbrowsing.org/filters">CleanBrowsing’s free home filters</a> based on which sites you want to keep. The Adult filter allows mixed-content sites like Reddit and enforces SafeSearch on Google and Bing. The Family filter also blocks Reddit and domains associated with proxies and VPNs.</p>
-    <p>If a class uses a discussion on Reddit for homework, that difference matters. Check the course links before settling on a filter. Our <a href="/blog/cleanbrowsing-family-filter-setup">CleanBrowsing setup guide</a> walks through the Family option.</p>
-
-    <h2 id="child">Controls for a child’s account</h2>
-    <p><strong>On a Mac,</strong> open System Settings and choose Screen Time. If you use Family Sharing, select the child’s name. Under Content &amp; Privacy, open App Store, Media, Web &amp; Games and select Limit Adult Websites. Apple’s <a href="https://support.apple.com/guide/mac-help/change-app-store-media-web-games-settings-mchlbcf0dfe2/mac">web content instructions</a> show how to allow a school site, restrict another site or limit browsing to a list you approve.</p>
-    <p><strong>On Windows,</strong> open <a href="https://support.microsoft.com/en-us/family-safety/filter-websites-and-searches-using-microsoft-family-safety">Microsoft Family Safety</a>, select the family member and choose Edge. Turn on the filter for inappropriate websites and searches. Make sure your child signs in to Edge with the Microsoft account you selected. Review the other browsers available to that account before relying on the setting.</p>
-    <p>If the laptop belongs to a school, ask its technology team which settings it manages. A suggestion on a school’s parent resource page may be intended for a family computer at home.</p>
-
-    <h2 id="personal">A block for your own computer</h2>
-    <p>If you tend to turn a filter off just when you wanted it to stay on, consider how you would undo it. Someone who controls the router can change its DNS settings. The permanent option in nogoon has no in-app off switch. Reversing it requires editing system settings manually.</p>
-    <p>With your administrator password, nogoon sets the computer’s DNS to CleanBrowsing’s Adult filter, adds adult sites to the hosts file and enforces SafeSearch on Google and Bing. It works across browsers, including private windows, without a VPN or collecting browsing history.</p>
-    <p>The <a href="/free-porn-blocker">free 72-hour block</a> can be restarted. Permanent blocking costs $9 once, with no account or subscription. The desktop app runs on macOS and Windows. For an iPhone, we offer a separate <a href="/ios">free DNS profile</a>.</p>
-
-    <h2 id="test">How to check your setup</h2>
-    <p>If you chose Cloudflare for Families, use the <a href="https://developers.cloudflare.com/1.1.1.1/setup/">official Cloudflare test</a>. Its adult-category test address, <a href="https://nudity.testcategory.com/">nudity.testcategory.com</a>, lets you check the filter without opening an adult site. With the adult filter active, the test domain should be blocked. This test is specific to Cloudflare.</p>
-    <p>For a custom website list in Screen Time or Family Safety, temporarily restrict a harmless site such as example.com, then try it from the child’s account. Remove that test entry afterward. In either case, check that a homework link still opens. A filter that breaks the school sign-in page needs adjusting.</p>
-    <p>Finally, repeat the check wherever the device travels. On a different Wi-Fi network or a phone hotspot, the laptop no longer uses your home router. A browser with its own DNS provider can also give different results.</p>
-
-    <h2 id="resource-page">Updating a resource page?</h2>
-    <p>If your page still says “Download K9,” you can replace that line with this short note for readers.</p>
-    <div class="verdict">
-      <p>K9 Web Protection was discontinued in 2019. For free home filtering, try Cloudflare for Families or CleanBrowsing. For a child’s computer, see Apple Screen Time on Mac or Microsoft Family Safety on Windows.</p>
-    </div>
-
-    <div class="success-cta">
-      <h3>Setting a limit on your own computer?</h3>
-      <p>Try nogoon on Mac or Windows for 72 hours. You can restart the free block or pay $9 once for permanent blocking.</p>
-      <a href="https://nogoon.io" class="cta-btn-primary">Try nogoon for 72 hours free</a>
-    </div>
-
+      <div class="frame further">
     <!-- funnel-links:start -->
     <div class="related">
       <h3>Related pages</h3>
