@@ -8,7 +8,7 @@ import { WINDOWS_DOWNLOAD, WINDOWS_VERSION } from '../lib/windows-funnel.js';
 const script = readFileSync(new URL('../public/windows-download.js', import.meta.url), 'utf8');
 const digest = '8aaa2003de773489c99c07c03e9ed66daddfae6c5540e06a0ae64b81962a37ef';
 
-function page({ pathname = '/', search = '', userAgent = 'Windows NT 10.0', source = script, modal = true } = {}) {
+function page({ pathname = '/', search = '', userAgent = 'Windows NT 10.0', source = script, modal = true, reducedMotion = false } = {}) {
   const events = [], styles = [];
   let active, shown;
   function element() {
@@ -23,11 +23,27 @@ function page({ pathname = '/', search = '', userAgent = 'Windows NT 10.0', sour
   }
   const link = { ...element(), href: '/mac.dmg', closest: () => true, querySelector: () => null };
   const checkFile = { ...element(), hidden: true };
+  function panel() {
+    const parts = {};
+    return {
+      ...element(),
+      insertAdjacentHTML(position, html) {
+        assert.equal(position, 'afterbegin');
+        this.innerHTML = html;
+      },
+      querySelector(selector) {
+        assert.ok(this.innerHTML.includes(selector.slice(1)), selector);
+        return parts[selector] ??= element();
+      },
+    };
+  }
+  const example = panel();
   const document = {
     querySelector(selector) {
       if (selector === 'dialog.ngw') return shown;
       if (selector === 'main a.button') return link;
       if (selector === '[data-check-file]') return checkFile;
+      if (selector === 'main .ngw-example') return example;
       return {};
     },
     querySelectorAll: selector => selector === 'a.download-btn' ? [link] : [],
@@ -35,14 +51,9 @@ function page({ pathname = '/', search = '', userAgent = 'Windows NT 10.0', sour
     body: { appendChild: dialog => { shown = dialog; } },
     createElement(tag) {
       if (tag !== 'dialog' || !modal) return {};
-      const parts = {};
       return {
-        ...element(),
+        ...panel(),
         setAttribute(name, value) { this[name] = value; },
-        querySelector(selector) {
-          assert.ok(this.innerHTML.includes(selector.slice(1)), selector);
-          return parts[selector] ??= element();
-        },
         showModal() { this.open = true; },
         getBoundingClientRect: () => ({ left: 10, top: 10, right: 700, bottom: 700 }),
         close(value) { this.returnValue = value; this.fire('close'); },
@@ -52,10 +63,46 @@ function page({ pathname = '/', search = '', userAgent = 'Windows NT 10.0', sour
   };
   runInNewContext(source, {
     document, navigator: { userAgent }, URLSearchParams, location: { search, pathname },
-    window: { crypto: webcrypto, track: (name, data) => events.push({ name, ...data }) },
+    window: {
+      crypto: webcrypto, track: (name, data) => events.push({ name, ...data }),
+      matchMedia: query => ({ matches: reducedMotion && query === '(prefers-reduced-motion: reduce)' }),
+    },
   });
-  return { link, checkFile, events, styles, get dialog() { return shown; }, get focus() { return active; } };
+  return { link, checkFile, example, events, styles, get dialog() { return shown; }, get focus() { return active; } };
 }
+
+test('SmartScreen demo precedes the explanation and respects reduced motion on both surfaces', () => {
+  const html = readFileSync(new URL('../public/windows-install.html', import.meta.url), 'utf8');
+  assert.match(html, /class="ngw-example">\s*<h3>Why does Windows show this/);
+  const landing = page();
+  landing.link.click();
+  assert.match(landing.dialog.innerHTML, /class="ngw-movie"[\s\S]+Why does Windows show this/);
+  assert.match(landing.dialog.innerHTML, /More info[\s\S]+Don’t run/);
+  const standalone = page({ pathname: '/windows-install.html', reducedMotion: true });
+  for (const [panel, autoplay] of [[landing.dialog, true], [standalone.example, false]]) {
+    const image = panel.querySelector('.ngw-movie');
+    const toggle = panel.querySelector('.ngw-motion');
+    assert.equal(toggle.hidden, false);
+    for (const playing of [autoplay, !autoplay, autoplay]) {
+      assert.equal(image.src, playing ? '/windows-smartscreen.gif' : '/windows-smartscreen.png');
+      assert.match(toggle.innerHTML, playing ? /Stop GIF/ : /Play GIF/);
+      toggle.click();
+    }
+  }
+  assert.deepEqual(standalone.events, []);
+  assert.deepEqual(landing.events.map(e => e.name), ['windows_download_requested', 'windows_help_shown']);
+});
+
+test('SmartScreen artwork matches the current installer and ships with a static alternative', () => {
+  assert.equal(WINDOWS_VERSION, '0.2.1', 'Update the filename shown in the SmartScreen GIF with the release');
+  const asset = ext => readFileSync(new URL('../public/windows-smartscreen.' + ext, import.meta.url));
+  const gif = asset('gif');
+  assert.equal(gif.subarray(0, 6).toString(), 'GIF89a');
+  assert.ok(gif.includes('NETSCAPE2.0'));
+  const png = asset('png');
+  assert.equal(png.readUInt32BE(16), gif.readUInt16LE(6));
+  assert.equal(png.readUInt32BE(20), gif.readUInt16LE(8));
+});
 
 test('Windows help page can check a previous download directly without recording a download', () => {
   const html = readFileSync(new URL('../public/windows-install.html', import.meta.url), 'utf8');

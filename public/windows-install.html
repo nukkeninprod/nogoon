@@ -29,9 +29,6 @@
     .install-body { position: relative; margin: -32px auto 60px; }
     .setup { --link: #1056c7; --text: #101f3c; background: white; padding: clamp(22px, 4vw, 42px); box-shadow: 0 10px 38px #0f428414, 0 0 0 1px #0d5da214; border-radius: 24px; }
     .setup h2, .feedback h2 { font-size: clamp(24px, 3vw, 32px); font-weight: 760; letter-spacing: -.045em; line-height: 1.15; margin-bottom: 24px; }
-    .setup .ngw-note { grid-template-columns: 1fr auto; margin: 28px 0 0; gap: 18px; padding: 20px; font-size: 16px; }
-    .setup .ngw-note p { font-size: 14px; }
-    .setup .ngw-note a { display: inline; color: var(--link); text-decoration: underline; }
     .feedback { text-align: center; margin: 46px auto 0; }
     .feedback h2 { font-size: 24px; margin: 0 auto 8px; }
     .feedback p { margin: 0 0 15px; font-size: 15px; color: #485e7d; }
@@ -51,7 +48,6 @@
       .install-hero .lead { max-width: 370px; margin: 14px auto 23px; }
       .install-hero .button { padding-inline: 16px; gap: 9px; }
       .setup { font-size: 14px; }
-      .setup .ngw-note { grid-template-columns: 1fr; padding: 16px; gap: 13px; }
     }
   </style>
   <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17897044845"></script>
@@ -96,16 +92,27 @@
   <div class="install-body">
     <section class="ngw setup">
       <h2>How to install Nogoon</h2>
-      <ol>
-        <li><h3>Find your download</h3><p>Press <kbd>Ctrl</kbd> + <kbd>J</kbd> in your browser. Look for <b>Nogoon-Setup-0.2.1.exe</b>.</p></li>
-        <li><h3>Open the installer</h3><p>Double-click the file and follow the setup wizard. Windows will ask for administrator permission.</p></li>
-        <li><h3>Choose your block</h3><p>Save your work first, as your browser may close. Open Nogoon and choose <b>Block 72 hours (free)</b> or enter your license key.</p></li>
-      </ol>
-      <div class="ngw-note">
-        <div><b>Seeing “Windows protected your PC”?</b>
-          <p>This installer isn’t digitally signed. Check it against our <a href="https://github.com/nukkeninprod/nogoon/releases/tag/v0.2.1" target="_blank" rel="noopener noreferrer">GitHub release</a>. If Windows blocks it or you’re unsure, stop and <a href="mailto:support@nogoon.io">contact support</a>.</p>
+      <div class="ngw-guide">
+        <ol>
+          <li>
+            <h3>Find your download</h3>
+            <p>Press <kbd>Ctrl</kbd> + <kbd>J</kbd> in your browser. Look for <b>Nogoon-Setup-0.2.1.exe</b>. You can check it here without uploading it.</p>
+            <button class="ngw-check" type="button" data-check-file hidden>Check file →</button>
+          </li>
+          <li>
+            <h3>Open the installer</h3>
+            <p>Double-click the file. If you see the blue screen, select <b>More info</b> to view the app name and publisher.</p>
+            <p>The setup wizard needs administrator permission to install Nogoon.</p>
+          </li>
+          <li>
+            <h3>Choose your block</h3>
+            <p>Save your work first, as your browser may close. Open Nogoon and choose <b>Block 72 hours (free)</b> or enter your license key.</p>
+          </li>
+        </ol>
+        <div class="ngw-example">
+          <h3>Why does Windows show this?</h3>
+          <p>SmartScreen doesn’t recognize this download. This installer isn’t digitally signed, so Windows can’t verify the publisher. Compare your copy with our <a href="https://github.com/nukkeninprod/nogoon/releases/tag/v0.2.1" target="_blank" rel="noopener noreferrer">GitHub release</a>. If you’re unsure, choose <b>Don’t run</b> and <a href="mailto:support@nogoon.io">contact support</a>.</p>
         </div>
-        <button class="ngw-check" type="button" data-check-file hidden>Check file →</button>
       </div>
     </section>
     <section class="feedback">

@@ -87,6 +87,32 @@
 
   const glyph = path => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`;
   const arrow = glyph('M5 12h14m-6-6 6 6-6 6');
+  // The example is an animation, not an interactive Windows prompt.
+  const smartScreen = `
+    <div class="ngw-demo-bar">
+      <span>SmartScreen demo</span>
+      <button type="button" class="ngw-motion" hidden></button>
+    </div>
+    <img class="ngw-movie" width="920" height="652"
+      alt="Windows protected your PC. More info shows the app name and publisher. Return to Nogoon and use Check file to compare the installer with the release.">`;
+
+  function setupDemo(panel) {
+    const movie = panel.querySelector('.ngw-movie');
+    const control = panel.querySelector('.ngw-motion');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let playing = false;
+    function play(on) {
+      playing = on;
+      movie.src = on ? '/windows-smartscreen.gif' : '/windows-smartscreen.png';
+      control.innerHTML = on
+        ? glyph('M6 6h12v12H6z') + ' Stop GIF'
+        : glyph('M6 4v16l13-8z') + ' Play GIF';
+    }
+    control.hidden = false;
+    control.addEventListener('click', () => play(!playing));
+    play(!reduced.matches);
+  }
+
   const dialogContent = `
     <div class="ngw-top">
       <div class="ngw-stars" aria-hidden="true"></div>
@@ -99,32 +125,31 @@
       <h2 id="ngw-title">Install Nogoon</h2>
       <div class="ngw-file">${glyph('M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4')} ${installer}</div>
     </div>
-    <div class="ngw-steps">
+    <div class="ngw-steps ngw-guide">
       <ol>
         <li>
           <h3>Find your download</h3>
-          <p>Press <kbd>Ctrl</kbd> + <kbd>J</kbd> to check progress or open your <b>Downloads</b> folder.</p>
-          <div class="ngw-note">
-            ${glyph('M12 2 3.5 5.5V11c0 5 3.5 8.5 8.5 11 5-2.5 8.5-6 8.5-11V5.5L12 2Zm0 9v5m0-9v.3')}
-            <div><b>Seeing “Windows protected your PC”?</b>
-              <p>This installer isn’t digitally signed. Compare your file with our GitHub release before opening it.</p>
-            </div>
-            <button type="button" class="ngw-check">Check file ${arrow}</button>
-          </div>
+          <p>Press <kbd>Ctrl</kbd> + <kbd>J</kbd> in your browser. Look for <b>${installer}</b>. You can check it here without uploading it.</p>
+          <button type="button" class="ngw-check">Check file ${arrow}</button>
         </li>
         <li>
           <h3>Open the installer</h3>
-          <p>Double-click <b>${installer}</b> and follow the setup wizard.</p>
+          <p>Double-click the file. If you see the blue screen, select <b>More info</b> to view the app name and publisher.</p>
           <details>
             <summary>Why does Nogoon need admin access? ${glyph('m6 9 6 6 6-6')}</summary>
-            <p>Windows asks for permission to install Nogoon and to apply the block. The block changes DNS settings, the hosts file and browser policies. The free block restores your settings after 72 hours.</p>
+            <p>Windows asks for permission to install Nogoon and apply the block. Nogoon changes DNS settings, the hosts file and browser policies. If Controlled Folder Access is on, Nogoon tries to turn it off while editing the hosts file, then restore it. The free block restores your settings after 72 hours.</p>
           </details>
         </li>
         <li>
           <h3>Start your free block</h3>
-          <p>Save your work first. Nogoon may close your browser.<br>In the app, choose <b>Block 72 hours (free)</b>.</p>
+          <p>Once installed, open Nogoon. Save your work before choosing <b>Block 72 hours (free)</b>. Your browser may close.</p>
         </li>
       </ol>
+      <div class="ngw-example">
+        ${smartScreen}
+        <h3>Why does Windows show this?</h3>
+        <p>SmartScreen doesn’t recognize this download. This installer isn’t digitally signed, so Windows can’t verify the publisher. If you’re unsure, choose <b>Don’t run</b> and <a href="mailto:support@nogoon.io">contact support</a>.</p>
+      </div>
     </div>
     <div class="ngw-verify ph-no-capture" hidden>
       <button type="button" class="ngw-back">${glyph('M19 12H5m6-6-6 6 6 6')} Back to installation</button>
@@ -168,6 +193,7 @@
       (checking ? back : check).focus({ preventScroll: true });
     }
     fileChecker(dialog);
+    setupDemo(dialog);
     check.addEventListener('click', () => switchView(true));
     back.addEventListener('click', () => switchView(false));
     dialog.querySelector('.ngw-retry').addEventListener('click', () => {
@@ -196,6 +222,11 @@
     // The standalone page already records both download events inline.
     const download = document.querySelector('main a.button');
     const check = document.querySelector('[data-check-file]');
+    const example = document.querySelector('main .ngw-example');
+    if (example) {
+      example.insertAdjacentHTML('afterbegin', smartScreen);
+      setupDemo(example);
+    }
     download.addEventListener('click', () => showHelp(download));
     if (typeof document.createElement('dialog').showModal === 'function') {
       check.hidden = false;

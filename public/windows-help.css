@@ -206,23 +206,39 @@ dialog.ngw::backdrop {
   box-shadow: 0 1px 0 #b5c5d8;
   font: 620 .86em/1.25 Inter, system-ui, sans-serif;
 }
-.ngw .ngw-note {
+.ngw-guide {
   display: grid;
-  grid-template-columns: 24px 1fr auto;
-  align-items: center;
-  gap: 12px;
-  margin-top: 14px;
-  padding: 14px 16px;
-  border-radius: 15px;
-  background: linear-gradient(120deg, #f3f9ff, #eaf3ff);
-  border: 1px solid #cee3ff;
-  color: var(--link);
-  font-size: 14px;
-  line-height: 1.42;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  gap: clamp(24px, 3vw, 40px);
 }
-.ngw-note > svg { width: 24px; height: 24px; align-self: start; margin-top: 1px; }
-.ngw-note p { margin-top: 2px; font-size: 13.5px; color: #445f84; }
+.ngw .ngw-guide ol { display: flex; flex-direction: column; }
+.ngw .ngw-guide li:not(:last-child) { flex: 1 0 auto; padding-bottom: 20px; }
+.ngw-example { min-width: 0; align-self: start; }
+.ngw-demo-bar, .ngw .ngw-motion {
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 650;
+}
+.ngw-demo-bar { justify-content: space-between; margin: -5px 0 7px; color: #435976; }
+.ngw .ngw-motion { gap: 5px; padding: 6px 9px; color: var(--link); border-radius: 9px; background: #eaf3ff; }
+.ngw .ngw-motion:hover { background: #d7eaff; }
+.ngw-motion svg { width: 14px; height: 14px; fill: currentColor; }
+.ngw .ngw-movie {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px #0f599021, 0 0 0 1px #163c8815;
+  pointer-events: none;
+}
+.ngw .ngw-example h3 { margin-top: 15px; font-size: 16px; }
+.ngw .ngw-example p { font-size: 14px; line-height: 1.46; }
+.ngw .ngw-example a { display: inline; color: var(--link); font-weight: 630; }
 .ngw .ngw-check {
+  margin-top: 12px;
+  font-size: 14px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -295,6 +311,25 @@ dialog.ngw::backdrop {
   .ngw ol li:not(:last-child) { padding-bottom: 16px; }
   .ngw-illustration { width: 28%; }
 }
+@media (min-width: 821px) {
+  dialog.ngw:has(.ngw-steps:not([hidden])) { width: min(940px, 100% - 32px); --side: 32px; }
+  .ngw:has(.ngw-steps:not([hidden])) .ngw-top { padding-block: 18px; }
+  .ngw:has(.ngw-steps:not([hidden])) .ngw-illustration { width: 192px; right: 13%; }
+  .ngw:has(.ngw-steps:not([hidden])) .ngw-top::after { width: 38%; right: 4%; }
+  .ngw:has(.ngw-steps:not([hidden])) .ngw-stars::before { left: 62%; }
+  .ngw:has(.ngw-steps:not([hidden])) #ngw-title { font-size: 36px; margin-block: 6px; }
+}
+@media (min-width: 821px) and (max-height: 770px) {
+  .ngw .ngw-steps { padding-block: 18px; }
+  .ngw .ngw-bottom { padding-block: 8px; }
+}
+@media (max-width: 820px) {
+  .ngw .ngw-guide { display: flex; flex-direction: column; gap: 0; }
+  .ngw .ngw-guide ol { display: contents; }
+  .ngw .ngw-guide li:last-child { order: 1; }
+  .ngw .ngw-example { width: 100%; max-width: 500px; align-self: center; margin: 4px 0 21px; }
+  .ngw .ngw-example h3 { margin-top: 12px; }
+}
 @media (max-width: 600px) {
   dialog.ngw { --side: 20px; font-size: 14px; width: calc(100% - 20px); max-height: calc(100dvh - 20px); border-radius: 21px; }
   .ngw .ngw-top { padding-block: 23px; }
@@ -310,8 +345,7 @@ dialog.ngw::backdrop {
   .ngw ol li:not(:last-child)::after { left:12.5px; top:31px; }
   .ngw ol li:not(:last-child) { padding-bottom: 17px; }
   .ngw h3 { font-size: 17px; }
-  .ngw .ngw-note { grid-template-columns: 1fr; gap: 9px; font-size:13.5px; padding: 12px; margin-top: 11px; }
-  .ngw .ngw-note > svg, .ngw .ngw-bottom a span { display: none; }
+  .ngw .ngw-bottom a span { display: none; }
   .ngw .ngw-check { padding: 8px 12px; }
   .ngw :is(.ngw-bottom a,summary) { font-size: 13px; }
   .ngw-bottom { padding-block: 9px; }
@@ -321,7 +355,6 @@ dialog.ngw::backdrop {
   .ngw-illustration { right: 0; top:60%; width:30%; }
   .ngw-top::after { right: -7%; width: 39%; }
   .ngw-stars::before { left: 67%; }
-  .ngw .ngw-note { margin-left: -13px; }
   .ngw .ngw-bottom a { font-size: 12px; gap: 4px; }
 }
 @media (prefers-reduced-motion: no-preference) {
