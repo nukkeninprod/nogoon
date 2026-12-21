@@ -490,6 +490,10 @@
     {
       "source": "/blog/is-gooning-bad-for-you-how-to-quit",
       "destination": "/blog/is-gooning-bad-for-you-how-to-quit.html"
+    },
+    {
+      "source": "/blog/k9-web-protection-alternatives",
+      "destination": "/blog/k9-web-protection-alternatives.html"
     }
   ],
   "headers": [
