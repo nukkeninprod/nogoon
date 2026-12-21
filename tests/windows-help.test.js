@@ -2,20 +2,17 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
-import { createHash, webcrypto } from 'node:crypto';
 import { WINDOWS_DOWNLOAD, WINDOWS_VERSION } from '../lib/windows-funnel.js';
 
 const script = readFileSync(new URL('../public/windows-download.js', import.meta.url), 'utf8');
 const installPage = readFileSync(new URL('../public/windows-install.html', import.meta.url), 'utf8');
-const digest = '8aaa2003de773489c99c07c03e9ed66daddfae6c5540e06a0ae64b81962a37ef';
 
-function page({ pathname = '/', search = '', userAgent = 'Windows NT 10.0', source = script, modal = true, reducedMotion = false } = {}) {
+function page({ pathname = '/', search = '', userAgent = 'Windows NT 10.0', modal = true, reducedMotion = false } = {}) {
   const events = [], styles = [];
   let active, shown;
   function element() {
     const listeners = {};
     return {
-      dataset: {}, classList: { add() {}, remove() {} },
       focus() { active = this; },
       addEventListener(type, fn) { (listeners[type] ??= []).push(fn); },
       fire(type, data = {}) { listeners[type]?.forEach(fn => fn({ target: this, ...data })); },
@@ -23,7 +20,6 @@ function page({ pathname = '/', search = '', userAgent = 'Windows NT 10.0', sour
     };
   }
   const link = { ...element(), href: '/mac.dmg', closest: () => true, querySelector: () => null };
-  const checkFile = { ...element(), hidden: true };
   function panel() {
     const parts = {};
     return {
@@ -45,7 +41,6 @@ function page({ pathname = '/', search = '', userAgent = 'Windows NT 10.0', sour
     querySelector(selector) {
       if (selector === 'dialog.ngw') return shown;
       if (selector === 'main a.button') return link;
-      if (selector === '[data-check-file]') return checkFile;
       if (selector === 'main .ngw-example') return example;
       return {};
     },
@@ -64,14 +59,14 @@ function page({ pathname = '/', search = '', userAgent = 'Windows NT 10.0', sour
       };
     },
   };
-  runInNewContext(source, {
+  runInNewContext(script, {
     document, navigator: { userAgent }, URLSearchParams, location: { search, pathname },
     window: {
-      crypto: webcrypto, track: (name, data) => events.push({ name, ...data }),
+      track: (name, data) => events.push({ name, ...data }),
       matchMedia: query => ({ matches: reducedMotion && query === '(prefers-reduced-motion: reduce)' }),
     },
   });
-  return { link, checkFile, example, heroAsk, events, styles, get dialog() { return shown; }, get focus() { return active; } };
+  return { link, example, heroAsk, events, styles, get dialog() { return shown; }, get focus() { return active; } };
 }
 
 test('Windows setup opens from Downloads, offers both modes, and uses the same ChatGPT link as the hero', () => {
@@ -103,7 +98,6 @@ test('SmartScreen demo precedes the explanation and respects reduced motion on b
   const landing = page();
   landing.link.click();
   assert.match(landing.dialog.innerHTML, /class="ngw-movie"[\s\S]+Why does Windows show this/);
-  assert.match(landing.dialog.innerHTML, /More info[\s\S]+Don’t run/);
   const standalone = page({ pathname: '/windows-install.html', reducedMotion: true });
   for (const [panel, autoplay] of [[landing.dialog, true], [standalone.example, false]]) {
     const image = panel.querySelector('.ngw-movie');
@@ -130,24 +124,21 @@ test('SmartScreen artwork matches the current installer and ships with a static 
   assert.equal(png.readUInt32BE(20), gif.readUInt16LE(8));
 });
 
-test('Windows help page can check a previous download directly without recording a download', () => {
-  const html = readFileSync(new URL('../public/windows-install.html', import.meta.url), 'utf8');
-  assert.ok(html.includes(WINDOWS_DOWNLOAD.split('/').pop()));
-  assert.match(html, /data-check-file hidden/);
-  assert.match(html, /windows_install_page.*windows_download_requested/);
-  assert.match(html, /data-event="help_smartscreen"/);
-  assert.match(html, /data-event="help_other"/);
+test('Standalone Windows help opens the guide only on download and retains feedback events', () => {
+  assert.ok(installPage.includes(WINDOWS_DOWNLOAD.split('/').pop()));
+  assert.match(installPage, /windows_install_page.*windows_download_requested/);
+  assert.match(installPage, /data-event="help_smartscreen"/);
+  assert.match(installPage, /data-event="help_other"/);
   for (const pathname of ['/windows-install', '/windows-install.html']) {
     const p = page({ pathname, userAgent: 'Macintosh' });
-    assert.equal(p.checkFile.hidden, false);
-    p.checkFile.click();
-    assert.equal(p.dialog.querySelector('.ngw-verify').hidden, false);
-    assert.equal(p.events[0].source, 'check_file');
-    p.dialog.close();
-    assert.equal(p.focus, p.checkFile);
+    assert.equal(p.dialog, undefined);
+    assert.deepEqual(p.events, []);
     p.link.click();
-    assert.equal(p.events.at(-1).source, 'download');
-    assert.deepEqual(p.events.map(e => e.name), ['windows_help_shown', 'windows_help_closed', 'windows_help_shown']);
+    assert.equal(p.dialog.open, true);
+    assert.equal(p.events[0].source, 'download');
+    p.dialog.close();
+    assert.equal(p.focus, p.link);
+    assert.deepEqual(p.events.map(e => e.name), ['windows_help_shown', 'windows_help_closed']);
   }
 });
 
@@ -162,7 +153,6 @@ test('Windows opens one guide on request, preserving the download URL and the cu
   assert.equal(dialog['aria-labelledby'], 'ngw-title');
   assert.ok(dialog.innerHTML.includes(WINDOWS_DOWNLOAD.split('/').pop()));
   assert.ok(dialog.innerHTML.includes('releases/tag/v' + WINDOWS_VERSION));
-  assert.ok(dialog.innerHTML.includes(digest));
   assert.match(dialog.innerHTML, /isn’t digitally signed/);
   assert.doesNotMatch(dialog.innerHTML, /Run anyway|your download has started/i);
   assert.equal(p.events[0].version, WINDOWS_VERSION);
@@ -185,16 +175,10 @@ test('Mac keeps the original link and older browsers can still download without 
   assert.deepEqual(p.events.map(e => e.name), ['windows_download_requested']);
 });
 
-test('verification, back, retry and dismiss actions preserve focus and track the correct events', () => {
+test('Retry and dismiss actions preserve focus and track the correct events', () => {
   const p = page();
   p.link.click();
   const find = name => p.dialog.querySelector('.ngw-' + name);
-  find('check').click();
-  assert.equal(find('steps').hidden, true);
-  assert.equal(p.focus, find('back'));
-  find('back').click();
-  assert.equal(find('verify').hidden, true);
-  assert.equal(p.focus, find('check'));
   assert.ok(p.dialog.innerHTML.includes('class="ngw-retry" href="' + p.link.href + '"'));
   find('retry').click();
   assert.equal(p.events.at(-2).name, 'download_click');
@@ -214,40 +198,17 @@ test('verification, back, retry and dismiss actions preserve focus and track the
   assert.equal(p.dialog, undefined);
 });
 
-test('local check accepts only matching bytes, handles read errors, and never tracks file details', async () => {
-  // Exercise the real Web Crypto path with a tiny fixture in place of the release.
-  const data = Buffer.from('mock installer');
-  const hash = createHash('sha256').update(data).digest('hex');
-  const p = page({ source: script.replace('78521580', String(data.length)).replace(digest, hash) });
+test('Both guides keep one view with the current release link and neutral SmartScreen copy', () => {
+  const p = page();
   p.link.click();
-  const find = name => p.dialog.querySelector('.ngw-' + name);
-  find('check').click();
-  const status = find('status');
-  const input = find('input');
-  const file = { name: 'private.exe', size: data.length, arrayBuffer: async () => data };
-  const done = async () => {
-    for (let i = 0; i < 100 && status.dataset.state === 'checking'; i++) {
-      await new Promise(resolve => setTimeout(resolve, 5));
-    }
-    return status.dataset.state;
-  };
-  input.files = [file];
-  input.fire('change');
-  assert.equal(input.value, '');
-  assert.equal(await done(), 'match');
-  const drop = change => find('picker').fire('drop', {
-    preventDefault() {}, dataTransfer: { files: [{ ...file, ...change }] },
-  });
-  drop({ arrayBuffer: async () => Buffer.alloc(data.length) });
-  assert.equal(await done(), 'mismatch');
-  drop({ size: 0 });
-  assert.equal(status.dataset.state, 'mismatch');
-  drop({ arrayBuffer: async () => { throw Error('unreadable'); } });
-  assert.equal(await done(), 'error');
-  assert.deepEqual(p.events.map(e => e.name), ['windows_download_requested', 'windows_help_shown']);
-  drop({});
-  find('retry').click();
-  await new Promise(resolve => setImmediate(resolve));
-  assert.equal(status.textContent, '');
-  assert.equal(find('verify').hidden, true);
+  const release = 'https://github.com/nukkeninprod/nogoon/releases/tag/v' + WINDOWS_VERSION;
+  for (const html of [p.dialog.innerHTML, installPage]) {
+    assert.doesNotMatch(html, /Check your file|Verify installer|data-check-file|type="file"|ngw-verify|Back to installation/i);
+    assert.doesNotMatch(html, /If you’re unsure|Don’t run|Run anyway/i);
+    assert.match(html, /<b>More info<\/b> shows the file name and publisher/);
+    const details = html.match(/<details>[\s\S]*?<\/details>/)[0];
+    assert.match(details, /Installation details[\s\S]+administrator access[\s\S]+Controlled Folder Access/);
+    assert.ok(details.includes('href="' + release + '"'));
+    assert.match(details, /checksum on GitHub/);
+  }
 });
