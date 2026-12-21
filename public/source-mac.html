@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The setup script Nogoon runs on Mac: full source</title>
-  <meta name="description" content="The complete setup script the Nogoon app runs with administrator rights on Mac, 435 lines, published so anyone can read and audit it.">
+  <meta name="description" content="The complete setup script the Nogoon app runs with administrator rights on Mac, 484 lines, published so anyone can read and audit it.">
   <link rel="canonical" href="https://nogoon.io/source-mac">
   <link rel="icon" type="image/svg+xml" href="/shield.svg">
 
@@ -33,7 +33,7 @@
 <li>Sends one install ping to nogoon.io. It does not read or send your browsing history, files or passwords.</li>
 </ul>
 <p class="note">The same file is served as a plain script at <a href="/setup.sh">nogoon.io/setup.sh</a>. Looking for the other system? See <a href="/source-windows">the Windows script</a>.</p>
-<h2>Full source (435 lines)</h2>
+<h2>Full source (484 lines)</h2>
 <pre><code>#!/bin/bash
 # ============================================================================
 #  nogoon.io — Block porn on your Mac. FREE for 72 hours.
@@ -321,6 +321,51 @@ echo ""
 defaults write com.google.Chrome DnsOverHttpsMode -string "off" 2&gt;/dev/null || true
 defaults write com.microsoft.Edge DnsOverHttpsMode -string "off" 2&gt;/dev/null || true
 defaults write com.brave.Browser DnsOverHttpsMode -string "off" 2&gt;/dev/null || true
+
+# Firefox reads enterprise policies from /Library/Preferences/org.mozilla.firefox
+# (github.com/mozilla/policy-templates, mac/README.md). Turn DNS-over-HTTPS off
+# and lock the setting, as the Windows script does. What was there before is
+# written down first, so the trial cleanup puts it back exactly.
+# --- NOGOON FIREFOX POLICY ---
+FIREFOX_PREFS="/Library/Preferences/org.mozilla.firefox"
+FIREFOX_STATE="/Library/Application Support/nogoon/firefox-policy.before"
+FIREFOX_RESTORE="/usr/local/bin/nogoon-firefox-restore.sh"
+# Each step must succeed before the next: no policy is written unless the
+# previous state and the restore script are safely on disk first.
+nogoon_firefox_policy() {
+  mkdir -p "$(dirname "$FIREFOX_STATE")" "$(dirname "$FIREFOX_RESTORE")" || return 1
+  if [ ! -f "$FIREFOX_STATE" ]; then
+    for key in EnterprisePoliciesEnabled DNSOverHTTPS__Enabled DNSOverHTTPS__Locked; do
+      echo "$key=$(defaults read "$FIREFOX_PREFS" "$key" 2&gt;/dev/null || echo absent)"
+    done &gt; "$FIREFOX_STATE" || return 1
+  fi
+  cat &gt; "$FIREFOX_RESTORE" &lt;&lt; FIREFOX || return 1
+#!/bin/bash
+# nogoon.io: put Firefox's DNS-over-HTTPS policy back as it was before the block
+PREFS="$FIREFOX_PREFS"
+STATE="$FIREFOX_STATE"
+[ -f "\$STATE" ] || exit 0
+while IFS='=' read -r key value; do
+  case "\$key" in
+    EnterprisePoliciesEnabled|DNSOverHTTPS__Enabled|DNSOverHTTPS__Locked) ;;
+    *) continue ;;
+  esac
+  case "\$value" in
+    1) defaults write "\$PREFS" "\$key" -bool TRUE ;;
+    0) defaults write "\$PREFS" "\$key" -bool FALSE ;;
+    *) defaults delete "\$PREFS" "\$key" 2&gt;/dev/null || true ;;
+  esac
+done &lt; "\$STATE"
+rm -f "\$STATE"
+FIREFOX
+  chmod 755 "$FIREFOX_RESTORE" || return 1
+  defaults write "$FIREFOX_PREFS" EnterprisePoliciesEnabled -bool TRUE || return 1
+  defaults write "$FIREFOX_PREFS" DNSOverHTTPS__Enabled -bool FALSE || return 1
+  defaults write "$FIREFOX_PREFS" DNSOverHTTPS__Locked -bool TRUE || return 1
+}
+# Never let this optional step stop the installation.
+nogoon_firefox_policy 2&gt;/dev/null || true
+# --- END NOGOON FIREFOX POLICY ---
 echo -e "  ${GREEN}✓${NC} DNS-over-HTTPS disabled in browsers"
 
 echo ""
@@ -362,6 +407,10 @@ done &lt;&lt;&lt; "$interfaces"
 defaults delete com.google.Chrome DnsOverHttpsMode 2&gt;/dev/null || true
 defaults delete com.microsoft.Edge DnsOverHttpsMode 2&gt;/dev/null || true
 defaults delete com.brave.Browser DnsOverHttpsMode 2&gt;/dev/null || true
+if [ -x /usr/local/bin/nogoon-firefox-restore.sh ]; then
+  /usr/local/bin/nogoon-firefox-restore.sh || true
+  rm -f /usr/local/bin/nogoon-firefox-restore.sh
+fi
 
 # Flush DNS
 dscacheutil -flushcache 2&gt;/dev/null || true
