@@ -285,6 +285,51 @@ echo ""
 defaults write com.google.Chrome DnsOverHttpsMode -string "off" 2>/dev/null || true
 defaults write com.microsoft.Edge DnsOverHttpsMode -string "off" 2>/dev/null || true
 defaults write com.brave.Browser DnsOverHttpsMode -string "off" 2>/dev/null || true
+
+# Firefox reads enterprise policies from /Library/Preferences/org.mozilla.firefox
+# (github.com/mozilla/policy-templates, mac/README.md). Turn DNS-over-HTTPS off
+# and lock the setting, as the Windows script does. What was there before is
+# written down first, so the trial cleanup puts it back exactly.
+# --- NOGOON FIREFOX POLICY ---
+FIREFOX_PREFS="/Library/Preferences/org.mozilla.firefox"
+FIREFOX_STATE="/Library/Application Support/nogoon/firefox-policy.before"
+FIREFOX_RESTORE="/usr/local/bin/nogoon-firefox-restore.sh"
+# Each step must succeed before the next: no policy is written unless the
+# previous state and the restore script are safely on disk first.
+nogoon_firefox_policy() {
+  mkdir -p "$(dirname "$FIREFOX_STATE")" "$(dirname "$FIREFOX_RESTORE")" || return 1
+  if [ ! -f "$FIREFOX_STATE" ]; then
+    for key in EnterprisePoliciesEnabled DNSOverHTTPS__Enabled DNSOverHTTPS__Locked; do
+      echo "$key=$(defaults read "$FIREFOX_PREFS" "$key" 2>/dev/null || echo absent)"
+    done > "$FIREFOX_STATE" || return 1
+  fi
+  cat > "$FIREFOX_RESTORE" << FIREFOX || return 1
+#!/bin/bash
+# nogoon.io: put Firefox's DNS-over-HTTPS policy back as it was before the block
+PREFS="$FIREFOX_PREFS"
+STATE="$FIREFOX_STATE"
+[ -f "\$STATE" ] || exit 0
+while IFS='=' read -r key value; do
+  case "\$key" in
+    EnterprisePoliciesEnabled|DNSOverHTTPS__Enabled|DNSOverHTTPS__Locked) ;;
+    *) continue ;;
+  esac
+  case "\$value" in
+    1) defaults write "\$PREFS" "\$key" -bool TRUE ;;
+    0) defaults write "\$PREFS" "\$key" -bool FALSE ;;
+    *) defaults delete "\$PREFS" "\$key" 2>/dev/null || true ;;
+  esac
+done < "\$STATE"
+rm -f "\$STATE"
+FIREFOX
+  chmod 755 "$FIREFOX_RESTORE" || return 1
+  defaults write "$FIREFOX_PREFS" EnterprisePoliciesEnabled -bool TRUE || return 1
+  defaults write "$FIREFOX_PREFS" DNSOverHTTPS__Enabled -bool FALSE || return 1
+  defaults write "$FIREFOX_PREFS" DNSOverHTTPS__Locked -bool TRUE || return 1
+}
+# Never let this optional step stop the installation.
+nogoon_firefox_policy 2>/dev/null || true
+# --- END NOGOON FIREFOX POLICY ---
 echo -e "  ${GREEN}✓${NC} DNS-over-HTTPS disabled in browsers"
 
 echo ""
@@ -326,6 +371,10 @@ done <<< "$interfaces"
 defaults delete com.google.Chrome DnsOverHttpsMode 2>/dev/null || true
 defaults delete com.microsoft.Edge DnsOverHttpsMode 2>/dev/null || true
 defaults delete com.brave.Browser DnsOverHttpsMode 2>/dev/null || true
+if [ -x /usr/local/bin/nogoon-firefox-restore.sh ]; then
+  /usr/local/bin/nogoon-firefox-restore.sh || true
+  rm -f /usr/local/bin/nogoon-firefox-restore.sh
+fi
 
 # Flush DNS
 dscacheutil -flushcache 2>/dev/null || true

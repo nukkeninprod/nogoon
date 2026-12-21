@@ -267,6 +267,7 @@ ipcMain.handle('install:unblock', async () => {
         'launchctl unload /Library/LaunchDaemons/io.nogoon.cleanup.plist 2>/dev/null || true',
         'rm -f /Library/LaunchDaemons/io.nogoon.cleanup.plist',
         'rm -f /usr/local/bin/nogoon-cleanup.sh',
+        'if [ -x /usr/local/bin/nogoon-firefox-restore.sh ]; then /usr/local/bin/nogoon-firefox-restore.sh || true; rm -f /usr/local/bin/nogoon-firefox-restore.sh; fi',
         'dscacheutil -flushcache 2>/dev/null || true',
         'killall -HUP mDNSResponder 2>/dev/null || true'
       ].join(' && ');
