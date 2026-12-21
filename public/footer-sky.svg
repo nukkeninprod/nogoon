@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1440 300" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="wave">
+      <stop stop-color="#378cff" stop-opacity=".85"/>
+      <stop offset=".48" stop-color="#3199ff" stop-opacity=".65"/>
+      <stop offset=".78" stop-color="#89f5ff" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#47bbff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ring">
+      <stop stop-color="#2472ff" stop-opacity=".06"/>
+      <stop offset=".38" stop-color="#60baff" stop-opacity=".33"/>
+      <stop offset="1" stop-color="#76deff" stop-opacity=".05"/>
+    </linearGradient>
+    <pattern id="stars" width="391" height="201" patternUnits="userSpaceOnUse" fill="#bef4ff">
+      <path opacity=".36" d="M37 33h2v2h-2zM118 165h2v2h-2zM271 24h2v2h-2zM215 79h2v2h-2zM308 148h2v2h-2zM68 129h2v2h-2zM337 64h2v2h-2z"/>
+      <path opacity=".68" d="M194 124h2v2h-2zM106 68h2v2h-2zM364 194h2v2h-2z"/>
+    </pattern>
+    <path id="spark" fill="#c6faff" d="M0-8Q.6-.7 7 0Q.6.7 0 8Q-.6.7-7 0Q-.6-.7 0-8"/>
+    <!-- Diverging rows of light echo the hero's point waves. -->
+    <g id="band" stroke="url(#wave)" stroke-width="1.7" stroke-dasharray=".1 6" stroke-linecap="round">
+      <path d="M-8 71C179 39 223 239 561 241"/>
+      <path d="M-8 75C180 40 222 235 561 243"/>
+      <path d="M-8 80C181 41 221 231 561 245"/>
+      <path d="M-8 86C181 42 220 227 561 247"/>
+      <path d="M-8 93C181 43 219 222 561 249"/>
+      <path d="M-8 101C181 44 218 216 561 251"/>
+      <path d="M-8 110C181 45 217 210 561 253"/>
+      <path d="M-8 120C181 46 216 204 561 255"/>
+      <path d="M-8 131C181 47 215 198 561 257"/>
+      <path d="M-8 143C181 48 214 192 561 259"/>
+      <path d="M-8 156C181 49 213 186 561 261"/>
+      <path d="M-8 170C181 50 212 180 561 263"/>
+    </g>
+    <g id="side">
+      <use xlink:href="#band" opacity=".8"/>
+      <use xlink:href="#band" transform="translate(0 53) scale(1.05 .8)" opacity=".55"/>
+      <path d="M-8 267Q269 156 600 231M-8 295Q337 155 640 259" stroke="url(#ring)"/>
+      <circle cx="238" cy="206" r="2.5" fill="#8cebff"/>
+    </g>
+  </defs>
+  <path fill="url(#stars)" d="M0 0H1440V300H0Z"/>
+  <use xlink:href="#side"/>
+  <use xlink:href="#side" transform="translate(1440) scale(-1 1)"/>
+  <use xlink:href="#spark" transform="translate(332 109)"/>
+  <use xlink:href="#spark" transform="translate(1146 73) scale(.8)"/>
+  <use xlink:href="#spark" transform="translate(1041 157) scale(.6)"/>
+  <use xlink:href="#spark" transform="translate(485 42) scale(.55)"/>
+  <use xlink:href="#spark" transform="translate(96 224) scale(.7)"/>
+</svg>

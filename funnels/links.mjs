@@ -1,5 +1,5 @@
 // Links the hand-made pages to the funnel pages:
-// - a page directory in the footer of both home page variants
+// - a page directory in the footer of the home page and two guides
 // - a "Related pages" block at the end of each blog article
 //
 // Run with: node funnels/links.mjs
@@ -52,52 +52,28 @@ function place(html, name, block, anchor, file) {
 
 // ── Home page footer ────────────────────────────────────────────────────────
 const directory = [
-  ['Block porn', ['block-porn-permanently', 'block-porn-from-yourself', 'porn-blocker', 'best-porn-blocker', 'free-porn-blocker', 'porn-blocker-without-subscription', 'porn-blocker-you-cant-turn-off', 'remove-porn-forever']],
-  ['Device and method', ['porn-blocker-for-mac', 'porn-blocker-for-windows', 'block-porn-on-chrome', 'block-porn-on-safari', 'block-porn-on-firefox', 'porn-blocker-dns', 'porn-sites-block-list']],
-  ['Quit porn', [HOWTO, 'stop-gooning', 'quit-porn', 'stop-masturbating', 'nofap', 'porn-addiction-test', 'effects-of-porn', 'quit-porn-app']],
-  ['Alternatives', ['covenant-eyes-alternative', 'accountable2you-alternative', 'ever-accountable-alternative', 'truple-alternative', 'accountability-app-alternative']],
-  ['More alternatives', ['blockerx-alternative', 'canopy-alternative', 'cold-turkey-alternative', 'blocksite-alternative', 'cleanbrowsing-alternative']],
+  ['Block porn', ['block-porn-permanently', 'block-porn-from-yourself', 'porn-blocker', 'best-porn-blocker', 'free-porn-blocker', 'porn-blocker-without-subscription', 'porn-blocker-you-cant-turn-off', 'remove-porn-forever'],
+    'M12 2 3.5 5v6c0 5 4 9 8.5 11 4.5-2 8.5-6 8.5-11V5Z M8.5 11.5l2.4 2.4 4.7-5'],
+  ['Device guides', ['porn-blocker-for-mac', 'porn-blocker-for-windows', 'block-porn-on-chrome', 'block-porn-on-safari', 'block-porn-on-firefox', 'porn-blocker-dns', 'porn-sites-block-list'],
+    'M10 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1M6 21h5m-2-4v4 M16 9h4a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z M17.6 18h.8'],
+  ['Quit porn', [HOWTO, 'stop-gooning', 'quit-porn', 'stop-masturbating', 'nofap', 'porn-addiction-test', 'effects-of-porn', 'quit-porn-app'],
+    'M2 18h20M6 21h12m-6-18v4M5 6l2 2m12-2-2 2M2 12l2 1m18-1-2 1M6 18a6 6 0 0 1 12 0'],
+  ['Accountability', ['covenant-eyes-alternative', 'accountable2you-alternative', 'ever-accountable-alternative', 'truple-alternative', 'accountability-app-alternative'],
+    'M12.5 7.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM2 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1 M16 4a3.5 3.5 0 0 1 0 7m2 3a5 5 0 0 1 4 5v1'],
+  ['Other blockers', ['blockerx-alternative', 'canopy-alternative', 'cold-turkey-alternative', 'blocksite-alternative', 'cleanbrowsing-alternative'],
+    'M12 2 2 7l10 5 10-5-10-5ZM2 12l10 5 10-5M2 17l10 5 10-5'],
 ];
 
-const directoryCss = `    /* Page directory in the footer. Written by funnels/links.mjs. */
-    .footer-dir {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 2rem 1.5rem;
-      max-width: 1040px;
-      margin: 0 auto 3rem;
-      padding-top: 2.5rem;
-      border-top: 1px solid rgba(255,255,255,0.07);
-      text-align: left;
-    }
-    .footer-dir h4 {
-      margin: 0 0 0.75rem;
-      font-size: 0.6875rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.4);
-    }
-    .footer-dir a {
-      display: block;
-      padding: 0.25rem 0;
-      font-size: 0.8125rem;
-      line-height: 1.4;
-      color: rgba(255,255,255,0.6) !important;
-      text-decoration: none;
-      transition: color 0.2s ease-out;
-    }
-    .footer-dir a:hover { color: #A1EAFB !important; }
-    @media (max-width: 900px) { .footer-dir { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-    @media (max-width: 560px) { .footer-dir { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 1rem; } }`;
-
 function directoryHtml(tracked) {
-  const cols = directory.map(([title, slugs]) => {
+  const cols = directory.map(([title, slugs, icon]) => {
     const links = slugs.map((s) => {
       const on = tracked ? ` onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'${s}'})"` : '';
       return `        <a href="/${s}"${on}>${label(s)}</a>`;
     });
-    return `      <div>\n        <h4>${esc(title)}</h4>\n${links.join('\n')}\n      </div>`;
+    return `      <details open>
+        <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="${icon}"/></svg>${esc(title)}</summary>
+${links.join('\n')}
+      </details>`;
   });
   return `    <nav class="footer-dir" aria-label="nogoon pages">\n${cols.join('\n')}\n    </nav>`;
 }
@@ -107,19 +83,7 @@ function directoryHtml(tracked) {
 const directoryFiles = ['index.html', ...core.filter(p => p.ranking).map(p => p.slug + '.html')];
 for (const file of directoryFiles) {
   let html = readFileSync(pub(file), 'utf8');
-  // CSS comments, because the block sits inside <style>.
-  const cssStart = '/* funnel-links-css:start */';
-  const cssEnd = '/* funnel-links-css:end */';
-  const css = `${cssStart}\n${directoryCss}\n    ${cssEnd}`;
-  const from = html.indexOf(cssStart);
-  if (from !== -1) {
-    html = html.slice(0, from) + css + html.slice(html.indexOf(cssEnd, from) + cssEnd.length);
-  } else {
-    const anchor = '    .footer-legal {';
-    if (html.split(anchor).length !== 2) throw new Error(`links: expected one "${anchor.trim()}" in ${file}`);
-    html = html.replace(anchor, `    ${css}\n${anchor}`);
-  }
-  html = place(html, 'funnel-links', directoryHtml(true), '<nav class="footer-links"', file);
+  html = place(html, 'funnel-links', directoryHtml(true), '<div class="footer-base"', file);
   writeFileSync(pub(file), html);
 }
 

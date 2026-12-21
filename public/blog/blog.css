@@ -1,3 +1,5 @@
+@import url("/footer.css");
+
 /* The landing's night sky and illuminated horizon lead into a white reading surface. */
 :root {
   --ink: #0c1528;
@@ -27,14 +29,14 @@ button { border: 0; background: none; padding: 0 }
 ::selection { color: #051536; background: #98e3ff }
 :focus-visible { outline: 3px solid #309afc; outline-offset: 5px }
 a, button { transition: color .2s, background-color .2s, box-shadow .22s, transform .22s }
-.sky, .success-cta, footer {
+.sky, .success-cta {
   background: var(--sky);
   position: relative;
   color: white;
   overflow: hidden;
   isolation: isolate;
 }
-.sky::before, .success-cta::before, footer::before {
+.sky::before, .success-cta::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -68,8 +70,8 @@ a, button { transition: color .2s, background-color .2s, box-shadow .22s, transf
   font-weight: 600;
   letter-spacing: -.025em;
 }
-.wordmark img { display: block; height: auto; transition: filter .25s }
-.wordmark:hover img { filter: drop-shadow(0 0 15px #73baff77) }
+header .wordmark img { display: block; height: auto; transition: filter .25s }
+header .wordmark:hover img { filter: drop-shadow(0 0 15px #73baff77) }
 .back, .try { color: #e2edff; display: flex; align-items: center; min-height: 42px }
 .back { justify-self: start; gap: 9px; font-size: 14px; padding: 0 15px; border-radius: 30px; border: 1px solid #c6ddff36; background: #a5c3ff0a }
 .back:hover { background: #bad7ff1a }
@@ -364,9 +366,6 @@ h1 { font-weight: 800; letter-spacing: -.058em; line-height: 1.055; text-wrap: b
 .related a { display: flex; justify-content: space-between; gap: 14px; align-items: center; padding: 17px 0; border-bottom: 1px solid var(--line); font-size: 16px; font-weight: 600; letter-spacing: -.02em; line-height: 1.48; color: #22314b }
 .related a:hover { color: var(--blue) }
 .related a::after { color: #2660e6 }
-footer { display: flex; flex-direction: column; align-items: center; padding: 64px 24px 56px; gap: 28px; background: radial-gradient(ellipse at 50% 140%,#143b79,#081631 65%,#060c1b) }
-footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 28px; color: #c4d2ec; font-size: 14px }
-footer a:hover { color: #a1eafb }
 
 @media (max-width: 1100px) {
   :root { --width: 90% }
@@ -404,7 +403,7 @@ footer a:hover { color: #a1eafb }
 }
 @media (max-width: 740px) {
   .masthead { width: 92%; padding-top: 20px; font-size: 14px }
-  .wordmark img { width: 119px }
+  header .wordmark img { width: 119px }
   .back { padding-inline: 12px; min-height: 38px; gap: 6px; font-size: 13px }
   .library .intro { padding: 45px 0 82px }
   .library h1 { font-size: clamp(36px, 8.95vw, 58px) }
@@ -452,8 +451,6 @@ footer a:hover { color: #a1eafb }
   .cta-btn, .cta-btn-primary { font-size: 16px; padding: 15px 19px }
   .success-cta { margin: 40px 0; border-radius: 20px; padding-inline: 20px }
   .related { margin-top: 34px }
-  footer { padding: 48px 20px }
-  footer nav { font-size: 13px; gap: 16px }
 }
 @media (max-width: 590px) {
   .masthead { font-size: 13px }

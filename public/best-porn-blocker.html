@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" id="top">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -961,119 +961,6 @@
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
     }
 
-    /* ── Footer ── */
-    footer {
-      text-align: center;
-      padding: 5rem 2rem 3rem;
-      color: rgba(255,255,255,0.65);
-      font-size: 0.8rem;
-      background: #0B1120;
-      position: relative;
-      overflow: hidden;
-      isolation: isolate;
-    }
-    footer > *:not(.cyber-bg) {
-      position: relative;
-      z-index: 2;
-    }
-    .footer-logo {
-      display: inline-flex;
-      align-items: center;
-      text-decoration: none;
-      margin-bottom: 2rem;
-      transition: transform 0.4s ease;
-    }
-    .footer-logo:hover { transform: scale(1.03); }
-    .footer-tagline {
-      color: rgba(255,255,255,0.55);
-      font-size: 0.875rem;
-      font-weight: 500;
-      margin-bottom: 2rem;
-      letter-spacing: 0.03em;
-      line-height: 1.6;
-      transition: color 0.3s;
-    }
-    .footer-tagline:hover { color: rgba(255,255,255,0.85); }
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 1rem 2rem;
-      font-size: 0.8125rem;
-      font-weight: 500;
-      margin-bottom: 2rem;
-    }
-    .footer-links a {
-      color: rgba(161,234,251,0.75) !important;
-      text-decoration: none;
-      position: relative;
-    }
-    .footer-links a::after {
-      content: '';
-      position: absolute;
-      width: 0;
-      height: 1px;
-      bottom: -3px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #A1EAFB;
-      transition: width 0.3s ease-out;
-    }
-    .footer-links a:hover { color: #A1EAFB !important; }
-    .footer-links a:hover::after { width: 100%; }
-    .footer-sep {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: rgba(161,234,251,0.2);
-      display: inline-block;
-    }
-    /* funnel-links-css:start */
-    /* Page directory in the footer. Written by funnels/links.mjs. */
-    .footer-dir {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 2rem 1.5rem;
-      max-width: 1040px;
-      margin: 0 auto 3rem;
-      padding-top: 2.5rem;
-      border-top: 1px solid rgba(255,255,255,0.07);
-      text-align: left;
-    }
-    .footer-dir h4 {
-      margin: 0 0 0.75rem;
-      font-size: 0.6875rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.4);
-    }
-    .footer-dir a {
-      display: block;
-      padding: 0.25rem 0;
-      font-size: 0.8125rem;
-      line-height: 1.4;
-      color: rgba(255,255,255,0.6) !important;
-      text-decoration: none;
-      transition: color 0.2s ease-out;
-    }
-    .footer-dir a:hover { color: #A1EAFB !important; }
-    @media (max-width: 900px) { .footer-dir { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-    @media (max-width: 560px) { .footer-dir { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 1rem; } }
-    /* funnel-links-css:end */
-    .footer-legal {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.375rem;
-      font-size: 0.6875rem;
-      color: rgba(255,255,255,0.25);
-      max-width: 600px;
-      margin: 0 auto;
-      line-height: 1.6;
-    }
-
     /* ── OS Tabs ── */
     .os-tabs {
       display: flex;
@@ -1929,6 +1816,7 @@
 
   <link rel="stylesheet" href="/home.css">
   <link rel="stylesheet" href="/hero-proof.css">
+  <link rel="stylesheet" href="/footer.css">
   <style>
 /* Comparison — same sky, arc, type, platform selector and download as home. */
 .hero.cmp-hero {
@@ -2664,17 +2552,14 @@ body > #faq .faq-q:focus-visible { outline:2px solid var(--blue); outline-offset
   </div> <!-- End page-content -->
 
   <!-- Footer -->
-  <footer>
-    <div class="cyber-bg" aria-hidden="true" data-us-project="nqjFCHlAg41OBQKXsVqT"></div>
-
-    <a href="/" class="footer-logo" aria-label="nogoon home">
-      <img src="/logo.svg" alt="nogoon" class="brand-mark">
+  <footer id="footer">
+    <a class="footer-logo" href="/" aria-label="Nogoon home">
+      <img src="/logo.svg" alt="Nogoon" width="608" height="134" loading="lazy">
     </a>
-
     <!-- funnel-links:start -->
     <nav class="footer-dir" aria-label="nogoon pages">
-      <div>
-        <h4>Block porn</h4>
+      <details open>
+        <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 3.5 5v6c0 5 4 9 8.5 11 4.5-2 8.5-6 8.5-11V5Z M8.5 11.5l2.4 2.4 4.7-5"/></svg>Block porn</summary>
         <a href="/block-porn-permanently" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'block-porn-permanently'})">Block porn permanently</a>
         <a href="/block-porn-from-yourself" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'block-porn-from-yourself'})">Block porn from yourself</a>
         <a href="/porn-blocker" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'porn-blocker'})">Porn blocker</a>
@@ -2683,9 +2568,9 @@ body > #faq .faq-q:focus-visible { outline:2px solid var(--blue); outline-offset
         <a href="/porn-blocker-without-subscription" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'porn-blocker-without-subscription'})">Blockers without a subscription</a>
         <a href="/porn-blocker-you-cant-turn-off" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'porn-blocker-you-cant-turn-off'})">Blockers you can’t turn off</a>
         <a href="/remove-porn-forever" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'remove-porn-forever'})">Remove porn forever</a>
-      </div>
-      <div>
-        <h4>Device and method</h4>
+      </details>
+      <details open>
+        <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1M6 21h5m-2-4v4 M16 9h4a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z M17.6 18h.8"/></svg>Device guides</summary>
         <a href="/porn-blocker-for-mac" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'porn-blocker-for-mac'})">Porn blocker for Mac</a>
         <a href="/porn-blocker-for-windows" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'porn-blocker-for-windows'})">Porn blocker for Windows</a>
         <a href="/block-porn-on-chrome" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'block-porn-on-chrome'})">Block porn on Chrome</a>
@@ -2693,9 +2578,9 @@ body > #faq .faq-q:focus-visible { outline:2px solid var(--blue); outline-offset
         <a href="/block-porn-on-firefox" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'block-porn-on-firefox'})">Block porn on Firefox</a>
         <a href="/porn-blocker-dns" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'porn-blocker-dns'})">Porn-blocking DNS</a>
         <a href="/porn-sites-block-list" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'porn-sites-block-list'})">Porn sites block list</a>
-      </div>
-      <div>
-        <h4>Quit porn</h4>
+      </details>
+      <details open>
+        <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 18h20M6 21h12m-6-18v4M5 6l2 2m12-2-2 2M2 12l2 1m18-1-2 1M6 18a6 6 0 0 1 12 0"/></svg>Quit porn</summary>
         <a href="/how-to-stop-gooning" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'how-to-stop-gooning'})">How to stop gooning</a>
         <a href="/stop-gooning" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'stop-gooning'})">Stop gooning</a>
         <a href="/quit-porn" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'quit-porn'})">Quit porn</a>
@@ -2704,37 +2589,35 @@ body > #faq .faq-q:focus-visible { outline:2px solid var(--blue); outline-offset
         <a href="/porn-addiction-test" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'porn-addiction-test'})">Am I addicted to porn?</a>
         <a href="/effects-of-porn" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'effects-of-porn'})">Effects of porn</a>
         <a href="/quit-porn-app" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'quit-porn-app'})">Quit-porn app</a>
-      </div>
-      <div>
-        <h4>Alternatives</h4>
+      </details>
+      <details open>
+        <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12.5 7.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM2 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1 M16 4a3.5 3.5 0 0 1 0 7m2 3a5 5 0 0 1 4 5v1"/></svg>Accountability</summary>
         <a href="/covenant-eyes-alternative" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'covenant-eyes-alternative'})">Covenant Eyes alternative</a>
         <a href="/accountable2you-alternative" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'accountable2you-alternative'})">Accountable2You alternative</a>
         <a href="/ever-accountable-alternative" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'ever-accountable-alternative'})">Ever Accountable alternative</a>
         <a href="/truple-alternative" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'truple-alternative'})">Truple alternative</a>
         <a href="/accountability-app-alternative" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'accountability-app-alternative'})">Accountability app alternative</a>
-      </div>
-      <div>
-        <h4>More alternatives</h4>
+      </details>
+      <details open>
+        <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Other blockers</summary>
         <a href="/blockerx-alternative" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'blockerx-alternative'})">BlockerX alternative</a>
         <a href="/canopy-alternative" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'canopy-alternative'})">Canopy alternative</a>
         <a href="/cold-turkey-alternative" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'cold-turkey-alternative'})">Cold Turkey alternative</a>
         <a href="/blocksite-alternative" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'blocksite-alternative'})">BlockSite alternative</a>
         <a href="/cleanbrowsing-alternative" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'cleanbrowsing-alternative'})">CleanBrowsing alternative</a>
-      </div>
+      </details>
     </nav>
     <!-- funnel-links:end -->
-    <nav class="footer-links" aria-label="Footer links">
-      <a href="/about" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'about'})">About</a>
-      <span class="footer-sep" aria-hidden="true"></span>
-      <a href="/privacy.html" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'privacy'})">Privacy Policy</a>
-      <span class="footer-sep" aria-hidden="true"></span>
-      <a href="/terms.html" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'terms'})">Terms of Service</a>
-      <span class="footer-sep" aria-hidden="true"></span>
-      <a href="mailto:support@nogoon.io" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'contact'})">Contact Us</a>
-    </nav>
-
-    <div class="footer-legal">
-      <p>&copy; 2026 Nogoon Technologies Inc. All rights reserved.</p>
+    <div class="footer-base">
+      <small>&copy; 2026 Nogoon Technologies Inc. All&nbsp;rights&nbsp;reserved.</small>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="/about" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'about'})">About</a>
+        <a href="/blog" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'blog'})">Blog</a>
+        <a href="/privacy.html" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'privacy'})">Privacy Policy</a>
+        <a href="/terms.html" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'terms'})">Terms of Service</a>
+        <a href="mailto:support@nogoon.io" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'contact'})">Contact Us<svg aria-hidden="true" viewBox="0 0 16 16"><path d="M4 12l8-8M4 4h8v8"/></svg></a>
+      </nav>
+      <a href="#top" class="footer-up" aria-label="Back to top" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'top'})"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 16V4m-6 6 6-6 6 6"/></svg></a>
     </div>
   </footer>
 
