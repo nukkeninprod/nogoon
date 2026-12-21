@@ -197,15 +197,6 @@ dialog.ngw::backdrop {
 .ngw p { color: #4a5d78; margin-top: 5px; }
 .ngw b { font-weight: 645; color: var(--text); }
 .ngw ol p b { display: inline-block; max-width: 100%; overflow-wrap: anywhere; }
-.ngw kbd {
-  background: linear-gradient(white, #f1f5fb);
-  color: #344967;
-  border: 1px solid #c9d6e7;
-  border-radius: 5px;
-  padding: 1px 5px 2px;
-  box-shadow: 0 1px 0 #b5c5d8;
-  font: 620 .86em/1.25 Inter, system-ui, sans-serif;
-}
 .ngw-guide {
   display: grid;
   grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
@@ -236,24 +227,20 @@ dialog.ngw::backdrop {
 .ngw .ngw-example h3 { margin-top: 15px; font-size: 16px; }
 .ngw .ngw-example p { font-size: 14px; line-height: 1.46; }
 .ngw .ngw-example a { display: inline; color: var(--link); font-weight: 630; }
-.ngw .ngw-check {
-  margin-top: 12px;
+.ngw .ngw-questions { margin-top: 9px; text-wrap: pretty; }
+.ngw .ngw-questions a, .ngw .ngw-check {
+  color: var(--link);
   font-size: 14px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  background: linear-gradient(167deg, #2388ff, #115beb 65%, #104bd4);
-  border-radius: 10px;
-  font-weight: 650;
-  letter-spacing: -.02em;
-  color: white;
-  padding: 10px 14px;
-  box-shadow: inset 0 1px 0 #9cdeff80, 0 2px 4px #0051bb26;
+  font-weight: 630;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: #93b8ec;
 }
-.ngw-check svg { width: 16px; height: 16px; transition: transform .18s; }
-.ngw-check:hover { background: #094ad2; }
-.ngw-check:hover svg { transform: translateX(2px); }
+.ngw .ngw-questions a { white-space: nowrap; }
+.ngw .ngw-questions a:hover, .ngw .ngw-check:hover { color: #063996; text-decoration-color: currentColor; }
+.ngw .ngw-questions span { margin-inline: 5px; }
+.ngw .ngw-ask[hidden] + span { display: none; }
+.ngw .ngw-check { padding: 3px 0; }
 .ngw :is(summary,.ngw-back,.ngw-bottom a) {
   display: inline-flex;
   align-items: center;
@@ -346,7 +333,7 @@ dialog.ngw::backdrop {
   .ngw ol li:not(:last-child) { padding-bottom: 17px; }
   .ngw h3 { font-size: 17px; }
   .ngw .ngw-bottom a span { display: none; }
-  .ngw .ngw-check { padding: 8px 12px; }
+  .ngw .ngw-questions a, .ngw .ngw-questions span { font-size: 13px; }
   .ngw :is(.ngw-bottom a,summary) { font-size: 13px; }
   .ngw-bottom { padding-block: 9px; }
 }

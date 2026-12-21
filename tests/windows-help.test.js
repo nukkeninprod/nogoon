@@ -6,6 +6,7 @@ import { createHash, webcrypto } from 'node:crypto';
 import { WINDOWS_DOWNLOAD, WINDOWS_VERSION } from '../lib/windows-funnel.js';
 
 const script = readFileSync(new URL('../public/windows-download.js', import.meta.url), 'utf8');
+const installPage = readFileSync(new URL('../public/windows-install.html', import.meta.url), 'utf8');
 const digest = '8aaa2003de773489c99c07c03e9ed66daddfae6c5540e06a0ae64b81962a37ef';
 
 function page({ pathname = '/', search = '', userAgent = 'Windows NT 10.0', source = script, modal = true, reducedMotion = false } = {}) {
@@ -29,7 +30,7 @@ function page({ pathname = '/', search = '', userAgent = 'Windows NT 10.0', sour
       ...element(),
       insertAdjacentHTML(position, html) {
         assert.equal(position, 'afterbegin');
-        this.innerHTML = html;
+        this.innerHTML = html + this.innerHTML;
       },
       querySelector(selector) {
         assert.ok(this.innerHTML.includes(selector.slice(1)), selector);
@@ -38,6 +39,8 @@ function page({ pathname = '/', search = '', userAgent = 'Windows NT 10.0', sour
     };
   }
   const example = panel();
+  example.innerHTML = installPage.split('class="ngw-example">')[1].split('</div>')[0];
+  const heroAsk = element();
   const document = {
     querySelector(selector) {
       if (selector === 'dialog.ngw') return shown;
@@ -46,7 +49,7 @@ function page({ pathname = '/', search = '', userAgent = 'Windows NT 10.0', sour
       if (selector === 'main .ngw-example') return example;
       return {};
     },
-    querySelectorAll: selector => selector === 'a.download-btn' ? [link] : [],
+    querySelectorAll: selector => ({ 'a.download-btn': [link], '.ask-ai a': [heroAsk] }[selector] || []),
     head: { appendChild: style => styles.push(style.href) },
     body: { appendChild: dialog => { shown = dialog; } },
     createElement(tag) {
@@ -68,12 +71,35 @@ function page({ pathname = '/', search = '', userAgent = 'Windows NT 10.0', sour
       matchMedia: query => ({ matches: reducedMotion && query === '(prefers-reduced-motion: reduce)' }),
     },
   });
-  return { link, checkFile, example, events, styles, get dialog() { return shown; }, get focus() { return active; } };
+  return { link, checkFile, example, heroAsk, events, styles, get dialog() { return shown; }, get focus() { return active; } };
 }
 
+test('Windows setup opens from Downloads, offers both modes, and uses the same ChatGPT link as the hero', () => {
+  const landing = page();
+  landing.link.click();
+  const help = page({ pathname: '/windows-install.html' });
+  for (const html of [landing.dialog.innerHTML, installPage]) {
+    const steps = [...html.matchAll(/<li>([\s\S]*?)<\/li>/g)].slice(0, 3).map(m => m[1]);
+    assert.match(steps[0], /Downloads.*double-click.*Nogoon-Setup-/);
+    assert.doesNotMatch(steps[0], /Ctrl|Check file|ngw-check|<button/);
+    assert.match(steps[2], /Block permanently.*\$9 once.*Block 72 hours \(free\)/);
+    assert.match(html, /Why does Windows show this\?[\s\S]*?isn’t digitally signed[\s\S]*?Ask ChatGPT if it’s safe[\s\S]*?mailto:support@nogoon.io/);
+  }
+  for (const [view, scope, location] of [
+    [landing, landing.dialog, 'windows_help'], [help, help.example, 'windows_install_page'],
+  ]) {
+    const ask = scope.querySelector('.ngw-ask');
+    assert.equal(ask.href, landing.heroAsk.href);
+    assert.match(decodeURIComponent(ask.href), /porn blocker app for Windows/);
+    assert.equal(ask.hidden, false);
+    ask.click();
+    assert.equal(view.events.at(-1).name, 'click_ask_gpt');
+    assert.equal(view.events.at(-1).location, location);
+  }
+});
+
 test('SmartScreen demo precedes the explanation and respects reduced motion on both surfaces', () => {
-  const html = readFileSync(new URL('../public/windows-install.html', import.meta.url), 'utf8');
-  assert.match(html, /class="ngw-example">\s*<h3>Why does Windows show this/);
+  assert.match(installPage, /class="ngw-example">\s*<h3>Why does Windows show this/);
   const landing = page();
   landing.link.click();
   assert.match(landing.dialog.innerHTML, /class="ngw-movie"[\s\S]+Why does Windows show this/);
