@@ -1,0 +1,234 @@
+/* Nogoon footer. Use the same horizon for the directory, compact pages and blog. */
+footer {
+  --rim: clamp(155px, 18vw, 274px);
+  --foot-width: min(86%, 1160px);
+  --mark-width: min(65vw, calc(var(--rim) * 2.25));
+  /* Center the 608 × 134 logo between the top edge and the arc. */
+  --mark-gap: calc((var(--rim) - var(--mark-width) * 134 / 608) / 2);
+  --hairline: #91b6ff33;
+  --mist: #a4efff;
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  overflow: hidden;
+  color: #e4edff;
+  background: #060c1b;
+  font: 400 14px/1.5 Inter, system-ui, sans-serif;
+  letter-spacing: -.015em;
+  -webkit-font-smoothing: antialiased;
+}
+footer::before, footer::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+footer::before {
+  inset: 0 0 auto;
+  height: calc(var(--rim) * 1.4);
+  background:
+    url("/footer-sky.svg") center top / 100% 100% no-repeat,
+    radial-gradient(ellipse 52% 49% at 50% 77%, #34dcff 1%, #1674f6 30%, #0c45ba77 64%, transparent 98%),
+    radial-gradient(ellipse 58% 90% at 50% 80%, #10449e, #0a214e 63%, transparent);
+}
+footer::after {
+  top: var(--rim);
+  inset-inline: -16%;
+  height: max(100%, 560px);
+  border-radius: 50% 50% 0 0 / clamp(70px, 9.5vw, 175px) clamp(70px, 9.5vw, 175px) 0 0;
+  background: radial-gradient(ellipse 46% 160px at 50% 0, #0e2e64, transparent), #060c1b;
+  border-top: 2px solid #9faeff;
+  box-shadow: 0 -2px 6px #77eeff, 0 -6px 20px #267fff, inset 0 2px 12px #1567ed59;
+}
+footer a { color: inherit; text-decoration: none; }
+footer :is(a, summary):focus-visible {
+  outline: 2px solid var(--mist);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+footer svg {
+  display: block;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+footer > a {
+  display: block;
+  position: relative;
+  width: var(--mark-width);
+  margin: var(--mark-gap) auto calc(var(--mark-gap) + clamp(38px, 5vw, 82px));
+  aspect-ratio: 608 / 134;
+  filter: drop-shadow(0 6px 19px #005dff69);
+}
+footer > a img { display: block; width: 100%; height: auto; }
+footer > a::before, footer > a::after {
+  position: absolute;
+  content: "";
+  inset: 0;
+  -webkit-mask: url("/logo.svg") center / contain no-repeat;
+  mask: url("/logo.svg") center / contain no-repeat;
+}
+footer > a::after {
+  background: linear-gradient(175deg, transparent 12%, #8adfff73 45%, #187affde 82%);
+  mix-blend-mode: multiply;
+}
+
+/* Keep the directory's 33 destinations in the page for keyboard and search. */
+.footer-dir {
+  display: grid;
+  width: var(--foot-width);
+  margin-inline: auto;
+  margin-bottom: clamp(38px, 4vw, 60px);
+  grid-template-columns: 1.2fr 1fr 1fr 1.14fr 1fr;
+  gap: clamp(18px, 1.9vw, 30px);
+}
+.footer-dir summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 36px;
+  margin-bottom: 12px;
+  font-size: clamp(14px, 1.12vw, 16px);
+  font-weight: 630;
+  letter-spacing: -.03em;
+  color: #f5f9ff;
+}
+.footer-dir summary::-webkit-details-marker { display: none; }
+.footer-dir summary svg {
+  width: 21px;
+  height: 21px;
+  color: #79dcff;
+  filter: drop-shadow(0 0 6px #1987ff80);
+}
+.footer-dir summary::after {
+  content: "";
+  margin-left: auto;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  background: linear-gradient(currentColor 0 0) center / 100% 1.5px no-repeat,
+              linear-gradient(currentColor 0 0) center / 1.5px 100% no-repeat;
+  color: var(--mist);
+}
+.footer-dir [open] summary::after { background-size: 100% 1.5px, 1.5px 0; opacity: 0; }
+.footer-dir summary:is(:hover, :focus-visible) { color: var(--mist); }
+.footer-dir summary:is(:hover, :focus-visible)::after { opacity: 1; }
+.footer-dir a {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  padding-block: 7px;
+  color: #b6c6df;
+  font-size: clamp(13px, 1vw, 14px);
+  line-height: 1.45;
+  letter-spacing: -.018em;
+  overflow-wrap: anywhere;
+}
+.footer-dir a:is(:hover, :focus-visible) { color: var(--mist); translate: 4px; }
+
+/* Footer navigation and legal details. Leave room for the floating chat. */
+.footer-base, footer > nav:not(.footer-dir) {
+  display: flex;
+  width: var(--foot-width);
+  margin-inline: auto;
+  align-items: center;
+  gap: clamp(18px, 3.4vw, 56px);
+  padding-block: 26px 34px;
+}
+.footer-dir + .footer-base { border-top: 1px solid var(--hairline); }
+.footer-base small {
+  margin-right: auto;
+  font-size: 12px;
+  color: #a4b4cd;
+  line-height: 1.6;
+}
+footer .footer-links, footer > nav:not(.footer-dir) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 clamp(16px, 2vw, 32px);
+}
+footer .footer-links a, footer > nav:not(.footer-dir) a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 40px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #d3e2f9;
+}
+footer .footer-links a:hover, footer > nav:not(.footer-dir) a:hover {
+  color: var(--mist);
+  text-decoration: underline;
+  text-underline-offset: .32em;
+}
+.footer-links svg { width: 14px; height: 14px; color: var(--mist); }
+footer .footer-up {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #79bcff59;
+  border-radius: 50%;
+  color: var(--mist);
+  background: linear-gradient(#21519666, #0e326344);
+}
+.footer-up svg { width: 20px; height: 20px; }
+.footer-up:hover { background-color: #1452c4; box-shadow: 0 0 22px #187bff55; color: white; }
+.footer-up:hover svg { translate: 0 -2px; }
+
+@media (min-width: 1020px) and (max-width: 1359px) {
+  body:has(#chat-bubble) .footer-base { padding-right: max(0px, calc(98px - (100% - var(--foot-width)) / 2)); }
+}
+@media (max-width: 1180px) {
+  footer { --foot-width: 90%; }
+}
+@media (max-width: 1019px) {
+  .footer-dir { display: block; margin-bottom: 0; }
+  .footer-dir details + details { border-top: 1px solid var(--hairline); }
+  .footer-dir summary { min-height: 58px; gap: 12px; font-size: 16px; margin: 0; }
+  .footer-dir [open] summary { color: var(--mist); }
+  .footer-dir [open] summary::after { opacity: 1; }
+  .footer-dir a { font-size: 15px; margin-left: 33px; padding-block: 11px; }
+  .footer-dir a:last-child { margin-bottom: 14px; }
+  .footer-base {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 14px 18px;
+    padding: 18px 0 30px;
+  }
+  :where(body:has(#chat-bubble)) .footer-base { padding-bottom: 61px; }
+  footer .footer-links { grid-area: 1 / 1 / 2 / 2; justify-content: start; gap: 0 22px; }
+  .footer-base small { grid-row: 2; font-size: 11px; }
+  footer .footer-up { grid-area: 1 / 2; }
+}
+@media (max-width: 630px) {
+  footer { --foot-width: 88%; }
+  footer::before { background-size: 150% 100%, 125% 100%, 100% 100%; background-position: center top; }
+  .footer-base { padding-bottom: 38px; }
+  .footer-base small { max-width: 18em; }
+  footer > nav:not(.footer-dir) { padding-top: 6px; gap: 0 20px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  footer > a, footer .footer-dir a, .footer-up, .footer-up svg, .footer-dir summary::after {
+    transition: filter .35s, translate .25s, color .2s, background-color .25s, box-shadow .25s, opacity .2s;
+  }
+  footer > a::before {
+    background: linear-gradient(110deg, transparent 34%, #fff8, transparent 66%) -150% 0 / 60% 100% no-repeat;
+    mix-blend-mode: screen;
+    z-index: 1;
+  }
+  footer > a:is(:hover, :focus-visible)::before { background-position: 260% 0; transition: background-position .85s; }
+  footer > a:hover { filter: drop-shadow(0 0 26px #40cfff9c); translate: 0 -3px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .footer-dir a:is(:hover, :focus-visible), .footer-up:hover svg { translate: none; }
+}

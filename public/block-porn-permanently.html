@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" id="top">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1020,87 +1020,6 @@
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
     }
 
-    /* ── Footer ── */
-    footer {
-      text-align: center;
-      padding: 5rem 2rem 3rem;
-      color: rgba(255,255,255,0.65);
-      font-size: 0.8rem;
-      background: #0B1120;
-      position: relative;
-      overflow: hidden;
-      isolation: isolate;
-    }
-    footer > *:not(.cyber-bg) {
-      position: relative;
-      z-index: 2;
-    }
-    .footer-logo {
-      display: inline-flex;
-      align-items: center;
-      text-decoration: none;
-      margin-bottom: 2rem;
-      transition: transform 0.4s ease;
-    }
-    .footer-logo:hover { transform: scale(1.03); }
-    .footer-logo .brand-mark { display: block; width: 120px; height: auto; }
-    .footer-tagline {
-      color: rgba(255,255,255,0.55);
-      font-size: 0.875rem;
-      font-weight: 500;
-      margin-bottom: 2rem;
-      letter-spacing: 0.03em;
-      line-height: 1.6;
-      transition: color 0.3s;
-    }
-    .footer-tagline:hover { color: rgba(255,255,255,0.85); }
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 1rem 2rem;
-      font-size: 0.8125rem;
-      font-weight: 500;
-      margin-bottom: 2rem;
-    }
-    .footer-links a {
-      color: rgba(161,234,251,0.75) !important;
-      text-decoration: none;
-      position: relative;
-    }
-    .footer-links a::after {
-      content: '';
-      position: absolute;
-      width: 0;
-      height: 1px;
-      bottom: -3px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #A1EAFB;
-      transition: width 0.3s ease-out;
-    }
-    .footer-links a:hover { color: #A1EAFB !important; }
-    .footer-links a:hover::after { width: 100%; }
-    .footer-sep {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: rgba(161,234,251,0.2);
-      display: inline-block;
-    }
-    .footer-legal {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.375rem;
-      font-size: 0.6875rem;
-      color: rgba(255,255,255,0.25);
-      max-width: 600px;
-      margin: 0 auto;
-      line-height: 1.6;
-    }
-
     /* ── OS Tabs ── */
     .os-tabs {
       display: flex;
@@ -2018,6 +1937,7 @@
   </style>
 
   <link rel="stylesheet" href="/hero-proof.css">
+  <link rel="stylesheet" href="/footer.css">
   <!-- Tailwind CDN for the premium mid section. Preflight is disabled
        so it cannot reset the rest of the landing's typography. -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -2516,23 +2436,20 @@
   </div> <!-- End page-content -->
 
   <!-- Footer -->
-  <footer>
-    <div class="cyber-bg" data-us-project="nqjFCHlAg41OBQKXsVqT"></div>
-
-    <a href="/" class="footer-logo" aria-label="nogoon home">
-      <img src="/logo.svg" alt="nogoon" class="brand-mark">
+  <footer id="footer">
+    <a class="footer-logo" href="/" aria-label="Nogoon home">
+      <img src="/logo.svg" alt="Nogoon" width="608" height="134" loading="lazy">
     </a>
-
-    <nav class="footer-links" aria-label="Footer links">
-      <a href="/privacy.html" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'privacy'})">Privacy Policy</a>
-      <span class="footer-sep" aria-hidden="true"></span>
-      <a href="/terms.html" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'terms'})">Terms of Service</a>
-      <span class="footer-sep" aria-hidden="true"></span>
-      <a href="mailto:support@nogoon.io" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'contact'})">Contact Us</a>
-    </nav>
-
-    <div class="footer-legal">
-      <p>&copy; 2026 Nogoon Technologies Inc. All rights reserved.</p>
+    <div class="footer-base">
+      <small>&copy; 2026 Nogoon Technologies Inc. All&nbsp;rights&nbsp;reserved.</small>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="/about" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'about'})">About</a>
+        <a href="/blog" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'blog'})">Blog</a>
+        <a href="/privacy.html" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'privacy'})">Privacy Policy</a>
+        <a href="/terms.html" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'terms'})">Terms of Service</a>
+        <a href="mailto:support@nogoon.io" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'contact'})">Contact Us<svg aria-hidden="true" viewBox="0 0 16 16"><path d="M4 12l8-8M4 4h8v8"/></svg></a>
+      </nav>
+      <a href="#top" class="footer-up" aria-label="Back to top" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'top'})"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 16V4m-6 6 6-6 6 6"/></svg></a>
     </div>
   </footer>
 

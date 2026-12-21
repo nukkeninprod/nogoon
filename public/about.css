@@ -60,7 +60,7 @@ h1, h2, h3, blockquote { font-weight: 800; letter-spacing: -.055em; word-spacing
   height: 100%;
   mask-image: linear-gradient(102deg, #0003, #0001 33%, #000 76%);
 }
-header, nav, footer .wrap {
+header, header nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -416,7 +416,7 @@ figcaption svg { width: 20px; }
 .behind h2 { max-width: 8em; }
 .behind p + p { margin-top: 1em; }
 .behind a { color: #1466de; font-weight: 600; }
-.behind a:hover, footer a:hover, .ask-ai a:hover { text-decoration: underline; text-underline-offset: .22em; }
+.behind a:hover, .ask-ai a:hover { text-decoration: underline; text-underline-offset: .22em; }
 .trial {
   text-align: center;
   padding-inline: 5%;
@@ -448,9 +448,6 @@ figcaption svg { width: 20px; }
 .trial .trial-note, .ask-ai { margin-top: 15px; font-size: .85rem; }
 .trial .ask-ai { color: var(--ice); }
 .ask-ai a::after { content: " ↗"; }
-footer { background: var(--night); color: #a3b8d7; }
-footer .wrap { padding-block: 36px; gap: 28px; font-size: .83rem; }
-footer nav a { font-size: inherit; color: #c7d7f0; }
 
 @media (max-width: 880px) {
   .wrap { width: 88%; }
@@ -497,9 +494,6 @@ footer nav a { font-size: inherit; color: #c7d7f0; }
   .behind h2 { max-width: none; }
   .download-btn { padding: 14px 5vw; font-size: clamp(.9rem, 4.3vw, 1.1rem); min-height: 56px; gap: 8px; }
   .download-btn svg { width: 21px; height: 21px; }
-  footer .wrap { flex-direction: column; gap: 18px; }
-  footer nav { gap: 18px; }
-  footer nav a { font-size: .77rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }

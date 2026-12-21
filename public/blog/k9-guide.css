@@ -234,7 +234,7 @@
   .hero-guide { padding: 58px 0 0; flex-direction: column; text-align: center; min-height: 0 }
   .k9 header nav a:first-child { display: none }
   .k9 header nav { gap: 18px; font-size: .84rem }
-  .k9 .wordmark img { width: 112px }
+  .k9 header .wordmark img { width: 112px }
   .share { padding: 9px 13px; font-size: 13px; gap: 7px }
   .compass { position: relative; transform: none; top: auto; right: auto; width: min(101%, 450px); margin: 0 auto 34px }
   .eyebrow, .actions { justify-content: center }
