@@ -187,8 +187,6 @@ p {
 .platform summary,
 .platform a,
 .sky nav a,
-.perks,
-.perks span,
 .proof,
 .download,
 .benefits,
@@ -402,21 +400,7 @@ h1 .ice {
     0 0 44px #35caff,
     0 0 95px #067effb0;
 }
-.perks {
-  font-size: 13px;
-  letter-spacing: -0.018em;
-  gap: 22px;
-  justify-content: center;
-  color: #c0d0e7;
-  margin-top: 14px;
-}
-.perks span {
-  gap: 5px;
-}
-.perks .line {
-  color: #7eeaff;
-  stroke-width: 2.6;
-}
+.actions .download { width: 100%; }
 /* A floating, micro-engraved permanent license */
 .stage {
   grid-area: 1/2/3/3;
@@ -1514,11 +1498,6 @@ figcaption svg {
   .download .os {
     width: 23px;
     height: 23px;
-  }
-  .perks {
-    font-size: 12px;
-    gap: 16px;
-    margin-top: 13px;
   }
   .benefits {
     gap: 26px 12px;

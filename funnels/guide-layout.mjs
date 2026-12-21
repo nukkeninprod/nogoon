@@ -19,6 +19,10 @@ export function guideLayout(home, { title, copy }) {
       <li>No account</li>
       <li>No subscription</li>
     </ul>
+    <div class="offer-links">
+      <a href="/terms.html#refunds">30-day money-back guarantee</a>
+      <a href="mailto:support@nogoon.io">24/7 support</a>
+    </div>
 ${disk}      <div class="halo" aria-hidden="true"></div>
     </div>
 `;
