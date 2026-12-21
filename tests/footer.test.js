@@ -72,7 +72,12 @@ test('offer links are available from the footer, download heroes and purchase co
     assert.match(links, /href="mailto:support@nogoon.io"[^>]*>24\/7 support<\/a>/, file);
   };
   for (const file of files) checkOffer(footer(read(file)), file);
-  const pages = ['index', 'pricing', 'how-to-stop-gooning', 'block-porn-permanently',
+  const home = read('index.html');
+  const price = home.indexOf('class="hero-price"');
+  const download = home.indexOf('class="cta download-btn"');
+  assert.ok(price > 0 && download > price);
+  checkOffer(home.slice(price, download), 'index');
+  const pages = ['pricing', 'how-to-stop-gooning', 'block-porn-permanently',
     ...[...core, ...brands].map(p => p.slug)];
   for (const page of pages) {
     const hero = read(page + '.html').split('class="cta download-btn')[1];

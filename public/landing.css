@@ -79,7 +79,7 @@
   display: flex;
   align-items: center;
   gap: .95em;
-  margin: clamp(18px, 2.45svh, 34px) 0 clamp(21px, 2.95svh, 38px);
+  margin: clamp(18px, 2.45svh, 34px) 0 clamp(7px, 1svh, 12px);
   font-size: clamp(17px, min(1.63vw, 2.65svh), 23px);
   line-height: 1.2;
   letter-spacing: -.032em;
@@ -125,7 +125,7 @@
   .hero-price { font-size: clamp(16px, 4.65vw, 20px); }
 }
 @media (max-height: 800px) {
-  .hero-price { margin-block: 16px 21px; }
+  .hero-price { margin-top: 16px; }
 }
 /* The button sets the width. Its supporting text scales to the same edges. */
 .hero-download {
@@ -1062,7 +1062,7 @@
 .hero-download > .offer-links {
   container-type: inline-size;
   justify-content: space-between;
-  margin-top: 6px;
+  margin: 0 0 clamp(14px, 1.9svh, 22px);
   column-gap: 0;
 }
 .hero-download > .offer-links a { font-size: clamp(11px, 3.65cqi, 14px); }
