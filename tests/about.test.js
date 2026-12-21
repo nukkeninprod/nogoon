@@ -15,6 +15,16 @@ test('About is linked in the home footer and served at its canonical URL', () =>
   assert.ok(footer?.includes('href="/about"'));
 });
 
+test('the home and generated guide menus include one tracked About us link', () => {
+  for (const slug of ['index', 'best-porn-blocker', 'how-to-stop-gooning']) {
+    const html = read('public/' + slug + '.html');
+    const nav = html.match(/id="nav-links">([\s\S]*?)<\/div>/)?.[1];
+    const links = nav?.match(/<a href="\/about"[^>]*>About us<\/a>/g);
+    assert.equal(links?.length, 1, slug);
+    assert.ok(links[0].includes("track('nav_click',{location:'header',label:'about'})"), slug);
+  }
+});
+
 test('About uses the home installer, Windows switch and download tracking', () => {
   const installer = page => page.match(/class="cta download-btn"[^>]*href="([^"]+)"/)?.[1];
   assert.ok(installer(about));
