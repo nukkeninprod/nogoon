@@ -1,5 +1,7 @@
 // The comparison shares the home page's header, sky, CTA, install section,
 // analytics and footer. Fail the build if a home edit moves a required marker.
+import { guideLayout } from './guide-layout.mjs';
+
 const icons = {
   'cold-turkey': 'M9 2h6m-3 4V2m6 6 2-2M12 10v4l3 2M20 14a8 8 0 1 1-16 0 8 8 0 1 1 16 0Z',
   canopy: 'M8 3h8v4H8zM7 5H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2M8 14l3 3 5-6',
@@ -28,7 +30,10 @@ function diagram(id) {
 }
 
 export function renderComparison(page, { home, css, meta, faq, schema, esc, guide, guideCss, related }) {
-  let html = home;
+  let html = guideLayout(home, {
+    title: 'Try nogoon free<br>for 72 hours',
+    copy: 'The block lifts automatically. <br>Repeat it anytime or pay $9 once to keep it on.',
+  });
   function replace(start, end, content) {
     const a = html.indexOf(start);
     const b = end ? html.indexOf(end, a + start.length) : a + start.length;
@@ -101,7 +106,7 @@ ${rows}
           </div>
         </article>`).join('\n');
 
-  replace('  <!-- ============================================================\n       PREMIUM MID SECTION', '      <!-- SECTION 4: Install / Pricing -->', `  <div class="premium-mid" id="how-it-works">
+  replace('  <main class="premium-mid" id="how-it-works">', '      <!-- SECTION 4: Install / Pricing -->', `  <div class="premium-mid" id="how-it-works">
     <main>
 ${guide}
       <div class="pm-header">
@@ -112,9 +117,6 @@ ${guide}
 ${reviews}
       </div>
 
-`);
-  replace('<h2>Not ready to block', '          <div class="download-btn-wrapper">', `<h2>Try nogoon free<br>for 72 hours</h2>
-          <p>The block lifts automatically. <br>Repeat it anytime or pay $9 once to keep it on.</p>
 `);
   replace('    <div class="faq-list">', '  </section>\n\n  </div> <!-- End page-content -->', `    <div class="faq-list">
 ${faq.map(f => `      <div class="faq-item">

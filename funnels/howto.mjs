@@ -9,6 +9,7 @@
 // funnels/links.mjs runs this after it has written the home page, so the page
 // always follows the home page. To run it alone: node funnels/howto.mjs
 // For a local look without trackers: node funnels/howto.mjs --preview <output dir>
+import { guideLayout } from './guide-layout.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -23,7 +24,10 @@ const SITE = 'https://nogoon.io';
 // Returns the page. `preview` removes the trackers, so a local look does not
 // send visits to the live statistics.
 export function renderHowto({ home, css, preview = false }) {
-let html = home;
+let html = guideLayout(home, {
+  title: 'Start with step one,<br>free for 72 hours',
+  copy: 'The block lifts automatically after 72 hours. <br>Repeat it anytime or pay $9 once to keep it on.',
+});
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -130,6 +134,16 @@ ${JSON.stringify(data, null, 2).replace(/</g, '\\u003c').split('\n').map(l => ' 
   </script>
 
 `);
+// The five-step guide still uses utility classes for its browser illustration.
+cut('  <link rel="stylesheet" href="/landing.css">', '  <!-- Google tag', `  <!-- Tailwind CDN for the premium mid section. Preflight is disabled
+       so it cannot reset the rest of the landing's typography. -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { corePlugins: { preflight: false } };
+  </script>
+
+
+`);
 swap('</head>', `  <style>\n${css}\n  </style>\n</head>`);
 
 // ── Header and hero ────────────────────────────────────────────────────────
@@ -147,19 +161,54 @@ swap('<span>OnlyFans</span><span>XVideos</span><span>xHamster</span><span>Brazze
   ['Just five minutes', 'Last time', 'One more tab', 'I’ll quit tomorrow', 'Private window', 'Nobody will know', 'Only tonight'].map(t => `<span>${t}</span>`).join(''), 2);
 
 // ── The five steps ─────────────────────────────────────────────────────────
-// Step one keeps the home page's first section (its button and its animated
-// blocked browser) with this page's words.
-const a = at('      <!-- SECTION 1: Resisting is never enough -->');
-const b = at('      <!-- SECTION 2: Limiters do not work -->', a);
-let step1 = html.slice(a, b);
-step1 = swapIn(step1, '<!-- SECTION 1: Resisting is never enough -->', '<!-- STEP 1: Block porn on your computer -->');
-step1 = swapIn(step1, '<section data-section="resisting"', '<section id="step-1" data-section="resisting"');
-step1 = swapIn(step1, '<span>01</span> System-wide blocking', '<span>01</span> Your computer');
-step1 = swapIn(step1, 'Resisting is <span class="mark', 'Block it <span class="mark');
-step1 = swapIn(step1, '>never enough</span>', '>before tonight</span>');
-step1 = swapIn(step1, 'Sometimes you open a tab before you even think about it. Nogoon blocks adult sites across browsers, even in a private window.',
-  'Gooning needs hours of open tabs, so take the tabs away. Nogoon blocks adult sites across browsers on your Mac or PC, even in a private window. Try it free for 72 hours.');
-step1 = swapIn(step1, `location:'section_resisting'`, `location:'howto_step1'`, 2); // button and its ChatGPT link
+// Only the how-to guide uses the original browser illustration. Reuse the
+// home download and ChatGPT links so the installer and prompts stay in sync.
+const headline = html.slice(at('      <h2 class="pm-headline">'), at('      <div class="marquee-wrapper">')).trimEnd();
+const domainsStart = at('          <div class="domains">');
+const domains = html.slice(domainsStart, at('        </div>\n      </div>\n    </div>', domainsStart)).trimEnd();
+const intro = `  <!-- ============================================================
+       PREMIUM MID SECTION (ported from idea.html)
+       Sits between the hero and the FAQ. Uses Tailwind utilities
+       (preflight disabled) + scoped .premium-mid styles.
+       ============================================================ -->
+  <div class="premium-mid" id="how-it-works">
+    <div class="pm-header">
+${headline}
+
+      <div class="marquee-wrapper overflow-hidden w-full max-w-7xl mx-auto py-6">
+        <div class="marquee-content items-center" aria-hidden="true">
+${domains}
+        </div>
+      </div>
+    </div>
+
+    <!-- Main feature sections -->
+    <main class="max-w-6xl mx-auto px-6 py-12 flex flex-col gap-32 relative" style="z-index:2;">
+
+`;
+const browser = fs.readFileSync(path.join(here, 'howto-browser.html'), 'utf8');
+const actionStart = at('            <div class="feature-action">', at('data-section="resisting"'));
+const action = html.slice(actionStart, at('          </div>\n        </section>', actionStart)).trimEnd().replace(/^  /gm, '');
+const step1 = `      <!-- STEP 1: Block porn on your computer -->
+      <section id="step-1" data-section="resisting" class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+        <!-- Left Text Content -->
+        <div class="feature-copy z-10">
+          <div class="feature-kicker"><span>01</span> Your computer</div>
+          <h2>
+            Block it <span class="mark relative whitespace-nowrap">
+              <span class="relative z-10">before tonight</span>
+              <span class="absolute -bottom-2 left-0 w-full h-3 bg-blue-100/80 -z-10 transform -rotate-1"></span>
+            </span>
+          </h2>
+          <p class="text-xl text-slate-600 leading-relaxed font-medium">
+            Gooning needs hours of open tabs, so take the tabs away. Nogoon blocks adult sites across browsers on your Mac or PC, even in a private window. Try it free for 72 hours.
+          </p>
+${swapIn(action, "location:'section_resisting'", "location:'howto_step1'", 2)}
+        </div>
+
+${browser}      </section>
+
+`;
 
 const glance = `      <!-- The five steps at a glance -->
       <div class="ht-intro" id="steps">
@@ -244,11 +293,9 @@ const rest = `      <!-- STEPS 2 to 5 -->
 
 `;
 
-cut('      <!-- SECTION 1: Resisting is never enough -->', '      <!-- SECTION 4: Install / Pricing -->', glance + step1 + rest);
+cut('  <main class="premium-mid" id="how-it-works">', '      <!-- SECTION 4: Install / Pricing -->', intro + glance + step1 + rest);
 
 // ── Install block and FAQ ──────────────────────────────────────────────────
-swap('<h2>Not ready to block<br>permanently yet?</h2>', '<h2>Start with step one,<br>free for 72 hours</h2>');
-swap('Try it free for 72 hours. The block lifts automatically. <br>Repeat it anytime or pay $9 once to keep it on.', 'The block lifts automatically after 72 hours. <br>Repeat it anytime or pay $9 once to keep it on.');
 swap(`location:'section_install'`, `location:'howto_install'`, 2); // button and its ChatGPT link
 cut('    <div class="faq-list">', '  </section>\n\n  </div> <!-- End page-content -->', `    <div class="faq-list">
 ${faq.map(f => `      <div class="faq-item">
