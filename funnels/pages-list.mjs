@@ -4,6 +4,7 @@
 export default {
   slug: 'best-porn-blocker',
   label: 'Best porn blocker',
+  related: ['porn-blocker-without-subscription', 'porn-blocker-you-cant-turn-off'],
   title: '6 Best Porn Blockers Ranked by How Hard They Are to Turn Off',
   description: 'Compare six porn blockers for Mac and Windows. See what it takes to switch each one off, who it suits best and how to try nogoon free for 72 hours.',
   keywords: ['best porn blocker', 'best porn blockers', 'best porn blocker for pc', 'best porn blocker for mac'],

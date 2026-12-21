@@ -1,4 +1,5 @@
 import comparison from './pages-list.mjs';
+import { victoryCosts, canopyCosts } from './guide.mjs';
 
 // Funnel pages that are not about another brand. One entry per search intent.
 // Every claim about nogoon here must match public/index.html and the setup
@@ -40,7 +41,7 @@ export default [
     sharedFaq: ['undo', 'safe', 'browsers', 'phone'],
     finalTitle: 'Stop negotiating with yourself',
     finalText: 'Free for 72 hours. $9 once to make it permanent.\nNo subscription, no account, no off switch.',
-    related: ['block-porn-permanently', 'porn-blocker', 'quit-porn', 'porn-blocker-for-mac'],
+    related: ['block-porn-permanently', 'porn-blocker', 'quit-porn', 'porn-blocker-for-mac', 'porn-blocker-without-subscription', 'porn-blocker-you-cant-turn-off'],
   },
 
   // ── Wants a blocker, doesn't know which ──────────────────────────────────
@@ -77,9 +78,145 @@ export default [
     sharedFaq: ['undo', 'safe', 'slow', 'price', 'phone'],
     finalTitle: 'One click. Blocked everywhere.',
     finalText: 'Free for 72 hours. $9 once to make it permanent.\nNo subscription, no account, no off switch.',
-    related: ['best-porn-blocker', 'free-porn-blocker', 'porn-blocker-for-mac', 'porn-blocker-for-windows'],
+    related: ['best-porn-blocker', 'free-porn-blocker', 'porn-blocker-for-mac', 'porn-blocker-for-windows', 'porn-blocker-without-subscription', 'porn-blocker-you-cant-turn-off'],
   },
   comparison,
+  {
+    slug: 'porn-blocker-without-subscription',
+    label: 'Blockers without a subscription',
+    keywords: ['porn blocker without subscription', 'porn blocker no subscription', 'one time payment porn blocker', 'lifetime porn blocker', 'porn blocker one time purchase'],
+    title: 'Best Porn Blockers Without a Subscription: Free vs. Pay Once',
+    description: 'Compare seven Mac and Windows options with no monthly bill. See what stays free, what a one-time purchase covers and how much a year of accountability costs.',
+    h1: 'Best porn blockers',
+    h1Highlight: 'WITHOUT A SUBSCRIPTION',
+    subtitle: 'For a free porn blocker without a subscription, choose Cloudflare 1.1.1.3 or CleanBrowsing. To pay once on Mac or Windows, pick nogoon for $9 with no in-app off switch or Cold Turkey Pro for scheduled blocks.',
+    guide: {
+      published: '2026-12-21',
+      products: ['nogoon', 'cold-turkey', 'blockerx-lifetime', 'cloudflare-home', 'cleanbrowsing-home', 'screen-time-locked', 'family-safety-managed'],
+      focus: 'price',
+      heading: 'What can you keep without a monthly bill?',
+      intro: 'The first three rows compare one-time purchases. The next four cover free filters and controls included with your computer or account. Read the price alongside the last column to see how much control you keep over the block.',
+      sections: [
+        [
+          'What will you still have a year from now?',
+          'Suppose you want adult sites blocked on the laptop you use every evening. You have $10 to spend today and no room in next month’s budget. You can start in two ways. A free public DNS filter can cover adult domains on that laptop. A $9 payment for nogoon keeps a block in place without asking you to renew it.',
+          'The difference shows up on a bad evening. If your main concern is accidentally opening a site, a free filter may already solve the problem. If you have tried that and keep reconsidering the rule, the feature worth paying for may be the absence of a pause button.',
+          'A third situation calls for a different purchase. Say you also want to block a game during working hours and have it available on weekends. Now you need control over specific applications and times. Cold Turkey Pro includes both application blocking and scheduling. A permanent adult filter would leave the game untouched.',
+        ],
+        [
+          'When is a free filter enough?',
+          'Cloudflare 1.1.1.3 and CleanBrowsing both offer free DNS filtering for home use. DNS looks up the address of a site by name. A filtered service can refuse a lookup for an adult domain before the page opens. Cloudflare’s family option here also covers malware. It’s a good starting point if you want one policy for everyday browsing.',
+          'CleanBrowsing offers a useful choice for a household. Its Adult Filter permits sites that host a mixture of ordinary and explicit material. Its Family Filter also restricts mixed-content sites. Consider a discussion platform you rely on for technical help. Losing access to the entire community might be a deal breaker, even if you want adult domains blocked.',
+          'On a shared computer, think about who should be affected. Apple Screen Time can limit adult websites in Safari on Mac. Microsoft Family Safety can filter searches and websites in Edge for a signed-in family member on Windows. Either may be a better fit than a policy that affects everyone using the home network.',
+        ],
+        [
+          'Which one-time purchase fits your routine?',
+          'nogoon is for a personal Mac or Windows computer where you want the same rule every day. It uses CleanBrowsing’s Adult Filter alongside a local list of blocked sites and SafeSearch settings. You can use CleanBrowsing’s public filter for free on its own. The $9 buys permanent mode in nogoon, which keeps the combined settings in place without an in-app pause.',
+          'Cold Turkey is the better fit for a list you want to design yourself. The free edition already supports timed website blocks. If a single stretch of study is all you need, try that first. Pro adds recurring schedules and application blocking. The publisher says one purchase covers the computers you personally use, which matters if you work across a Mac and a PC.',
+          'BlockerX offers a Lifetime plan for its Chrome extension at $199.97. It combines website and keyword rules with protected settings and an optional buddy. Its terms treat the Chrome extension and the native apps as separate platforms. Someone who wants the extension and a phone app should budget for them separately.',
+        ],
+        [
+          'What does a subscription cost over a year?',
+          { text: 'Covenant Eyes lists Victory at $19 per month after a seven-day free trial. Twelve paid months cost $228. Its separate annual plan costs $209, a saving of $19 over twelve monthly payments. The service includes screen accountability, activity shared with an Ally and optional website filtering. It also supports phones, with features that vary by operating system.', sources: victoryCosts },
+          { text: 'Canopy Essential costs $99.99 a year for one device according to Canopy’s billing guide. The pricing page displays $8.33 per month, billed annually. Multiplying that rounded figure by 12 gives $99.96, three cents less than the annual price. Canopy can filter explicit images within a page and offers an accountability partner. A phone can be the protected device, but covering a laptop and a phone together takes a larger plan.', sources: canopyCosts },
+          'Permanent mode in nogoon costs $9 once after the free 72-hour trial. There is no second payment due a year later. That price covers a desktop block. If what you want most is a weekly conversation with someone who has seen an activity report, the extra cost of a reporting service may be worth it.',
+        ],
+        [
+          'What does a lifetime license actually cover?',
+          'Look at three details before buying. Which product is on the receipt? Which computers can use it? What happens when you replace the laptop? A lifetime label answers a billing question, while the license terms determine whether your next device is covered. Save a copy of the receipt and the terms that applied when you paid.',
+          'Take a student with a Windows laptop now and a personal Mac at home. Cold Turkey explicitly covers both systems with a personal purchase. For someone buying BlockerX, the crucial detail is the platform named on the plan. Paying once for the Chrome extension does not include Premium for the standalone Windows app.',
+          'The length of a license tells you little about how long a block lasts. You can own a scheduling tool indefinitely and use it for an hour at a time. If you want to stop deciding every night, an ongoing rule with no end date may suit you better.',
+        ],
+        [
+          'How to decide before you spend money',
+          'Pick three ordinary tasks that matter on this computer. They might be joining an online class, signing in to a work portal and reading a support forum. Try them during the hours when you actually use the laptop. For a household device, ask the other users about their essential sites before committing to a lasting rule.',
+          'Use a trial to answer a specific question. If you’re considering nogoon, try starting on Friday morning so the 72 hours include a workday and a weekend evening. Check whether ordinary browsing still feels right and whether you miss having a schedule. The trial ends automatically, so you can make the purchase decision afterwards.',
+          'If the free option covered your needs, keep it. If you wanted the block to stay in place without setting another timer, consider permanent mode. If you needed different rules at different hours, put the money toward a scheduler instead.',
+        ],
+      ],
+    },
+    midTitle: 'Try nogoon free for 72 hours',
+    faq: [
+      { q: 'What is the best porn blocker without a subscription?', a: 'Cloudflare 1.1.1.3 and CleanBrowsing are good free choices for filtering adult domains at home. Pick nogoon for a $9 permanent desktop block with no in-app switch, or Cold Turkey Pro for a one-time purchase with schedules.' },
+      { q: 'Is there a porn blocker with a one-time payment?', a: 'Yes, nogoon costs $9 once for permanent mode on Mac or Windows after a free 72-hour trial. Cold Turkey Pro also offers a one-time purchase for people who want to choose their own sites, apps and hours.' },
+      { q: 'Is there a lifetime porn blocker?', a: 'BlockerX sells a Lifetime plan for its Chrome extension, and Cold Turkey offers lifetime access to Blocker Pro. Check the platform terms before buying because a lifetime license may cover only one version of a product.' },
+      { q: 'Are free porn blockers enough?', a: 'A free DNS filter may be enough to keep known adult sites out of everyday browsing. If you need someone else to approve changes or want explicit images filtered inside an otherwise useful page, compare those features separately.' },
+      { q: 'Can I use a free blocker on a family PC?', a: 'Microsoft Family Safety is a free option for a Windows household that uses Microsoft Edge. Web and search filtering applies to a signed-in family member, and a family organizer manages the rule.' },
+      { q: 'Will the nogoon trial turn into a paid plan?', a: 'No payment is taken when the 72 hours end. Your previous settings return automatically, and you can choose whether to pay $9 once for permanent mode.' },
+    ],
+    sharedFaq: [],
+    finalTitle: 'Keep the block for $9 once',
+    finalText: 'Try it on your computer for 72 hours.\nThe trial ends automatically. No subscription.',
+    related: ['porn-blocker-you-cant-turn-off', 'free-porn-blocker', 'best-porn-blocker', 'porn-blocker'],
+  },
+  {
+    slug: 'porn-blocker-you-cant-turn-off',
+    label: 'Blockers you can’t turn off',
+    keywords: ["porn blocker you can't turn off", "porn blocker that can't be bypassed", "porn blocker you can't uninstall", 'unbypassable porn blocker', 'hardest porn blocker to bypass'],
+    title: "Is There a Porn Blocker You Can't Turn Off? 7 Options Compared",
+    description: 'Compare seven blockers by who can approve a change, how long a lock lasts and which options work without a partner on Mac and Windows.',
+    h1: 'Is there a porn blocker',
+    h1Highlight: "YOU CAN'T TURN OFF?",
+    subtitle: 'If you own the computer, no porn blocker can promise to stay installed forever. Our picks are nogoon for a block with no in-app off switch, Cold Turkey for a locked timer, and Canopy or Covenant Eyes for third-party approval.',
+    guide: {
+      published: '2026-12-21',
+      products: ['nogoon', 'cold-turkey', 'canopy-partner', 'covenant-eyes-admin', 'screen-time-locked', 'family-safety-managed', 'cloudflare-home'],
+      focus: 'off',
+      heading: 'What turns the block off?',
+      intro: 'The first two options work on your own, the next four can involve someone else, and the last is a network setting. Compare who can approve a change and how long you have to wait.',
+      sections: [
+        [
+          'Who gets the final say?',
+          'Imagine you set a block at breakfast and want to change your mind at midnight. Which answer would actually help you then? You might want the decision to stand until morning. You might want to talk it over with someone first. Or you might want the same rule tomorrow and every day after that, without having to make a new decision.',
+          'Each answer points to a different tool. A timer lets you put a deadline on a decision. A partner can consider why you want a change. A permanent block removes the everyday choice to pause. The most useful choice depends on whether you want to wait, ask for approval or leave the rule in place indefinitely.',
+          'Coverage is a separate question. A rule can be difficult to change and still miss material on an allowed site. If what you see is usually an explicit image in an otherwise ordinary feed, look for filtering within pages. If the problem starts when you deliberately visit an adult site, a persistent domain block may be a closer fit.',
+        ],
+        [
+          'No off switch, even when you’re on your own',
+          'nogoon suits someone who wants adult sites blocked on a personal Mac or Windows PC every day. It combines DNS filtering, a local list of blocked sites and SafeSearch settings for Google and Bing. The rule stays in place when you close the app. There’s no need to leave a window open or remember to start a new session before bed.',
+          'The 72-hour trial ends automatically. If you choose permanent mode for $9 once, the block has no built-in expiry. What would reversing it take? Permanent mode requires manual system changes. A computer owner with administrative control still has authority over the machine.',
+          'Think about the last time you stopped using a blocker. If you kept promising yourself you would turn it back on after five minutes, removing that choice may be enough. If you specifically want another person to decide whether the block can be removed, a product with an approval process is a closer match.',
+        ],
+        [
+          'A timer that holds until morning',
+          'Cold Turkey lets you set up a website block and lock it until a chosen time. The timer prevents you from relaxing the rule while it runs. The free edition supports timed website blocks. Pro is a one-time purchase that adds scheduled blocks and application blocking on Windows and Mac.',
+          'Consider a laptop you use for research by day and entertainment in the evening. Perhaps you want a long list of distracting websites off limits from bedtime until breakfast. The next morning you need those sites for work. A timer gives you a clear point when control returns, without involving a second person in your browsing decisions.',
+          'Before you choose the end time, look at tomorrow’s commitments. A class that begins earlier than usual or an overnight shift may change which sites you need. If the same hours repeat every week, a schedule can save you from having to remember the block each evening. If the same rule should apply around the clock, pick an ongoing block instead.',
+        ],
+        [
+          'Who can approve removal?',
+          'Canopy Shield has a Removal Prevention feature for Mac and Windows. When it’s active, removal requires approval. Canopy says a connected Accountability Partner must approve removal from your computer. If you want a friend to hold that responsibility, make sure they have accepted the role before you rely on the arrangement.',
+          'Covenant Eyes uses an uninstall code for Victory Shield. On an active subscription, a member with uninstall permission can obtain a code. When the account administrator has withheld that permission, the administrator can obtain it instead. An Ally receives activity reports. The account administrator manages permissions. Decide who should do each job.',
+          'Consider what you want to share, too. Covenant Eyes offers screenshot accountability on Mac and Windows, with optional website filtering. Canopy can filter explicit material within a page. If you use your computer for confidential work, review the data each service handles and your workplace rules before inviting anyone to see activity.',
+        ],
+        [
+          'When a built-in control is enough',
+          'Apple Screen Time can limit adult websites in Safari on a Mac. Locking Screen Time settings requires a passcode for changes. For a household that already uses Safari, this can be enough. The practical question is who will hold the passcode and handle requests when a legitimate site is restricted.',
+          'Microsoft Family Safety gives the family organizer responsibility for web and search filters. On a Windows PC, those filters apply in Microsoft Edge when the member is signed in. That arrangement makes sense for a family that already manages accounts together. A person living alone may prefer a control that does not require coordinating with an organizer.',
+          'Cloudflare 1.1.1.3 filters adult domains and malware for free at home. Its official control is a DNS setting managed by whoever has the relevant permissions. That works well for a household looking for a general browsing rule. For someone who wants a fixed waiting period before any change, a timed lock offers a more specific commitment.',
+        ],
+        [
+          'How to agree on exceptions in advance',
+          'Think of a legitimate request that might come up. A course could link to a health resource, or your employer could ask you to use a new support site. Decide who can assess that request, how quickly you need an answer and what information you are comfortable sharing. A trusted person can help without needing every detail of your browsing history.',
+          'One useful agreement is to discuss routine requests during the day and reserve immediate calls for genuinely time-sensitive needs. Ask the person whether they can commit to that arrangement. If you work opposite shifts or travel frequently, waiting for a reply could become frustrating for both of you.',
+          'Before choosing a permanent rule, spend a few days doing ordinary things on the computer. Attend a meeting, complete a class assignment and use your usual banking and support sites. Note any legitimate interruptions. A block you can live with through an ordinary week is a better fit than one you keep needing to renegotiate.',
+        ],
+      ],
+    },
+    midTitle: 'Try a block with no pause button',
+    faq: [
+      { q: "Is there a porn blocker that I can't turn off or bypass myself?", a: 'No product can guarantee that a computer owner will never be able to remove it. On Mac and Windows, nogoon has no in-app off switch, Cold Turkey offers a timer lock, and Canopy or Covenant Eyes can put removal under someone else’s control.' },
+      { q: "Is there a porn blocker I can't uninstall?", a: 'Canopy requires approval from a connected accountability partner to remove Shield from a computer. On an active Covenant Eyes plan, an account administrator can retain control of the uninstall code. Both depend on how the account is set up.' },
+      { q: 'What is the hardest porn blocker to bypass?', a: 'For a rule you can’t change alone through the normal controls, consider Canopy with a partner or Covenant Eyes with an administrator managing uninstall permission. If you’re working alone, choose nogoon for an ongoing block or Cold Turkey for a fixed period.' },
+      { q: 'Can I block porn from myself without an accountability partner?', a: 'Yes, nogoon works without a partner on Mac and Windows and offers a free 72-hour trial. Cold Turkey also works independently if you prefer to commit until a particular time.' },
+      { q: 'Does a locked filter catch every explicit image?', a: 'A lock controls changes to a rule, while the filter determines which content it covers. A domain filter can block a whole site, and a service such as Canopy can also filter explicit images within a page.' },
+      { q: 'Does nogoon send anyone my browsing history?', a: 'The app reports installation outcomes and does not collect browsing history or take screenshots. The configured DNS service processes domain lookups as part of filtering.' },
+    ],
+    sharedFaq: [],
+    finalTitle: 'Decide once, keep the block',
+    finalText: 'Start with 72 hours free on your computer.\nChoose permanent mode for $9 once.',
+    related: ['porn-blocker-without-subscription', 'block-porn-from-yourself', 'best-porn-blocker', 'remove-porn-forever'],
+  },
   {
     slug: 'free-porn-blocker',
     label: 'Free porn blocker',
@@ -140,7 +277,7 @@ export default [
     sharedFaq: [],
     finalTitle: 'Keep the block for $9 once',
     finalText: 'Your free block ends automatically after 72 hours.\nChoose permanent blocking inside the app. No subscription.',
-    related: ['porn-blocker', 'best-porn-blocker', 'porn-blocker-for-mac', 'porn-blocker-for-windows'],
+    related: ['porn-blocker', 'best-porn-blocker', 'porn-blocker-for-mac', 'porn-blocker-for-windows', 'porn-blocker-without-subscription', 'porn-blocker-you-cant-turn-off'],
   },
   {
     slug: 'porn-blocker-for-mac',
@@ -760,6 +897,6 @@ export default [
     sharedFaq: ['undo', 'slow', 'phone', 'safe'],
     finalTitle: 'Done gooning?',
     finalText: 'Free for 72 hours so you can feel what a clean week is like.\n$9 one time when you’re ready to make it stick. No subscription. No willpower required.',
-    related: ['quit-porn', 'nofap', 'block-porn-from-yourself', 'porn-blocker'],
+    related: ['quit-porn', 'nofap', 'block-porn-from-yourself', 'porn-blocker', 'porn-blocker-without-subscription', 'porn-blocker-you-cant-turn-off'],
   },
 ];
