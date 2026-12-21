@@ -20,6 +20,14 @@ const tile = radius => svg('0 0 160 160', `<rect width="160" height="160" rx="${
   <use xlink:href="#shield" x="31" y="29"/>`);
 const png = (input, width) => execFileSync('rsvg-convert', ['-w', String(width)], { input });
 
+// Stripe downsizes the artwork for the order summary. Embed both vector originals
+// before rasterizing so even a checkout-only build uses the current brand.
+const checkout = readFileSync('brand/checkout.svg', 'utf8')
+  .replace('../public/logo.svg', 'data:image/svg+xml;base64,' + Buffer.from(logo).toString('base64'))
+  .replace('../public/shield.svg', 'data:image/svg+xml;base64,' + Buffer.from(mark).toString('base64'));
+writeFileSync('public/license-key-buy.png', png(checkout, 800));
+if (process.argv.includes('--checkout-only')) process.exit(0);
+
 writeFileSync('public/shield.svg', mark);
 // The illustration uses a dark keyline on its off-white paper label.
 writeFileSync('public/disk-mark.svg', svg('-7 -4 112 112',
@@ -64,11 +72,10 @@ try {
   rmSync(temp, { recursive: true, force: true });
 }
 
-// Render the same logo locally for the installer, share card and checkout preview.
+// Render the same logo locally for the installer and share card.
 for (const [source, output, width] of [
   ['brand/dmg.svg', 'wizard/build/dmg-background.png', 400],
   ['og-template.html', 'public/og-image.png', 1200],
-  ['brand/checkout.svg', 'public/license-key-buy.png', 800],
 ]) {
   const template = readFileSync(source, 'utf8').match(/<svg\b[\s\S]*<\/svg>/)[0];
   const embedded = template.replace(/(?:\.\.\/)?public\/logo\.svg/, 'data:image/svg+xml;base64,' + Buffer.from(logo).toString('base64'));
