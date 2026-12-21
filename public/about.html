@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About nogoon — Why we build a permanent porn blocker</title>
+  <meta name="description" content="Why nogoon builds a permanent porn blocker for Mac and Windows, what the app changes on your computer, and why we never charge a subscription.">
+  <meta name="theme-color" content="#060c1b">
+  <link rel="canonical" href="https://nogoon.io/about">
+  <meta property="og:url" content="https://nogoon.io/about">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="About nogoon — Your computer, without porn. For good.">
+  <meta property="og:description" content="What we believe, what we build, and what we refuse to build.">
+  <meta property="og:image" content="https://nogoon.io/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/shield.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/about.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17897044845"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'AW-17897044845');
+    gtag('config', 'G-0TPCRYPNQT');
+  </script>
+  <script src="/ph.js" defer></script>
+  <script>
+    function track(name, data) {
+      const payload = Object.assign({ product: 'app' }, data || {});
+      if (window.va) window.va('event', { name, data: payload });
+      if (typeof gtag === 'function') gtag('event', name, payload);
+    }
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script defer src="/attr-capture.js"></script>
+  <script defer src="/windows-download.js"></script>
+  <script defer src="/home.js"></script>
+  <script defer src="/about.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <symbol id="apple-icon" viewBox="0 0 24 24"><path d="M17.08 1c.12 1.26-.44 2.56-1.24 3.48-.81.96-2.14 1.7-3.41 1.61-.16-1.2.45-2.5 1.22-3.36C14.5 1.76 15.92 1.06 17.08 1ZM20.9 16.9c-.35 1-.86 1.96-1.47 2.87-.95 1.39-1.95 2.88-3.47 2.91-1.49.03-1.97-.88-3.69-.88-1.71 0-2.25.85-3.64.91-1.47.05-2.58-1.5-3.54-2.87-1.93-2.82-3.43-7.98-1.43-11.45 1-1.73 2.77-2.83 4.68-2.86 1.46-.02 2.85.99 3.74.99.87 0 2.55-1.2 4.3-1.02.73.03 2.78.3 4.1 2.24-.1.07-2.43 1.43-2.41 4.29.03 3.4 2.79 4.77 2.83 4.87Z"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24">
+      <path d="M12 3v18m-7-7 7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="lock" viewBox="0 0 24 24">
+      <path fill="currentColor" fill-rule="evenodd" d="M5 10h1V7a6 6 0 1 1 12 0v3h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Zm3 0h8V7a4 4 0 1 0-8 0Z"/>
+    </symbol>
+  </svg>
+  <div class="sky">
+    <canvas class="signal" aria-hidden="true"></canvas>
+    <header class="wrap">
+      <a href="/" aria-label="Nogoon home"><img class="brand" src="/logo.svg" width="144" height="32" alt="nogoon"></a>
+      <nav aria-label="Main">
+        <a href="/#how-it-works">How it works</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/blog">Blog</a>
+        <a class="try" href="#trial" onclick="track('nav_click',{location:'about_header',label:'trial'})">Try for free <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </nav>
+    </header>
+    <div class="intro wrap">
+      <div class="intro-copy">
+        <div class="eyebrow">About nogoon</div>
+        <h1>Your computer,<br> without porn.<br> <span class="ice">FOR GOOD.</span></h1>
+        <p class="subtitle">nogoon is a porn blocker for Mac and Windows. This page says what we believe, what we build, and what we refuse to build.</p>
+        <ul class="assurances">
+          <li>One payment</li>
+          <li>No subscription</li>
+          <li>No account</li>
+        </ul>
+      </div>
+      <div class="sculpture" aria-hidden="true">
+        <svg class="orbit" viewBox="0 0 680 600" aria-hidden="true" focusable="false">
+          <defs>
+            <!-- Follow the silhouette in /shield.svg. The actual logo sits on top of the bevel. -->
+            <path id="crest" d="M49 0C60 0 80 7 89 14Q96 20 97 32C101 66 91 85 54 102Q49 104.5 44 102C7 85-3 66 1 32Q2 20 9 14C18 7 38 0 49 0Z"/>
+            <clipPath id="face"><use href="#crest"/></clipPath>
+            <linearGradient id="glass" x1="20%" y1="0%" x2="46%" y2="100%">
+              <stop stop-color="#f2ffff"/><stop offset=".08" stop-color="#73dcff"/>
+              <stop offset=".23" stop-color="#197afa"/><stop offset=".32" stop-color="#d7fcff"/>
+              <stop offset=".36" stop-color="#569aff"/><stop offset=".59" stop-color="#0b2aa1"/>
+              <stop offset=".73" stop-color="#254aff"/><stop offset=".86" stop-color="#68eaff"/>
+              <stop offset=".95" stop-color="#1b68ff"/><stop offset="1" stop-color="#88f9ff"/>
+            </linearGradient>
+            <linearGradient id="rim" x2=".8" y2="1">
+              <stop stop-color="white"/><stop offset=".26" stop-color="#4efbff"/>
+              <stop offset=".44" stop-color="#2264fc"/><stop offset=".64" stop-color="#61d6ff"/>
+              <stop offset=".75" stop-color="#eefaff"/><stop offset="1" stop-color="#144bff"/>
+            </linearGradient>
+            <radialGradient id="lens" cx=".35" cy=".35" r=".69">
+              <stop offset=".52" stop-color="#001064" stop-opacity="0"/>
+              <stop offset=".86" stop-color="#031898" stop-opacity=".55"/>
+              <stop offset=".96" stop-color="#48d6ff" stop-opacity=".15"/>
+              <stop offset="1" stop-color="#b8ffff" stop-opacity=".65"/>
+            </radialGradient>
+            <linearGradient id="reflection" x2=".16" y2="1">
+              <stop stop-color="white" stop-opacity=".9"/><stop offset=".45" stop-color="white" stop-opacity=".04"/>
+              <stop offset="1" stop-color="white" stop-opacity=".35"/>
+            </linearGradient>
+            <linearGradient id="stream">
+              <stop stop-color="#1757fe" stop-opacity=".28"/><stop offset=".24" stop-color="#35bdff"/>
+              <stop offset=".37" stop-color="#fff"/><stop offset=".63" stop-color="#289aff"/>
+              <stop offset=".83" stop-color="#dcffff"/><stop offset="1" stop-color="#346dff" stop-opacity=".1"/>
+            </linearGradient>
+            <radialGradient id="halo">
+              <stop stop-color="white"/><stop offset=".15" stop-color="#78faff" stop-opacity=".9"/>
+              <stop offset=".48" stop-color="#267bff" stop-opacity=".54"/><stop offset="1" stop-color="#066aff" stop-opacity="0"/>
+            </radialGradient>
+            <g id="flare">
+              <circle r="34" fill="url(#halo)"/><ellipse rx="65" ry="3" fill="url(#halo)"/>
+              <path d="M0-22C.8-2 2-1 34 0C2 1 .8 2 0 22C-.8 2-2 1-34 0C-2-1-.8-2 0-22" fill="#fff"/><circle r="3.3" fill="white"/>
+            </g>
+            <filter id="diffusion" x="-30%" y="-40%" width="160%" height="180%">
+              <feGaussianBlur stdDeviation="3"/>
+            </filter>
+            <path id="wake" d="M29 0a311 106 0 0 0 622 0" fill="none" stroke="url(#stream)"/>
+          </defs>
+          <g transform="rotate(-24 340 300)" fill="none" stroke="#62abff">
+            <ellipse cx="340" cy="300" rx="325" ry="123" opacity=".23"/>
+            <ellipse cx="340" cy="300" rx="350" ry="153" stroke-dasharray="1 9" opacity=".56"/>
+            <ellipse cx="340" cy="300" rx="276" ry="92" opacity=".19"/>
+            <path d="M29 300a311 106 0 0 1 622 0" stroke="url(#stream)" opacity=".8"/>
+            <use href="#flare" transform="translate(202 204) scale(.5)" stroke="none"/>
+          </g>
+          <g fill="#b9f4ff">
+            <circle cx="181" cy="135" r="1.7"/><circle cx="521" cy="411" r="2"/><circle cx="407" cy="101" r="1.3"/>
+            <circle cx="120" cy="274" r="1.6"/><circle cx="482" cy="470" r="1.2"/><circle cx="267" cy="515" r="1.5"/>
+          </g>
+          <g class="medal">
+            <g transform="translate(324 298) rotate(11) skewY(-4) scale(2.87 3.16) translate(-49 -52)">
+              <g fill="url(#glass)">
+                <use href="#crest" x="9" y="1" stroke="#6fcaff" stroke-width=".48"/>
+                <use href="#crest" x="6" y=".7" stroke="#153096" stroke-width=".6"/>
+                <use href="#crest" x="5" y=".6" stroke="#adfaff" stroke-width=".4"/>
+                <use href="#crest" x="2.5" y=".3" stroke="#114fcb" stroke-width=".8"/>
+              </g>
+              <use href="#crest" fill="url(#rim)" stroke="url(#rim)" stroke-width="2.6"/>
+              <g clip-path="url(#face)">
+                <image href="/shield.svg" x="-3" width="104" height="104"/>
+                <use href="#crest" fill="url(#lens)"/>
+                <path d="M-5-3H103V23Q42 19-4 78Z" fill="url(#reflection)" opacity=".46"/>
+                <use href="#crest" stroke="#e1ffff" fill="none" stroke-width=".95" opacity=".76"/>
+                <use href="#crest" transform="translate(2.45 2.6) scale(.95)" stroke="url(#reflection)" fill="none" stroke-width=".4"/>
+              </g>
+            </g>
+            <use href="#flare" transform="translate(270 140) rotate(-16) scale(1.16)"/>
+          </g>
+          <g transform="translate(0 300) rotate(-24 340 0)">
+            <use href="#wake" stroke-width="8" filter="url(#diffusion)" opacity=".42"/>
+            <use href="#wake" stroke-width="1.7"/>
+            <use href="#wake" transform="translate(0 6)" opacity=".48"/>
+            <use href="#wake" stroke-width="3" stroke-dasharray="1 14" stroke-linecap="round" opacity=".42" transform="translate(0 12)"/>
+            <use href="#flare" transform="translate(155 85) rotate(12) scale(.67)"/>
+            <circle class="comet" r="8" fill="url(#halo)"/>
+            <use href="#flare" transform="translate(561 75) rotate(-17) scale(.9)"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <a class="down" href="#vision" aria-label="Read our vision"><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </div>
+
+  <main>
+    <div class="chapters wrap" id="vision">
+      <section class="chapter">
+        <div class="scene scene-1" aria-hidden="true">
+          <div class="browser">
+            <div class="chrome"><i></i><span><svg><use href="#lock"/></svg></span></div>
+            <div class="blocked">
+              <img src="/shield.svg" alt="" width="80" height="80">
+              <b>Site blocked.</b>
+              <svg class="cursor" viewBox="0 0 42 46"><path d="M4 3l34 19-16 3-8 15Z" stroke-linejoin="round" fill="white" stroke="#041431" stroke-width="2.5"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="copy">
+          <div class="feature-kicker"><span>01</span> Why the computer</div>
+          <h2>The screen you <span class="mark">can&rsquo;t put away</span></h2>
+          <p>Your computer is where you work, study, pay your bills, watch films and talk to people. You can&rsquo;t leave it in a drawer.</p>
+          <p>It is also the place where porn sits one tab away from everything else. Every year more of life moves onto a screen, so every year people spend more hours <strong>one click away</strong>.</p>
+          <p>We think that distance should not depend on how strong you feel today.</p>
+        </div>
+      </section>
+      <section class="chapter">
+        <div class="scene scene-2" aria-hidden="true">
+          <div class="dial">
+            <svg><use href="#lock"/></svg>
+            <div class="time">1:00 <span>AM</span></div>
+            <div class="active">Block active</div>
+          </div>
+        </div>
+        <div class="copy">
+          <div class="feature-kicker"><span>02</span> Our vision</div>
+          <h2>Permanent means <span class="mark">permanent</span></h2>
+          <p><strong>Our aim is simple: make porn blocking on computers completely permanent.</strong> You decide once, on a clear day. You never negotiate it again at 1&nbsp;a.m.</p>
+          <p>Most blockers come with a pause button, an off switch or a password you already know. That is a limiter, and a limiter gives way in the moment it is needed most.</p>
+          <p>Today, nogoon&rsquo;s permanent block has no off switch in the app. You can close the app and the block stays. Reversing it means changing system settings by hand, not clicking a button. Version after version, our job is to close the gap between &ldquo;hard to undo&rdquo; and &ldquo;cannot be undone&rdquo;.</p>
+        </div>
+      </section>
+      <section class="chapter">
+        <div class="scene scene-3" aria-hidden="true">
+          <div class="license">
+            <img src="/logo.svg" width="112" height="25" alt="">
+            <svg class="infinity" viewBox="0 0 100 48">
+              <defs>
+                <linearGradient id="foil" x2="1" y2=".5">
+                  <stop stop-color="#489dff"/><stop offset=".26" stop-color="#c5ffff"/>
+                  <stop offset=".53" stop-color="#1b9bfd"/><stop offset=".75" stop-color="#7dfbea"/><stop offset="1" stop-color="#99bbff"/>
+                </linearGradient>
+              </defs>
+              <path d="M50 24C35 4 29 5 23 5A19 19 0 1 0 23 43C43 43 57 5 77 5A19 19 0 1 1 77 43C65 43 60 36 50 24Z" fill="none" stroke="url(#foil)" stroke-width="7"/>
+            </svg>
+            <b>Permanent block</b>
+            <span>One payment</span>
+          </div>
+        </div>
+        <div class="copy">
+          <div class="feature-kicker"><span>03</span> Why no subscription</div>
+          <h2>A block you rent is <span class="mark">not permanent</span></h2>
+          <p>If a block ends when a payment stops, it has an expiry date. That is the opposite of what you came for.</p>
+          <p>A subscription also means the company earns more the longer you keep needing it. We would rather you pay once and never think about us again.</p>
+          <p><strong>So nogoon is one payment.</strong> No renewal, no account, nothing to cancel. The block does not depend on your card still working next year.</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="comparison wrap">
+      <h2 class="feature-kicker"><span>04</span> What we build, and what we don&rsquo;t</h2>
+      <div class="cards">
+        <div class="card yes">
+          <h3>We build</h3>
+          <ul>
+            <li><span><b>An app for Mac and Windows.</b> Install it, click one button, done.</span></li>
+            <li><span><b>Blocking in every browser,</b> private windows included.</span></li>
+            <li><span><b>A permanent block</b> with no off switch in the app.</span></li>
+            <li><span><b>A free 72-hour block</b> that lifts by itself, so you can try before you decide.</span></li>
+            <li><span><b>A one-time payment</b> that gives you a license key.</span></li>
+          </ul>
+        </div>
+        <div class="card no">
+          <h3>We don&rsquo;t build</h3>
+          <ul>
+            <li><span><b>No subscription.</b> Nothing renews.</span></li>
+            <li><span><b>No account.</b> No email or password to start.</span></li>
+            <li><span><b>No browsing history.</b> The app does not collect it.</span></li>
+            <li><span><b>No reports to anyone.</b> No partner is told what you do.</span></li>
+            <li><span><b>No VPN.</b> Nothing filters your traffic in the background.</span></li>
+            <li><span><b>No phone app.</b> We do computers only, and we say so.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="inside">
+      <div class="wrap">
+        <div class="layers" aria-hidden="true">
+          <div class="sheet search">
+            <svg viewBox="0 0 64 64"><circle cx="27" cy="27" r="18"/><path d="m41 41 16 16"/></svg>
+          </div>
+          <div class="sheet hosts">
+            <svg viewBox="0 0 64 64"><path d="M18 10h28M18 24h28M18 38h28M18 52h28"/></svg>
+          </div>
+          <div class="sheet dns">
+            <img src="/shield.svg" width="104" height="104" alt="">
+          </div>
+        </div>
+        <div class="copy">
+          <div class="feature-kicker"><span>05</span> Nothing hidden</div>
+          <h2>What the app does, <span class="mark">exactly</span></h2>
+          <p>nogoon asks for your administrator password. With it, the app does three things:</p>
+          <ol class="steps">
+            <li>Sets your computer&rsquo;s DNS to CleanBrowsing&rsquo;s adult content filter.</li>
+            <li>Adds adult sites to your system hosts blocklist.</li>
+            <li>Forces SafeSearch on Google and Bing.</li>
+          </ol>
+          <p class="note">The app sends installation outcomes so we can fix what breaks. It does not collect your browsing history. Only dedicated porn sites are blocked: YouTube, Netflix, Steam and the rest work as before.</p>
+        </div>
+      </div>
+    </section>
+
+    <figure class="story wrap">
+      <blockquote>&ldquo;I didn&rsquo;t relapse because I was weak, but because <em>temptation was one click away</em> on the computer I work on all day. Blocking it for good is what worked for me.&rdquo;</blockquote>
+      <figcaption><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#0876e6"/><path d="m7 12 3 3 7-7" stroke="white" stroke-width="2" fill="none"/></svg> Verified buyer</figcaption>
+    </figure>
+
+    <section class="behind wrap">
+      <h2>Who is behind nogoon</h2>
+      <div>
+        <p>nogoon is an independent product. It is paid for by the people who use it, once, and by nobody else.</p>
+        <p>A blocker is a tool, not a treatment. If porn is causing you real distress, a licensed therapist can help alongside it.</p>
+        <p>Questions or problems: <a href="mailto:support@nogoon.io">support@nogoon.io</a></p>
+      </div>
+    </section>
+
+    <section class="trial" id="trial">
+      <h2>Decide <span class="ice">once.</span></h2>
+      <p>Try the block free for 72 hours. It lifts by itself. Keep it for good with one payment.</p>
+      <div class="download-btn-wrapper">
+        <a class="cta download-btn" href="https://pub-a2492cfac08a428b86bea0af43d3bd94.r2.dev/Nogoon-0.1.0-universal.dmg" onclick="if(typeof track==='function')track('download_click',{location:'about_trial'})"><svg class="os-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><use href="#apple-icon"/></svg><span>Download for Mac Free</span></a>
+      </div>
+      <p class="ask-ai"><a href="https://chatgpt.com/?q=I'm%20about%20to%20install%20Nogoon%20(nogoon.io)%2C%20a%20porn%20blocker%20app%20for%20Mac.%20It%20asks%20for%20my%20administrator%20password.%20According%20to%20its%20website%2C%20the%20app%20does%20three%20things%3A%20(1)%20sets%20my%20DNS%20to%20CleanBrowsing's%20adult%20content%20filter%2C%20(2)%20adds%20adult%20sites%20to%20my%20system%20hosts%20blocklist%2C%20(3)%20forces%20SafeSearch%20on%20Google%20and%20Bing.%20Does%20any%20of%20this%20sound%20malicious%20or%20harmful%2C%20or%20is%20it%20what%20a%20legitimate%20porn%20blocker%20would%20do%3F%20Answer%20briefly." target="_blank" rel="noopener" onclick="if(typeof track==='function')track('click_ask_gpt',{location:'about_trial'})">Ask ChatGPT if it&rsquo;s safe</a></p>
+      <p class="trial-note">No account. No subscription.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <a href="/" aria-label="Nogoon home"><img class="brand" src="/logo.svg" alt="nogoon" width="124" height="27"></a>
+      <nav aria-label="Footer">
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+        <a href="mailto:support@nogoon.io">Contact</a>
+      </nav>
+      <span>&copy; 2026 nogoon</span>
+    </div>
+  </footer>
+</body>
+</html>

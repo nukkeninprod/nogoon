@@ -140,6 +140,10 @@
       "destination": "/success.html"
     },
     {
+      "source": "/about",
+      "destination": "/about.html"
+    },
+    {
       "source": "/blog",
       "destination": "/blog/index.html"
     },
