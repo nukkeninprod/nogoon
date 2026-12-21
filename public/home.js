@@ -7,7 +7,7 @@
   const current = document.querySelector('.hero .download-btn').pathname === '/api/windows' ? 'windows' : 'mac';
   // Only carry an explicit OS choice across pages. Keep the canonical link otherwise.
   if (new URLSearchParams(location.search).has('platform')) {
-    header.querySelectorAll('a[href="/pricing"], a[href="/about"]').forEach(link => {
+    document.querySelectorAll('.header-inner a:is([href="/pricing"], [href="/about"]), .closing-link').forEach(link => {
       link.search = '?platform=' + current;
     });
   }
