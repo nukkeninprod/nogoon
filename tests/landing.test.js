@@ -8,12 +8,17 @@ const home = read('index.html');
 const locations = ['hero', 'section_resisting', 'section_apps', 'section_blocking', 'section_install'];
 
 test('home shows the permanent price and free trial before the download', () => {
+  const product = home.indexOf('class="hero-product"');
   const price = home.indexOf('class="hero-price"');
+  assert.ok(product > 0 && price > product);
   const download = home.indexOf('class="hero-download"');
-  assert.ok(price > 0 && download > price);
+  assert.ok(download > price);
   const offer = home.slice(price, download).replace(/<[^>]*>/g, ' ');
   assert.match(offer, /\$\s*9\s+One-time payment\s+Try it free for 72 hours/);
-  const row = home.slice(home.indexOf('class="hero-download-meta"'), home.indexOf('class="floppy-wrap"'));
+  const meta = home.indexOf('class="hero-download-meta"', download);
+  const end = home.indexOf('class="arc-separator-container"', meta);
+  assert.ok(meta > download && end > meta);
+  const row = home.slice(meta, end);
   assert.match(row, /Ask ChatGPT/);
   assert.deepEqual([...row.matchAll(/<li>([^<]+)<\/li>/g)].map(m => m[1]), ['No account', 'No subscription']);
   assert.doesNotMatch(home, /\/preview\.(js|css)|Local preview/);
@@ -33,7 +38,7 @@ test('each home illustration has a pause control and its matching feature', () =
     assert.match(section, /class="demo-toggle" aria-label="Pause animation"/);
   }
   for (const slug of ['best-porn-blocker', 'how-to-stop-gooning']) {
-    assert.doesNotMatch(read(slug + '.html'), /hero-download-meta|\/landing\.(js|css)|demo-toggle/);
+    assert.doesNotMatch(read(slug + '.html'), /hero-download-meta|hero-product|hero-license|\/landing\.(js|css)|demo-toggle/);
   }
 });
 

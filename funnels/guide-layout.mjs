@@ -13,7 +13,7 @@ export function guideLayout(home, { title, copy }) {
   const heroButton = block('      <div class="download-btn-wrapper">', '      <div class="hero-download-meta">');
   const prompt = block('        <p class="ask-ai">', '        <ul class="assurances">');
   const action = block('            <div class="download-btn-wrapper">', '          </div>\n          <div class="pass"', '<section id="install"');
-  const disk = block('    <div class="floppy-wrap">', '      <svg class="orbit-art"');
+  const disk = block('      <div class="floppy-wrap">', '        <svg class="orbit-art"').replace(/^  /gm, '');
   const hero = `${heroButton.replace(/^  /gm, '')}${prompt.replace(/^    /gm, '')}    <ul class="assurances">
       <li>72 hours free</li>
       <li>No account</li>
@@ -47,6 +47,6 @@ ${action.replace(/^  /gm, '')}        </div>
 `;
 
   return home.replace('<body class="landing">', '<body>')
-    .replace(block('    <p class="hero-price">', '  <!-- Stylish Netflix'), () => hero + '  </div>\n\n')
+    .replace(block('    <div class="hero-product">', '  <!-- Stylish Netflix'), () => hero + '  </div>\n\n')
     .replace(block('      <section id="install" data-section="install">', '    <div class="faq-list">'), () => trial);
 }
