@@ -1,0 +1,228 @@
+/* The home page ends with a price comparison and the story behind the block. */
+.closing {
+  position: relative;
+  color: var(--ink);
+  max-width: none;
+  padding: 0;
+  isolation: isolate;
+}
+.closing .layout {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  gap: var(--column-gap);
+  align-items: center;
+  padding: var(--space) 0;
+}
+.closing .eyeline { margin-bottom: 20px; }
+.closing .eyeline::before {
+  background: linear-gradient(90deg, #2878fa, #71f6ff);
+  height: 2px;
+  box-shadow: 0 0 10px #289dff77;
+}
+.closing .eyeline::after { display: none; }
+.closing h2 {
+  margin: 0;
+  text-align: inherit;
+  font-size: clamp(32px, 3.95vw, 56px);
+  line-height: 1.055;
+  letter-spacing: -.055em;
+  word-spacing: .026em;
+}
+.closing .mark { color: var(--accent-ink); }
+.closing-copy p {
+  max-width: 42ch;
+  font-size: clamp(16px, 1.37vw, 18px);
+  line-height: 1.65;
+  color: #435572;
+  letter-spacing: -.012em;
+  text-wrap: pretty;
+  margin: 21px 0 16px;
+}
+.closing-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -.025em;
+  color: #105fd9;
+  text-decoration: none;
+}
+.closing-link:hover { text-decoration: underline; text-underline-offset: 5px; }
+.closing-link:hover svg { translate: 4px; }
+
+/* Keep the years and chart together. Each column represents one month. */
+.cost {
+  background: radial-gradient(ellipse 52% 72% at 73% 80%, #d7edff, transparent),
+              linear-gradient(white 10%, #f5f9ff);
+}
+.cost .layout { border-top: 1px solid var(--rule); }
+.cost-figure {
+  container-type: inline-size;
+  background: linear-gradient(145deg, #fff 32%, #f1f8ff);
+  border-radius: clamp(18px, 2vw, 30px);
+  border: 1px solid #fff;
+  box-shadow: inset 0 0 0 1px #e4effe, 0 1px 3px #0e388815, 0 14px 36px -12px #19427426, 0 30px 75px #2c87f31f;
+  padding: clamp(24px, 2.7vw, 40px);
+}
+.cost-head, .cost-row, .cost-row span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cost-head, .cost-row { justify-content: space-between; }
+.cost-head h3 { font-size: clamp(15px, 4.5cqw, 21px); letter-spacing: -.045em; }
+.cost-years:not([hidden]) {
+  display: flex;
+  padding: 4px;
+  background: #eaf1fb;
+  border-radius: 30px;
+}
+.cost-years button {
+  font: 600 clamp(12px, 3.3cqw, 14px)/1.2 Inter, sans-serif;
+  letter-spacing: -.025em;
+  cursor: pointer;
+  background: transparent;
+  color: #455978;
+  padding: 0 3.1cqw;
+  min-height: 36px;
+  border: none;
+  border-radius: inherit;
+}
+.cost-years button:hover { color: #0755cb; background: #ffffffa8; }
+.cost-years [aria-pressed="true"], .cost-years [aria-pressed="true"]:hover {
+  background: linear-gradient(#2588ff, #0e5eda);
+  color: white;
+  box-shadow: inset 0 1px 2px #3e94ff, 0 2px 6px #1667de38;
+}
+.cost-row {
+  color: #506584;
+  font-size: clamp(14px, 3.5cqw, 16px);
+  font-weight: 550;
+  letter-spacing: -.025em;
+  margin-top: 6cqw;
+}
+.cost-row strong { font-size: clamp(20px, 5cqw, 24px); letter-spacing: -.05em; }
+.cost-plot {
+  position: relative;
+  height: clamp(108px, 28cqw, 148px);
+  display: flex;
+  align-items: end;
+  margin: 3cqw 0 0;
+  background: linear-gradient(to bottom, #b8d2ef77 1px, transparent 1px) 0 0 / 100% 25%;
+}
+.cost-plot i {
+  flex: 1;
+  margin-inline: .24cqw;
+  background: linear-gradient(#829dbf, #dceaff);
+  border-radius: 2px 2px 0 0;
+}
+.cost-plot i.beyond {
+  flex-grow: 0;
+  margin-inline: 0;
+  opacity: 0;
+  transform: scaleY(0);
+}
+.cost-plot:empty { display: none; }
+/* $9 out of the $600 scale. */
+.cost-plot::after {
+  content: "";
+  position: absolute;
+  bottom: 1.5%;
+  width: 100%;
+  height: 3px;
+  border-radius: 5px;
+  background: #136cfa;
+  box-shadow: 0 0 10px #0986ff91;
+}
+.cost-plot::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  right: -3px;
+  bottom: calc(1.5% - 5px);
+  width: 13px;
+  height: 13px;
+  border: 3px solid white;
+  border-radius: 50%;
+  background: #136cfa;
+  box-shadow: 0 0 0 4px #0b8dff29, 0 1px 6px #1468fd80;
+}
+.cost-plot + .cost-row {
+  margin-top: 2.6cqw;
+  color: #0c5fdb;
+  font-size: clamp(17px, 4.7cqw, 21px);
+  letter-spacing: -.04em;
+  font-weight: 740;
+}
+.cost-plot + .cost-row strong { font-size: clamp(25px, 6.4cqw, 32px); }
+.cost-period {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Intro to About. Let the night sky continue into the existing footer. */
+.night {
+  color: white;
+  background: var(--night);
+  box-shadow: 0 2px var(--night);
+  overflow: hidden;
+}
+.night .eyeline, .night .closing-link { color: var(--ice); }
+.night .closing-copy p { color: #bfd0eb; }
+.night-view {
+  position: absolute;
+  z-index: -1;
+  width: 83%;
+  max-width: none;
+  height: auto;
+  right: -12%;
+  top: 50%;
+  translate: 0 -50%;
+  mask-image: linear-gradient(to right, transparent 18%, black 43%, black 91%, transparent);
+}
+.landing footer::before { mask-image: linear-gradient(transparent, black 30%); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .closing-link svg { transition: translate .22s; }
+  .cost-plot i {
+    transition: opacity .25s, flex-grow .42s, margin .42s, transform .42s;
+    transform-origin: bottom;
+  }
+}
+@media (min-width: 721px) and (max-width: 920px) {
+  .cost-figure { padding: 20px; }
+  .closing h2 { font-size: 4.15vw; }
+  .closing-copy p { font-size: 15px; }
+}
+@media (max-width: 720px) {
+  .closing .layout {
+    max-width: 480px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+  .closing h2 { font-size: clamp(30px, 8.9vw, 44px); }
+  .closing-copy p { margin: 17px 0 9px; }
+  .closing .eyeline { margin-bottom: 15px; }
+  .cost-figure { padding: clamp(16px, 5vw, 28px); }
+  .cost-years button { min-height: 36px; padding-inline: 3cqw; }
+  .night .layout { padding-bottom: 0; gap: 0; }
+  .night-view {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: 156%;
+    margin: -7% 0 0 -39%;
+    translate: none;
+    mask-image: none;
+  }
+}
+@media (max-width: 370px) {
+  .cost-head { flex-direction: column; align-items: stretch; }
+  .cost-years button { flex: 1; }
+}
