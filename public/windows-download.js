@@ -1,8 +1,9 @@
 (() => {
   const platform = new URLSearchParams(location.search).get('platform');
+  const installPage = /^\/windows-install(?:\.html)?\/?$/.test(location.pathname);
   const pickerIcon = document.querySelector('.platform [data-os="windows"] .os-icon');
   if (pickerIcon && platform === 'mac') return;
-  if (platform !== 'windows' && !/Windows NT/.test(navigator.userAgent)) return;
+  if (!installPage && platform !== 'windows' && !/Windows NT/.test(navigator.userAgent)) return;
   const icon = '<svg width="24" height="24" style="flex-shrink:0" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h9v8H2zm11 0h9v8h-9zM2 13h9v8H2zm11 0h9v8h-9z"/></svg>';
   const buttons = document.querySelectorAll('a.download-btn');
   const windowsAnswers = {
@@ -16,6 +17,199 @@
     const content = windowsAnswers[question?.textContent.trim()];
     if (content && answer) { question.textContent = content[0]; answer.textContent = content[1]; }
   });
+  // Match the exact Windows release. The browser only sees a download request,
+  // so never report a completed transfer or installation from this dialog.
+  const version = '0.2.1';
+  const installer = 'Nogoon-Setup-' + version + '.exe';
+  const release = 'https://github.com/nukkeninprod/nogoon/releases/tag/v' + version;
+  const bytes = 78521580;
+  const sha256 = '8aaa2003de773489c99c07c03e9ed66daddfae6c5540e06a0ae64b81962a37ef';
+  const send = (name, data) => {
+    if (typeof window.track === 'function') window.track(name, { os: 'win', version, ...data });
+  };
+
+  function fileChecker(dialog) {
+    const input = dialog.querySelector('.ngw-input');
+    const picker = dialog.querySelector('.ngw-picker');
+    const status = dialog.querySelector('.ngw-status');
+    const choose = dialog.querySelector('.ngw-choose');
+    const messages = {
+      checking: 'Comparing with the GitHub release…',
+      match: 'Your file matches Nogoon ' + version + ' on GitHub. A match confirms the file contents. It can’t guarantee safety.',
+      mismatch: 'This file does not match. Don’t run it. Check the version or contact support.',
+      error: 'Couldn’t check the file. Try again or compare the SHA-256 below.',
+    };
+    function report(state) {
+      status.dataset.state = state;
+      status.textContent = messages[state];
+      picker.disabled = state === 'checking';
+      choose.textContent = picker.disabled ? 'Checking file…' : 'Choose another file';
+    }
+    // A retry starts a new download. Discard any result for the previous file.
+    let revision = 0;
+    dialog.querySelector('.ngw-retry').addEventListener('click', () => {
+      revision++;
+      status.textContent = '';
+      delete status.dataset.state;
+      picker.disabled = false;
+      choose.textContent = 'Choose installer';
+    });
+    // Never upload the file or send its name, size, hash or result to analytics.
+    async function check(file) {
+      if (!file || picker.disabled) return;
+      if (file.size !== bytes) return report('mismatch');
+      const current = revision;
+      report('checking');
+      try {
+        const digest = await window.crypto.subtle.digest('SHA-256', await file.arrayBuffer());
+        const hex = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('');
+        if (current === revision) report(hex === sha256 ? 'match' : 'mismatch');
+      } catch {
+        if (current === revision) report('error');
+      }
+    }
+    picker.addEventListener('click', () => input.click());
+    input.addEventListener('change', () => {
+      check(input.files[0]);
+      input.value = '';
+    });
+    picker.addEventListener('dragover', event => {
+      event.preventDefault();
+      picker.classList.add('ngw-over');
+    });
+    picker.addEventListener('dragleave', () => picker.classList.remove('ngw-over'));
+    picker.addEventListener('drop', event => {
+      event.preventDefault();
+      picker.classList.remove('ngw-over');
+      check(event.dataTransfer.files[0]);
+    });
+  }
+
+  const glyph = path => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`;
+  const arrow = glyph('M5 12h14m-6-6 6 6-6 6');
+  const dialogContent = `
+    <div class="ngw-top">
+      <div class="ngw-stars" aria-hidden="true"></div>
+      <div class="ngw-illustration" aria-hidden="true">
+        <img src="/windows-folder.svg" alt="" width="270" height="200">
+        <img src="/shield.svg" alt="" width="55" height="55">
+      </div>
+      <button type="button" class="ngw-close" aria-label="Close installation guide" autofocus>${glyph('M6 6l12 12M6 18 18 6')}</button>
+      <div class="ngw-os">${icon} Windows 10 &amp; 11 <i></i> 64-bit</div>
+      <h2 id="ngw-title">Install Nogoon</h2>
+      <div class="ngw-file">${glyph('M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4')} ${installer}</div>
+    </div>
+    <div class="ngw-steps">
+      <ol>
+        <li>
+          <h3>Find your download</h3>
+          <p>Press <kbd>Ctrl</kbd> + <kbd>J</kbd> to check progress or open your <b>Downloads</b> folder.</p>
+          <div class="ngw-note">
+            ${glyph('M12 2 3.5 5.5V11c0 5 3.5 8.5 8.5 11 5-2.5 8.5-6 8.5-11V5.5L12 2Zm0 9v5m0-9v.3')}
+            <div><b>Seeing “Windows protected your PC”?</b>
+              <p>This installer isn’t digitally signed. Compare your file with our GitHub release before opening it.</p>
+            </div>
+            <button type="button" class="ngw-check">Check file ${arrow}</button>
+          </div>
+        </li>
+        <li>
+          <h3>Open the installer</h3>
+          <p>Double-click <b>${installer}</b> and follow the setup wizard.</p>
+          <details>
+            <summary>Why does Nogoon need admin access? ${glyph('m6 9 6 6 6-6')}</summary>
+            <p>Windows asks for permission to install Nogoon and to apply the block. The block changes DNS settings, the hosts file and browser policies. The free block restores your settings after 72 hours.</p>
+          </details>
+        </li>
+        <li>
+          <h3>Start your free block</h3>
+          <p>Save your work first. Nogoon may close your browser.<br>In the app, choose <b>Block 72 hours (free)</b>.</p>
+        </li>
+      </ol>
+    </div>
+    <div class="ngw-verify ph-no-capture" hidden>
+      <button type="button" class="ngw-back">${glyph('M19 12H5m6-6-6 6 6 6')} Back to installation</button>
+      <h3>Does your copy match?</h3>
+      <p>Choose your installer to compare it with <a href="${release}" target="_blank" rel="noopener noreferrer">Nogoon ${version} on GitHub ↗</a>. Your browser checks the file on this device. Nothing is uploaded.</p>
+      <input class="ngw-input ph-no-capture" type="file" accept=".exe" hidden>
+      <button class="ngw-picker" type="button">
+        ${glyph('M2 7V5a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7Zm6 6h8m-4-4v8')}
+        <span class="ngw-choose">Choose installer</span>
+        <span>or drop the .exe file here</span>
+      </button>
+      <p class="ngw-status" role="status" aria-live="polite"></p>
+      <details>
+        <summary>Show expected SHA-256 ${glyph('m6 9 6 6 6-6')}</summary>
+        <code>${sha256}</code>
+      </details>
+      <p class="ngw-info"><a href="https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/" target="_blank" rel="noopener noreferrer">Microsoft Defender SmartScreen</a> can warn about unfamiliar apps. This version is unsigned, so Windows can’t verify the publisher. If Windows blocks the file or you’re unsure, stop and contact support.</p>
+    </div>
+    <div class="ngw-bottom">
+      <a class="ngw-retry" href="/api/windows?action=download">${glyph('M3 11a9 9 0 1 1 2 7M3 4v7h7')} Download again</a>
+      <a href="mailto:support@nogoon.io">${glyph('M3 14v-2a9 9 0 0 1 18 0v5q0 4-5 4h-3M3 11h4v7H5a2 2 0 0 1-2-2v-5Zm18 0h-4v7h2a2 2 0 0 0 2-2v-5Z')} 24/7 support<span>support@nogoon.io</span></a>
+    </div>`;
+
+  function showHelp(button, startWithCheck = false) {
+    if (!document.body || document.querySelector('dialog.ngw')) return;
+    const dialog = document.createElement('dialog');
+    if (!dialog.showModal) return;
+    dialog.className = 'ngw';
+    dialog.setAttribute('aria-labelledby', 'ngw-title');
+    dialog.innerHTML = dialogContent;
+    const steps = dialog.querySelector('.ngw-steps');
+    const verify = dialog.querySelector('.ngw-verify');
+    const check = dialog.querySelector('.ngw-check');
+    const back = dialog.querySelector('.ngw-back');
+    const opened = Date.now();
+    function switchView(checking) {
+      steps.hidden = checking;
+      verify.hidden = !checking;
+      dialog.querySelector('#ngw-title').textContent = checking ? 'Check your file' : 'Install Nogoon';
+      dialog.scrollTop = 0;
+      (checking ? back : check).focus({ preventScroll: true });
+    }
+    fileChecker(dialog);
+    check.addEventListener('click', () => switchView(true));
+    back.addEventListener('click', () => switchView(false));
+    dialog.querySelector('.ngw-retry').addEventListener('click', () => {
+      send('download_click', { location: 'windows_help_retry' });
+      send('windows_help_retry');
+      if (!verify.hidden) switchView(false);
+    });
+    dialog.querySelector('.ngw-close').addEventListener('click', () => dialog.close('button'));
+    dialog.addEventListener('click', event => {
+      if (event.target !== dialog) return;
+      const r = dialog.getBoundingClientRect();
+      if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close('backdrop');
+    });
+    dialog.addEventListener('close', () => {
+      dialog.remove();
+      button.focus({ preventScroll: true });
+      send('windows_help_closed', { how: dialog.returnValue || 'escape', seconds: Math.round((Date.now() - opened) / 1000) });
+    });
+    document.body.appendChild(dialog);
+    dialog.showModal();
+    if (startWithCheck) switchView(true);
+    send('windows_help_shown', { source: startWithCheck ? 'check_file' : 'download' });
+  }
+
+  if (installPage) {
+    // The standalone page already records both download events inline.
+    const download = document.querySelector('main a.button');
+    const check = document.querySelector('[data-check-file]');
+    download.addEventListener('click', () => showHelp(download));
+    if (typeof document.createElement('dialog').showModal === 'function') {
+      check.hidden = false;
+      check.addEventListener('click', () => showHelp(check, true));
+    }
+    return;
+  }
+
+  if (buttons.length && document.head) {
+    const css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = '/windows-help.css';
+    document.head.appendChild(css);
+  }
   const downloadLabel = 'Download for Windows Free';
   buttons.forEach(button => {
     button.href = '/api/windows?action=download';
@@ -27,7 +221,8 @@
       button.innerHTML = icon + ' <span>' + downloadLabel + '</span>';
     }
     button.addEventListener('click', () => {
-      if (typeof window.track === 'function') window.track('windows_download_requested', { os: 'win', version: '0.2.1' });
+      send('windows_download_requested');
+      showHelp(button);
     });
   });
   const first = buttons[0];
