@@ -115,7 +115,7 @@ export default async function handler(req, res) {
                 ? "One-time licence key to enter in order to block permanently. No subscription. No app to manage. Just enter it once and it's done for good."
                 : "One-time setup. Block it permanently on macOS & Windows. No subscription. No app to manage. Just execute a script and it's done.",
               images: [isApp
-                ? 'https://nogoon.io/license-key-buy.png'
+                ? 'https://nogoon.io/license-key-buy.png?v=2'
                 : 'https://nogoon.io/page-success.png'],
             },
             unit_amount: isTest ? 100 : 900, // $1.00 in test, $9.00 in prod
