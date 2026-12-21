@@ -1269,6 +1269,7 @@ body > #faq .faq-q:focus-visible { outline:2px solid var(--blue); outline-offset
     gtag('config', 'G-0TPCRYPNQT');
   </script>
   <script src="/ph.js" defer></script>
+  <script src="/journey.js" defer></script>
   <!-- Hotjar Tracking Code for nogoon -->
   <script>
     (function(h,o,t,j,a,r){
@@ -1536,6 +1537,7 @@ body > #faq .faq-q:focus-visible { outline:2px solid var(--blue); outline-offset
     function track(name, data) {
       const payload = Object.assign({ product: 'app' }, data || {});
       if (window.va) window.va('event', { name, data: payload });
+      if (window.ngWebContext) Object.assign(payload, window.ngWebContext(name, payload));
       if (typeof gtag === 'function') gtag('event', name, payload);
     }
 

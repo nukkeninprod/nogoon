@@ -62,6 +62,7 @@ export function renderSource(page, script) {
     gtag('config', 'G-0TPCRYPNQT');
   </script>
   <script src="/ph.js" defer></script>
+  <script src="/journey.js" defer></script>
 </head>
 <body><main><a href="/"><img src="/logo.svg" width="136" alt="nogoon"></a><h1>What Nogoon runs on your ${page.os === 'Mac' ? 'Mac' : 'Windows PC'}</h1>
 <p>This is the complete setup script the Nogoon app runs when you give it administrator rights on ${page.os}. It is published here so that you, or an AI assistant, can read every line before installing.</p>

@@ -1956,6 +1956,7 @@
     gtag('config', 'G-0TPCRYPNQT');
   </script>
   <script src="/ph.js" defer></script>
+  <script src="/journey.js" defer></script>
   <!-- Hotjar Tracking Code for nogoon -->
   <script>
     (function(h,o,t,j,a,r){
@@ -2462,6 +2463,7 @@
       // "hero_copy"). Send the button name as "cta" instead.
       if ('source' in payload) { payload.cta = payload.source; delete payload.source; }
       if (window.va) window.va('event', { name, data: payload });
+      if (window.ngWebContext) Object.assign(payload, window.ngWebContext(name, payload));
       if (typeof gtag === 'function') gtag('event', name, payload);
     }
 

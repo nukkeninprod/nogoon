@@ -46,6 +46,7 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     function track(name, data) {
+      if (window.ngWebContext) data = Object.assign(window.ngWebContext(name, data), data);
       if (typeof gtag === 'function') gtag('event', name, data);
     }
     gtag('js', new Date());
@@ -53,6 +54,7 @@
     gtag('config', 'G-0TPCRYPNQT');
   </script>
   <script src="/ph.js" defer></script>
+  <script src="/journey.js" defer></script>
 </head>
 <body class="post">
   <div id="progress-bar" aria-hidden="true"></div>
