@@ -2645,8 +2645,8 @@ body > #faq .faq-q:focus-visible { outline:2px solid var(--blue); outline-offset
       if (typeof gtag === 'function') gtag('event', name, payload);
     }
 
-    // Fire once per page load — denominator for conversion rate
-    track('product_view');
+    // Wait for the deferred analytics bridge and entry context.
+    document.addEventListener('DOMContentLoaded', () => track('product_view'), { once: true });
 
     // Reddit Lead conversion: fired once per session on first download click.
     // Download = strongest signal of intent on the app variant.

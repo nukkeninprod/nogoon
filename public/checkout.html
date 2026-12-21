@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="/checkout.css">
   <script>
     // Remove the app handoff before loading analytics. Refresh keeps the same order.
-    if (location.hash) history.replaceState({ order: location.hash.slice(1) }, '', location.pathname);
+    if (location.hash) history.replaceState({ order: location.hash.slice(1), fromApp: true }, '', location.pathname);
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     function track(name, data) {
@@ -57,7 +57,7 @@
       <button class="paybtn" disabled hidden>Pay</button>
     </form>
   </div>
-  <p id="error" role="alert"></p>
+  <p id="error" class="ph-no-capture" role="alert"></p>
   <button class="paybtn" id="recover" hidden>Continue on Stripe</button>
   <div class="legal">Powered by <strong>stripe</strong> · <a href="/terms.html" target="_blank" rel="noopener">Terms</a> · <a href="/privacy.html" target="_blank" rel="noopener">Privacy</a></div>
 </div></section>

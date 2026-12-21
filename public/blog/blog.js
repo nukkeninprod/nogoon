@@ -70,6 +70,7 @@
   function library() {
     const search = document.querySelector('.search');
     const input = search.querySelector('input');
+    search.classList.add('ph-no-capture');
     const filters = document.querySelector('.topics');
     const count = document.querySelector('.count');
     const more = document.querySelector('.more');
@@ -97,6 +98,7 @@
     let selected = Object.hasOwn(topics, location.hash.slice(1)) ? location.hash.slice(1) : 'all';
     const page = 9;
     let limit = page + 1;
+    let searchTimer;
     const buttons = new Map();
     for (const [key, name] of Object.entries({ all: 'All articles', ...topics })) {
       const button = document.createElement('button');
@@ -106,6 +108,7 @@
         if (key !== selected && typeof window.ngWebEvent === 'function') {
           window.ngWebEvent('blog_filter', { topic: key });
         }
+        clearTimeout(searchTimer);
         selected = key;
         history.replaceState(null, '', key === 'all' ? location.pathname + location.search : '#' + key);
         update();
@@ -133,9 +136,18 @@
       more.hidden = total <= limit;
       empty.hidden = total !== 0;
       if (firstNew) firstNew.focus({ preventScroll: true });
+      return total;
     }
     more.addEventListener('click', () => { limit += page; update(true); });
-    input.addEventListener('input', () => update());
+    input.addEventListener('input', () => {
+      clearTimeout(searchTimer);
+      const total = update();
+      if (!input.value.trim()) return;
+      // Count a pause in typing, never the reader's search terms.
+      searchTimer = setTimeout(() => {
+        window.ngWebEvent?.('blog_search', { result_count: total, has_results: total > 0 });
+      }, 800);
+    });
     document.addEventListener('keydown', event => {
       if (event.key === '/' && !event.ctrlKey && !event.metaKey && !event.altKey && event.target !== input) {
         event.preventDefault();
@@ -155,6 +167,7 @@
   function reader() {
     const topic = topicFor(location.pathname.split('/').pop());
     const category = document.querySelector('.topic');
+    category.dataset.topic = topic;
     category.textContent = topics[topic];
     category.href = '/blog/#' + topic;
     for (const table of document.querySelectorAll('.comp-table')) {
@@ -198,6 +211,32 @@
     });
     let ticking = false;
     let current = -1;
+    // Both conditions must be true. Passing the midpoint instantly, or
+    // opening an article in a background tab, does not count as engagement.
+    const prose = document.querySelector('.prose');
+    let halfway = false;
+    let engaged = false;
+    let remaining = 30000;
+    let since;
+    let readingTimer;
+    function reportReading() {
+      if (!engaged && !document.hidden && halfway && remaining <= 0) {
+        engaged = true;
+        window.ngWebEvent?.('article_engaged');
+        document.removeEventListener('visibilitychange', readingTime);
+      }
+    }
+    function readingTime() {
+      clearTimeout(readingTimer);
+      if (since !== undefined) remaining -= performance.now() - since;
+      since = undefined;
+      if (document.hidden) return;
+      if (remaining <= 0) return reportReading();
+      since = performance.now();
+      readingTimer = setTimeout(readingTime, Math.ceil(remaining));
+    }
+    document.addEventListener('visibilitychange', readingTime);
+    readingTime();
     function scroll() {
       if (ticking) return;
       ticking = true;
@@ -207,6 +246,11 @@
         const progress = max > 0 ? Math.max(0, Math.min(scrollY / max, 1)) : 0;
         bar.style.transform = 'scaleX(' + progress + ')';
         trial.hidden = progress < 0.5;
+        if (!halfway && !document.hidden && prose) {
+          const rect = prose.getBoundingClientRect();
+          halfway = rect.height > 0 && rect.top + rect.height / 2 <= innerHeight;
+          if (halfway) reportReading();
+        }
         const index = headings.findLastIndex(h => h.getBoundingClientRect().top <= 130);
         if (index !== current) {
           links[current]?.removeAttribute('aria-current');
@@ -220,14 +264,35 @@
     scroll();
   }
 
+  function positionOf(a) {
+    if (a.closest('.finder')) return 'guide';
+    if (a.matches('.cta-btn-primary')) return 'bottom';
+    if (a.matches('.mobile-trial')) return 'mobile';
+    if (a.closest('header')) return 'header';
+    return a.closest('.rail') ? 'sidebar' : 'article';
+  }
+  const actionLinks = 'a[href*="nogoon.io"], a.cta-btn, a.cta-btn-primary';
+  const isHome = a => ['nogoon.io', 'www.nogoon.io'].includes(a.hostname) && a.pathname === '/';
+  if (window.IntersectionObserver) {
+    const seen = new Set();
+    const observer = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting, intersectionRatio } of entries) {
+        if (!isIntersecting || intersectionRatio < 0.5) continue;
+        observer.unobserve(target);
+        const position = positionOf(target);
+        if (seen.has(position)) continue;
+        seen.add(position);
+        window.ngWebEvent?.('blog_cta_view', { cta_position: position });
+      }
+    }, { threshold: 0.5 });
+    document.querySelectorAll(actionLinks).forEach(a => { if (isHome(a)) observer.observe(a); });
+  }
+
   document.addEventListener('click', event => {
-    const a = event.target.closest('a[href*="nogoon.io"], a.cta-btn, a.cta-btn-primary');
-    if (!a || !['nogoon.io', 'www.nogoon.io'].includes(a.hostname) || a.pathname !== '/' || typeof track !== 'function') return;
+    const a = event.target.closest(actionLinks);
+    if (!a || !isHome(a) || typeof track !== 'function') return;
     if (a.matches('[onclick*="track("]')) return;
-    const position = a.matches('.cta-btn-primary') ? 'bottom' : a.closest('header') ? 'header' : 'article';
-    track('click_blog_cta', {
-      href: a.getAttribute('href').split(/[?#]/)[0], text: a.textContent.trim().slice(0, 60), cta_position: position
-    });
+    track('click_blog_cta', { href: '/', cta_position: positionOf(a) });
   });
   if (document.querySelector('.post-list')) library();
   else reader();
