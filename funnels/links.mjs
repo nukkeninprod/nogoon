@@ -176,6 +176,7 @@ const blog = {
   'porn-blocker-without-pause-button': ['block-porn-from-yourself', 'cold-turkey-alternative', 'porn-blocker'],
   'quit-porn-benefits': ['effects-of-porn', 'quit-porn', 'nofap'],
   'quit-porn-forever': ['quit-porn', 'block-porn-permanently', 'nofap'],
+  'is-gooning-bad-for-you-how-to-quit': ['how-to-stop-gooning', 'stop-gooning', 'porn-addiction-test'],
   'the-easy-peasy-way-to-quit-porn': ['quit-porn', 'nofap', 'quit-porn-app'],
 };
 
