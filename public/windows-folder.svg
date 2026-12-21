@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 200" fill="none">
+  <defs>
+    <linearGradient id="spine" x2=".8" y2="1">
+      <stop stop-color="#bffbff"/><stop offset=".23" stop-color="#42d4ff"/><stop offset=".6" stop-color="#1166ec"/><stop offset="1" stop-color="#042180"/>
+    </linearGradient>
+    <linearGradient id="back" x2="0" y2="1">
+      <stop stop-color="#459fff"/><stop offset=".24" stop-color="#1557d5"/><stop offset="1" stop-color="#04194b"/>
+    </linearGradient>
+    <linearGradient id="paper" x2=".15" y2="1">
+      <stop stop-color="white"/><stop offset=".45" stop-color="#e3f7ff"/><stop offset="1" stop-color="#78b8f9"/>
+    </linearGradient>
+    <linearGradient id="rim" x2=".35" y2="1">
+      <stop stop-color="white"/><stop offset=".34" stop-color="#74f6ff"/><stop offset=".7" stop-color="#198dff"/><stop offset="1" stop-color="#2a63ec"/>
+    </linearGradient>
+    <linearGradient id="face" x1=".16" x2=".68" y2="1">
+      <stop stop-color="#69e8ff"/><stop offset=".32" stop-color="#249eff"/><stop offset=".78" stop-color="#114ce6"/><stop offset="1" stop-color="#112991"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2=".8" y2=".6">
+      <stop stop-color="#f8ffff" stop-opacity=".76"/><stop offset="1" stop-color="#67e8ff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="edge" x2=".8" y2="1">
+      <stop stop-color="#8efaff"/><stop offset=".56" stop-color="#3ba9ff"/><stop offset="1" stop-color="#1643b4"/>
+    </linearGradient>
+    <path id="folder" d="M56 77C56 69 62 63 71 63H125Q131 63 136 58L146 48Q150 44 156 44H220C229 44 233 50 231 58L208 148Q205 161 191 161H55C43 161 39 155 42 143Z"/>
+  </defs>
+  <g transform="rotate(-10 135 100)">
+    <path d="M42 145 29 44Q27 28 43 28H89Q96 28 101 33L111 43H196Q208 43 208 57L208 146Q206 164 190 164H57Q44 164 42 145Z" fill="url(#spine)" stroke="#539bff"/>
+    <path d="M45 145 32 45Q30 31 44 31H89Q94 31 99 36L110 47H194Q203 47 204 58L205 145Q203 160 189 160H57Q47 160 45 145Z" fill="url(#back)"/>
+    <path d="M39 54Q40 46 49 46H191V142H54Z" fill="#065ed9" stroke="#50eeff"/>
+    <g transform="translate(52 32) rotate(3 82 48)">
+      <rect x="1" y="7" width="147" height="104" rx="8" fill="#5483cc"/>
+      <rect width="146" height="106" rx="8" fill="url(#paper)" stroke="#c3eaff" stroke-width="2"/>
+      <path d="M8 16H137M12 22H127" stroke="#a9c8ee" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <rect x="64" y="36" width="147" height="107" rx="9" fill="url(#paper)" stroke="#fff" stroke-width="2"/>
+    <path d="M75 48H122M75 54H113" stroke="#9bc5f9" stroke-width="3" stroke-linecap="round"/>
+    <use href="#folder" y="5" fill="#0b278c" stroke="#0a49bd" stroke-width="2"/>
+    <use href="#folder" y="3" fill="url(#edge)"/>
+    <use href="#folder" fill="url(#face)" stroke="url(#rim)" stroke-width="2.5"/>
+    <path d="M57 78Q59 65 71 65H125Q133 65 138 59L147 50Q150 46 157 46H219Q230 46 229 55C166 61 113 141 43 151Z" fill="url(#shine)"/>
+    <path d="M45 151Q44 157 56 158H190Q202 158 205 147L227 62" stroke="#7cfaff" stroke-opacity=".44" stroke-width="1.5"/>
+    <path d="M61 70H121" stroke="white" stroke-linecap="round" opacity=".65"/>
+  </g>
+</svg>
