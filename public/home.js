@@ -126,37 +126,105 @@
   });
 })();
 
-// Keep the story buttons in sync with touch, keyboard and window resizing.
+// Rotate the actual reviews so the last and first can share the same frame.
 (() => {
-  const row = document.getElementById('story-row');
-  if (!row) return;
-  const nav = document.querySelector('#stories .story-nav');
-  const [prev, next] = nav.querySelectorAll('button');
-  const count = nav.querySelector('span');
-  const cards = [...row.children];
+  const section = document.getElementById('stories');
+  if (!section) return;
+  const row = section.querySelector('.story-row');
+  const reviews = [...row.children];
+  const nav = section.querySelector('.story-nav');
+  const [prev, next, playback] = nav.querySelectorAll('button');
+  const status = nav.querySelector('.story-status');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let step = 0;
-  let current = 0;
-  function update() {
-    if (nav.hidden || step !== cards[1].offsetLeft - cards[0].offsetLeft) return;
-    current = Math.max(0, Math.min(cards.length - 1, Math.round(row.scrollLeft / step)));
-    prev.disabled = current === 0;
-    next.disabled = current === cards.length - 1;
-    const value = (current + 1) + ' / ' + cards.length;
-    if (count.textContent !== value) count.textContent = value;
+  const dots = reviews.map(() => document.createElement('span'));
+  nav.querySelector('.story-dots').append(...dots);
+  let inView = false;
+  let paused = reduced.matches;
+  let hovering = false;
+  let touch = null;
+  let timer, slide;
+
+  function schedule() {
+    clearTimeout(timer);
+    if (paused || !inView || document.hidden || hovering || touch || slide) return;
+    timer = setTimeout(() => move(1, true), 8000);
   }
-  function show(index) {
-    row.scrollTo({ left: index * step, behavior: reduced.matches ? 'instant' : 'smooth' });
+
+  function setPaused(value) {
+    paused = value;
+    playback.classList.toggle('paused', paused);
+    playback.setAttribute('aria-label', paused ? 'Play reviews' : 'Pause reviews');
+    schedule();
   }
-  prev.addEventListener('click', () => show(current - 1));
-  next.addEventListener('click', () => show(current + 1));
-  row.addEventListener('scroll', update, { passive:true });
-  new ResizeObserver(() => {
-    step = cards[1].offsetLeft - cards[0].offsetLeft;
-    nav.hidden = !step || row.scrollWidth <= row.clientWidth;
-    if (nav.hidden) return;
-    // Rotation changes the distance between cards. Keep the same story centered.
-    row.scrollTo({ left: current * step, behavior:'instant' });
-    update();
-  }).observe(row);
+
+  function update(announce = false) {
+    const visible = Number(getComputedStyle(row).getPropertyValue('--visible'));
+    const index = reviews.indexOf(row.firstElementChild);
+    dots.forEach((dot, i) => dot.classList.toggle('current', i === index));
+    [...row.children].forEach((review, i) => review.setAttribute('aria-hidden', i >= visible));
+    status.textContent = announce ? 'Review ' + (index + 1) + ' of ' + reviews.length : '';
+  }
+
+  function move(direction, automatic = false) {
+    if (slide) return;
+    clearTimeout(timer);
+    if (direction < 0) row.prepend(row.lastElementChild);
+    function finish() {
+      if (direction > 0) row.append(row.firstElementChild);
+      slide = null;
+      update(!automatic);
+      schedule();
+    }
+    if (reduced.matches || !row.animate) return finish();
+    slide = row.animate(
+      [{ transform: 'translateX(0)' }, { transform: 'translateX(calc(-1 * var(--step)))' }],
+      { direction: direction > 0 ? 'normal' : 'reverse', duration: automatic ? 740 : 460, easing: 'cubic-bezier(.22,.7,.21,1)' }
+    );
+    slide.onfinish = finish;
+  }
+
+  row.classList.add('is-ready');
+  section.setAttribute('aria-roledescription', 'carousel');
+  nav.hidden = false;
+  setPaused(paused);
+  update();
+  prev.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
+  playback.addEventListener('click', () => setPaused(!paused));
+  nav.addEventListener('focusin', e => {
+    if (e.target.matches(':focus-visible')) setPaused(true);
+  });
+  nav.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      move(e.key === 'ArrowLeft' ? -1 : 1);
+    }
+  });
+
+  row.addEventListener('pointerenter', e => {
+    if (e.pointerType === 'mouse') { hovering = true; schedule(); }
+  });
+  row.addEventListener('pointerleave', () => { hovering = false; schedule(); });
+  row.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse' || !e.isPrimary) return;
+    touch = e;
+    row.setPointerCapture(e.pointerId);
+    schedule();
+  });
+  row.addEventListener('pointerup', e => {
+    if (!touch || e.pointerId !== touch.pointerId) return;
+    const dx = e.clientX - touch.clientX;
+    const dy = e.clientY - touch.clientY;
+    touch = null;
+    if (Math.abs(dx) > Math.max(36, Math.abs(dy))) move(dx < 0 ? 1 : -1);
+    schedule();
+  });
+  row.addEventListener('pointercancel', () => { touch = null; schedule(); });
+  reduced.addEventListener('change', () => { if (reduced.matches) setPaused(true); });
+  document.addEventListener('visibilitychange', schedule);
+  new ResizeObserver(() => update()).observe(row);
+  new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting && entry.intersectionRatio >= .25;
+    schedule();
+  }, { threshold: .25 }).observe(row);
 })();
