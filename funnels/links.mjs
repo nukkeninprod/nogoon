@@ -114,6 +114,7 @@ for (const file of otherPages) {
 
 // ── Blog articles ───────────────────────────────────────────────────────────
 const blog = {
+  'is-nogoon-worth-it': ['free-porn-blocker', 'porn-blocker-dns', 'porn-blocker-without-subscription'],
   'porn-blocker-prices-compared': ['porn-blocker-without-subscription', 'best-porn-blocker', 'covenant-eyes-alternative'],
   'how-to-help-someone-with-porn-addiction': ['quit-porn', 'porn-addiction-test', 'block-porn-from-yourself'],
   'husband-watches-porn-couples': ['quit-porn', 'porn-addiction-test', 'block-porn-from-yourself'],
