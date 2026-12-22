@@ -3,35 +3,35 @@
 // with public/index.html, wizard/src and scripts/setup.sh.
 export const sharedFaq = {
   undo: {
-    q: 'Can I undo it when the urge hits?',
-    a: 'The free trial reverts on its own after 72 hours. The permanent version is locked at the system level: the app has no off switch, and reversing it takes real terminal knowledge. That friction is the point: by the time you would have worked out how to undo it, the urge has usually passed.',
+    q: 'Can I change the settings later?',
+    a: 'Yes. The temporary block ends after 72 hours. The ongoing option has no in-app pause or automatic expiry. An administrator can change the computer settings. Closing the app alone leaves them in place.',
   },
   safe: {
-    q: 'Is it safe? What does the app actually do?',
-    a: 'With your administrator approval it sets your DNS to CleanBrowsing’s adult content filter, adds adult sites to your system hosts blocklist, and forces SafeSearch on Google and Bing. The app sends installation outcomes to help us improve reliability; it does not collect your browsing history.',
+    q: 'What does the desktop app change?',
+    a: 'With your approval, it configures CleanBrowsing’s Adult Filter, adds known adult domains to the hosts file and sets SafeSearch for Google and Bing. The app reports installation outcomes without collecting your browsing history. The DNS service processes domain lookups.',
   },
   slow: {
-    q: 'Will it slow my computer or break YouTube, Netflix or games?',
-    a: 'No. You can close the app once the block is on. There is no VPN and nothing filtering your traffic in the background. It changes system DNS settings and one text file. Only adult sites are blocked; everything else works as before.',
+    q: 'Will my usual websites and apps still work?',
+    a: 'You can close the app after setup. Filters can sometimes restrict a legitimate site. Check the services you rely on, including work sign-ins, games and streaming, before choosing an ongoing block.',
   },
   phone: {
-    q: 'What about my phone?',
-    a: 'nogoon works on Mac and Windows computers. For an iPhone there is a free profile at nogoon.io/ios; on Android, use the Digital Wellbeing settings.',
+    q: 'Does the desktop setup cover my phone?',
+    a: 'The desktop app changes settings only on the Mac or Windows PC you configure. Set up your phone separately using the free method and check the apps you use there.',
   },
   browsers: {
-    q: 'Does it work in every browser, and in private windows?',
-    a: 'Yes. The block sits in the system itself (DNS and the hosts file), not in a browser, so Chrome, Safari, Firefox, Edge and Brave are all covered, incognito and private windows included.',
+    q: 'Does the filter work in a private window?',
+    a: 'Private browsing alone leaves system settings in place. Coverage depends on how each browser looks up site addresses. Check a regular window and a private one in every browser you use.',
   },
   vpn: {
-    q: 'Does it still work with a VPN?',
-    a: 'The hosts file block works even with a VPN on. The DNS filter works when the VPN is off. For full coverage, set your VPN’s own DNS to a family-safe filter too.',
+    q: 'Does using a VPN affect the filter?',
+    a: 'A VPN may provide a different DNS service. The local domain list stays on the computer, but coverage can vary. Check the setup on your usual network with the VPN connected.',
   },
   price: {
-    q: 'What does it cost?',
-    a: 'The trial is free for 72 hours and you can start it as often as you like. The permanent version is $9, paid once from inside the app. No subscription and no account.',
+    q: 'What does Nogoon cost?',
+    a: 'The method and the software are free, including the 72-hour and ongoing blocks. The only paid option is a $99 one-on-one video call. The founder spends 60 minutes guiding you through the same free setup on your devices.',
   },
   social: {
-    q: 'Can it also block Reddit or X?',
-    a: 'Not yet. The app uses its built-in adult-site blocklist; optional blocking of Reddit, Twitter/X and Tumblr is not included in this version.',
+    q: 'Can it filter individual posts on Reddit or X?',
+    a: 'A domain filter cannot reliably separate individual posts on a shared platform. Review the content controls in the account or app you use. The desktop tool has no optional whole-site switch for Reddit, X or Tumblr.',
   },
 };

@@ -1,119 +1,53 @@
-// Local test for the one-time script delivery flow
-// Usage: STRIPE_SECRET_KEY=sk_test_... node test-local.js
+// Local preview only. Never create payments or touch historical orders here.
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { extname, resolve, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import checkout from './api/checkout.js';
 
-import Stripe from 'stripe';
-import http from 'http';
-import { readFileSync } from 'fs';
-import { join, dirname } from 'path';
-import { fileURLToPath } from 'url';
+const root = fileURLToPath(new URL('./public/', import.meta.url));
+const types = {
+  '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript',
+  '.json': 'application/json', '.md': 'text/markdown', '.txt': 'text/plain',
+  '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp',
+  '.jpg': 'image/jpeg', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.mp4': 'video/mp4',
+};
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
-
-// Import the handler logic inline
-async function handleCheckout(req, res) {
+export async function preview(req, res) {
+  res.setHeader('Cache-Control', 'no-store');
   try {
-    let price;
-    const prices = await stripe.prices.list({ limit: 5, active: true });
-    const existing = prices.data.find(p => p.unit_amount === 2900 && p.currency === 'usd');
-
-    if (existing) {
-      price = existing;
-    } else {
-      const product = await stripe.products.create({ name: 'nogoon.io — Permanent Porn Block' });
-      price = await stripe.prices.create({
-        product: product.id,
-        unit_amount: 2900,
-        currency: 'usd',
+    let path = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
+    if (path === '/api/checkout') {
+      return checkout(req, {
+        setHeader: res.setHeader.bind(res),
+        status(code) { res.statusCode = code; return this; },
+        json(data) {
+          res.setHeader('Content-Type', 'application/json');
+          res.end(JSON.stringify({ ...data, url: '/free' }));
+        },
+        redirect(code) { res.writeHead(code, { Location: '/free' }); res.end(); },
       });
     }
-
-    const session = await stripe.checkout.sessions.create({
-      payment_method_types: ['card'],
-      line_items: [{ price: price.id, quantity: 1 }],
-      mode: 'payment',
-      success_url: 'http://localhost:3456/success?session_id={CHECKOUT_SESSION_ID}',
-      cancel_url: 'http://localhost:3456/#buy',
-    });
-
-    res.writeHead(303, { Location: session.url });
-    res.end();
-    console.log(`→ Checkout session created, redirecting to Stripe...`);
-  } catch (err) {
-    console.error('Checkout error:', err.message);
-    res.writeHead(500, { 'Content-Type': 'text/plain' });
-    res.end('Failed to create checkout session');
+    if (path.startsWith('/api/')) {
+      res.writeHead(404, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify({ error: 'API disabled in local preview' }));
+    }
+    if (path === '/checkout' || path === '/checkout.html') path = '/free';
+    if (path.endsWith('/')) path += 'index';
+    if (!extname(path)) path += '.html';
+    const file = resolve(root, '.' + path);
+    if (!file.startsWith(resolve(root) + sep)) throw new Error('Invalid path');
+    const body = await readFile(file);
+    res.writeHead(200, { 'Content-Type': types[extname(file)] || 'application/octet-stream' });
+    res.end(body);
+  } catch {
+    res.writeHead(404);
+    res.end('Not found');
   }
 }
 
-async function handleGo(req, res) {
-  const url = new URL(req.url, 'http://localhost');
-  const sessionId = url.searchParams.get('s');
-  const os = url.searchParams.get('os') || 'mac';
-
-  if (!sessionId) {
-    res.writeHead(400, { 'Content-Type': 'text/plain' });
-    res.end('# Error: missing session ID\nexit 1\n');
-    return;
-  }
-
-  try {
-    const session = await stripe.checkout.sessions.retrieve(sessionId);
-
-    if (session.payment_status !== 'paid') {
-      res.writeHead(403, { 'Content-Type': 'text/plain' });
-      res.end('# Error: payment not completed\nexit 1\n');
-      return;
-    }
-
-    const paymentIntentId = session.payment_intent;
-    const paymentIntent = await stripe.paymentIntents.retrieve(paymentIntentId);
-
-    if (paymentIntent.metadata?.redeemed === 'true') {
-      res.writeHead(403, { 'Content-Type': 'text/plain' });
-      res.end('# Error: this link has already been used.\n# Each purchase generates a single-use link.\nexit 1\n');
-      return;
-    }
-
-    await stripe.paymentIntents.update(paymentIntentId, {
-      metadata: { redeemed: 'true' },
-    });
-
-    const filename = os === 'win' ? 'go.ps1' : 'go.sh';
-    const script = readFileSync(join(__dirname, 'public', filename), 'utf-8');
-
-    res.writeHead(200, { 'Content-Type': 'text/plain', 'Cache-Control': 'no-store' });
-    res.end(script);
-    console.log(`✓ Script delivered (${filename}) — session marked as redeemed`);
-  } catch (err) {
-    console.error('Error:', err.message);
-    res.writeHead(403, { 'Content-Type': 'text/plain' });
-    res.end('# Error: ' + err.message + '\nexit 1\n');
-  }
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  createServer(preview).listen(3456, '127.0.0.1', () => {
+    console.log('Free local preview at http://127.0.0.1:3456/ · payments disabled');
+  });
 }
-
-// Serve static files + API
-const server = http.createServer(async (req, res) => {
-  if (req.url.startsWith('/api/checkout')) {
-    await handleCheckout(req, res);
-  } else if (req.url.startsWith('/api/go')) {
-    await handleGo(req, res);
-  } else if (req.url.startsWith('/success')) {
-    const html = readFileSync(join(__dirname, 'public', 'success.html'), 'utf-8');
-    res.writeHead(200, { 'Content-Type': 'text/html' });
-    res.end(html);
-  } else {
-    res.writeHead(200, { 'Content-Type': 'text/html' });
-    res.end(readFileSync(join(__dirname, 'public', 'index.html'), 'utf-8'));
-  }
-});
-
-server.listen(3456, () => {
-  console.log('\n🚀 Local test server running on http://localhost:3456');
-  console.log('');
-  console.log('  → Open http://localhost:3456 in your browser');
-  console.log('  → Click "Buy permanent block"');
-  console.log('  → Use card: 4242 4242 4242 4242');
-  console.log('  → Any future date, any CVC, any zip');
-  console.log('  → After payment, you\'ll land on /success with your command\n');
-});

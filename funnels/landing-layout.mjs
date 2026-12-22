@@ -29,7 +29,7 @@ export function landingLayout(home, esc) {
     return `${nav}    <h1><span class="lead">${esc(page.h1)}</span> <span class="highlight">${esc(page.h1Highlight)}</span></h1>
     <p class="subtitle">${esc(page.subtitle)}</p>
 ${heroAction}
-    <div class="hero-product" role="group" aria-label="Free for 72 hours. Then $9 once.">
+    <div class="hero-product" role="group" aria-label="Free app and complete setup guide.">
 ${license}
 ${disk}    </div>
 ${jump}  </div>
@@ -57,7 +57,7 @@ ${sections.join('\n')}
   }
 
   function install(page, standalone) {
-    const copy = page.midText || 'The block lifts automatically after 72 hours. Repeat it for free or pay $9 once to keep it on.';
+    const copy = page.midText || 'Choose timed or ongoing filtering. Both are free.';
     const content = trial.replace(/<h2>[\s\S]*?<\/h2>\s*<p>[\s\S]*?<\/p>/,
       () => `<h2>${esc(page.midTitle)}</h2>\n            <p>${esc(copy)}</p>`);
     return standalone ? content : content.replaceAll("location:'section_install'", "location:'mid'");

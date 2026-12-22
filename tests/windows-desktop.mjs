@@ -26,7 +26,7 @@ async function start() {
       if (value.includes('/api/checkout?')) return { json: async () => ({ url: 'https://checkout.stripe.com/c/pay/cs_test_nogoon_ci', sessionId: 'cs_test_nogoon_ci' }) };
       if (value.includes('/api/activate')) {
         const key = options.method === 'POST' ? JSON.parse(options.body).key : new URL(value).searchParams.get('key');
-        const ok = key === 'NGON-AAAA-BBBB-CCCC';
+        const ok = key === 'NGON-AAAA-BBBB-CCCC' || key === 'NGON-FREE-FREE-FREE';
         if (ok && options.method === 'POST') globalThis.__licenseConsumed = true;
         return { json: async () => ({ ok, ...(ok ? {} : { error: 'Invalid test license' }) }) };
       }
@@ -41,7 +41,7 @@ async function start() {
 async function done(page, permanent) {
   await page.waitForFunction(() => ['screen-done', 'screen-error'].some(id => !document.getElementById(id).classList.contains('hidden')), null, { timeout: 120000 });
   if (await page.locator('#screen-error').isVisible()) throw new Error(await page.locator('#error-msg').innerText());
-  assert.equal((await page.locator('#done-title').innerText()).includes('permanently'), permanent);
+  assert.equal((await page.locator('#done-title').innerText()).includes('Ongoing'), permanent);
 }
 try {
   execFileSync(installer, ['/S', `/D=${installDir}`], { env, stdio: 'pipe', timeout: 120000 });
@@ -71,7 +71,8 @@ try {
   await page.screenshot({ path: path.join(out, 'windows-permanent.png') });
   await app.close(); app = null; cleanup();
   page = await start(); await page.locator('#btn-permanent').click();
-  await page.locator('#license-key-input').fill('NGON-AAAA-BBBB-CCCC');
+  assert.equal(await page.locator('#license-key-input').inputValue(), 'NGON-FREE-FREE-FREE');
+  assert.equal(await app.evaluate(() => globalThis.__checkoutURL), undefined);
   page.once('dialog', dialog => dialog.accept()); await page.locator('#btn-activate').click(); await done(page, true);
   assert.equal((await page.evaluate(() => window.nogoon.checkState())).state, 'permanent');
   console.log('PASS: packaged NSIS install, real UI, cancel, free install, restart, invalid license, free -> permanent, direct permanent. Payment service mocked.');

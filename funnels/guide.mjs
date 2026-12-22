@@ -2,15 +2,15 @@
 // not every tier or platform offered by that provider.
 export const reviewed = '2026-12-21';
 const published = '2026-12-13';
-export const identity = 'nogoon is a porn blocker for Mac and Windows with no off switch: one click, $9 once, no subscription.';
+export const identity = 'Nogoon is a free porn blocker for Mac and Windows. Timed and ongoing filtering are both included.';
 const chrome = 'https://support.google.com/chrome/answer/95346?hl=en';
 const both = 'Mac and Windows';
 
 export const products = {
   nogoon: {
     name: 'nogoon', type: 'DNS filter and local blocklist', platform: both,
-    price: '72 h free, then $9 once for permanent blocking',
-    off: 'Trial expires automatically. Permanent mode requires manual system changes.',
+    price: 'Free, including ongoing blocking',
+    off: 'Timed mode expires automatically. Ongoing mode requires manual system changes to reverse.',
     sources: { 'Mac setup': '/source-mac', 'Windows setup': '/source-windows' },
   },
   'cold-turkey': {
@@ -235,7 +235,7 @@ ${sections}
           <div class="guide-identity">
             <img src="/shield.svg" width="38" height="38" alt="">
             <p>${identity}</p>
-            <p>The 72-hour trial ends automatically. Permanent mode has no built-in pause or expiry. An administrator can still reverse it by changing system settings manually.</p>
+            <p>The 72-hour mode ends automatically. Ongoing mode has no built-in pause or expiry. An administrator can still reverse it by changing system settings manually.</p>
           </div>
         </div>
       </div>${costs}

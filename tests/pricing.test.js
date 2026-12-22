@@ -17,16 +17,22 @@ test('The home and guide headers link to Pricing in the shared navigation', () =
   assert.ok(read('public/sitemap.xml').includes('<loc>https://nogoon.io/pricing</loc>'));
 });
 
-test('Pricing shows the live one-time offer and trial', () => {
-  assert.ok(pricing.includes('data-once="9"'));
-  assert.ok(pricing.includes('free for 72 hours'));
+test('Pricing shows the free desktop offer and only paid service', () => {
+  assert.ok(pricing.includes('data-once="0"'));
+  assert.ok(pricing.includes('href="/session"'));
+  assert.ok(pricing.includes('60-minute call with the founder for $99 USD'));
+  assert.doesNotMatch(pricing, /\$9\b/);
   assert.doesNotMatch(pricing, /\$29\b|price-toggle/i);
 });
 
 test('the 30-day guarantee starts at purchase and gives a direct refund contact', () => {
   const terms = read('public/terms.html');
   assert.match(terms, /id="refunds"/);
-  for (const html of [terms, pricing, read('public/index.html')]) {
+  for (const file of ['public/session.html', 'public/pricing.html']) {
+    assert.ok(read(file).includes('href="/terms.html#refunds"'));
+  }
+  assert.ok(read('public/success.html').includes('href="/terms.html#refunds"'));
+  for (const html of [terms]) {
     const content = html.split('<footer')[0];
     assert.match(content, /30-day money-back guarantee/i);
     assert.match(content, /within 30 days of purchase/i);

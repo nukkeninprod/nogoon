@@ -45,7 +45,7 @@
       "name": "How do I block porn on my iPhone for free?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Turn on Screen Time, then Content & Privacy Restrictions > App Store, Media, Web & Games > Web Content > Limit Adult Websites, and set a Screen Time passcode. For a second layer, install a free family DNS profile so adult domains are blocked in every app."
+        "text": "Turn on Screen Time, then Content & Privacy Restrictions > App Store, Media, Web & Games > Web Content > Limit Adult Websites, and set a Screen Time passcode. For a second layer, install a free family DNS profile. Test your usual apps and browsers."
       }
     },
     {
@@ -69,7 +69,7 @@
       "name": "Does private browsing get around a phone porn filter?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Not a DNS filter. Private DNS on Android and a DNS profile on iPhone apply to the whole phone, so private and incognito tabs are filtered too. A VPN app with its own DNS can get around it, though."
+        "text": "Private windows that use the system DNS are generally filtered too. Check the browser and any VPN settings because a separate resolver can change what gets filtered."
       }
     },
     {
@@ -77,7 +77,7 @@
       "name": "Does nogoon work on phones?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. nogoon is a desktop app for Mac and Windows. For iPhone, use the free DNS profile on our iOS page. nogoon does not cover Android; use Private DNS and Digital Wellbeing instead."
+        "text": "The Nogoon desktop app runs on Mac and Windows. Our free method also covers iPhone setup, including a DNS profile. On Android, you can use Private DNS and Digital Wellbeing."
       }
     }
   ]
@@ -145,8 +145,8 @@
         <a href="https://nogoon.io" class="mobile-trial" hidden>Try Nogoon Free</a>
         <div id="sticky-cta">
           <img src="/shield.svg" alt="" width="34" height="36">
-          <span>Ready to block permanently?</span>
-          <a href="https://nogoon.io">Get Nogoon — $9 once</a>
+          <span>Ready to set up a block?</span>
+          <a href="https://nogoon.io">Get Nogoon Free</a>
         </div>
       </aside>
 
@@ -190,7 +190,7 @@
 
     <h3>Method 2: a free DNS profile for iPhone</h3>
 
-    <p>Screen Time's filter works on websites. A DNS filter works one layer lower: when any app on the phone asks for the address of a known adult domain, the answer is refused, so the page never loads. Our <a href="/ios">free iPhone DNS profile</a> installs in about 30 seconds and uses Cloudflare's family resolver (1.1.1.3) over encrypted DNS. It applies across browsers and apps, in private tabs, on Wi-Fi and on cellular data, with no account and nothing to pay.</p>
+    <p>Screen Time filters websites. A DNS filter can also stop apps from finding the addresses of known adult domains. The <a href="/ios">free iPhone DNS profile</a> uses Cloudflare’s family resolver (1.1.1.3) over encrypted DNS. Test it on Wi-Fi and cellular data, including in private tabs and any apps with separate network settings.</p>
 
     <ol>
       <li>Open the <a href="/ios">iPhone profile page</a> in Safari and tap the install button, then <strong>Allow</strong>.</li>
@@ -289,9 +289,9 @@
 
     <h2>Don't forget your computer</h2>
 
-    <p>Blocking the phone and leaving the laptop open just moves the problem across the room. That's where nogoon comes in. It's a desktop app for Mac and Windows (not for phones): with your administrator password it sets your system DNS to CleanBrowsing's adult filter, adds adult sites to the hosts file and forces SafeSearch on Google and Bing, in every browser including private windows. You can try it free for 72 hours, and that block lifts by itself. The permanent block is a one-time $9 payment with no off switch and no pause button in the app; undoing it means changing system settings by hand. Our page on how to <a href="/block-porn-from-yourself">block porn from yourself</a> explains why that kind of friction matters more than willpower.</p>
+    <p>If you use a laptop too, check it separately. Nogoon’s free desktop blocker sets up CleanBrowsing’s adult filter, adds known adult sites to the hosts file and configures Google and Bing SafeSearch on Mac or Windows. An administrator can reverse those changes. The guide to <a href="/block-porn-from-yourself">blocking porn from yourself</a> explains how account permissions can make the filter harder to change on impulse.</p>
 
-    <p class="action"><a href="https://nogoon.io" class="cta-btn">Block porn on your computer free for 72 hours</a></p>
+    <p class="action"><a href="https://nogoon.io" class="cta-btn">Block porn on your computer for free</a></p>
 
     <div class="verdict">
       <p><strong>Bottom line:</strong> you can block porn on any phone for free with tools that are already built in: Screen Time and a DNS profile on iPhone, Private DNS on Android. What makes it hold is who controls the passcode and whether your computer is covered too.</p>
@@ -300,7 +300,7 @@
     <h2>Frequently asked questions</h2>
 
     <h3>How do I block porn on my iPhone for free?</h3>
-    <p>Turn on Screen Time, then Content &amp; Privacy Restrictions &gt; App Store, Media, Web &amp; Games &gt; Web Content &gt; Limit Adult Websites, and set a Screen Time passcode. For a second layer, install a free family DNS profile so adult domains are blocked in every app.</p>
+    <p>Turn on Screen Time, then Content &amp; Privacy Restrictions &gt; App Store, Media, Web &amp; Games &gt; Web Content &gt; Limit Adult Websites, and set a Screen Time passcode. For a second layer, install a free family DNS profile. Test your usual apps and browsers.</p>
 
     <h3>How do I block porn on Android without an app?</h3>
     <p>Use Private DNS. Open Settings, search for "Private DNS", choose "Private DNS provider hostname" and enter a family filter such as family.cloudflare-dns.com or adult-filter-dns.cleanbrowsing.org. It works on Android 9 and later, on Wi-Fi and mobile data.</p>
@@ -309,15 +309,15 @@
     <p>Not in the sense of a block nobody can remove: whoever controls the phone's settings can undo it. You can make it much harder to undo in a weak moment by letting someone you trust hold the Screen Time passcode, or by using a supervised account on a child's phone.</p>
 
     <h3>Does private browsing get around a phone porn filter?</h3>
-    <p>Not a DNS filter. Private DNS on Android and a DNS profile on iPhone apply to the whole phone, so private and incognito tabs are filtered too. A VPN app with its own DNS can get around it, though.</p>
+    <p>Private windows that use the system DNS are generally filtered too. Check the browser and any VPN settings because a separate resolver can change what gets filtered.</p>
 
     <h3>Does nogoon work on phones?</h3>
-    <p>No. nogoon is a desktop app for Mac and Windows. For iPhone, use the free DNS profile on our iOS page. nogoon does not cover Android; use Private DNS and Digital Wellbeing instead.</p>
+    <p>The Nogoon desktop app runs on Mac and Windows. Our free method also covers iPhone setup, including a DNS profile. On Android, you can use Private DNS and Digital Wellbeing.</p>
 
     <div class="success-cta">
       <h3>Phone done? Now close the laptop loophole</h3>
-      <p>Block porn on your Mac or PC free for 72 hours. Keep it on for $9, paid once. No account, no subscription.</p>
-      <a href="https://nogoon.io" class="cta-btn-primary">Try Nogoon for 72 Hours Free</a>
+      <p>Set up the free blocker on your Mac or PC. No account or subscription required.</p>
+      <a href="https://nogoon.io" class="cta-btn-primary">Get Nogoon Free</a>
     </div>
 
     <!-- funnel-links:start -->
@@ -345,20 +345,20 @@
       <img src="/logo.svg" alt="Nogoon" width="608" height="134" loading="lazy">
     </a>
     <div class="offer-links">
-      <a href="/terms.html#refunds" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'refunds'})">30-day money-back guarantee</a>
-      <a href="mailto:support@nogoon.io" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'contact'})">24/7 support</a>
+      <a href="/method" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'method'})">The free method</a>
+      <a href="mailto:support@nogoon.io" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'contact'})">Contact support</a>
     </div>
     <nav class="footer-dir" aria-label="nogoon pages">
       <details open>
         <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 3.5 5v6c0 5 4 9 8.5 11 4.5-2 8.5-6 8.5-11V5Z M8.5 11.5l2.4 2.4 4.7-5"/></svg>Block porn</summary>
-        <a href="/block-porn-permanently" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'block-porn-permanently'})">Block porn permanently</a>
+        <a href="/block-porn-permanently" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'block-porn-permanently'})">Can a block be permanent?</a>
         <a href="/block-porn-from-yourself" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'block-porn-from-yourself'})">Block porn from yourself</a>
         <a href="/porn-blocker" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'porn-blocker'})">Porn blocker</a>
         <a href="/best-porn-blocker" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'best-porn-blocker'})">Best porn blocker</a>
         <a href="/free-porn-blocker" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'free-porn-blocker'})">Free porn blocker</a>
         <a href="/porn-blocker-without-subscription" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'porn-blocker-without-subscription'})">Blockers without a subscription</a>
-        <a href="/porn-blocker-you-cant-turn-off" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'porn-blocker-you-cant-turn-off'})">Blockers you can’t turn off</a>
-        <a href="/remove-porn-forever" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'remove-porn-forever'})">Remove porn forever</a>
+        <a href="/porn-blocker-you-cant-turn-off" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'porn-blocker-you-cant-turn-off'})">Blockers with pause and removal controls</a>
+        <a href="/remove-porn-forever" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'remove-porn-forever'})">Remove saved porn and filter sites</a>
       </details>
       <details open>
         <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1M6 21h5m-2-4v4 M16 9h4a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z M17.6 18h.8"/></svg>Device guides</summary>
@@ -401,6 +401,8 @@
     <div class="footer-base">
       <small>&copy; 2026 Nogoon Technologies Inc. All&nbsp;rights&nbsp;reserved.</small>
       <nav class="footer-links" aria-label="Footer links">
+        <a href="/session">1:1 setup</a>
+        <a href="/free">Free key</a>
         <a href="/about" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'about'})">About</a>
         <a href="/blog" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'blog'})">Blog</a>
         <a href="/privacy.html" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'privacy'})">Privacy Policy</a>

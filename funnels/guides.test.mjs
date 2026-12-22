@@ -64,7 +64,7 @@ const questions = {
   ],
 };
 const sentences = s => s.match(/[.!?](?=\s|$)/g)?.length || 0;
-const identity = 'nogoon is a porn blocker for Mac and Windows with no off switch: one click, $9 once, no subscription.';
+const identity = 'Nogoon is a free porn blocker for Mac and Windows. Timed and ongoing filtering are both included.';
 
 for (const [slug, targets] of Object.entries(questions)) {
   test(slug + ' compares the same products and answers in HTML and JSON-LD', () => {
@@ -101,7 +101,7 @@ for (const [slug, targets] of Object.entries(questions)) {
       const visible = html.replaceAll('&amp;', '&');
       assert.ok(visible.includes('>' + question + '</button>') && visible.includes('<p>' + answer + '</p>'));
       if (question === 'Can a DNS filter be bypassed?') {
-        assert.equal(answer, 'Yes, it can be changed in the same setting.');
+        assert.match(answer, /^Yes\. .*VPN.*DNS service/);
       } else assert.ok([2, 3].includes(sentences(answer)));
     }
     if (slug === 'free-porn-blocker') {
@@ -124,15 +124,17 @@ test('the first data column answers the buying question beside the pinned produc
     const html = page(slug);
     assert.ok(html.includes('<th scope="col">Product</th><th scope="col">' + column + '</th>'));
     assert.deepEqual([...html.matchAll(/<th scope="row">([^<]+)/g)].map(m => m[1]), products);
-    assert.ok(html.includes('Permanent mode requires manual system changes.'));
+    assert.ok(html.includes('Ongoing mode requires manual system changes to reverse.'));
     assert.ok(html.includes('<link rel="canonical" href="https://nogoon.io/' + slug + '">'));
     assert.ok(html.includes('<meta name="robots" content="index, follow">'));
   }
 });
 
-test('annual comparison separates monthly arithmetic from published annual prices', () => {
-  const section = page(cost).split('<h2>What does a subscription cost over a year?</h2>')[1].split('<h2>')[0];
-  for (const amount of [19 * 12, 209, (8.33 * 12).toFixed(2), 99.99, 9]) assert.ok(section.includes('$' + amount));
+test('comparison distinguishes subscription providers from the optional session', () => {
+  const section = page(cost).split('<h2>What does a subscription add?</h2>')[1].split('<h2>')[0];
+  assert.match(section, /software are free, including the ongoing block/);
+  assert.match(section, /\$99 one-on-one video call/);
+  assert.doesNotMatch(section, /\$9\b/);
   for (const host of ['www.covenanteyes.com', 'canopy.us', 'support.canopy.us']) {
     assert.ok(section.includes('href="https://' + host + '/'));
   }
@@ -184,7 +186,7 @@ test('the setup guides keep the offer before a five-column table and link each r
     const html = body(slug);
     const hero = html.split('<main>')[0];
     assert.match(hero, /class="cta download-btn".*download_click.*hero/);
-    assert.ok(hero.includes('Free for 72 hours. Then $9 once.'));
+    assert.ok(hero.includes('Free app and complete setup guide.'));
     assert.equal(html.match(/track\('download_click'/g).length, 3);
     assert.deepEqual([...html.matchAll(/<th scope="col">([^<]+)<\/th>/g)].map(m => m[1]),
       ['Option', 'Cost', 'Setup time', 'What it covers', 'What undoes it']);
@@ -198,7 +200,7 @@ test('the setup guides keep the offer before a five-column table and link each r
       assert.match(section, /<h2>.+<\/h2>[\s\S]+?<ol>[\s\S]+?<\/ol>\s*<div class="guide-links"><a href="(?:https:\/\/|\/source-|\/porn-blocker-dns)/);
     }
     assert.equal(targets.size, rows.length);
-    assert.ok(html.includes('Permanent mode requires manual system changes.'));
+    assert.ok(html.includes('Ongoing mode requires manual system changes to reverse.'));
     assert.doesNotMatch(html, /terminal knowledge|two clicks|press Remove|locked at the system level|every blocker has an off button/i);
   }
 });

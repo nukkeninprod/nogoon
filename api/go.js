@@ -17,6 +17,12 @@ export default async function handler(req, res) {
     // Verify with Stripe
     const session = await stripe.checkout.sessions.retrieve(sessionId);
 
+    // Keep service payments out of the one-time script redemption flow.
+    if (session.metadata?.kind === 'setup_session') {
+      res.status(403).send('# Error: not a software order\nexit 1\n');
+      return;
+    }
+
     // Check payment succeeded
     if (session.payment_status !== 'paid') {
       res.status(403).send('# Error: payment not completed\nexit 1\n');
@@ -33,15 +39,14 @@ export default async function handler(req, res) {
       return;
     }
 
-    // Mark as redeemed on the payment intent
-    await stripe.paymentIntents.update(paymentIntentId, {
-      metadata: { redeemed: 'true' },
-    });
-
-    // Serve the correct script
+    // Ensure delivery is possible before consuming a historical link.
     const filename = os === 'win' ? 'go.ps1' : 'go.sh';
     const scriptPath = join(process.cwd(), 'public', filename);
     const script = readFileSync(scriptPath, 'utf-8');
+
+    await stripe.paymentIntents.update(paymentIntentId, {
+      metadata: { redeemed: 'true' },
+    });
 
     res.setHeader('Content-Type', 'text/plain; charset=utf-8');
     res.setHeader('Cache-Control', 'no-store');

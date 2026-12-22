@@ -9,7 +9,7 @@ const root = new URL('../public/', import.meta.url);
 const read = file => readFileSync(new URL(file, root), 'utf8');
 const footer = html => html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/)?.[0];
 const privateScreens = new Set(['reply.html', 'success.html', 'checkout.html', 'windows-stats.html']);
-const files = ['', 'blog/'].flatMap(dir => readdirSync(new URL(dir, root))
+const files = ['', 'blog/', 'method/'].flatMap(dir => readdirSync(new URL(dir, root))
   .filter(name => name.endsWith('.html')).map(name => dir + name))
   .filter(file => !privateScreens.has(file));
 
@@ -68,6 +68,17 @@ test('offer links are available from the footer, download heroes and purchase co
   const checkOffer = (section, file) => {
     const links = section.match(/<div class="offer-links">([\s\S]*?)<\/div>/)?.[1];
     assert.ok(links, file);
+    if (file !== 'success') {
+      if (section.startsWith('<footer')) {
+        assert.match(links, /href="\/method"/, file);
+        assert.match(links, /href="mailto:support@nogoon.io"/, file);
+        assert.ok(section.includes('href="/session"'), file);
+      } else {
+        assert.ok(links.includes('href="/free"'), file);
+        assert.match(links, /href="(?:\/method|mailto:support@nogoon.io)"/, file);
+      }
+      return;
+    }
     assert.match(links, /href="\/terms\.html#refunds"[^>]*>30-day money-back guarantee<\/a>/, file);
     assert.match(links, /href="mailto:support@nogoon.io"[^>]*>24\/7 support<\/a>/, file);
   };

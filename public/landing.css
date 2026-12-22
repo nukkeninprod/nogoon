@@ -1291,3 +1291,19 @@
 @keyframes confirm-list { 0%, 64% { opacity: 0; translate: -5cqw 0; } 69%, 100% { opacity: 1; translate: none; } }
 
 .landing .faq-a a { color: #1056b9; text-underline-offset: .18em; }
+
+/* The free method sits between the reader stories and the original demos. */
+.landing .hero .subtitle a { color:#b9f4ff; text-decoration:underline; text-decoration-color:#8dd9fa73; text-underline-offset:.2em }
+.hero-license .offer-links a:hover,.landing .hero .subtitle a:hover {color:white}
+.landing .hero-terms {font-size:.93em}
+.landing .hero-license .offer-links {gap:1em}
+.ng-intro {display:grid;grid-template-columns:1.04fr 1fr;gap:8%;align-items:center;margin:0 auto;padding-block:clamp(60px,8vw,116px);border-bottom:1px solid #dce5f2;text-align:left;color:#0c162b}
+.ng-intro h2 {font:790 clamp(36px,4vw,56px)/1.07 Inter,sans-serif;letter-spacing:-.06em;margin:19px 0}
+.ng-intro p {font:450 clamp(17px,1.35vw,20px)/1.58 Inter,sans-serif;letter-spacing:-.02em;color:#435778;margin-bottom:20px}
+.ng-intro a {font-weight:680;letter-spacing:-.025em;color:#1158de;text-decoration:none}
+.ng-routes a {display:flex;align-items:center;gap:17px;border-bottom:1px solid #dbe5f4;padding:22px 4px;color:#0d1832;font-size:clamp(17px,1.7vw,22px)}
+.ng-routes small {color:#185dde;font:600 13px ui-monospace,monospace;width:24px}
+.ng-routes span {margin-left:auto;font-size:.81em;color:#185dde;white-space:nowrap;transition:transform .2s}
+.ng-routes a:hover span {transform:translateX(4px)}
+.ng-routes a:hover {color:#185dde}
+@media(max-width:800px){.ng-intro {grid-template-columns:1fr;gap:22px;width:88%}.ng-routes a {padding:17px 0;gap:10px}.hero-license .offer-links a{white-space:nowrap}}

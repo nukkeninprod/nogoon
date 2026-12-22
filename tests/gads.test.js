@@ -473,39 +473,16 @@ test('attr: the ad click is stored in a cookie and survives a later visit withou
   assert.equal(decodeCookie(third).wbraid, 'WBRAID1');
 });
 
-test('checkout: click IDs reach Stripe metadata, the cookie wins over the IP record', async () => {
-  const fakeStripe = 'class Stripe { constructor() { this.checkout = { sessions: { create: async (params) => { globalThis.__gadsCheckoutParams = params; return { id: "cs_test_x", url: "https://checkout.stripe.com/c/pay/cs_test_x" }; } } }; } }';
-  const handler = await loadHandler('../api/checkout.js', [
-    ["import Stripe from 'stripe';", fakeStripe],
-    ["import { Redis } from '@upstash/redis';", 'class Redis { async get() { return globalThis.__gadsIpAttr || null; } }'],
-  ]);
-  const cookie = (obj) => 'ab_home=A; ng_attr=' + Buffer.from(JSON.stringify(obj)).toString('base64url');
-  const call = async (headers) => {
-    const res = fakeRes();
-    await handler({ method: 'GET', url: '/api/checkout', query: {}, headers: { host: 'nogoon.io', 'x-forwarded-for': '1.2.3.4', ...headers } }, res);
-    assert.equal(res.code, 303);
-    return globalThis.__gadsCheckoutParams.metadata;
-  };
-
-  globalThis.__gadsIpAttr = { gclid: 'FROM_IP', utm_source: 'google' };
-  let m = await call({ cookie: cookie({ gclid: 'FROM_COOKIE', gbraid: 'GB', click_ts: '2026-12-01T00:00:00.000Z' }), 'x-vercel-ip-country': 'CA' });
-  assert.equal(m.gclid, 'FROM_COOKIE');
-  assert.equal(m.gbraid, 'GB');
-  assert.equal(m.attr_src, 'cookie');
-  assert.equal(m.country, 'CA');
-  assert.deepEqual(globalThis.__gadsCheckoutParams.payment_intent_data.metadata, m);
-
-  // No cookie (desktop app) or a cookie without an ad click: the IP record is used.
-  m = await call({});
-  assert.equal(m.gclid, 'FROM_IP');
-  assert.equal(m.attr_src, 'ip');
-  m = await call({ cookie: cookie({ referrer: 'https://bing.com/' }) });
-  assert.equal(m.gclid, 'FROM_IP');
-
-  // Nothing known: no attribution keys at all.
-  globalThis.__gadsIpAttr = null;
-  m = await call({});
-  assert.equal(m.gclid, undefined);
-  assert.equal(m.attr_src, undefined);
-  assert.equal(m.attr_ip, '1.2.3.4');
+test('the free activation handoff keeps click IDs and IP addresses out of the URL and response', async () => {
+  const { default: checkout } = await import('../api/checkout.js');
+  const attr = { gclid: 'FROM_COOKIE', gbraid: 'GB', click_ts: '2026-12-01T00:00:00.000Z' };
+  const cookie = 'ng_attr=' + Buffer.from(JSON.stringify(attr)).toString('base64url');
+  const headers = { host: 'nogoon.io', cookie, 'x-forwarded-for': '1.2.3.4', 'x-vercel-ip-country': 'CA' };
+  const web = fakeRes(), desktop = fakeRes();
+  await checkout({ method: 'GET', url: '/api/checkout', query: {}, headers }, web);
+  await checkout({ method: 'GET', url: '/api/checkout?app=1&json=1', headers }, desktop);
+  assert.equal(web.code, 303);
+  assert.equal(web.location, 'https://nogoon.io/free');
+  assert.equal(desktop.code, 200);
+  assert.deepEqual(desktop.body, { url: web.location, sessionId: 'free_desktop', free: true });
 });

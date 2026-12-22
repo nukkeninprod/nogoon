@@ -1782,3 +1782,5 @@ figcaption svg {
     padding-inline: 7px;
   }
 }
+
+.lede a, .intro-copy a, .why strong a, .trial p a, #trial p a { color:inherit; text-decoration:underline; text-underline-offset:.18em; }

@@ -15,12 +15,12 @@ export function guideLayout(home, { title, copy }) {
   const action = block('            <div class="download-btn-wrapper">', '          </div>\n          <div class="pass"', '<section id="install"');
   const disk = block('      <div class="floppy-wrap">', '        <svg class="orbit-art"').replace(/^  /gm, '');
   const hero = `${heroButton.replace(/^  /gm, '')}${prompt.replace(/^    /gm, '')}    <ul class="assurances">
-      <li>72 hours free</li>
+      <li>Full app free</li>
       <li>No account</li>
       <li>No subscription</li>
     </ul>
     <div class="offer-links">
-      <a href="/terms.html#refunds">30-day money-back guarantee</a>
+      <a href="/free">Get the free key</a>
       <a href="mailto:support@nogoon.io">24/7 support</a>
     </div>
 ${disk}      <div class="halo" aria-hidden="true"></div>
@@ -47,6 +47,8 @@ ${action.replace(/^  /gm, '')}        </div>
 `;
 
   return home.replace('<body class="landing">', '<body>')
+    .replace('href="/method" class="header-item"', 'href="#how-it-works" class="header-item"')
+    .replace('>The method</a>', '>How it works</a>').replace("label:'method'", "label:'how_it_works'")
     // Skip home-only content (reviews) between the shared hero and the guide.
     .replace(block('  <div class="page-content">', '  <main class="premium-mid"'), '  <div class="page-content">\n\n')
     .replace(block('    <div class="hero-product">', '  <!-- Stylish Netflix'), () => hero + '  </div>\n\n')

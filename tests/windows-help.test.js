@@ -77,7 +77,7 @@ test('Windows setup opens from Downloads, offers both modes, and uses the same C
     const steps = [...html.matchAll(/<li>([\s\S]*?)<\/li>/g)].slice(0, 3).map(m => m[1]);
     assert.match(steps[0], /Downloads.*double-click.*Nogoon-Setup-/);
     assert.doesNotMatch(steps[0], /Ctrl|Check file|ngw-check|<button/);
-    assert.match(steps[2], /Block permanently.*\$9 once.*Block 72 hours \(free\)/);
+    assert.match(steps[2], /Block permanently.*href="\/free">free key.*Block 72 hours \(free\)/);
     assert.match(html, /Why does Windows show this\?[\s\S]*?SmartScreen may not recognize it yet\.<\/p>[\s\S]*?Ask ChatGPT if it’s safe[\s\S]*?mailto:support@nogoon.io/);
   }
   for (const [view, scope, location] of [

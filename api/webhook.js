@@ -1,6 +1,7 @@
 import Stripe from 'stripe';
 import { Redis } from '@upstash/redis';
 import crypto from 'crypto';
+import { bookings } from '../lib/booking.js';
 import { reportPurchase } from '../lib/gads.js';
 import { track as phTrack, uuidFrom } from '../lib/posthog.js';
 
@@ -405,12 +406,36 @@ export default async function handler(req, res) {
     const rawBody = await getRawBody(req);
     event = stripe.webhooks.constructEvent(rawBody, sig, webhookSecret);
   } catch (err) {
-    console.error('Webhook signature verification failed:', err.message);
-    return res.status(400).json({ error: `Webhook error: ${err.message}` });
+    console.error('Webhook signature verification failed');
+    return res.status(400).json({ error: 'Invalid signature' });
   }
 
-  if (event.type === 'checkout.session.completed') {
-    const session = event.data.object;
+  const session = event.data.object;
+  // Personal sessions never create desktop licences or send installation
+  // commands. A delivery failure must be retried by Stripe, even after payment.
+  if (event.type.startsWith('checkout.session.') && session.metadata?.kind === 'setup_session') {
+    if (process.env.VERCEL_ENV !== 'production' || event.livemode !== true || session.livemode !== true) {
+      return res.status(403).json({ error: 'Unexpected booking environment' });
+    }
+    if (['checkout.session.completed', 'checkout.session.expired', 'checkout.session.async_payment_succeeded',
+         'checkout.session.async_payment_failed'].includes(event.type)) {
+      try {
+        const booking = await bookings({ redis, stripe }).settle(session, event.type === 'checkout.session.async_payment_failed');
+        if (booking.status === 'confirmed' && session.payment_status === 'paid') {
+          const uuid = uuidFrom('purchase:' + session.id);
+          await phTrack({ redis, distinctId: 'session:' + uuid, event: 'purchase', uuid,
+            properties: { product: 'setup_session', revenue: 99, currency: 'USD' } });
+        }
+      } catch {
+        console.error('[booking] Could not process Stripe event', event.id);
+        return res.status(500).json({ error: 'Booking not processed' });
+      }
+    }
+    return res.status(200).json({ received: true });
+  }
+
+  if ((event.type === 'checkout.session.completed' || event.type === 'checkout.session.async_payment_succeeded') &&
+      session.payment_status === 'paid') {
     const email = session.customer_details?.email;
 
     // Mark session as paid in Redis so desktop app can poll for it

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Builds the funnel landing pages: one page per search intent, all ending on
-// the same app download: a 72-hour free block, $9 once to keep it.
+// the same app download: free timed and ongoing filtering.
 //
 // template.html owns the shell and tracking. landing-layout.mjs reuses the
 // home page markup. Copy lives in pages-*.mjs and permanent.mjs.
@@ -9,6 +9,7 @@
 //
 // Usage: node funnels/build.mjs   (then: npm run sitemap)
 import fs from 'node:fs';
+import { buildMethod } from "./method.mjs";
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renderComparison } from './compare.mjs';
@@ -252,3 +253,5 @@ for (const p of pages) {
 if (added) fs.writeFileSync(vercelPath, JSON.stringify(vercel, null, 2) + '\n');
 
 console.log(`funnels: ${generated.length} pages written, ${added} rewrites added`);
+
+buildMethod();

@@ -45,8 +45,8 @@ const apple27 = [
 const lock = 'On macOS 27, go back to Screen Time → Passcode & Management → Lock Screen Time Settings. If someone you trust agrees to hold the code, let them enter it privately.';
 const trial = [
   'Download nogoon for the computer you administer. Open the app, choose Block 72 hours (free) and approve the system changes when prompted.',
-  'Wait for confirmation. Close the app and check that your usual work sites, sign-ins and video calls still work. The free block ends automatically after 72 hours.',
-  'Start another free block whenever you like. For continuous blocking, choose Block permanently, pay $9 once, enter the license key and select Activate. Approve the setup when prompted.',
+  'Wait for confirmation. Close the app and check that your usual work sites, sign-ins and video calls still work. The timed block ends automatically after 72 hours.',
+  'For continuous filtering, use the public key from nogoon.io/free in the ongoing mode and select Activate. Approve the setup when prompted.',
 ];
 const filter = 'By default, nogoon sets CleanBrowsing Adult Filter as the system DNS service, adds a list of adult hosts and sets Google and Bing SafeSearch. The hosts list also includes common encrypted DNS names such as mozilla.cloudflare-dns.com.';
 const searchSteps = [
@@ -211,7 +211,7 @@ function browserGuide(browser) {
     'On Mac, the setup script writes the same Firefox policy, plus DNS preferences for Chrome, Edge and Brave. The Firefox policy was added to the Mac script on December 21, 2026. A Mac app downloaded before its next release does not include it yet. The system filter and hosts entries are present either way. Check Firefox on the Mac separately before counting on DNS coverage.',
   ] : safari ? [
     'On Mac, the installer sets no separate Safari policy, adds no Safari extension and does not create a Screen Time passcode. Safari relies on the Mac’s system lookups for this form of blocking.',
-    'Use the trial to check a normal day on your Mac. Open your school or work portal, try a video meeting and check any health resources you need. A domain filter cannot tell which article on a site you meant to read.',
+    'Use timed mode to check a normal day on your Mac. Open your school or work portal, try a video meeting and check any health resources you need. A domain filter cannot tell which article on a site you meant to read.',
   ] : [
     'On Mac, the setup script writes DnsOverHttpsMode = off in the Google Chrome preferences. On Windows, it writes DnsOverHttpsMode = off under the Google Chrome machine policy. Both target Chrome’s encrypted DNS setting so Chrome can use the computer’s filtered resolver.',
     'For a check that avoids explicit sites, start with the Google and Bing SafeSearch settings in the Chrome profile you use most. Repeat the check in Incognito. This verifies the search settings only. Use the DNS provider’s own test for the filtering service.',
@@ -246,7 +246,7 @@ function browserGuide(browser) {
       [nogoon, `What nogoon does for ${browser}`,
         filter, ...policy,
         { steps: trial, sources: nogoon.sources },
-        `Permanent mode requires manual system changes. Here, permanent means the settings have no scheduled end and the app has no pause button. If you still have administrator access, you still have control of the computer. Choose based on whether you want a quick pause to be available during everyday browsing.`,
+        `Ongoing mode requires manual system changes to reverse. In this mode the settings have no scheduled end and the app has no pause button. If you still have administrator access, you still have control of the computer. Choose based on whether you want a quick pause to be available during everyday browsing.`,
       ],
     ],
   );
@@ -301,8 +301,8 @@ export const selfGuide = guide(
     [nogoon, 'nogoon for a block with no pause',
       'If a pause button is the part you keep reaching for, try a configuration that has none. With administrator approval, nogoon sets CleanBrowsing Adult Filter, adds a hosts list and configures Google and Bing SafeSearch by default.',
       { steps: trial, sources: nogoon.sources },
-      'Permanent mode requires manual system changes. On Mac the setup script applies a system immutable flag to the hosts file. On Windows the default setup marks the file read-only and sets access permissions. Both are protections against casual edits. An administrator still has the ability to change the computer.',
-      'A trial gives you a useful deadline for testing. Pick a stretch that includes a normal workday and the evening you most want covered. If you need uninterrupted protection, plan for the automatic end of the free period.',
+      'Ongoing mode requires manual system changes to reverse. On Mac the setup script applies a system immutable flag to the hosts file. On Windows the default setup marks the file read-only and sets access permissions. Both are protections against casual edits. An administrator still has the ability to change the computer.',
+      'Timed mode gives you a useful deadline for testing. Pick a stretch that includes a normal workday and the evening you most want covered. If you need uninterrupted protection, plan for the automatic end of the timer.',
     ],
     [accounts, 'A standard account for everyday use',
       'Keep a working administrator login for maintenance and account recovery. A separate account creates a second decision before a system change. It cannot protect a preference your daily account is already allowed to edit.',

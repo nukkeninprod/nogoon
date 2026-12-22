@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>How to Permanently Block Porn on Your Computer (Mac and Windows) — nogoon</title>
+  <title>How to Block Porn on Your Computer for the Long Term (Mac and Windows) — nogoon</title>
   <meta name="description" content="Combine a computer filter, free DNS and a standard account on Mac or Windows. See which settings survive restarts and who can change each rule.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://nogoon.io/blog/how-to-block-porn-forever">
 
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://nogoon.io/blog/how-to-block-porn-forever">
-  <meta property="og:title" content="How to Permanently Block Porn on Your Computer (Mac and Windows)">
+  <meta property="og:title" content="How to Block Porn on Your Computer for the Long Term (Mac and Windows)">
   <meta property="og:description" content="Combine a computer filter, free DNS and a standard account on Mac or Windows. See which settings survive restarts and who can change each rule.">
   <meta property="og:image" content="https://nogoon.io/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +25,7 @@
   {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "How to Permanently Block Porn on Your Computer (Mac and Windows)",
+    "headline": "How to Block Porn on Your Computer for the Long Term (Mac and Windows)",
     "description": "Combine a computer filter, free DNS and a standard account on Mac or Windows. See which settings survive restarts and who can change each rule.",
     "author": {
       "@type": "Person",
@@ -63,7 +63,7 @@
       {
         "@type": "ListItem",
         "position": 3,
-        "name": "How to Permanently Block Porn on Your Computer (Mac and Windows)",
+        "name": "How to Block Porn on Your Computer for the Long Term (Mac and Windows)",
         "item": "https://nogoon.io/blog/how-to-block-porn-forever"
       }
     ]
@@ -104,7 +104,7 @@
         "name": "Does a permanent block survive a restart?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes, saved system settings such as DNS and hosts entries normally persist after a restart. Restarting does not turn a timed trial into permanent protection."
+          "text": "Saved DNS and hosts settings normally persist after a restart. Check the filter after updates or changes to your network."
         }
       },
       {
@@ -167,7 +167,7 @@
     </header>
       <div class="intro">
         <a class="topic" href="/blog/">Blog</a>
-        <h1>How to Permanently Block Porn on Your Computer <span>(Mac and Windows)</span></h1>
+        <h1>How to Block Porn on Your Computer for the Long Term <span>(Mac and Windows)</span></h1>
         <p>No computer setting is permanent for someone who keeps administrator access. For a block that lasts, combine a Mac or Windows website restriction with filtered DNS, use a standard account every day and choose a setup without a one-click pause.</p>
         <div class="meta"><time datetime="2026-12-21">Reviewed December 2026</time> · 9 min read</div>
       </div>
@@ -182,8 +182,8 @@
         <a href="https://nogoon.io" class="mobile-trial" hidden>Try Nogoon Free</a>
         <div id="sticky-cta">
           <img src="/shield.svg" alt="" width="34" height="36">
-          <span>Ready to block permanently?</span>
-          <a href="https://nogoon.io">Get Nogoon — $9 once</a>
+          <span>Ready to set up a block?</span>
+          <a href="https://nogoon.io">Get Nogoon Free</a>
         </div>
       </aside>
 
@@ -199,7 +199,7 @@
           <tr><th scope="row"><a href="#search">SafeSearch</a></th><td>$0</td><td>2 min</td><td>Google or Bing results where the setting applies. Check private sessions separately.</td><td>An authorized change to the search setting.</td></tr>
           <tr><th scope="row"><a href="#dns">Filtered DNS</a></th><td>$0</td><td>5 min</td><td>Browsers using the chosen DNS, including private windows.</td><td>A change in the same DNS setting.</td></tr>
           <tr><th scope="row"><a href="#router">Home router DNS</a></th><td>$0 on a compatible router</td><td>10–15 min</td><td>Devices using the home DNS, including private lookups.</td><td>A router administrator changes the setting.</td></tr>
-          <tr><th scope="row"><a href="#nogoon">nogoon</a></th><td>Free 72 h, then $9 once to keep</td><td>5–10 min</td><td>System DNS and hosts in regular and private windows, plus Google and Bing SafeSearch.</td><td>The free block expires. Permanent mode requires manual system changes.</td></tr>
+          <tr><th scope="row"><a href="#nogoon">Nogoon</a></th><td>Free</td><td>5–10 min</td><td>System DNS, a hosts list and SafeSearch on Google and Bing. Test regular and private windows.</td><td>An administrator can change the settings. Separate DNS services can affect coverage.</td></tr>
           <tr><th scope="row"><a href="#accounts">Standard account</a></th><td>$0</td><td>5–10 min</td><td>Limits administrative changes across browsers. No site filtering by itself.</td><td>An administrator changes account privileges.</td></tr>
           <tr><th scope="row"><a href="#screen-time">Locked Screen Time</a></th><td>$0</td><td>5–10 min</td><td>Safari restrictions on the selected Mac account. Check private coverage.</td><td>The passcode holder authorizes a change.</td></tr>
           <tr><th scope="row"><a href="#family">Family Safety</a></th><td>$0</td><td>5–10 min with a group</td><td>The member’s signed-in Edge profile and Bing. No general private-window guarantee.</td><td>The organizer changes the policy.</td></tr>
@@ -248,15 +248,15 @@
     <p class="method-docs"><a href="https://developers.cloudflare.com/1.1.1.1/setup/router/">Cloudflare · router</a> <a href="https://developers.cloudflare.com/1.1.1.1/setup/">Cloudflare · tests</a></p>
 
     <h2 id="nogoon">Apply a block with no built-in expiry</h2>
-    <p>nogoon is a porn blocker for Mac and Windows with no off switch: one click, $9 once, no subscription.</p>
+    <p>Nogoon’s method and Mac and Windows blocker are free, with no subscription.</p>
     <p>The app configures CleanBrowsing Adult Filter, adds a hosts file list and sets Google and Bing SafeSearch. A local list can cover known hostnames alongside a category maintained by the DNS provider. If you choose this option, let the app handle the computer’s DNS step. You do not need to configure a second DNS provider on the same connection first.</p>
     <ol>
-      <li>On the computer you own or manage, download <a href="https://nogoon.io">nogoon</a> for Mac or Windows. Choose <strong>Block 72 hours (free)</strong> and approve the system changes.</li>
-      <li>Wait for the confirmation screen. Close the app and check your normal routine, including any sites you depend on for work. The free setup expires automatically after 72 hours.</li>
-      <li>You can run another free block. For continuous coverage choose <strong>Block permanently</strong>, pay $9 once, then enter your license key and choose <strong>Activate</strong>. Approve the setup when prompted.</li>
+      <li>On a computer you own or manage, download <a href="https://nogoon.io">Nogoon</a> for Mac or Windows. Review the <strong>system changes</strong> and approve them if they match your plan.</li>
+      <li>Wait for confirmation, then check the browsers you rely on. Make sure ordinary sites, including any you need for work, still load.</li>
+      <li>If an older version asks for a <strong>license key</strong>, get a free key at <strong>nogoon.io/free</strong> and enter it in the app.</li>
     </ol>
-    <p class="method-docs"><a href="/source-mac">Mac setup</a> <a href="/source-windows">Windows setup</a> <a href="/pricing">Trial and price</a></p>
-    <p>Permanent mode requires manual system changes. Here, permanent means that there is no timer counting down and no pause button in the app. An administrator can still change the computer. If your goal is to take routine administration out of your own hands, account permissions matter.</p>
+    <p class="method-docs"><a href="/source-mac">Mac setup</a> <a href="/source-windows">Windows setup</a> <a href="/pricing">What’s free</a></p>
+    <p>An administrator can change DNS and hosts settings. If you want to avoid changing them on impulse, use a standard account day to day and keep a way to recover administrator access.</p>
 
     <h2 id="accounts">Use a standard account every day</h2>
     <p>Keep a working administrator account for maintenance. Check that the person responsible can sign in before you change any permissions. Use a separate standard account for daily browsing and work. A standard account can still change some personal preferences, so pair it with the specific restriction you need.</p>
@@ -296,14 +296,14 @@
     <h3>How do I block porn so I can't unblock it?</h3>
     <p>Ask someone you trust to hold the Screen Time code or manage the family policy, and use a standard account yourself. Keeping full administrator access means you still have ultimate control of the computer.</p>
     <h3>Does a permanent block survive a restart?</h3>
-    <p>Yes, saved system settings such as DNS and hosts entries normally persist after a restart. Restarting does not turn a timed trial into permanent protection.</p>
+    <p>Saved DNS and hosts settings normally persist after a restart. Check the filter after updates or changes to your network.</p>
     <h3>How do I block pornography on my computer?</h3>
     <p>Combine an adult DNS filter with a hosts list for websites you already know, or let nogoon apply both on Mac or Windows. Use a standard account for everyday browsing and keep the administrator login separate so system changes require a deliberate decision.</p>
 
     <div class="success-cta">
-      <h3>Try the full block for 72 hours</h3>
-      <p>It ends automatically. Start another free block or keep it for $9 once.</p>
-      <a href="https://nogoon.io" class="cta-btn-primary">Try Nogoon on Mac or Windows Free</a>
+      <h3>Set up your free block</h3>
+      <p>The full method and blocker are free. No subscription required.</p>
+      <a href="https://nogoon.io" class="cta-btn-primary">Get Nogoon on Mac or Windows Free</a>
     </div>
 
     <!-- funnel-links:start -->
@@ -313,7 +313,7 @@
       <a href="/porn-blocker-for-mac">Porn blocker for Mac</a>
       <a href="/porn-blocker-for-windows">Porn blocker for Windows</a>
       <a href="/porn-blocker-dns">Porn-blocking DNS</a>
-      <a href="/porn-blocker-you-cant-turn-off">Blockers you can’t turn off</a>
+      <a href="/porn-blocker-you-cant-turn-off">Blockers with pause and removal controls</a>
       <a href="/porn-blocker-without-subscription">Blockers without a subscription</a>
       <a href="/free-porn-blocker">Free porn blocker</a>
     </div>
@@ -333,20 +333,20 @@
       <img src="/logo.svg" alt="Nogoon" width="608" height="134" loading="lazy">
     </a>
     <div class="offer-links">
-      <a href="/terms.html#refunds" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'refunds'})">30-day money-back guarantee</a>
-      <a href="mailto:support@nogoon.io" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'contact'})">24/7 support</a>
+      <a href="/method" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'method'})">The free method</a>
+      <a href="mailto:support@nogoon.io" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'contact'})">Contact support</a>
     </div>
     <nav class="footer-dir" aria-label="nogoon pages">
       <details open>
         <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 3.5 5v6c0 5 4 9 8.5 11 4.5-2 8.5-6 8.5-11V5Z M8.5 11.5l2.4 2.4 4.7-5"/></svg>Block porn</summary>
-        <a href="/block-porn-permanently" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'block-porn-permanently'})">Block porn permanently</a>
+        <a href="/block-porn-permanently" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'block-porn-permanently'})">Can a block be permanent?</a>
         <a href="/block-porn-from-yourself" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'block-porn-from-yourself'})">Block porn from yourself</a>
         <a href="/porn-blocker" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'porn-blocker'})">Porn blocker</a>
         <a href="/best-porn-blocker" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'best-porn-blocker'})">Best porn blocker</a>
         <a href="/free-porn-blocker" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'free-porn-blocker'})">Free porn blocker</a>
         <a href="/porn-blocker-without-subscription" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'porn-blocker-without-subscription'})">Blockers without a subscription</a>
-        <a href="/porn-blocker-you-cant-turn-off" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'porn-blocker-you-cant-turn-off'})">Blockers you can’t turn off</a>
-        <a href="/remove-porn-forever" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'remove-porn-forever'})">Remove porn forever</a>
+        <a href="/porn-blocker-you-cant-turn-off" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'porn-blocker-you-cant-turn-off'})">Blockers with pause and removal controls</a>
+        <a href="/remove-porn-forever" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'remove-porn-forever'})">Remove saved porn and filter sites</a>
       </details>
       <details open>
         <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1M6 21h5m-2-4v4 M16 9h4a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z M17.6 18h.8"/></svg>Device guides</summary>
@@ -389,6 +389,8 @@
     <div class="footer-base">
       <small>&copy; 2026 Nogoon Technologies Inc. All&nbsp;rights&nbsp;reserved.</small>
       <nav class="footer-links" aria-label="Footer links">
+        <a href="/session">1:1 setup</a>
+        <a href="/free">Free key</a>
         <a href="/about" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'about'})">About</a>
         <a href="/blog" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'blog'})">Blog</a>
         <a href="/privacy.html" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'privacy'})">Privacy Policy</a>

@@ -167,6 +167,22 @@ test('customers are the paid, live Stripe sessions, one line per person', async 
   for (const t of json.templates) assert.doesNotMatch(t.subject + t.body, /\[|porn|goon(?!\b)/i);
 });
 
+test('video calls never add people or orders to the blocker review follow-up', async () => {
+  const callDetails = { metadata: { kind: 'setup_session' }, amount_total: 9900 };
+  const sessions = [
+    fakeSession(1, 'ada@example.com'),
+    fakeSession(2, 'ada@example.com', callDetails),
+    fakeSession(3, 'call-only@example.com', callDetails),
+  ];
+  const { call, signIn } = setup({ sessions, pageSize: 1 });
+  const { cookie } = await signIn();
+  const { json } = await call('GET', 'list', { cookie });
+  assert.equal(json.customers.length, 1);
+  assert.equal(json.customers[0].email, 'ada@example.com');
+  assert.equal(json.customers[0].purchases, 1);
+  assert.equal(json.customers[0].amount, 900);
+});
+
 test('status and notes are saved, checked, and survive a new Stripe sync', async () => {
   const sessions = [...SAMPLE_SESSIONS];
   const { call, signIn, clock } = setup({ sessions });

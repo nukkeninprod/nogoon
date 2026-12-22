@@ -8,15 +8,15 @@
   const cleanPath = path => path.replace(/\/index\.html$|\.html$|\/$/g, '') || '/';
   const page = cleanPath(location.pathname);
   const privatePages = new Set(['/reply', '/success', '/windows-stats']);
-  const publicPath = path => !privatePages.has(path) && /^\/(?:blog\/)?[a-z0-9-]*$/.test(path) && path.length <= 100;
+  const publicPath = path => !privatePages.has(path) && /^\/(?:(?:blog|method)\/)?[a-z0-9-]*$/.test(path) && path.length <= 100;
   if (!publicPath(page)) return;
   const routes = {
     '/': 'home', '/pricing': 'pricing', '/about': 'about', '/blog': 'blog',
     '/ios': 'ios', '/windows-install': 'windows_help', '/privacy': 'legal', '/terms': 'legal',
-    '/checkout': 'checkout', '/source-mac': 'source', '/source-windows': 'source',
+    '/method': 'method', '/session': 'session', '/free': 'free', '/checkout': 'checkout', '/source-mac': 'source', '/source-windows': 'source',
     '/best-porn-blocker': 'guide', '/how-to-stop-gooning': 'guide'
   };
-  const group = routes[page] || (page.startsWith('/blog/') ? 'article' : 'landing');
+  const group = routes[page] || (page.startsWith('/method/') ? 'method' : page.startsWith('/blog/') ? 'article' : 'landing');
   const articleTopic = group === 'article' && document.querySelector('.topic')?.dataset.topic;
   let ref;
   try { if (document.referrer) ref = new URL(document.referrer); } catch { /* Missing referrer */ }
@@ -46,7 +46,7 @@
   const now = Date.now();
   let last;
   try { last = JSON.parse(sessionStorage.getItem(key)); } catch { /* Storage is optional */ }
-  const returning = group === 'checkout' && ref && /(^|\.)stripe\.com$/.test(ref.hostname);
+  const returning = ['checkout', 'session'].includes(group) && ref && /(^|\.)stripe\.com$/.test(ref.hostname);
   const signal = channel();
   const fresh = last && typeof last.page === 'string' && publicPath(last.page) &&
     /^(google_ads|other_paid|organic_search|referral|direct|email|campaign|internal)$/.test(last.channel) &&
@@ -111,7 +111,7 @@
   // These are content milestones. Neither SDK needs an extra page_view.
   const views = { blog: 'blog_view', article: 'article_view', about: 'about_view',
     pricing: 'pricing_view', checkout: 'checkout_view', ios: 'ios_view',
-    windows_help: 'install_help_view', source: 'source_view' };
+    method: 'method_view', session: 'session_view', free: 'free_activation_view', windows_help: 'install_help_view', source: 'source_view' };
   if (views[group]) send(views[group]);
   if (group === 'landing' && page !== '/block-porn-permanently') send('landing_view');
 

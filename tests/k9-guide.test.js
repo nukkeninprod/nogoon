@@ -17,7 +17,7 @@ test('K9 recommendations and comparison links work without JavaScript', () => {
   for (const target of choices) assert.ok(page.includes('<div id="' + target + '" class="answer">'));
   const table = page.match(/<tbody>([\s\S]+?)<\/tbody>/)?.[1];
   assert.equal(table.match(/<tr>/g).length, 5);
-  for (const filter of ['Cloudflare for Families', 'CleanBrowsing', 'Apple Screen Time', 'Microsoft Family Safety', 'nogoon']) {
+  for (const filter of ['Cloudflare for Families', 'CleanBrowsing', 'Apple Screen Time', 'Microsoft Family Safety', 'Nogoon']) {
     assert.ok(table.includes('>' + filter + '</a>'), filter);
   }
 });
@@ -34,7 +34,7 @@ test('K9 resource note cites the canonical guide and keeps its supporting source
   }
   assert.match(page, /<code>1\.1\.1\.3<\/code><code>1\.0\.0\.3<\/code>/);
   assert.ok(page.includes('https://nudity.testcategory.com/'));
-  assert.ok(page.includes('$9 once'));
+  assert.ok(page.includes('Free blocker and method'));
 });
 
 test('K9 guide loads the blog reader before its local controls and has printable paths', () => {

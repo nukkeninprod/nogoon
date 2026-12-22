@@ -44,8 +44,8 @@ function show(name) {
 function showDone(permanent, expiresAt) {
   if (expiresAt) trialExpiresAt = expiresAt;
   if (permanent) {
-    $('done-title').textContent = 'Blocked permanently.';
-    $('done-desc').textContent = 'This block will never expire.';
+    $('done-title').textContent = 'Ongoing block active.';
+    $('done-desc').textContent = 'No timer. An admin can restore settings.';
     $('btn-permanent-2').style.display = 'none';
     $('countdown').style.display = 'none';
     $('done-shield').classList.remove('hidden');
@@ -90,16 +90,9 @@ function finishProgress(cb) {
   setTimeout(cb, 400);
 }
 
-async function startStripeCheckout() {
-  retryAction = startStripeCheckout;
-  const res = await window.nogoon.createCheckout();
-  if (!res.ok) {
-    $('error-msg').textContent = res.error || 'Could not open checkout';
-    show('error');
-    return;
-  }
-  // Stripe is now open in the browser. Show the license key entry screen.
-  $('license-key-input').value = '';
+function showFreeActivation() {
+  // Keep the existing confirmation step and the option to enter a legacy key.
+  $('license-key-input').value = 'NGON-FREE-FREE-FREE';
   $('license-error').textContent = '';
   $('license-error').classList.add('hidden');
   $('btn-activate').disabled = false;
@@ -136,7 +129,7 @@ async function activateLicenseKey() {
     }
     window.nogoon.trackEvent('license_submitted');
     show('progress');
-    startFakeProgress('Blocking permanently…');
+    startFakeProgress('Applying the ongoing block…');
     const installRes = await window.nogoon.installPermanent();
     if (!installRes.ok) {
       finishProgress(() => {
@@ -181,7 +174,7 @@ async function runFreeInstall() {
 
 async function runPermanentInstall() {
   show('progress');
-  startFakeProgress('Blocking permanently…');
+  startFakeProgress('Applying the ongoing block…');
   const res = await window.nogoon.installPermanent();
   finishProgress(() => {
     if (res.ok) showDone(true);
@@ -212,11 +205,11 @@ $('btn-retry').addEventListener('click', () => retryAction());
 
 $('btn-permanent').addEventListener('click', () => {
   window.nogoon.trackEvent('cta_clicked', { type: 'permanent' });
-  startStripeCheckout();
+  showFreeActivation();
 });
 $('btn-permanent-2').addEventListener('click', () => {
   window.nogoon.trackEvent('cta_clicked', { type: 'permanent' });
-  startStripeCheckout();
+  showFreeActivation();
 });
 
 document.querySelector('.support-link a').addEventListener('click', (e) => {
