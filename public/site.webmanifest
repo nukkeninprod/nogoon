@@ -1,7 +1,7 @@
 {
   "name": "nogoon",
   "short_name": "nogoon",
-  "description": "Free desktop blocker and the Nogoon method.",
+  "description": "Free Mac and Windows blocker and The NoGoon Method for Mac, iPhone and home Wi-Fi.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0B1120",

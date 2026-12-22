@@ -20,13 +20,28 @@ const tile = radius => svg('0 0 160 160', `<rect width="160" height="160" rx="${
   <use xlink:href="#shield" x="31" y="29"/>`);
 const png = (input, width) => execFileSync('rsvg-convert', ['-w', String(width)], { input });
 
-// Stripe downsizes the artwork for the order summary. Embed both vector originals
-// before rasterizing so even a checkout-only build uses the current brand.
-const checkout = readFileSync('brand/checkout.svg', 'utf8')
-  .replace('../public/logo.svg', 'data:image/svg+xml;base64,' + Buffer.from(logo).toString('base64'))
-  .replace('../public/shield.svg', 'data:image/svg+xml;base64,' + Buffer.from(mark).toString('base64'));
-writeFileSync('public/license-key-buy.png', png(checkout, 800));
-if (process.argv.includes('--checkout-only')) process.exit(0);
+// Keep the retired license artwork outside the published site.
+if (process.argv.includes('--checkout-only')) {
+  const checkout = readFileSync('brand/checkout.svg', 'utf8')
+    .replace('../public/logo.svg', 'data:image/svg+xml;base64,' + Buffer.from(logo).toString('base64'))
+    .replace('../public/shield.svg', 'data:image/svg+xml;base64,' + Buffer.from(mark).toString('base64'));
+  writeFileSync('brand/legacy/license-key-buy.png', png(checkout, 800));
+  process.exit(0);
+}
+
+// Render the same logo locally for the installer and share card.
+const cards = [
+  ['og-template.html', 'public/og-image.png', 1200],
+  ['og-method.html', 'public/og-method.png', 1200],
+];
+const socialOnly = process.argv.includes('--social-only');
+if (!socialOnly) cards.push(['brand/dmg.svg', 'wizard/build/dmg-background.png', 400]);
+for (const [source, output, width] of cards) {
+  const template = readFileSync(source, 'utf8').match(/<svg\b[\s\S]*<\/svg>/)[0];
+  const embedded = template.replace(/(?:\.\.\/)?public\/logo\.svg/, 'data:image/svg+xml;base64,' + Buffer.from(logo).toString('base64'));
+  writeFileSync(output, png(embedded, width));
+}
+if (socialOnly) process.exit(0);
 
 writeFileSync('public/shield.svg', mark);
 // The illustration uses a dark keyline on its off-white paper label.
@@ -70,14 +85,4 @@ try {
   execFileSync('iconutil', ['-c', 'icns', iconset, '-o', 'wizard/build/icon.icns']);
 } finally {
   rmSync(temp, { recursive: true, force: true });
-}
-
-// Render the same logo locally for the installer and share card.
-for (const [source, output, width] of [
-  ['brand/dmg.svg', 'wizard/build/dmg-background.png', 400],
-  ['og-template.html', 'public/og-image.png', 1200],
-]) {
-  const template = readFileSync(source, 'utf8').match(/<svg\b[\s\S]*<\/svg>/)[0];
-  const embedded = template.replace(/(?:\.\.\/)?public\/logo\.svg/, 'data:image/svg+xml;base64,' + Buffer.from(logo).toString('base64'));
-  writeFileSync(output, png(embedded, width));
 }

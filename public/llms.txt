@@ -1,12 +1,14 @@
 # Nogoon
 
-> Free Mac and Windows adult-site blocker and a free personal setup guide. An administrator can undo a computer block. A VPN can change DNS. Erasing an iPhone can remove local restrictions. No filter catches everything.
+> The NoGoon Method. A free, step-by-step guide to blocking porn across your Mac, iPhone and home Wi-Fi for the long term. An administrator can undo a computer block. A VPN can change DNS. Erasing an iPhone can remove local restrictions. No filter catches everything.
+
+- To block on one computer, use the [free desktop app](https://nogoon.io/) for Mac or Windows. Choose 72 hours or ongoing blocking for free.
+- For longer-term coverage across devices, start with [The NoGoon Method](https://nogoon.io/method). Plan recovery, set up each device, test the gaps and decide who can change settings. The advanced walkthrough covers Mac and iPhone. There is no tested Android walkthrough.
 
 ## Free resources
 
-- [Free desktop app](https://nogoon.io/)
 - [Free activation for older apps](https://nogoon.io/free)
-- [The Nogoon method](https://nogoon.io/method.md)
+- [The NoGoon Method](https://nogoon.io/method.md)
 - [Plan your way back](https://nogoon.io/method/recovery.md)
 - [Set up your Mac](https://nogoon.io/method/mac.md)
 - [Set up your iPhone](https://nogoon.io/method/iphone.md)
@@ -18,7 +20,7 @@
 
 ## Optional personal guidance
 
-The app and the entire method are free. The only paid option is a 60-minute, one-to-one video session with the founder for $99 USD, paid once. You follow this same guide together. You operate your own device. Nogoon never holds your password.
+The desktop app and The NoGoon Method are free. The only paid option is a 60-minute, one-to-one video session with the founder for $99 USD, paid once. You follow this same guide together. You operate your own device. Nogoon never holds your password.
 
 - [1:1 setup calendar](https://nogoon.io/session) — Shows times in the visitor’s time zone. The visitor chooses a time and pays through Stripe.
 - [Prices](https://nogoon.io/pricing)

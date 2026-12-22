@@ -1,14 +1,17 @@
-# The Nogoon method
+# The NoGoon Method
 
 https://nogoon.io/method
 
-I used ChatGPT Codex and Claude Code to set up my own Mac, two iPhones and home network from start to finish. I could undo the filter as quickly as I could install it. The biggest change for me was using a standard account and asking someone I trust to hold the separate admin password.
+A free, step-by-step guide to blocking porn across your Mac, iPhone and home Wi-Fi for the long term.
+
+- One computer: [free Mac or Windows app](https://nogoon.io/). Choose 72 hours or ongoing blocking. Both are free. [Free activation key for older apps](https://nogoon.io/free).
+- Across devices: follow the steps below. Start with recovery. Choose the chapters for your own devices, test the gaps and decide whether to involve someone you trust. The founder’s advanced walkthrough covers Mac and iPhone. No tested Android or advanced Windows walkthrough.
+
+## Why I put this together
+
+I could turn off the filter on my Mac in seconds. And even when I left it on, I still had my phone. I used ChatGPT Codex and Claude Code to work through my Mac, two iPhones and home Wi-Fi. What made the biggest difference was using a standard account every day and asking someone I trust to keep the separate admin password.
 
 An administrator can undo a computer block. A VPN can change DNS. Erasing an iPhone can remove local restrictions. No filter catches everything.
-
-The app and the entire method are free. The only paid option is a 60-minute, one-to-one video session with the founder for $99 USD, paid once. You follow this same guide together. You operate your own device. Nogoon never holds your password. [See availability](https://nogoon.io/session)
-
-The desktop app is available on [Nogoon](https://nogoon.io/). Older app builds may ask for a license. Use the [free activation key](https://nogoon.io/free). Windows has the app. The founder’s advanced setup covers Mac and iPhone. No tested Android walkthrough.
 
 ## Plan your way back
 
@@ -171,3 +174,8 @@ These are snapshots from my own devices. They measure different things and shoul
 4. **December 2026 · iPhone.** Two phones, a list of 16,289 DNS names and a separate profile targeting 114 app identifiers. No claim that all items were blocked in every app.
 
 **Check.** Use today’s tests on your own device. A past count cannot tell you whether your settings work now.
+
+
+## Optional personal guidance
+
+The desktop app and The NoGoon Method are free. The only paid option is a 60-minute, one-to-one video session with the founder for $99 USD, paid once. You follow this same guide together. You operate your own device. Nogoon never holds your password. [See availability](https://nogoon.io/session)

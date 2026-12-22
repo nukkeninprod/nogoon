@@ -100,7 +100,20 @@ p,li{color:#425778}
 #status:not(:empty){margin:18px 0;font-size:15px}
 #summary{font-weight:600;color:var(--ink)}
 .details h3:not(:first-child){margin-top:29px}
+.method-hero h1{font-size:clamp(54px,6.35vw,90px)}
+.share{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:24px;color:#c0d8f6;font-size:14px}
+.share button{font-size:14px;border:1px solid #97caff55;background:#95deff14;color:white;border-radius:20px;min-width:100px}
+.share button:hover{background:#95deff30}
+.share span{user-select:all}
+.field-note{padding-block:clamp(50px,7vw,100px);border-bottom:1px solid var(--line);align-items:start}
+.field-note h2{margin-block:15px 20px}
+.field-note p{color:#405573}
+.paths{padding-left:clamp(30px,5vw,70px);border-left:1px solid var(--line)}
+.paths h3{margin:0 0 10px;font-size:23px}
+.paths p+h3{margin-top:30px}
 @media(max-width:900px){
+ .paths{padding-left:0;border-left:0}
+ .method-hero h1{font-size:clamp(42px,14vw,76px)}
  .duo,.details,.list,.reading{grid-template-columns:1fr;gap:0}
  .duo,.details{row-gap:36px}
  .reading aside{display:none}

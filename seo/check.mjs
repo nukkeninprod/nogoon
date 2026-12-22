@@ -38,9 +38,9 @@ export function body(html) {
   return (at < 0 ? article : article.slice(at)).replace(/<!-- funnel-links:start -->[\s\S]*?<!-- funnel-links:end -->/g, ' ');
 }
 
-// Links to other nogoon pages written in the article text, outside the "Related" lists.
+// Links to other nogoon pages written in the article text, outside the shared offers and "Related" lists.
 export function bodyLinks(html, slug) {
-  const inner = body(html).replace(/<div class="related">[\s\S]*?<\/div>/g, ' ');
+  const inner = body(html).replace(/<div class="(?:related|method-cta)">[\s\S]*?<\/div>/g, ' ');
   return [...new Set([...inner.matchAll(/href="(\/[a-z][^"#?]*)"/g)].map((x) => x[1]))].filter((h) => h !== `/blog/${slug}`);
 }
 

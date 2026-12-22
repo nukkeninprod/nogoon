@@ -47,10 +47,10 @@ export default {
   </script>`,
   h1: 'Block adult sites',
   h1Highlight: 'WITHOUT A TIMER',
-  subtitle: 'Set up a free filter for your Mac or Windows PC. Ongoing mode has no automatic end date. An administrator can still change the settings.',
+  subtitle: 'Keep the free blocker on your Mac or Windows PC with no end date. For a longer-term setup across Mac, iPhone and home Wi-Fi, follow The NoGoon Method.',
   s1: {
     title: 'Start with the computer you use most',
-    text: 'Which browser do you use in the evening? If you switch between work and personal profiles, include both when you check the filter.',
+    text: 'The app filters sites across browsers on one Mac or Windows PC. An administrator can still change those settings. Check the filter in each browser profile you use.',
   },
   s2: {
     title: 'Choose how long the rule lasts',
