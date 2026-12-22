@@ -22,7 +22,7 @@
   <style>
     *{margin:0;padding:0;box-sizing:border-box}
     html{scroll-behavior:smooth}
-    :root{--bg:#0B1120;--card:#111827;--border:rgba(161,234,251,.15);--text:#fafafa;--muted:#94a3b8;--accent:#00555A;--accent-glow:rgba(0,85,90,.25);--blue:#A1EAFB;--green:#22c55e}
+    :root{--bg:#0B1120;--card:#111827;--border:rgba(161,234,251,.15);--text:#fafafa;--muted:#c0d0e8;--accent:#145bea;--accent-glow:rgba(17,97,225,.42);--blue:#a1eafb;--green:#83ecff}
     body{font-family:'Inter',-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 
     /* ── Glow ── */
@@ -39,13 +39,17 @@
     main{max-width:640px;margin:0 auto;padding:1rem 1.5rem 4rem;position:relative;z-index:1}
 
     h1{font-size:clamp(1.8rem,5vw,2.4rem);font-weight:800;line-height:1.15;letter-spacing:-.02em;margin-bottom:.5rem;text-align:center}
-    .subtitle{color:var(--muted);font-size:1rem;text-align:center;margin-bottom:2.5rem;line-height:1.6}
+    .subtitle{color:var(--muted);font-size:1rem;text-align:center;margin:0 auto 1.55rem;line-height:1.6;text-wrap:pretty;max-width:29em}
+    main a:not(.download-btn){color:var(--blue);font-weight:620;text-underline-offset:.2em}
+    main a:not(.download-btn):hover{color:white}
+    .subtitle a{display:block;width:fit-content;margin:.65rem auto 0;padding:5px 0}
+    main a:focus-visible{outline:2px solid #9defff;outline-offset:4px}
 
     /* ── Download Button ── */
-    .download-btn{display:block;width:100%;max-width:400px;margin:0 auto 2rem;padding:1.1rem 2rem;background:var(--accent);color:#fff;font-size:1.1rem;font-weight:700;text-align:center;text-decoration:none;border-radius:12px;transition:all .3s;border:1px solid rgba(161,234,251,.2);position:relative;overflow:hidden}
-    .download-btn:hover{background:#006d73;transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,85,90,.4)}
+    .download-btn{display:block;width:100%;max-width:400px;margin:0 auto 2rem;padding:1.1rem 2rem;background:linear-gradient(165deg,#1968f5,var(--accent));color:#fff;font-size:1.1rem;font-weight:700;text-align:center;text-decoration:none;border-radius:12px;transition:all .3s;border:1px solid rgba(161,234,251,.2);position:relative;overflow:hidden}
+    .download-btn:hover{background:#1354dc;transform:translateY(-2px);box-shadow:0 8px 30px #1472ff73}
     .download-btn::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent 40%,rgba(255,255,255,.08) 50%,transparent 60%);pointer-events:none}
-    .download-btn .btn-sub{display:block;font-size:.8rem;font-weight:400;color:rgba(255,255,255,.7);margin-top:.25rem}
+    .download-btn .btn-sub{display:block;font-size:.8rem;font-weight:400;color:#fff;margin-top:.25rem}
 
     /* ── Steps ── */
     .steps{margin:2.5rem 0}
@@ -122,11 +126,11 @@
   <main>
     <p class="hero-proof">Join 500+ people blocking porn</p>
     <h1>Block Porn on iPhone.<br>No App Required.</h1>
-    <p class="subtitle">Start with a free, removable DNS filter. A VPN or a different DNS resolver can bypass it. <a href="/method/iphone">The NoGoon Method for iPhone →</a></p>
+    <p class="subtitle">Start with a free, removable DNS filter. A VPN or custom DNS can bypass it. <a href="/method/iphone">The NoGoon Method for iPhone →</a></p>
 
     <a href="/nogoon-ios.mobileconfig" class="download-btn" onclick="track('download_click',{location:'ios_page',os:'ios',product:'ios_profile'})">
-      ⬇ Install Nogoon for iOS
-      <span class="btn-sub">Free — Downloads a configuration profile</span>
+      Download for iPhone Free
+      <span class="btn-sub">Removable DNS profile</span>
     </a>
 
     <ul class="check-list">
@@ -144,7 +148,7 @@
       <div class="step">
         <div class="step-num">1</div>
         <div class="step-content">
-          <h3>Tap "Install Nogoon for iOS" above</h3>
+          <h3>Tap “Download for iPhone Free” above</h3>
           <p>Safari will show "This website is trying to download a configuration profile." Tap <strong>Allow</strong>.</p>
         </div>
       </div>
@@ -153,7 +157,7 @@
         <div class="step-num">2</div>
         <div class="step-content">
           <h3>Open Settings</h3>
-          <p>Go to <strong>Settings → General → VPN & Device Management</strong>. You'll see "Nogoon — Permanent Porn Blocker" listed as a downloaded profile.</p>
+          <p>Go to <strong>Settings → General → VPN & Device Management</strong>. You'll see "Nogoon — iPhone DNS Filter" listed as a downloaded profile.</p>
         </div>
       </div>
 

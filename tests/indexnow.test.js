@@ -39,3 +39,10 @@ test('the payload names the host and the key location', () => {
     urlList: [`${SITE}/`],
   });
 });
+
+test('an alias must not hold up the whole submission waiting for its canonical to change', () => {
+  const alias = 'public/block-porn-permanently.html';
+  assert.equal(urlFor(alias, read(alias), listed), null);
+  const blog = 'public/blog/index.html';
+  assert.equal(urlFor(blog, read(blog), listed), SITE + '/blog/');
+});

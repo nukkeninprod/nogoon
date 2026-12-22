@@ -25,7 +25,7 @@
                 </dict>
             </array>
             <key>PayloadDescription</key>
-            <string>Routes all DNS queries through encrypted DNS-over-HTTPS to block adult content at the network level.</string>
+            <string>Uses Cloudflare for Families to filter known adult domains for apps that use system DNS.</string>
             <key>PayloadDisplayName</key>
             <string>Nogoon DNS Block</string>
             <key>PayloadIdentifier</key>
@@ -39,9 +39,9 @@
         </dict>
     </array>
     <key>PayloadDescription</key>
-    <string>Nogoon iOS — System-level DNS block for adult content. Works across all browsers and apps. No data collected. No account required.</string>
+    <string>Free, removable iPhone filter for known adult domains. No Nogoon account required.</string>
     <key>PayloadDisplayName</key>
-    <string>Nogoon — Permanent Porn Blocker</string>
+    <string>Nogoon — iPhone DNS Filter</string>
     <key>PayloadIdentifier</key>
     <string>io.nogoon.profile</string>
     <key>PayloadOrganization</key>
@@ -57,7 +57,7 @@
     <key>ConsentText</key>
     <dict>
         <key>default</key>
-        <string>This profile configures your iPhone to use encrypted DNS-over-HTTPS that blocks adult content at the network level. It works across all apps, browsers, WiFi, and cellular data. No data is collected. No account is required. To remove: Settings → General → VPN &amp; Device Management → Nogoon → Remove Profile.</string>
+        <string>This profile sends supported DNS requests to Cloudflare for Families over HTTPS to filter known adult domains. A VPN or an app that uses its own DNS can bypass the filter. To remove it, open Settings → General → VPN &amp; Device Management → Nogoon → Remove Profile.</string>
     </dict>
 </dict>
 </plist>

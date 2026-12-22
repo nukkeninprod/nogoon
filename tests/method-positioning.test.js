@@ -67,3 +67,14 @@ test('copying the method shares only its public URL and tracks a distinct event'
   reset();
   assert.equal(button.textContent, 'Copy link');
 });
+
+test('platform-specific copy distinguishes the timer from free ongoing use and the removable iOS filter', () => {
+  const windows = read('windows-download.js');
+  assert.match(windows, /Both modes are free/);
+  assert.doesNotMatch(windows, /free block[^.]*72 hours/i);
+  const name = 'Nogoon — iPhone DNS Filter';
+  const profile = read('nogoon-ios.mobileconfig');
+  assert.ok(profile.includes(name) && read('ios.html').includes(name));
+  assert.doesNotMatch(profile, /permanent porn blocker|works across all apps/i);
+  assert.match(profile, /<key>PayloadRemovalDisallowed<\/key>\s*<false\/>/);
+});
