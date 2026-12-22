@@ -47,6 +47,8 @@ ${action.replace(/^  /gm, '')}        </div>
 `;
 
   return home.replace('<body class="landing">', '<body>')
+    // Skip home-only content (reviews) between the shared hero and the guide.
+    .replace(block('  <div class="page-content">', '  <main class="premium-mid"'), '  <div class="page-content">\n\n')
     .replace(block('    <div class="hero-product">', '  <!-- Stylish Netflix'), () => hero + '  </div>\n\n')
     .replace(block('      <section id="install" data-section="install">', '    <div class="faq-list">'), () => trial);
 }

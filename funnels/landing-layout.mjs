@@ -15,7 +15,8 @@ export function landingLayout(home, esc) {
   const license = block('      <div class="hero-license">', '\n    </div>\n\n    <div class="hero-download">');
   const arc = block('  <div class="arc-separator-container"', '  <div class="page-content">');
   const intro = block('    <div class="pm-header">', '      <svg width="0"');
-  const symbols = block('      <svg width="0"', '      <div class="chapters layout">');
+  // The earlier home reviews also define SVG symbols. Only take the demo set.
+  const symbols = block(intro, '      <div class="chapters layout">').slice(intro.length);
   const chapters = [...home.matchAll(/<section class="chapter">([\s\S]*?)<\/section>/g)].map(m => m[1]);
   if (chapters.length !== 3) throw new Error('Expected three home demonstrations');
   const trial = block('      <section id="install"', '  </main>');

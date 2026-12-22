@@ -140,14 +140,26 @@
   nav.querySelector('.story-dots').append(...dots);
   let inView = false;
   let paused = reduced.matches;
-  let hovering = false;
   let touch = null;
-  let timer, slide;
+  let timer, slide, progress;
+  const dwell = 5000;
+
+  function stopTimer() {
+    clearTimeout(timer);
+    progress?.cancel();
+  }
 
   function schedule() {
-    clearTimeout(timer);
-    if (paused || !inView || document.hidden || hovering || touch || slide) return;
-    timer = setTimeout(() => move(1, true), 8000);
+    stopTimer();
+    if (paused || !inView || document.hidden || touch || slide) return;
+    timer = setTimeout(() => move(1, true), dwell);
+    if (!reduced.matches) {
+      const current = dots[reviews.indexOf(row.firstElementChild)];
+      progress = current.animate?.(
+        [{ backgroundSize: '15% 100%' }, { backgroundSize: '100% 100%' }],
+        dwell
+      );
+    }
   }
 
   function setPaused(value) {
@@ -167,7 +179,7 @@
 
   function move(direction, automatic = false) {
     if (slide) return;
-    clearTimeout(timer);
+    stopTimer();
     if (direction < 0) row.prepend(row.lastElementChild);
     function finish() {
       if (direction > 0) row.append(row.firstElementChild);
@@ -201,10 +213,6 @@
     }
   });
 
-  row.addEventListener('pointerenter', e => {
-    if (e.pointerType === 'mouse') { hovering = true; schedule(); }
-  });
-  row.addEventListener('pointerleave', () => { hovering = false; schedule(); });
   row.addEventListener('pointerdown', e => {
     if (e.pointerType === 'mouse' || !e.isPrimary) return;
     touch = e;
@@ -219,12 +227,16 @@
     if (Math.abs(dx) > Math.max(36, Math.abs(dy))) move(dx < 0 ? 1 : -1);
     schedule();
   });
-  row.addEventListener('pointercancel', () => { touch = null; schedule(); });
+  row.addEventListener('lostpointercapture', e => {
+    if (touch?.pointerId !== e.pointerId) return;
+    touch = null;
+    schedule();
+  });
   reduced.addEventListener('change', () => { if (reduced.matches) setPaused(true); });
   document.addEventListener('visibilitychange', schedule);
   new ResizeObserver(() => update()).observe(row);
   new IntersectionObserver(([entry]) => {
-    inView = entry.isIntersecting && entry.intersectionRatio >= .25;
+    inView = entry.isIntersecting;
     schedule();
-  }, { threshold: .25 }).observe(row);
+  }).observe(row);
 })();
