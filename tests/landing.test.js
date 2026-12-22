@@ -27,6 +27,14 @@ test('home shows the permanent price and free trial before the download', () => 
   assert.deepEqual([...home.matchAll(/track\('download_click',\{location:'([^']+)'/g)].map(m => m[1]), locations);
 });
 
+test('reviews follow the home hero and stay out of generated pages', () => {
+  assert.match(home, /<div class="page-content">\s*<div id="stories"/);
+  assert.ok(home.indexOf('id="stories"') < home.indexOf('id="how-it-works"'));
+  for (const slug of ['porn-blocker', 'best-porn-blocker', 'how-to-stop-gooning']) {
+    assert.doesNotMatch(read(slug + '.html'), /id="stories"|class="story-row"/, slug);
+  }
+});
+
 test('each home illustration has a pause control and its matching feature', () => {
   const sections = [...home.matchAll(/<section class="chapter">([\s\S]*?)<\/section>/g)];
   assert.equal(sections.length, 3);

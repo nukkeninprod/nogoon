@@ -337,6 +337,7 @@
   background: radial-gradient(ellipse at 50% 100%, #65d8ffbb 0%, #2269f38a 36%, transparent 76%);
 }
 .hero-wrapper .arc-svg > path:first-of-type { fill: #fff; }
+.landing:has(#stories) .arc-svg > path:first-of-type { fill: #f1f6fd; }
 .hero-wrapper .arc-svg path:last-child { filter: drop-shadow(0 -3px 8px #48aaff); }
 .page-content { --bg: white; }
 .landing .premium-mid { overflow: visible; }
@@ -453,7 +454,7 @@
 /* Pricing-style testimonials. Without JavaScript all four stay readable. */
 #stories {
   scroll-margin-top: 40px;
-  padding: clamp(56px, 5.8vw, 96px) 0 clamp(32px, 3.6vw, 60px);
+  padding: clamp(32px, 3.6vw, 60px) 0;
   background: #f1f6fd;
   color: #0c162b;
   text-align: left;
@@ -528,7 +529,10 @@
 .story-nav button:hover, .story-nav button:focus-visible { background: #1764df; border-color: #1764df; color: white; }
 .story-dots { display: flex; align-items: center; gap: 7px; margin-inline: 5px; }
 .story-dots span { width: 7px; height: 7px; border-radius: 10px; background: #b7c9e6; }
-.story-dots .current { width: 23px; background: #1764df; }
+.story-dots .current {
+  width: 30px;
+  background: linear-gradient(#1764df 0 0) left / 100% 100% no-repeat #b7c9e6;
+}
 .story-playback:not(.paused) .play, .story-playback.paused .pause { display: none; }
 .story-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media (prefers-reduced-motion: no-preference) {
