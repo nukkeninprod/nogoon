@@ -20,7 +20,7 @@ export function guideLayout(home, { title, copy }) {
       <li>No subscription</li>
     </ul>
     <div class="offer-links">
-      <a href="/free">Get the free key</a>
+      <a href="/free">Key for older versions</a>
       <a href="mailto:support@nogoon.io">24/7 support</a>
     </div>
 ${disk}      <div class="halo" aria-hidden="true"></div>

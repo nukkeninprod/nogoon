@@ -82,11 +82,11 @@
       <p class="hero-proof">Join 500+ people blocking porn</p>
       <h1>Install Nogoon <span>for Windows</span></h1>
       <p class="lead">Both modes are free. If you see a price in the app, use the <a href="/free">free activation key</a>.</p>
-      <a class="button" href="/api/windows?action=download" onclick="track('download_click',{location:'windows_install_page',os:'win',product:'app'});track('windows_download_requested',{os:'win',version:'0.2.1',product:'app'});">
+      <a class="button" href="/api/windows?action=download" onclick="track('download_click',{location:'windows_install_page',os:'win',product:'app'});track('windows_download_requested',{os:'win',version:'0.2.2',product:'app'});">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 2h9v9H2zm11 0h9v9h-9zM2 13h9v9H2zm11 0h9v9h-9z"/></svg>
         Download for Windows Free
       </a>
-      <small>Version 0.2.1 &nbsp;·&nbsp; Windows 10 &amp; 11 &nbsp;·&nbsp; 64-bit</small>
+      <small>Version 0.2.2 &nbsp;·&nbsp; Windows 10 &amp; 11 &nbsp;·&nbsp; 64-bit</small>
     </div>
   </div>
   <div class="install-body">
@@ -96,21 +96,21 @@
         <ol>
           <li>
             <h3>Open the installer</h3>
-            <p>Open your <b>Downloads</b> folder and double-click <b>Nogoon-Setup-0.2.1.exe</b>.</p>
+            <p>Open your <b>Downloads</b> folder and double-click <b>Nogoon-Setup-0.2.2.exe</b>.</p>
           </li>
           <li>
             <h3>Follow the setup wizard</h3>
             <p>If a blue Windows warning appears, <b>More info</b> shows the file name and publisher.</p>
             <details>
               <summary>Installation details <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-              <p>The setup wizard needs administrator access. Save your work before activating the block, as your browser may close. Nogoon changes DNS settings, the hosts file and browser policies. If Controlled Folder Access is on, Nogoon tries to turn it off while editing the hosts file, then restore it. The free block restores your settings after 72 hours.</p>
-              <a class="ngw-release" href="https://github.com/nukkeninprod/nogoon/releases/tag/v0.2.1" target="_blank" rel="noopener noreferrer">Release and checksum on GitHub ↗</a>
+              <p>The setup wizard needs administrator access. Save your work before activating the block, as your browser may close. Nogoon changes DNS settings, the hosts file and browser policies. If Controlled Folder Access is on, Nogoon tries to turn it off while editing the hosts file, then restore it. The timed block restores your settings after 72 hours.</p>
+              <a class="ngw-release" href="https://github.com/nukkeninprod/nogoon/releases/tag/v0.2.2" target="_blank" rel="noopener noreferrer">Release and checksum on GitHub ↗</a>
             </details>
           </li>
           <li>
             <h3>Choose your block</h3>
-            <p>In Nogoon, choose <b>Block permanently</b> with the <a href="/free">free key</a> or <b>Block 72 hours (free)</b>.</p>
-            <p>Both options block porn sites on this PC.</p>
+            <p>Choose <b>Ongoing block</b> or <b>Try for 72 hours</b>.</p>
+            <p>Both options are free. No key or payment needed.</p>
           </li>
         </ol>
         <div class="ngw-example">
@@ -206,7 +206,7 @@
 document.querySelectorAll('[data-event]').forEach(button => button.addEventListener('click', async () => {
   let id; try { id = localStorage.getItem('nogoon_windows_help_id') || crypto.randomUUID(); localStorage.setItem('nogoon_windows_help_id', id); } catch { id = crypto.randomUUID(); }
   button.disabled = true;
-  try { const response = await fetch('/api/windows', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({event:button.dataset.event,client_id:id,event_id:crypto.randomUUID(),version:'0.2.1'}) }); if (!response.ok) throw new Error(); document.getElementById('reply').textContent='Thanks. For personal help, email support@nogoon.io.'; }
+  try { const response = await fetch('/api/windows', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({event:button.dataset.event,client_id:id,event_id:crypto.randomUUID(),version:'0.2.2'}) }); if (!response.ok) throw new Error(); document.getElementById('reply').textContent='Thanks. For personal help, email support@nogoon.io.'; }
   catch { button.disabled=false; document.getElementById('reply').textContent='Please email support@nogoon.io so we can help.'; }
 }));
 </script></body></html>

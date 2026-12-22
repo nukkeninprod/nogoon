@@ -139,10 +139,10 @@ ${service}
   }
   page('free','Free Nogoon activation key','Use this free key for the ongoing block in existing Mac and Windows apps. No payment, email or account needed.',`
     <div class="frame duo hero"><div><div class="tag">Mac + Windows · $0</div><h1>Your free<br><em>activation key.</em></h1>
-    <p>Both modes are now free. If your app still shows a price, use this public key. You won’t need to pay or enter card details.</p>
+    <p>Older versions may still ask for a key. Both options are free. The current app works without a key.</p>
     <a class="line" href="/method/recovery">Read recovery steps first →</a></div>
     <div class="panel"><div class="tag">Free · No expiry</div><h2>Activate Nogoon</h2>${key}
-    <ol><li>Return to the Nogoon app.</li><li>For ongoing blocking, select <b>Block permanently</b> in the older interface. Paste the key and choose <b>Activate</b>.</li><li>Review the system changes before you approve them. An administrator can reverse them.</li></ol><p>No key field? <a href="/">Get the latest app</a>.</p></div></div></div>
+    <ol><li>Return to the Nogoon app.</li><li>For ongoing blocking, select <b>Block permanently</b> in the older interface. Paste the key and choose <b>Activate</b>.</li><li>Review the system changes before you approve them. An administrator can reverse them.</li></ol><p>In the <a href="/">latest app</a>, choose <b>Ongoing block</b> or <b>Try for 72 hours</b> directly.</p></div></div></div>
     <div class="frame assist"><div><h2>The full method is free too.</h2><p>Learn how to check your filter and set up separate admin access.</p></div><a class="primary" href="/method">Open the method →</a></div>`,{'@type':'WebPage',name:'Free Nogoon activation key'});
   page('session','Book a 1:1 setup session — $99 USD',service,`<div class="frame duo booking">
     <div class="pitch"><div class="tag">Personal setup · Video call</div><h1>Set it up <br><em>with me.</em></h1>

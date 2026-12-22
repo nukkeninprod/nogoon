@@ -3,7 +3,9 @@ const $ = (id) => document.getElementById(id);
 let countdownInterval = null;
 
 let trialExpiresAt = null;
-let retryAction = runFreeInstall;
+let retryAction = () => startBlock(false);
+let previousScreen = 'home';
+let installing = false;
 const isWindows = navigator.userAgent.includes('Windows');
 
 function startCountdown() {
@@ -28,7 +30,7 @@ function startCountdown() {
 
 const screens = {
   home: $('screen-home'),
-  payment: $('screen-payment'),
+  confirm: $('screen-confirm'),
   progress: $('screen-progress'),
   done: $('screen-done'),
   error: $('screen-error')
@@ -90,127 +92,49 @@ function finishProgress(cb) {
   setTimeout(cb, 400);
 }
 
-function showFreeActivation() {
-  // Keep the existing confirmation step and the option to enter a legacy key.
-  $('license-key-input').value = 'NGON-FREE-FREE-FREE';
-  $('license-error').textContent = '';
-  $('license-error').classList.add('hidden');
-  $('btn-activate').disabled = false;
-  $('btn-activate').textContent = 'Activate';
-  show('payment');
+function confirmOngoing(from) {
+  previousScreen = from;
+  window.nogoon.trackEvent('cta_clicked', { type: 'permanent' });
+  show('confirm');
+  $('btn-cancel').focus();
 }
 
-async function activateLicenseKey() {
-  retryAction = () => {
-    $('btn-activate').disabled = false;
-    $('btn-activate').textContent = 'Activate';
-    show('payment');
-  };
-  const key = $('license-key-input').value.trim().toUpperCase();
-  if (!key) {
-    $('license-error').textContent = 'Please enter your license key.';
-    $('license-error').classList.remove('hidden');
-    return;
-  }
-  $('btn-activate').disabled = true;
-  $('btn-activate').textContent = 'Activating…';
-  $('license-error').classList.add('hidden');
+async function startBlock(ongoing) {
+  if (installing) return;
+  if (isWindows && !confirm('Nogoon may close your browsers to apply the block. Save any work in your browser before continuing.')) return;
+  installing = true;
+  retryAction = () => startBlock(ongoing);
+  show('progress');
+  startFakeProgress(ongoing ? 'Applying the ongoing block…' : 'Blocking for 72 hours…');
+  let result;
   try {
-    const check = await window.nogoon.activateLicense(key, true);
-    if (!check.ok) {
-      $('license-error').textContent = check.error || 'Invalid or already used license key.';
-      $('license-error').classList.remove('hidden');
-      $('btn-activate').disabled = false;
-      $('btn-activate').textContent = 'Activate';
-      return;
-    }
-    if (isWindows && !confirm('Nogoon may close your browsers to apply the block. Save any work in your browser before continuing.')) {
-      $('btn-activate').disabled = false; $('btn-activate').textContent = 'Activate'; return;
-    }
-    window.nogoon.trackEvent('license_submitted');
-    show('progress');
-    startFakeProgress('Applying the ongoing block…');
-    const installRes = await window.nogoon.installPermanent();
-    if (!installRes.ok) {
-      finishProgress(() => {
-        $('error-msg').textContent = installRes.error || 'Unknown error';
-        show('error');
-      });
-      $('btn-activate').disabled = false;
-      $('btn-activate').textContent = 'Activate';
-      return;
-    }
-    // Mark license as used only after successful install
-    const activation = await window.nogoon.activateLicense(key, false);
-    if (!activation.ok) {
-      finishProgress(() => {
-        $('error-msg').textContent = 'Protection is active, but license confirmation failed. Keep your key and contact support@nogoon.io.';
-        show('error');
-      });
-      return;
-    }
-    finishProgress(() => showDone(true));
-  } catch (e) {
-    clearInterval(fakeProgressTimer);
-    show('payment');
-    $('license-error').textContent = 'Network error. Please try again.';
-    $('license-error').classList.remove('hidden');
-    $('btn-activate').disabled = false;
-    $('btn-activate').textContent = 'Activate';
+    result = await (ongoing ? window.nogoon.installPermanent() : window.nogoon.installFree());
+  } catch (error) {
+    result = { ok: false, error: error.message };
   }
-}
-
-async function runFreeInstall() {
-  retryAction = runFreeInstall;
-  if (isWindows && !confirm('Nogoon will close your browsers to apply the block. Save any work in your browser before continuing.')) return;
-  show('progress');
-  startFakeProgress('Blocking 72h…');
-  const res = await window.nogoon.installFree();
   finishProgress(() => {
-    if (res.ok) showDone(res.state === 'permanent', res.expiresAt);
-    else { $('error-msg').textContent = res.error || 'Unknown error'; show('error'); }
+    installing = false;
+    if (result?.ok) {
+      showDone(ongoing || result.state === 'permanent', result.expiresAt);
+    } else {
+      $('error-msg').textContent = result?.error || 'Could not apply the block.';
+      show('error');
+    }
   });
 }
 
-async function runPermanentInstall() {
-  show('progress');
-  startFakeProgress('Applying the ongoing block…');
-  const res = await window.nogoon.installPermanent();
-  finishProgress(() => {
-    if (res.ok) showDone(true);
-    else { $('error-msg').textContent = res.error || 'Unknown error'; show('error'); }
-  });
-}
-
-// Normalize license key input: uppercase only
-$('license-key-input').addEventListener('input', (e) => {
-  const pos = e.target.selectionStart;
-  e.target.value = e.target.value.toUpperCase();
-  e.target.setSelectionRange(pos, pos);
+$('btn-activate').addEventListener('click', () => startBlock(true));
+$('btn-cancel').addEventListener('click', () => {
+  show(previousScreen);
+  $(previousScreen === 'done' ? 'btn-permanent-2' : 'btn-permanent').focus();
 });
-$('license-key-input').addEventListener('keydown', (e) => {
-  if (e.key === 'Enter') activateLicenseKey();
-});
-$('btn-activate').addEventListener('click', activateLicenseKey);
-
-$('btn-cancel-payment').addEventListener('click', () => {
-  show('home');
-});
-
 $('btn-free').addEventListener('click', () => {
   window.nogoon.trackEvent('cta_clicked', { type: '72h' });
-  runFreeInstall();
+  startBlock(false);
 });
 $('btn-retry').addEventListener('click', () => retryAction());
-
-$('btn-permanent').addEventListener('click', () => {
-  window.nogoon.trackEvent('cta_clicked', { type: 'permanent' });
-  showFreeActivation();
-});
-$('btn-permanent-2').addEventListener('click', () => {
-  window.nogoon.trackEvent('cta_clicked', { type: 'permanent' });
-  showFreeActivation();
-});
+$('btn-permanent').addEventListener('click', () => confirmOngoing('home'));
+$('btn-permanent-2').addEventListener('click', () => confirmOngoing('done'));
 
 document.querySelector('.support-link a').addEventListener('click', (e) => {
   e.preventDefault();

@@ -24,28 +24,19 @@
 
   <main class="screen" id="screen-home">
     <div class="actions">
-      <button class="btn btn-primary" id="btn-permanent">Ongoing block <span class="muted">(free)</span></button>
-      <button class="btn btn-secondary" id="btn-free">Block 72 hours <span class="muted">(free)</span></button>
+      <button class="btn btn-primary" id="btn-permanent">Ongoing block</button>
+      <button class="btn btn-secondary" id="btn-free">Try for 72 hours</button>
     </div>
+    <p class="tagline">Both options are free.</p>
   </main>
 
-  <main class="screen hidden" id="screen-payment">
-    <p class="screen-wait-title">Activate for free</p>
-    <p class="screen-wait-sub">No timer. An admin can restore settings.</p>
-    <div class="license-input-wrap">
-      <input
-        type="text"
-        id="license-key-input"
-        class="license-input"
-        placeholder="NGON-XXXX-XXXX-XXXX"
-        maxlength="19"
-        autocomplete="off"
-        spellcheck="false"
-      />
+  <main class="screen hidden" id="screen-confirm">
+    <h2>Start ongoing blocking?</h2>
+    <p class="confirmation">This block has no timer. An administrator can restore your settings.</p>
+    <div class="actions">
+      <button class="btn btn-primary" id="btn-activate">Start blocking</button>
+      <button class="btn btn-secondary" id="btn-cancel">Cancel</button>
     </div>
-    <p class="license-error hidden" id="license-error"></p>
-    <button class="btn btn-primary" id="btn-activate">Activate</button>
-    <button class="btn btn-cancel" id="btn-cancel-payment">Cancel</button>
   </main>
 
   <main class="screen hidden" id="screen-progress">
@@ -64,7 +55,7 @@
     <h2 id="done-title">Porn is blocked.</h2>
     <p class="tagline" id="done-desc">Timed block active for 72 hours.</p>
     <div class="countdown" id="countdown">72:00:00</div>
-    <button class="btn btn-secondary" id="btn-permanent-2">Keep blocking for free</button>
+    <button class="btn btn-secondary" id="btn-permanent-2">Switch to ongoing block</button>
     <p class="support-link">contact: <a href="mailto:support@nogoon.io">support@nogoon.io</a></p>
   </main>
 

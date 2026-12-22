@@ -19,24 +19,22 @@ function cleanup() {
 async function start() {
   app = await electron.launch({ executablePath: path.join(installDir, 'Nogoon.exe'), env, timeout: 60000 });
   await app.evaluate(({ shell }) => {
-    shell.openExternal = async url => { globalThis.__checkoutURL = url; };
-    globalThis.__licenseConsumed = false;
-    globalThis.fetch = async (url, options = {}) => {
-      const value = String(url);
-      if (value.includes('/api/checkout?')) return { json: async () => ({ url: 'https://checkout.stripe.com/c/pay/cs_test_nogoon_ci', sessionId: 'cs_test_nogoon_ci' }) };
-      if (value.includes('/api/activate')) {
-        const key = options.method === 'POST' ? JSON.parse(options.body).key : new URL(value).searchParams.get('key');
-        const ok = key === 'NGON-AAAA-BBBB-CCCC' || key === 'NGON-FREE-FREE-FREE';
-        if (ok && options.method === 'POST') globalThis.__licenseConsumed = true;
-        return { json: async () => ({ ok, ...(ok ? {} : { error: 'Invalid test license' }) }) };
-      }
-      throw new Error('Unexpected network request in Windows CI');
+    globalThis.__external = [];
+    globalThis.__requests = [];
+    shell.openExternal = async url => { globalThis.__external.push(url); };
+    globalThis.fetch = async url => {
+      globalThis.__requests.push(String(url));
+      throw new Error('Offline desktop test');
     };
   });
   const page = await app.firstWindow(); await page.waitForLoadState('domcontentloaded');
   assert.equal(await app.evaluate(({ app }) => app.getVersion()), version);
   await page.locator('.logo-svg').evaluate(img => img.decode());
   return page;
+}
+async function assertNoCheckout() {
+  assert.deepEqual(await app.evaluate(() => globalThis.__external), []);
+  assert.deepEqual(await app.evaluate(() => globalThis.__requests.filter(url => /checkout|check-payment|activate/.test(url))), []);
 }
 async function done(page, permanent) {
   await page.waitForFunction(() => ['screen-done', 'screen-error'].some(id => !document.getElementById(id).classList.contains('hidden')), null, { timeout: 120000 });
@@ -49,6 +47,8 @@ try {
   let page = await start();
   assert.equal(await app.evaluate(({ app }) => app.isPackaged), true);
   assert.equal(await page.locator('#win-close').isVisible(), true);
+  assert.equal(await page.locator('#btn-free').innerText(), 'Try for 72 hours');
+  assert.equal(await page.locator('#btn-permanent').innerText(), 'Ongoing block');
   await page.screenshot({ path: path.join(out, 'windows-home.png') });
   page.once('dialog', dialog => dialog.dismiss()); await page.locator('#btn-free').click();
   assert.equal((await page.evaluate(() => window.nogoon.checkState())).state, 'none');
@@ -59,23 +59,27 @@ try {
   await app.close(); app = null;
   page = await start(); await done(page, false);
   await page.locator('#btn-permanent-2').click();
-  await page.locator('#license-key-input').fill('NGON-AAAA-BBBB-DDDD'); await page.locator('#btn-activate').click();
-  await page.waitForFunction(() => document.getElementById('license-error').textContent.includes('Invalid'));
+  await page.locator('#btn-cancel').click();
+  assert.ok(await page.locator('#screen-done').isVisible());
   assert.equal((await page.evaluate(() => window.nogoon.checkState())).state, 'free');
-  await page.locator('#license-key-input').fill('NGON-AAAA-BBBB-CCCC');
+  await page.locator('#btn-permanent-2').click();
   page.once('dialog', dialog => dialog.accept()); await page.locator('#btn-activate').click(); await done(page, true);
-  assert.equal(await app.evaluate(() => globalThis.__licenseConsumed), true);
+  await assertNoCheckout();
   assert.equal(await page.locator('#done-shield').isVisible(), true);
   await page.locator('#done-shield').evaluate(img => img.decode());
   assert.equal((await page.evaluate(() => window.nogoon.checkState())).state, 'permanent');
   await page.screenshot({ path: path.join(out, 'windows-permanent.png') });
   await app.close(); app = null; cleanup();
   page = await start(); await page.locator('#btn-permanent').click();
-  assert.equal(await page.locator('#license-key-input').inputValue(), 'NGON-FREE-FREE-FREE');
-  assert.equal(await app.evaluate(() => globalThis.__checkoutURL), undefined);
+  assert.ok(await page.locator('#screen-confirm').isVisible());
+  await page.screenshot({ path: path.join(out, 'windows-confirm.png') });
+  await page.locator('#btn-cancel').click();
+  assert.ok(await page.locator('#screen-home').isVisible());
+  await page.locator('#btn-permanent').click();
   page.once('dialog', dialog => dialog.accept()); await page.locator('#btn-activate').click(); await done(page, true);
   assert.equal((await page.evaluate(() => window.nogoon.checkState())).state, 'permanent');
-  console.log('PASS: packaged NSIS install, real UI, cancel, free install, restart, invalid license, free -> permanent, direct permanent. Payment service mocked.');
+  await assertNoCheckout();
+  console.log('PASS: packaged NSIS install, timed block, restart, cancel, timed to ongoing and direct ongoing without checkout.');
 } catch (error) {
   if (app) { try { const page = await app.firstWindow(); await page.screenshot({ path: path.join(out, 'windows-failure.png') }); console.error((await page.locator('body').innerText()).slice(-3000)); } catch {} }
   throw error;
