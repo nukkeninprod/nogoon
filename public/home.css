@@ -318,7 +318,10 @@ button, summary { -webkit-tap-highlight-color: transparent; }
   -webkit-background-clip:text; background-clip:text;
 }
 .story-row {
-  position:relative; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(14px,1.55vw,22px);
+  position:relative; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(14px,1.55vw,22px);
+}
+@media (min-width:1200px) {
+  .story-row { grid-template-columns:repeat(4,minmax(0,1fr)); }
 }
 .story-row figure {
   position:relative; isolation:isolate; overflow:hidden; display:flex; flex-direction:column;
