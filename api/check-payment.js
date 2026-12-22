@@ -1,12 +1,6 @@
+import { FREE_SESSION } from '../lib/free.js';
 import Stripe from 'stripe';
 import { Redis } from '@upstash/redis';
-
-const stripeLive = new Stripe(process.env.STRIPE_SECRET_KEY);
-const stripeTest = new Stripe(process.env.STRIPE_TEST_SECRET_KEY || process.env.STRIPE_SECRET_KEY);
-
-function getStripe(sessionId) {
-  return sessionId.startsWith('cs_test_') ? stripeTest : stripeLive;
-}
 
 let redis;
 try {
@@ -19,8 +13,11 @@ try {
 }
 
 export default async function handler(req, res) {
+  res.setHeader('Cache-Control', 'private, no-store');
   const { session } = req.query;
-  if (!session || typeof session !== 'string' || !session.startsWith('cs_')) {
+  // A page visit must never count as a purchase or trigger installation.
+  if (session === FREE_SESSION) return res.status(200).json({ paid: false, free: true, amount: 0 });
+  if (!session || typeof session !== 'string' || !/^cs_(live|test)_[A-Za-z0-9]+$/.test(session)) {
     return res.status(400).json({ error: 'Invalid session' });
   }
 
@@ -36,7 +33,11 @@ export default async function handler(req, res) {
     }
 
     // Fallback: ask Stripe directly (handles webhook delay)
-    const stripeSession = await getStripe(session).checkout.sessions.retrieve(session);
+    const key = session.startsWith('cs_test_') ? process.env.STRIPE_TEST_SECRET_KEY : process.env.STRIPE_SECRET_KEY;
+    const stripeSession = await new Stripe(key).checkout.sessions.retrieve(session);
+    if (stripeSession.metadata?.kind === 'setup_session') {
+      return res.status(404).json({ error: 'No license for this session' });
+    }
     const paid = stripeSession.payment_status === 'paid';
 
     // Cache in Redis so future polls are fast

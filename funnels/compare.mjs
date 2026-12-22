@@ -31,8 +31,8 @@ function diagram(id) {
 
 export function renderComparison(page, { home, css, meta, faq, schema, esc, guide, guideCss, related }) {
   let html = guideLayout(home, {
-    title: 'Try nogoon free<br>for 72 hours',
-    copy: 'The block lifts automatically. <br>Repeat it anytime or pay $9 once to keep it on.',
+    title: 'Get nogoon<br>for free',
+    copy: 'Timed or ongoing. Both are free. <br><a href="/method">Read the setup guide</a>.',
   });
   function replace(start, end, content) {
     const a = html.indexOf(start);
@@ -60,7 +60,7 @@ ${guideCss}
   const rows = entries.map(({ id, rank, name, short }) => `          <li>
             <a href="#${id}" class="cmp-row">
               <span class="cmp-rank">${rank}</span>${icon(id)}
-              <strong>${esc(name)}${id === 'nogoon' ? ' <small>Permanent</small>' : ''}</strong>
+              <strong>${esc(name)}${id === 'nogoon' ? ' <small>Free</small>' : ''}</strong>
               <span class="cmp-short">${esc(short)}</span>
             </a>
           </li>`).join('\n');
@@ -102,7 +102,7 @@ ${rows}
             <p><strong>Best for</strong> ${esc(item.best)}</p>
             ${item.source
               ? `<a class="cmp-source" href="${esc(item.source)}" target="_blank" rel="noopener noreferrer">${esc(item.name)} documentation <span aria-hidden="true">↗</span></a>`
-              : '<a class="cmp-source" href="#install">Try nogoon free for 72 hours <span aria-hidden="true">↓</span></a>'}
+              : '<a class="cmp-source" href="#install">Get nogoon free <span aria-hidden="true">↓</span></a>'}
           </div>
         </article>`).join('\n');
 

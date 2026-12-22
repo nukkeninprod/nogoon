@@ -25,8 +25,8 @@ const SITE = 'https://nogoon.io';
 // send visits to the live statistics.
 export function renderHowto({ home, css, preview = false }) {
 let html = guideLayout(home, {
-  title: 'Start with step one,<br>free for 72 hours',
-  copy: 'The block lifts automatically after 72 hours. <br>Repeat it anytime or pay $9 once to keep it on.',
+  title: 'Start with step one,<br>free with no expiry',
+  copy: 'Both modes are free. <br><a href="/method">Read the setup guide</a>.',
 });
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -51,11 +51,11 @@ const swap = (old, replacement, times = 1) => { html = swapIn(html, old, replace
 // ── Words ──────────────────────────────────────────────────────────────────
 const page = {
   title: 'How to Stop Gooning: 5 Steps That Don’t Rely on Willpower',
-  description: 'Five practical steps to stop gooning for good. Start by blocking porn on your Mac or PC, free for 72 hours, then deal with your phone, your evenings and the urge itself.',
+  description: 'Five practical steps to stop gooning for good. Start by blocking porn on your Mac or PC, free with no expiry, then deal with your phone, your evenings and the urge itself.',
   keywords: ['how to stop gooning', 'stop gooning', 'how to quit gooning', 'how to stop gooning addiction', 'gooning addiction', 'how do i stop gooning'],
   lead: 'Gooning is hard to stop because it is always one click away, and you decide whether to stop at the worst possible moment. <strong>So don’t decide in the moment.</strong> Set things up once, on a good day, so the bad night has nowhere to go.',
   steps: [
-    { name: 'Block porn on your computer', hint: 'Free for 72 hours' },
+    { name: 'Block porn on your computer', hint: 'Free desktop app' },
     { name: 'Lock down your phone', hint: 'Someone else holds the passcode' },
     { name: 'Know your hour', hint: 'Plan it before it arrives' },
     { name: 'Let the urge pass', hint: 'It fades if you don’t feed it' },
@@ -65,10 +65,10 @@ const page = {
     { q: 'What is gooning?', a: 'It is slang for long porn sessions, often hours, where you keep yourself on the edge instead of finishing.' },
     { q: 'Is gooning an addiction?', a: 'It is not a medical diagnosis. What matters is the pattern: if you keep doing it after deciding to stop, and it costs you sleep, work or people, treat it as a real problem. Removing easy access helps, and a doctor or therapist can help with the rest.' },
     { q: 'Will a blocker make me stop on its own?', a: 'No. It removes the easiest path on your computer, which is where long sessions happen. Your phone, your evenings and the urge itself are the other four steps on this page.' },
-    { q: 'I already tried blockers and turned them off. Why would this be different?', a: 'Most blockers come with an off switch, a password you chose or an uninstall button. Nogoon’s permanent block has no off switch in the app; reversing it means manually changing system settings. The free 72-hour block lifts by itself, so you can try it first.' },
+    { q: 'I already tried blockers and turned them off. Why would this be different?', a: 'Most blockers come with an off switch, a password you chose or an uninstall button. Nogoon’s ongoing block has no off switch in the app; reversing it means manually changing system settings. The free 72-hour block lifts by itself, so you can try it first.' },
   ],
   // Answers reused word for word from the home page, so product facts stay in one place.
-  homeFaq: ['What happens after the free 72 hours?', 'Can I really not undo this?', 'What about my phone?', 'Is this safe? What does the app actually do?'],
+  homeFaq: ['Is Nogoon really free?', 'Can I undo the block?', 'What about my phone?', 'Is this safe? What does the app actually do?'],
 };
 
 // ── Head ───────────────────────────────────────────────────────────────────
@@ -162,8 +162,8 @@ swap(`track('download_click',{location:'hero'})`, `track('download_click',{locat
 swap(`track('click_ask_gpt',{location:'hero'})`, `track('click_ask_gpt',{location:'howto_hero'})`);
 
 // ── Light section: headline and the strip of struck-through excuses ────────
-swap('Millions of porn sites,', 'You don’t need more willpower,');
-swap('GONE FOREVER.', 'JUST FEWER OPTIONS.');
+swap('Start with a filter.', 'You don’t need more willpower,');
+swap('THEN TEST IT.', 'JUST FEWER OPTIONS.');
 swap('<span>OnlyFans</span><span>XVideos</span><span>xHamster</span><span>Brazzers</span><span>RedTube</span><span>Chaturbate</span><span>Pornhub</span>',
   ['Just five minutes', 'Last time', 'One more tab', 'I’ll quit tomorrow', 'Private window', 'Nobody will know', 'Only tonight'].map(t => `<span>${t}</span>`).join(''), 2);
 
@@ -208,7 +208,7 @@ const step1 = `      <!-- STEP 1: Block porn on your computer -->
             </span>
           </h2>
           <p class="text-xl text-slate-600 leading-relaxed font-medium">
-            Gooning needs hours of open tabs, so take the tabs away. Nogoon blocks adult sites across browsers on your Mac or PC, even in a private window. Try it free for 72 hours.
+            Gooning needs hours of open tabs, so take the tabs away. Nogoon blocks adult sites across browsers on your Mac or PC, even in a private window. Try it free with no expiry.
           </p>
 ${swapIn(action, "location:'section_resisting'", "location:'howto_step1'", 2)}
         </div>

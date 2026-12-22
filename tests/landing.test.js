@@ -7,14 +7,14 @@ const read = file => readFileSync(new URL('../public/' + file, import.meta.url),
 const home = read('index.html');
 const locations = ['hero', 'section_resisting', 'section_apps', 'section_blocking', 'section_install'];
 
-test('home shows the permanent price and free trial before the download', () => {
+test('home shows the free app and method before the download', () => {
   const product = home.indexOf('class="hero-product"');
   const price = home.indexOf('class="hero-price"');
   assert.ok(product > 0 && price > product);
   const download = home.indexOf('class="hero-download"');
   assert.ok(download > price);
   const offer = home.slice(price, download).replace(/<[^>]*>/g, ' ');
-  assert.match(offer, /\$\s*9\s+One-time payment\s+Try it free for 72 hours/);
+  assert.match(offer, /\$\s*0\s+Full app \+ method\s+Free, with no expiry/);
   const meta = home.indexOf('class="hero-download-meta"', download);
   const end = home.indexOf('class="arc-separator-container"', meta);
   assert.ok(meta > download && end > meta);

@@ -60,7 +60,7 @@ const methods = [
     sources: { Filtering: products['family-safety'].sources.Filtering, Cost: products['family-safety'].sources.Cost },
   },
   {
-    id: 'nogoon', name: 'nogoon', cost: '72 h free, repeatable. $9 once to keep', time: '5–10 min',
+    id: 'nogoon', name: 'nogoon', cost: 'Free in both modes', time: '5–10 min',
     coverage: 'System DNS and listed hosts in regular and private windows, plus Google and Bing SafeSearch.',
     off: products.nogoon.off,
     sources: { ...products.nogoon.sources, Pricing: '/pricing' },
@@ -146,7 +146,7 @@ export const dnsGuide = {
     ],
     [
       'What does a year of blocking cost?',
-      'With nogoon, the first 72 hours are free and you can start another free block when it ends. The app applies CleanBrowsing Adult Filter, adds a hosts list and sets Google and Bing SafeSearch in one operation with administrator approval. The $9 option keeps that setup without an expiry date. Permanent mode requires manual system changes.',
+      'Both timed and ongoing blocking are free with Nogoon. The app applies CleanBrowsing Adult Filter, adds a hosts list and sets Google and Bing SafeSearch in one operation with administrator approval. An administrator can restore ongoing settings manually.',
       { text: 'Cold Turkey lets you block websites for a set time on its free plan. Pro adds scheduling and application blocks. Its pricing page displayed €39 for lifetime access in our local currency on the review date. The table keeps that local price in euros so you can distinguish it from the US dollar examples.', sources: { 'Cold Turkey pricing': turkey.sources.Pricing, 'Timer locks': turkey.sources.Locks } },
       { text: 'Covenant Eyes includes accountability with optional filtering. Victory costs $19 per month after a seven-day free trial. Twelve paid months come to $228. Its separate annual plan is $209, or $19 less than twelve monthly payments. A household that wants reports shared with an ally is paying for a service that a free DNS setting does not provide.', sources: victoryCosts },
     ],

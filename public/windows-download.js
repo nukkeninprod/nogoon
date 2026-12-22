@@ -89,7 +89,7 @@
         </li>
         <li>
           <h3>Choose your block</h3>
-          <p>In Nogoon, choose <b>Block permanently</b> ($9 once) or <b>Block 72 hours (free)</b>.</p>
+          <p>In Nogoon, choose <b>Block permanently</b> with the <a href="/free">free key</a> or <b>Block 72 hours (free)</b>.</p>
           <p>Both options block porn sites on this PC.</p>
         </li>
       </ol>

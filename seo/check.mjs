@@ -87,6 +87,11 @@ export function checkBlog({ strict = [], today = new Date().toISOString().slice(
     const desc = html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '';
     const canonical = html.match(/<link rel="canonical" href="([^"]*)"/)?.[1];
     if (!title) err('no <title>');
+    // Publishing guard for independently generated articles. A monthly
+    // competitor price such as $9.99 is not the former Nogoon offer.
+    if (/\$9(?:\.00)?(?![.\d])|\$9\.(?!\d)|pay once to keep|buy (?:the |a )?permanent (?:block|licen[cs]e)/i.test(html)) {
+      err('outdated software offer: the app and guide are free, only the optional 1:1 costs $99');
+    }
     if (!desc) err('no meta description');
     if (canonical !== url && !(isIndex && canonical === `${url}/`)) err(`canonical is ${canonical}, expected ${url}`);
     const h1 = (html.match(/<h1[\s>]/g) || []).length;

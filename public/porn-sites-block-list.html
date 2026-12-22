@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <!-- Primary Meta -->
-  <title>List of Porn Sites to Block? Use One Click Instead</title>
-  <meta name="description" content="Looking for a list of porn sites to block in your hosts file or router? A list is out of date the day you paste it. One click adds a blocklist and a DNS filter.">
+  <title>Porn Site Blocklists for Your Hosts File, Router or Pi-hole</title>
+  <meta name="description" content="Find a maintained adult domain list and learn how to pair it with DNS filtering. Compare a manual setup with Nogoon’s free option for Mac and Windows.">
   <meta name="keywords" content="list of porn sites to block, list of porn websites to block, list of adult websites to block, porn site block list, adult website block list, adult websites to block, porn hosts file">
   <meta name="author" content="nogoon">
   <meta name="robots" content="index, follow">
@@ -15,8 +15,8 @@
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://nogoon.io/porn-sites-block-list">
-  <meta property="og:title" content="List of Porn Sites to Block? Use One Click Instead">
-  <meta property="og:description" content="Looking for a list of porn sites to block in your hosts file or router? A list is out of date the day you paste it. One click adds a blocklist and a DNS filter.">
+  <meta property="og:title" content="Porn Site Blocklists for Your Hosts File, Router or Pi-hole">
+  <meta property="og:description" content="Find a maintained adult domain list and learn how to pair it with DNS filtering. Compare a manual setup with Nogoon’s free option for Mac and Windows.">
   <meta property="og:image" content="https://nogoon.io/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -25,8 +25,8 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://nogoon.io/porn-sites-block-list">
-  <meta name="twitter:title" content="List of Porn Sites to Block? Use One Click Instead">
-  <meta name="twitter:description" content="Looking for a list of porn sites to block in your hosts file or router? A list is out of date the day you paste it. One click adds a blocklist and a DNS filter.">
+  <meta name="twitter:title" content="Porn Site Blocklists for Your Hosts File, Router or Pi-hole">
+  <meta name="twitter:description" content="Find a maintained adult domain list and learn how to pair it with DNS filtering. Compare a manual setup with Nogoon’s free option for Mac and Windows.">
   <meta name="twitter:image" content="https://nogoon.io/og-image.png">
 
   <!-- Favicon -->
@@ -45,10 +45,10 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "Can I see which sites nogoon blocks?",
+        "name": "Can I see which sites Nogoon blocks?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. The domains the app adds are listed in the setup script in nogoon’s public GitHub repository, and once the block is on you can read them in your hosts file. The DNS filter then covers adult sites that are not on that list."
+          "text": "The setup scripts in Nogoon’s public repository list the local domains. You can also read them in your hosts file. The DNS service classifies additional domains separately."
         }
       },
       {
@@ -56,39 +56,39 @@
         "name": "Can I use this for a Pi-hole or a router?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No. nogoon configures the Mac or PC you install it on. For a Pi-hole or router, use a maintained hosts list like the one linked above."
+          "text": "No. Nogoon configures the Mac or PC you install it on. For a Pi-hole or router, use a maintained hosts list like the one linked above."
         }
       },
       {
         "@type": "Question",
-        "name": "Can I undo it when the urge hits?",
+        "name": "Can I change the settings later?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The free trial reverts on its own after 72 hours. The permanent version is locked at the system level: the app has no off switch, and reversing it takes real terminal knowledge. That friction is the point: by the time you would have worked out how to undo it, the urge has usually passed."
+          "text": "Yes. The temporary block ends after 72 hours. The ongoing option has no in-app pause or automatic expiry. An administrator can change the computer settings. Closing the app alone leaves them in place."
         }
       },
       {
         "@type": "Question",
-        "name": "Is it safe? What does the app actually do?",
+        "name": "What does the desktop app change?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "With your administrator approval it sets your DNS to CleanBrowsing’s adult content filter, adds adult sites to your system hosts blocklist, and forces SafeSearch on Google and Bing. The app sends installation outcomes to help us improve reliability; it does not collect your browsing history."
+          "text": "With your approval, it configures CleanBrowsing’s Adult Filter, adds known adult domains to the hosts file and sets SafeSearch for Google and Bing. The app reports installation outcomes without collecting your browsing history. The DNS service processes domain lookups."
         }
       },
       {
         "@type": "Question",
-        "name": "Will it slow my computer or break YouTube, Netflix or games?",
+        "name": "Will my usual websites and apps still work?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No. You can close the app once the block is on. There is no VPN and nothing filtering your traffic in the background. It changes system DNS settings and one text file. Only adult sites are blocked; everything else works as before."
+          "text": "You can close the app after setup. Filters can sometimes restrict a legitimate site. Check the services you rely on, including work sign-ins, games and streaming, before choosing an ongoing block."
         }
       },
       {
         "@type": "Question",
-        "name": "What about my phone?",
+        "name": "Does the desktop setup cover my phone?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "nogoon works on Mac and Windows computers. For an iPhone there is a free profile at nogoon.io/ios; on Android, use the Digital Wellbeing settings."
+          "text": "The desktop app changes settings only on the Mac or Windows PC you configure. Set up your phone separately using the free method and check the apps you use there."
         }
       }
     ]
@@ -156,9 +156,9 @@
       <!-- Right: Links -->
       <button class="nav-toggle" type="button" aria-controls="nav-links" aria-expanded="false" aria-label="Navigation menu"><span></span><span></span></button>
       <div class="header-right" id="nav-links">
-        <a href="#how-it-works" class="header-item" onclick="if(typeof track==='function')track('nav_click',{location:'header',label:'how_it_works'})">How it works</a>
+        <a href="/method" class="header-item" onclick="if(typeof track==='function')track('nav_click',{location:'header',label:'method'})">The method</a>
         <a href="/pricing" class="header-item" onclick="if(typeof track==='function')track('nav_click',{location:'header',label:'pricing'})">Pricing</a>
-        <a href="#faq" class="header-item" onclick="if(typeof track==='function')track('nav_click',{location:'header',label:'faq'})">FAQ</a>
+        <a href="/session" class="header-item" onclick="if(typeof track==='function')track('nav_click',{location:'header',label:'session'})">1:1 setup</a>
         <a href="/about" class="header-item" onclick="if(typeof track==='function')track('nav_click',{location:'header',label:'about'})">About us</a>
         <a href="/blog" class="header-item" onclick="if(typeof track==='function')track('nav_click',{location:'header',label:'blog'})">Blog<svg width="14" height="14" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
       </div>
@@ -168,8 +168,8 @@
   <!-- Hero -->
   <div class="hero">
     <p class="hero-proof">Join 500+ people blocking porn</p>
-    <h1><span class="lead">A porn block list</span> <span class="highlight">YOU DON’T MAINTAIN</span></h1>
-    <p class="subtitle">You want a list of adult sites to paste into a hosts file or a router. One click adds a blocklist to your Mac or PC, and a DNS filter for everything a list misses.</p>
+    <h1><span class="lead">A porn site blocklist</span> <span class="highlight">PLUS A DNS FILTER</span></h1>
+    <p class="subtitle">A blocklist covers the names it contains. A DNS service can also filter domains by category. Choose a list to manage yourself or use the free Nogoon setup on your computer.</p>
     <div class="hero-download">
       <div class="download-btn-wrapper">
         <div aria-hidden="true" class="terminal-beam glow animate-border-beam"></div>
@@ -184,11 +184,11 @@
         </ul>
       </div>
     </div>
-    <div class="hero-product" role="group" aria-label="Free for 72 hours. Then $9 once.">
+    <div class="hero-product" role="group" aria-label="Free app and complete setup guide.">
       <div class="hero-license">
         <p class="hero-price">
-          <strong><span>$</span>9</strong>
-          <span class="hero-terms">One-time payment<small>Try it free for 72 hours</small></span>
+          <strong><span>$</span>0</strong>
+          <span class="hero-terms">Full app + method<small>Free, with no expiry</small></span>
           <svg class="license-seal" viewBox="0 0 100 48" fill="none" aria-hidden="true">
             <defs>
               <linearGradient id="iridescent" x1="0" y1="0" x2="1" y2=".6">
@@ -204,12 +204,12 @@
           </svg>
         </p>
         <div class="offer-links">
-          <a href="/terms.html#refunds">30-day money-back guarantee</a>
-          <a href="mailto:support@nogoon.io">24/7 support</a>
+          <a href="/free">Get the free activation key</a>
+          <a href="/method">Read the guide →</a>
         </div>
       </div>
       <div class="floppy-wrap">
-        <div class="disk"><span class="disk-print"><img src="/floppy.png" width="1184" height="1040" fetchpriority="high" alt="Permanent Blocker"></span></div>
+        <div class="disk"><span class="disk-print"><img src="/floppy.png" width="1184" height="1040" fetchpriority="high" alt="Nogoon desktop app"></span></div>
         <svg class="orbit-art" viewBox="0 0 640 290" aria-hidden="true" focusable="false">
           <defs>
             <linearGradient id="ribbon">
@@ -280,9 +280,9 @@
     <div class="premium-mid">
   <!-- Extra block -->
   <section class="fn-block fn-extra layout" id="details">
-    <h2>If you still want a list to manage yourself</h2>
-    <p>Maintained, open-source hosts lists exist and are the right starting point for a Pi-hole, a router or your own hosts file. The best known is the StevenBlack hosts project, which publishes a variant with an adult-sites extension.</p>
-    <p>Whichever list you choose, pair it with a filtering DNS. The list handles the big names instantly; the DNS filter handles the long tail.</p>
+    <h2>Where to find a list you can manage</h2>
+    <p>The StevenBlack hosts project publishes several open-source lists. Look for the variant that includes the adult-sites extension, and check that your router or Pi-hole accepts its format.</p>
+    <p>Keep a record of what you added and schedule a time to review it. A DNS filter can add coverage for other domains, though neither layer catches everything.</p>
     <p style="margin-top: 1rem;"><a href="https://github.com/StevenBlack/hosts" rel="noopener nofollow" target="_blank">StevenBlack/hosts on GitHub</a></p>
   </section>
 
@@ -347,9 +347,9 @@
           </div>
           <div class="feature-copy" data-section="resisting">
             <div class="feature-kicker"><span>01</span> System-wide blocking</div>
-            <h2>A list is out of date the day you paste it</h2>
-            <p>New adult sites and mirrors appear every day. A text file of domains can’t keep up, and you know the names that aren’t on it.</p>
-            <strong class="takeaway">A list blocks the sites you thought of. A filter blocks the ones you didn’t.</strong>
+            <h2>Check the update date</h2>
+            <p>A copy you pasted a year ago can miss new names. Look for a maintained source that publishes its changes.</p>
+            <strong class="takeaway">A DNS filter can cover additional domains between updates.</strong>
           </div>
         </section>
         <section class="chapter">
@@ -379,7 +379,7 @@
                     <img src="/logo.svg" alt="">
                     <svg class="close-x fx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
                   </div>
-                  <div class="app-lock"><svg><use href="#lock"/></svg>Permanent block</div>
+                  <div class="app-lock"><svg><use href="#lock"/></svg>Block active</div>
                 </div>
                 <svg class="hand fx"><use href="#demo-pointer"/></svg>
                 <i class="tap switch-click fx"></i>
@@ -395,10 +395,10 @@
             </button>
           </div>
           <div class="feature-copy" data-section="apps">
-            <div class="feature-kicker"><span>02</span> Permanent protection</div>
-            <h2>A hosts file you can edit is a hosts file you will edit</h2>
-            <p>You pasted the list in. You know where the file is and how to delete a line from it.</p>
-            <strong class="takeaway">nogoon adds its blocklist and then locks the file.</strong>
+            <div class="feature-kicker"><span>02</span> Administrator access</div>
+            <h2>Choose where to apply the list</h2>
+            <p>A hosts file applies to the computer you edit. A router or Pi-hole can affect several people using the same network.</p>
+            <strong class="takeaway">On a shared network, agree on the rules first.</strong>
           </div>
         </section>
         <section class="chapter">
@@ -446,9 +446,9 @@
           </div>
           <div class="feature-copy" data-section="blocking">
             <div class="feature-kicker"><span>03</span> Automatic setup</div>
-            <h2>List and filter together</h2>
-            <p>nogoon adds the biggest adult sites to your hosts file and points your DNS at a filter that keeps its own list up to date. SafeSearch is forced as well.</p>
-            <strong class="takeaway">You never open the file again.</strong>
+            <h2>Use the two filters together</h2>
+            <p>Nogoon sets up a local list of adult domains, filtered DNS and SafeSearch on a Mac or Windows PC. The computer’s administrator can change the settings.</p>
+            <strong class="takeaway">You can choose a 72-hour or ongoing setup for free.</strong>
           </div>
         </section>
       </div>
@@ -456,9 +456,9 @@
       <section id="install" data-section="install">
         <div class="trial layout">
           <div class="offer-copy">
-            <div class="eyeline">Free trial</div>
-            <h2>Or let one click do it: 72 hours free</h2>
-            <p>The block lifts automatically after 72 hours. Repeat it for free or pay $9 once to keep it on.</p>
+            <div class="eyeline">Free desktop app</div>
+            <h2>Set up both layers for free</h2>
+            <p>Choose timed or ongoing filtering. Both are free.</p>
             <div class="download-btn-wrapper">
               <div aria-hidden="true" class="terminal-beam glow animate-border-beam"></div>
               <div aria-hidden="true" class="terminal-beam animate-border-beam"></div>
@@ -483,8 +483,8 @@
                 </defs>
                 <path d="M50 24C35 4 29 5 23 5A19 19 0 1 0 23 43C43 43 57 5 77 5A19 19 0 1 1 77 43C65 43 60 36 50 24Z" fill="none" stroke="url(#foil)" stroke-width="7"/>
               </svg>
-              <b>Permanent block</b>
-              <span>One payment</span>
+              <b>Block active</b>
+              <span>Free for everyone</span>
             </div>
           </div>
         </div>
@@ -499,47 +499,47 @@
     </div>
       <div class="faq-list">
       <div class="faq-item">
-        <button type="button" class="faq-q" aria-expanded="false">Can I see which sites nogoon blocks?</button>
+        <button type="button" class="faq-q" aria-expanded="false">Can I see which sites Nogoon blocks?</button>
         <div class="faq-a">
-          <p>Yes. The domains the app adds are listed in the setup script in nogoon’s public GitHub repository, and once the block is on you can read them in your hosts file. The DNS filter then covers adult sites that are not on that list.</p>
+          <p>The setup scripts in Nogoon’s public repository list the local domains. You can also read them in your hosts file. The DNS service classifies additional domains separately.</p>
         </div>
       </div>
       <div class="faq-item">
         <button type="button" class="faq-q" aria-expanded="false">Can I use this for a Pi-hole or a router?</button>
         <div class="faq-a">
-          <p>No. nogoon configures the Mac or PC you install it on. For a Pi-hole or router, use a maintained hosts list like the one linked above.</p>
+          <p>No. Nogoon configures the Mac or PC you install it on. For a Pi-hole or router, use a maintained hosts list like the one linked above.</p>
         </div>
       </div>
       <div class="faq-item">
-        <button type="button" class="faq-q" aria-expanded="false">Can I undo it when the urge hits?</button>
+        <button type="button" class="faq-q" aria-expanded="false">Can I change the settings later?</button>
         <div class="faq-a">
-          <p>The free trial reverts on its own after 72 hours. The permanent version is locked at the system level: the app has no off switch, and reversing it takes real terminal knowledge. That friction is the point: by the time you would have worked out how to undo it, the urge has usually passed.</p>
+          <p>Yes. The temporary block ends after 72 hours. The ongoing option has no in-app pause or automatic expiry. An administrator can change the computer settings. Closing the app alone leaves them in place.</p>
         </div>
       </div>
       <div class="faq-item">
-        <button type="button" class="faq-q" aria-expanded="false">Is it safe? What does the app actually do?</button>
+        <button type="button" class="faq-q" aria-expanded="false">What does the desktop app change?</button>
         <div class="faq-a">
-          <p>With your administrator approval it sets your DNS to CleanBrowsing’s adult content filter, adds adult sites to your system hosts blocklist, and forces SafeSearch on Google and Bing. The app sends installation outcomes to help us improve reliability; it does not collect your browsing history.</p>
+          <p>With your approval, it configures CleanBrowsing’s Adult Filter, adds known adult domains to the hosts file and sets SafeSearch for Google and Bing. The app reports installation outcomes without collecting your browsing history. The DNS service processes domain lookups.</p>
         </div>
       </div>
       <div class="faq-item">
-        <button type="button" class="faq-q" aria-expanded="false">Will it slow my computer or break YouTube, Netflix or games?</button>
+        <button type="button" class="faq-q" aria-expanded="false">Will my usual websites and apps still work?</button>
         <div class="faq-a">
-          <p>No. You can close the app once the block is on. There is no VPN and nothing filtering your traffic in the background. It changes system DNS settings and one text file. Only adult sites are blocked; everything else works as before.</p>
+          <p>You can close the app after setup. Filters can sometimes restrict a legitimate site. Check the services you rely on, including work sign-ins, games and streaming, before choosing an ongoing block.</p>
         </div>
       </div>
       <div class="faq-item">
-        <button type="button" class="faq-q" aria-expanded="false">What about my phone?</button>
+        <button type="button" class="faq-q" aria-expanded="false">Does the desktop setup cover my phone?</button>
         <div class="faq-a">
-          <p>nogoon works on Mac and Windows computers. For an iPhone there is a free profile at nogoon.io/ios; on Android, use the Digital Wellbeing settings.</p>
+          <p>The desktop app changes settings only on the Mac or Windows PC you configure. Set up your phone separately using the free method and check the apps you use there.</p>
         </div>
       </div>
       </div>
     </section>
   <section id="buy" class="premium-mid layout">
     <div>
-      <h2>Skip the copy and paste</h2>
-      <p>Free for 72 hours. $9 once to make it permanent.<br>No subscription, no account, no off switch.</p>
+      <h2>Set up a list on your computer</h2>
+      <p>Use the free method on Mac or Windows.<br>Keep the rules in place without renewing a timer.</p>
     </div>
     <div class="feature-action">
               <div class="download-btn-wrapper">
@@ -567,20 +567,20 @@
       <img src="/logo.svg" alt="Nogoon" width="608" height="134" loading="lazy">
     </a>
     <div class="offer-links">
-      <a href="/terms.html#refunds" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'refunds'})">30-day money-back guarantee</a>
-      <a href="mailto:support@nogoon.io" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'contact'})">24/7 support</a>
+      <a href="/method" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'method'})">The free method</a>
+      <a href="mailto:support@nogoon.io" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'contact'})">Contact support</a>
     </div>
     <nav class="footer-dir" aria-label="nogoon pages">
       <details open>
         <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 3.5 5v6c0 5 4 9 8.5 11 4.5-2 8.5-6 8.5-11V5Z M8.5 11.5l2.4 2.4 4.7-5"/></svg>Block porn</summary>
-        <a href="/block-porn-permanently" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'block-porn-permanently'})">Block porn permanently</a>
+        <a href="/block-porn-permanently" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'block-porn-permanently'})">Can a block be permanent?</a>
         <a href="/block-porn-from-yourself" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'block-porn-from-yourself'})">Block porn from yourself</a>
         <a href="/porn-blocker" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'porn-blocker'})">Porn blocker</a>
         <a href="/best-porn-blocker" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'best-porn-blocker'})">Best porn blocker</a>
         <a href="/free-porn-blocker" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'free-porn-blocker'})">Free porn blocker</a>
         <a href="/porn-blocker-without-subscription" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'porn-blocker-without-subscription'})">Blockers without a subscription</a>
-        <a href="/porn-blocker-you-cant-turn-off" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'porn-blocker-you-cant-turn-off'})">Blockers you can’t turn off</a>
-        <a href="/remove-porn-forever" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'remove-porn-forever'})">Remove porn forever</a>
+        <a href="/porn-blocker-you-cant-turn-off" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'porn-blocker-you-cant-turn-off'})">Blockers with pause and removal controls</a>
+        <a href="/remove-porn-forever" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'remove-porn-forever'})">Remove saved porn and filter sites</a>
       </details>
       <details open>
         <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1M6 21h5m-2-4v4 M16 9h4a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z M17.6 18h.8"/></svg>Device guides</summary>
@@ -623,6 +623,8 @@
     <div class="footer-base">
       <small>&copy; 2026 Nogoon Technologies Inc. All&nbsp;rights&nbsp;reserved.</small>
       <nav class="footer-links" aria-label="Footer links">
+        <a href="/session">1:1 setup</a>
+        <a href="/free">Free key</a>
         <a href="/about" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'about'})">About</a>
         <a href="/blog" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'blog'})">Blog</a>
         <a href="/privacy.html" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'privacy'})">Privacy Policy</a>

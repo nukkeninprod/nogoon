@@ -1,7 +1,7 @@
 {
   "name": "nogoon",
   "short_name": "nogoon",
-  "description": "Block porn permanently on your PC with one terminal command.",
+  "description": "Free desktop blocker and the Nogoon method.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0B1120",

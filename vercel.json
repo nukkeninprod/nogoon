@@ -108,6 +108,16 @@
       "source": "/blog/is-curl-sudo-bash-safe",
       "destination": "/remove-porn-forever",
       "permanent": true
+    },
+    {
+      "source": "/checkout",
+      "destination": "/free",
+      "permanent": false
+    },
+    {
+      "source": "/checkout.html",
+      "destination": "/free",
+      "permanent": false
     }
   ],
   "rewrites": [
@@ -134,10 +144,6 @@
     {
       "source": "/setup.ps1",
       "destination": "/api/setup-ps1"
-    },
-    {
-      "source": "/checkout",
-      "destination": "/checkout.html"
     },
     {
       "source": "/success",
@@ -526,6 +532,50 @@
     {
       "source": "/blog/porn-blocker-prices-compared",
       "destination": "/blog/porn-blocker-prices-compared.html"
+    },
+    {
+      "source": "/free",
+      "destination": "/free.html"
+    },
+    {
+      "source": "/method",
+      "destination": "/method.html"
+    },
+    {
+      "source": "/session",
+      "destination": "/session.html"
+    },
+    {
+      "source": "/method/mac",
+      "destination": "/method/mac.html"
+    },
+    {
+      "source": "/method/iphone",
+      "destination": "/method/iphone.html"
+    },
+    {
+      "source": "/method/home-network",
+      "destination": "/method/home-network.html"
+    },
+    {
+      "source": "/method/trusted-person",
+      "destination": "/method/trusted-person.html"
+    },
+    {
+      "source": "/method/recovery",
+      "destination": "/method/recovery.html"
+    },
+    {
+      "source": "/method/testing",
+      "destination": "/method/testing.html"
+    },
+    {
+      "source": "/method/limitations",
+      "destination": "/method/limitations.html"
+    },
+    {
+      "source": "/method/changelog",
+      "destination": "/method/changelog.html"
     }
   ],
   "headers": [

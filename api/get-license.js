@@ -1,3 +1,4 @@
+import { FREE_KEY, FREE_SESSION } from '../lib/free.js';
 import { Redis } from '@upstash/redis';
 import Stripe from 'stripe';
 import crypto from 'crypto';
@@ -19,7 +20,9 @@ function generateLicenseKey() {
 }
 
 export default async function handler(req, res) {
+  res.setHeader('Cache-Control', 'private, no-store');
   const { session } = req.query;
+  if (session === FREE_SESSION) return res.status(200).json({ key: FREE_KEY, free: true });
   if (!session || typeof session !== 'string') {
     return res.status(400).json({ error: 'Missing session' });
   }
@@ -48,6 +51,10 @@ export default async function handler(req, res) {
       return res.status(404).json({ error: 'Not found' });
     }
 
+    // A paid video session is never a historical software order.
+    if (stripeSession.metadata?.kind === 'setup_session') {
+      return res.status(404).json({ error: 'No license for this session' });
+    }
     if (stripeSession.status !== 'complete' || stripeSession.payment_status !== 'paid') {
       return res.status(402).json({ error: 'Payment not completed' });
     }

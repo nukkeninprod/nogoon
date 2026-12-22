@@ -43,7 +43,7 @@ for (const [slug, question, published, methods] of pages) {
     assert.equal(title, Article.headline);
     assert.equal(answer.match(/[.!?](?=\s|$)/g).length, 2);
     assert.ok(index.split('class="post-card" href="/' + slug + '">')[1].split('</a>')[0].includes('<h2>' + title + '</h2>'));
-    assert.ok(article.includes('nogoon is a porn blocker for Mac and Windows with no off switch: one click, $9 once, no subscription.'));
+    assert.ok(article.includes('Nogoon’s method and Mac and Windows blocker are free, with no subscription.'));
     assert.ok(article.includes('not affiliated'));
     assert.doesNotMatch(html, /unbreakable|always fails for adults|in 15 seconds/i);
     assert.ok(FAQPage.mainEntity.some(x => x.name === question));

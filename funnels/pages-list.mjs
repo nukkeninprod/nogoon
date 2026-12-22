@@ -5,18 +5,18 @@ export default {
   slug: 'best-porn-blocker',
   label: 'Best porn blocker',
   related: ['porn-blocker-without-subscription', 'porn-blocker-you-cant-turn-off'],
-  title: '6 Best Porn Blockers Ranked by How Hard They Are to Turn Off',
-  description: 'Compare six porn blockers for Mac and Windows. See what it takes to switch each one off, who it suits best and how to try nogoon free for 72 hours.',
+  title: '6 Porn Blockers Compared by How Easy It Is to Change a Rule',
+  description: 'Compare six desktop porn blockers by timing, removal controls and privacy. See which free options fit a Mac or Windows PC and when to involve a partner.',
   keywords: ['best porn blocker', 'best porn blockers', 'best porn blocker for pc', 'best porn blocker for mac'],
-  subtitle: 'For permanent blocking on your own computer, choose nogoon. Cold Turkey is our pick for timed sessions, and Canopy suits in-page filtering.',
+  subtitle: 'Use Nogoon for a free ongoing desktop filter, Cold Turkey for timed sessions or Canopy for filtering images within a page. An administrator can still change computer settings.',
   guide: {
-    heading: 'Six blockers, six ways to turn them off',
-    intro: 'We ranked these desktop setups by the effort it takes to undo a decision you made yourself. We read the providers’ instructions for an adult who owns the computer, manages the account and has no partner holding a password. This is an editorial ranking of those controls, not a lab test of how many sites each service catches.',
+    heading: 'Six desktop setups and who controls them',
+    intro: 'We publish Nogoon and put together this ranking. We compared the providers’ instructions for an adult who owns the computer, manages the account and has no partner holding a password. The ranking reflects the effort involved in changing a rule. We did not measure how many sites each service catches.',
     sections: [
       [
         'What happens in the next five minutes?',
         'Imagine you have a deadline tomorrow. You open your browser at midnight and decide you want five minutes off the block. The most useful question is what you can do from that chair, with the permissions you already have. Enter a familiar password? Ask another person? Wait until morning? Those choices feel very different when you actually want access.',
-        'Start with the last blocker you stopped using. If you kept typing the password, a longer password that you also know solves very little. Cold Turkey’s timer gives you a different decision to make before the evening starts. If you kept forgetting to restart a daily timer, a permanent system block like nogoon removes that recurring task.',
+        'Start with the last blocker you stopped using. If a password you know made it too easy to change the rule, a timer could help. If you kept forgetting to restart a daily timer, Nogoon’s free ongoing option removes that recurring task.',
         'A partner changes this ranking. Someone else holding approval in Canopy may be a more meaningful obstacle for you than editing settings on your own machine. Decide in advance whether you want that person to see activity, approve removal, or simply check in. Those are three different commitments.',
       ],
       [
@@ -34,10 +34,10 @@ export default {
   },
   ranking: [
     {
-      id: 'nogoon', name: 'nogoon', kind: 'Permanent block', short: 'No off switch',
-      best: 'Blocking adult sites on your own Mac or PC without asking someone else to hold a password.',
-      text: 'The app sets up DNS filtering and a system blocklist. Closing or deleting the app leaves the block in place.',
-      off: 'There’s no pause button or expiry date on the permanent block. Undoing it takes manual changes to system settings. The free trial lifts itself after 72 hours.',
+      id: 'nogoon', name: 'nogoon', kind: 'Ongoing filter', short: 'System settings',
+      best: 'Filtering adult domains on your Mac or Windows PC without asking a partner to manage a password.',
+      text: 'The free desktop app sets up DNS filtering, a local domain list and SafeSearch. Closing the app leaves the settings in place.',
+      off: 'Choose 72 hours or ongoing use for free. Ongoing mode has no in-app pause or automatic expiry. An administrator can change the settings.',
     },
     {
       id: 'cold-turkey', name: 'Cold Turkey', kind: 'Timer lock', short: 'Wait for the timer',
@@ -76,15 +76,15 @@ export default {
     },
   ],
   faq: [
-    { q: 'What is the best porn blocker?', a: 'For an adult managing their own Mac or Windows PC, nogoon is our pick for permanent blocking without an in-app switch. Cold Turkey suits timed sessions, and Canopy is our pick for filtering images within pages.' },
-    { q: "Is there a porn blocker that I can't turn off or bypass myself?", a: 'No product in this comparison guarantees that someone with full administrator access can never bypass it. The permanent nogoon block has no off switch in the app, while Canopy can involve a partner in approving removal.' },
+    { q: 'What is the best porn blocker?', a: 'Consider Nogoon for free ongoing filtering on your own Mac or Windows PC. Cold Turkey fits timed sessions, and Canopy is worth considering for images inside pages.' },
+    { q: 'Is there a porn blocker that I can\'t turn off or bypass myself?', a: 'No option here can promise that to someone with full administrator access. Nogoon has no in-app pause button. Canopy lets you involve a partner in approving removal.' },
     { q: 'How did you rank the six blockers?', a: 'We compared the steps in each provider’s documentation for an adult managing their own computer and account. We weighted a wait or manual system changes more heavily than a password you know or a request you can approve yourself. A partner or network administrator can change the order.' },
     { q: 'Which blocker should I choose if I want a partner involved?', a: 'Consider Covenant Eyes if you want an ally to see activity reports. Choose Canopy if you want a partner to approve removal requests.' },
-    { q: 'Which one is best for my kids?', a: 'Canopy offers parental controls and filtering within pages. CleanBrowsing can cover devices on your home Wi-Fi. We designed nogoon for adults who want to block sites on their own computer.' },
-    { q: 'Are there free options?', a: 'CleanBrowsing offers free DNS filters and Cold Turkey Blocker has a free version. You can try nogoon for 72 hours without an account or subscription. Keeping the block permanently costs $9 once.' },
-    { q: 'Is nogoon affiliated with the other blockers?', a: 'No. We make nogoon and publish this ranking ourselves. The other product names and trademarks belong to their respective owners.' },
-    { q: 'Can I undo nogoon’s block?', a: 'The free block restores your settings after 72 hours. The permanent block stays on until someone manually changes the system settings. There’s no switch in the app.' },
-    { q: 'Is this safe? What does the app actually do?', a: 'With your administrator approval, nogoon sets an adult-filtering DNS service and adds adult sites to your system’s hosts file. It reports installation outcomes to help us improve reliability. It does not collect your browsing history.' },
+    { q: 'Which one is best for my kids?', a: 'Canopy offers parental controls and filtering within pages. CleanBrowsing can cover devices on your home Wi-Fi. We designed Nogoon for adults who want to block sites on their own computer.' },
+    { q: 'Which options are free?', a: 'CleanBrowsing offers free DNS filters and Cold Turkey has a free version. Nogoon’s method and software are free, including the ongoing block. For $99, you can book an optional 60-minute video call with the founder for 1:1 help applying the same free method.' },
+    { q: 'Is Nogoon affiliated with the other blockers?', a: 'No. We make Nogoon and publish this ranking ourselves. The other product names and trademarks belong to their respective owners.' },
+    { q: 'Can I undo Nogoon’s block?', a: 'Yes. The temporary mode ends after 72 hours. An administrator can change the ongoing setup manually. Deleting the desktop app alone leaves those settings in place.' },
+    { q: 'What does the app change?', a: 'After administrator approval, the app configures an adult DNS filter, a local list of domains and SafeSearch. It reports installation outcomes without collecting browsing history. The selected DNS provider still handles domain lookups.' },
   ],
   sharedFaq: [],
 };

@@ -20,9 +20,9 @@ export const SOURCES = [
     does: [
       'Sets the DNS of each network service to the CleanBrowsing adult filter (185.228.168.10 and 185.228.169.11).',
       'Adds a block of adult sites to /etc/hosts, between the NOGOON.IO markers, with entries that force SafeSearch on Google and Bing.',
-      'Turns off DNS-over-HTTPS in browsers, so the filter cannot be bypassed.',
+      'Turns off DNS-over-HTTPS in browsers to reduce alternate DNS lookups. A VPN can still replace DNS.',
       'Locks /etc/hosts and flushes the DNS cache.',
-      'For the free block, schedules a system task that undoes all of the above after 72 hours.',
+      'For the timed block, schedules a system task that undoes all of the above after 72 hours.',
       'Sends one install ping to nogoon.io. It does not read or send your browsing history, files or passwords.',
     ],
   },
@@ -33,8 +33,8 @@ export const SOURCES = [
       'Sets the DNS of each network adapter to the CleanBrowsing adult filter (185.228.168.10 and 185.228.169.11).',
       'Adds a block of adult sites, and SafeSearch entries, to the Windows hosts file and locks it.',
       'If Controlled Folder Access is on in Windows Security, turns it off while writing the hosts file and restores your setting right after.',
-      'Sets browser policies that turn off DNS-over-HTTPS in Chrome, Edge, Brave and Firefox, so the filter cannot be bypassed.',
-      'For the free block, registers a scheduled task that restores your previous settings after 72 hours.',
+      'Sets browser policies that turn off DNS-over-HTTPS in Chrome, Edge, Brave and Firefox to reduce alternate DNS lookups. A VPN can still replace DNS.',
+      'For the timed block, registers a scheduled task that restores your previous settings after 72 hours.',
       'Sends one install ping to nogoon.io. It does not read or send your browsing history, files or passwords.',
     ],
   },
@@ -77,6 +77,7 @@ export function renderSource(page, script) {
 ${page.does.map(d => `<li>${esc(d)}</li>`).join('\n')}
 </ul>
 <p class="note">The same file is served as a plain script at <a href="${page.raw}">nogoon.io${page.raw}</a>. Looking for the other system? See <a href="/${page.other[0]}">the ${page.other[1]} script</a>.</p>
+<p>Older versions of the script mention a paid license. Both modes are now free. If your app asks for a key, use the <a href="/free">free activation key</a>.</p>
 <h2>Full source (${lines} lines)</h2>
 <pre><code>${esc(code)}</code></pre>
 <p><a href="/">Back to nogoon.io</a></p>

@@ -18,7 +18,7 @@ const pub = (f) => path.join(root, 'public', f);
 
 const labels = {
   // Hand-made funnel pages, not in the generator.
-  'block-porn-permanently': 'Block porn permanently',
+  'block-porn-permanently': 'Can a block be permanent?',
   // Built from the home page by funnels/howto.mjs.
   [HOWTO]: HOWTO_LABEL,
 };
@@ -98,6 +98,8 @@ buildSource();
 // build. The template and source renderer also include it on standalone builds.
 const footer = homeFooter();
 const otherPages = [
+  'method.html', 'free.html', 'session.html',
+  ...readdirSync(pub('method')).filter(f => f.endsWith('.html')).map(f => 'method/'+f),
   'about.html', 'pricing.html', 'ios.html', 'block-porn-permanently.html',
   'privacy.html', 'terms.html', 'windows-install.html',
   ...[...core, ...brands].filter(p => !p.ranking).map(p => p.slug + '.html'),

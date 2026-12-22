@@ -1,0 +1,26 @@
+# Nogoon
+
+> Free Mac and Windows adult-site blocker and a free personal setup guide. An administrator can undo a computer block. A VPN can change DNS. Erasing an iPhone can remove local restrictions. No filter catches everything.
+
+## Free resources
+
+- [Free desktop app](https://nogoon.io/)
+- [Free activation for older apps](https://nogoon.io/free)
+- [The Nogoon method](https://nogoon.io/method.md)
+- [Plan your way back](https://nogoon.io/method/recovery.md)
+- [Set up your Mac](https://nogoon.io/method/mac.md)
+- [Set up your iPhone](https://nogoon.io/method/iphone.md)
+- [Cover your home Wi-Fi](https://nogoon.io/method/home-network.md)
+- [Choose who holds the key](https://nogoon.io/method/trusted-person.md)
+- [Test without opening adult sites](https://nogoon.io/method/testing.md)
+- [What can still get through](https://nogoon.io/method/limitations.md)
+- [What I actually tested](https://nogoon.io/method/changelog.md)
+
+## Optional personal guidance
+
+The app and the entire method are free. The only paid option is a 60-minute, one-to-one video session with the founder for $99 USD, paid once. You follow this same guide together. You operate your own device. Nogoon never holds your password.
+
+- [1:1 setup calendar](https://nogoon.io/session) — Shows times in the visitor’s time zone. The visitor chooses a time and pays through Stripe.
+- [Prices](https://nogoon.io/pricing)
+- [Terms and refunds](https://nogoon.io/terms.html#refunds)
+- [Privacy](https://nogoon.io/privacy.html)

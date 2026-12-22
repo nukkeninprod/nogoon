@@ -40,8 +40,9 @@ export default async function handler(req, res) {
         ...(startingAfter ? { starting_after: startingAfter } : {}),
       });
       for (const s of batch.data) {
-        let redeemed = false;
-        if (s.payment_intent) {
+        const isCall = s.metadata?.kind === 'setup_session';
+        let redeemed = isCall ? null : false;
+        if (!isCall && s.payment_intent) {
           try {
             const pi = await stripe.paymentIntents.retrieve(s.payment_intent);
             redeemed = pi.metadata?.redeemed === 'true';
@@ -120,19 +121,25 @@ export default async function handler(req, res) {
     let windowsFunnel = null;
     if (redis) { try { windowsFunnel = await readWindowsFunnel(redis); } catch {} }
     const paid = sessions.filter(s => s.status === 'paid');
+    // Keep revenue totals complete and the old redemption table software-only.
+    const software = paid.filter(s => s.attr.kind !== 'setup_session');
+    const calls = paid.filter(s => s.attr.kind === 'setup_session');
 
     res.status(200).json({
       summary: {
         windows_funnel: windowsFunnel,
-        windows_purchases: paid.filter(s => s.attr?.platform === 'win' && s.attr?.app_version === windowsFunnel?.version).length,
+        windows_purchases: software.filter(s => s.attr?.platform === 'win' && s.attr?.app_version === windowsFunnel?.version).length,
         total_purchases: paid.length,
+        software_purchases: software.length,
+        setup_sessions: calls.length,
         total_revenue: paid.reduce((sum, s) => sum + (s.amount || 0), 0),
-        redeemed: paid.filter(s => s.redeemed).length,
-        not_redeemed: paid.filter(s => !s.redeemed).length,
+        redeemed: software.filter(s => s.redeemed).length,
+        not_redeemed: software.filter(s => !s.redeemed).length,
         executions: counters || 'Redis not configured — check Vercel function logs',
         reinstall_distribution: reinstallDistribution,
       },
-      purchases: paid,
+      purchases: software,
+      setup_sessions: calls,
       recent_executions: recentLogs,
     });
   } catch (err) {

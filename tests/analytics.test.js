@@ -61,7 +61,7 @@ function browser(path, state = null) {
 }
 
 test('every public page uses one loader, one GA4 configuration and one mirrored acquisition event', () => {
-  for (const dir of ['', 'blog/']) {
+  for (const dir of ['', 'blog/', 'method/']) {
     for (const name of readdirSync(new URL(dir, root)).filter(f => f.endsWith('.html'))) {
       const file = dir + name;
       const html = read(file);
@@ -80,7 +80,8 @@ test('every public page uses one loader, one GA4 configuration and one mirrored 
       for (const stream of [events, mirrored]) {
         assert.equal(stream.filter(e => e.name === 'site_entry').length, 1, file);
         assert.equal(stream.filter(e => ['page_view', '$pageview', 'purchase'].includes(e.name)).length, 0, file);
-        if (dir && name !== 'index.html') assert.equal(stream.filter(e => e.name === 'article_view').length, 1, file);
+        if (dir === 'method/') assert.equal(stream.filter(e => e.name === 'method_view').length, 1, file);
+        if (dir === 'blog/' && name !== 'index.html') assert.equal(stream.filter(e => e.name === 'article_view').length, 1, file);
         if (html.includes("track('product_view')")) assert.equal(stream.filter(e => e.name === 'product_view').length, 1, file);
         for (const { data } of stream) {
           assert.equal(data.entry_channel, 'google_ads', file);
@@ -146,8 +147,7 @@ test('article engagement needs both visible time and depth, and a CTA click has 
 test('private URL parameters are removed before tags execute, including on reload', () => {
   for (const [file, args, key] of [
     ['success.html', '?session_id=private&source=app', 'sessionId'],
-    ['reply.html', '?c=room&s=private', 'secret'],
-    ['checkout.html', '#private', 'order']
+    ['reply.html', '?c=room&s=private', 'secret']
   ]) {
     const html = read(file);
     const init = inline(html, 'history.replaceState');
@@ -162,31 +162,23 @@ test('private URL parameters are removed before tags execute, including on reloa
   }
 });
 
-test('a checkout refresh keeps its handoff and does not start a second ecommerce checkout', async () => {
-  let state = { order: 'private', fromApp: true };
-  for (const first of [true, false]) {
-    const { ctx, elements, element, events, mirrored, start, run } = browser('/checkout', state);
-    for (const id of ['#form button', '#form', '#recover', '#price', '#total', '#status', '.summary']) elements.set(id, element());
-    const widget = { on() {}, once(name, fn) { if (name === 'ready') fn(); }, mount() {} };
-    const session = { currency: 'usd', total: { total: { amount: '$9.00' } } };
-    ctx.fetch = async () => ({ ok: true, json: () => ({ clientSecret: 'private' }) });
-    ctx.Stripe = () => ({ initCheckoutElementsSdk: () => ({
-      loadActions: async () => ({ type: 'success', actions: { getSession: () => session } }),
-      on() {}, createExpressCheckoutElement: () => widget,
-      createContactDetailsElement: () => widget, createPaymentElement: () => widget
-    }) });
-    ctx.track = (name, data) => ctx.ngWebEvent(name, data);
-    start();
-    run(read('checkout.js'));
-    await setImmediate();
-    state = ctx.history.state;
-    assert.equal(state.order, 'private');
-    for (const stream of [events, mirrored]) {
-      assert.equal(stream.filter(e => e.name === 'begin_checkout').length, Number(first));
-      assert.ok(stream.some(e => e.name === 'checkout_ready'));
-      assert.ok(stream.every(e => e.data.page_group === 'checkout' && e.data.checkout_origin === 'app'));
-      assert.doesNotMatch(JSON.stringify(stream), /private|purchase|checkout_started/);
-    }
+test('session return secrets are stripped before page tags and never persisted', () => {
+  const page = read('session.html');
+  assert.ok(page.indexOf('/entry.js') < page.indexOf('googletagmanager.com'));
+  for (const mode of ['booking', 'cancelled']) {
+    const token = 'a'.repeat(64);
+    const {ctx, run} = browser('/session#' + mode + '=' + token);
+    let callback;
+    ctx.document.documentElement = {dataset:{}};
+    ctx.document.addEventListener = (_,fn) => callback = fn;
+    let result;
+    ctx.showBooking = (...args) => { result = args; };
+    run(read('entry.js'));
+    assert.equal(ctx.location.hash, '');
+    assert.equal(ctx.history.state, null);
+    callback();
+    assert.deepEqual(result,[token,mode === 'cancelled']);
+    assert.ok(page.includes('ph-no-capture'));
   }
 });
 
