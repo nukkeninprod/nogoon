@@ -28,7 +28,13 @@ export function sitemapUrls(xml) {
 export function urlFor(file, html, listed) {
   if (!/^public\/.+\.html$/.test(file)) return null;
   const canon = html.match(/<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']+)["']/i)?.[1];
-  return canon && listed.has(canon) ? canon : null;
+  // An alias can point at a different page. Its HTML will never match the
+  // canonical response, which otherwise consumes the entire deployment wait.
+  if (!canon || !listed.has(canon)) return null;
+  const route = new URL(canon).pathname;
+  const publishedFile = 'public' + (route.endsWith('/') ? route + 'index.html' :
+    route.endsWith('.html') ? route : route + '.html');
+  return file === publishedFile ? canon : null;
 }
 
 export function payload(urls) {

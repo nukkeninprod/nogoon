@@ -26,7 +26,7 @@ const SITE = 'https://nogoon.io';
 export function renderHowto({ home, css, preview = false }) {
 let html = guideLayout(home, {
   title: 'Start with step one,<br>free with no expiry',
-  copy: 'Both modes are free. <br><a href="/method">Read the setup guide</a>.',
+  copy: 'Both modes are free. <br><a href="/method">Read The NoGoon Method</a>.',
 });
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -65,7 +65,7 @@ const page = {
     { q: 'What is gooning?', a: 'It is slang for long porn sessions, often hours, where you keep yourself on the edge instead of finishing.' },
     { q: 'Is gooning an addiction?', a: 'It is not a medical diagnosis. What matters is the pattern: if you keep doing it after deciding to stop, and it costs you sleep, work or people, treat it as a real problem. Removing easy access helps, and a doctor or therapist can help with the rest.' },
     { q: 'Will a blocker make me stop on its own?', a: 'No. It removes the easiest path on your computer, which is where long sessions happen. Your phone, your evenings and the urge itself are the other four steps on this page.' },
-    { q: 'I already tried blockers and turned them off. Why would this be different?', a: 'Most blockers come with an off switch, a password you chose or an uninstall button. Nogoon’s ongoing block has no off switch in the app; reversing it means manually changing system settings. The free 72-hour block lifts by itself, so you can try it first.' },
+    { q: 'I already tried blockers and turned them off. Why would this be different?', a: 'Most blockers come with an off switch, a password you chose or an uninstall button. Nogoon’s ongoing block has no off switch in the app; reversing it means manually changing system settings. The timed option ends after 72 hours. Both modes are free.' },
   ],
   // Answers reused word for word from the home page, so product facts stay in one place.
   homeFaq: ['Is Nogoon really free?', 'Can I undo the block?', 'What about my phone?', 'Is this safe? What does the app actually do?'],
@@ -250,7 +250,7 @@ const rest = `      <!-- STEPS 2 to 5 -->
             </div>
             <div class="feature-kicker"><span>02</span> Your phone</div>
             <h3>Lock down your phone</h3>
-            <p>Nogoon covers your computer, not your phone. On iPhone, add our <a href="/ios">free blocking profile</a> and turn on Screen Time. On Android, use Digital Wellbeing. Then let someone you trust set the passcode, so you can’t undo it at 1 a.m.</p>
+            <p>The desktop app only covers your computer. On iPhone, start with the <a href="/ios">free removable profile</a>. For a longer-term setup across devices, follow <a href="/method">The NoGoon Method</a>. Plan recovery before asking someone you trust to help. The founder hasn’t tested an equivalent Android setup.</p>
           </article>
           <article class="ht-step" id="step-3">
             <div class="ht-vis" aria-hidden="true">
