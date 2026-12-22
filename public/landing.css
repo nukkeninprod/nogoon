@@ -1293,14 +1293,14 @@
 .landing .faq-a a { color: #1056b9; text-underline-offset: .18em; }
 
 /* The free method sits between the reader stories and the original demos. */
-.landing .hero .subtitle a { display:inline-block; padding-block:2px; color:#b9f4ff; text-decoration:underline; text-decoration-color:#8dd9fa73; text-underline-offset:.2em }
+.landing .hero .subtitle a { display:block; width:fit-content; max-width:100%; padding-block:2px; color:#b9f4ff; text-decoration:underline; text-decoration-color:#8dd9fa73; text-underline-offset:.2em }
 .hero-license .offer-links a:hover,.landing .hero .subtitle a:hover {color:white}
 .landing .hero-terms {font-size:.93em}
 .landing .hero-license .offer-links {gap:.6em}
 .landing .hero-license .method-choice {color:#dcfbff;font-weight:720}
 .landing .hero-license .method-choice:hover {text-decoration:underline;text-underline-offset:.25em}
 .landing .hero-license a[href="/free"] {color:#bdcfe7}
-@media(max-width:760px){.landing .hero-license .offer-links{justify-content:center;column-gap:1.75em}}
+@media(max-width:760px){.landing .hero .subtitle a{margin-inline:auto}.landing .hero-license .offer-links{justify-content:center;column-gap:1.75em}}
 .ng-intro {display:grid;grid-template-columns:1.04fr 1fr;gap:8%;align-items:center;margin:0 auto;padding-block:clamp(60px,8vw,116px);border-bottom:1px solid #dce5f2;text-align:left;color:#0c162b}
 .ng-intro h2 {font:790 clamp(36px,4vw,56px)/1.07 Inter,sans-serif;letter-spacing:-.06em;margin:19px 0}
 .ng-intro p {font:450 clamp(17px,1.35vw,20px)/1.58 Inter,sans-serif;letter-spacing:-.02em;color:#435778;margin-bottom:20px}
