@@ -16,7 +16,7 @@ export const sharedFaq = {
   },
   phone: {
     q: 'Does the desktop setup cover my phone?',
-    a: 'The desktop app changes settings only on the Mac or Windows PC you configure. Set up your phone separately using the free method and check the apps you use there.',
+    a: 'The desktop app changes settings only on the Mac or Windows PC you configure. For iPhone, follow the separate steps in The NoGoon Method and check the apps you use there.',
   },
   browsers: {
     q: 'Does the filter work in a private window?',
@@ -28,7 +28,7 @@ export const sharedFaq = {
   },
   price: {
     q: 'What does Nogoon cost?',
-    a: 'The method and the software are free, including the 72-hour and ongoing blocks. The only paid option is a $99 one-on-one video call. The founder spends 60 minutes guiding you through the same free setup on your devices.',
+    a: 'The NoGoon Method and the desktop app are free, including the 72-hour and ongoing blocks. The only paid option is a $99 one-on-one video call. The founder spends 60 minutes guiding you through the same free setup on your devices.',
   },
   social: {
     q: 'Can it filter individual posts on Reddit or X?',

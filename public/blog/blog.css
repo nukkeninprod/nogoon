@@ -345,6 +345,10 @@ h1 { font-weight: 800; letter-spacing: -.058em; line-height: 1.055; text-wrap: b
 .success-cta h3 { font-size: clamp(29px, 3vw, 42px); font-weight: 800; line-height: 1.12; color: #fff; margin: 0; text-wrap: balance }
 .success-cta p { max-width: 460px; margin: 14px auto 28px; color: #c7d7f0; font-size: 16px; line-height: 1.6; text-wrap: pretty }
 .success-cta strong { color: white }
+.intro a.method-start { color: #b6f3ff; font-weight: 650; text-underline-offset: .22em }
+.success-cta .method-cta { margin-top: 24px; color: #cadaef; font: 480 14px/1.6 Inter,system-ui,sans-serif }
+.success-cta .method-cta a[href="/method"] { display: inline-block; font-size: 17px; color: #b6f3ff; font-weight: 680; padding: 4px; text-decoration: none }
+.success-cta .method-cta a[href="/method"]:is(:hover,:focus-visible), .intro a.method-start:hover { color: white; text-decoration: underline; text-underline-offset: .22em }
 .cta-btn-primary {
   color: #081426;
   border: 1px solid #fff;

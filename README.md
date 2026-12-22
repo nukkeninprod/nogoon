@@ -1,6 +1,8 @@
 # Nogoon
 
-[Nogoon](https://nogoon.io/) is a free adult-site blocker for Mac and Windows. Both the 72-hour block and ongoing blocking are free. The [Nogoon method](https://nogoon.io/method) is free to read, share with an AI assistant and follow at your own pace.
+[Nogoon](https://nogoon.io/) is a free adult-site blocker for Mac and Windows. Both the 72-hour block and ongoing blocking are free.
+
+[The NoGoon Method](https://nogoon.io/method) is the founder’s free guide to blocking porn across Mac, iPhone and home Wi-Fi for the long term. Start with a recovery plan, add filters, test the gaps and decide who can change the settings. Follow it on your own or with an AI assistant.
 
 **Can I undo it?** An administrator can change the settings. A VPN can change DNS. Erasing an iPhone can remove local restrictions. A filter cannot catch every site or every post on a social network. Read the [recovery plan](https://nogoon.io/method/recovery) before changing any settings.
 
@@ -21,7 +23,7 @@ The desktop app configures CleanBrowsing DNS, local hosts entries and SafeSearch
 
 Share [the complete guide in Markdown](https://nogoon.io/method.md) with an assistant. You can also use the [short index](https://nogoon.io/llms.txt) or [full text](https://nogoon.io/llms-full.txt). Each chapter has a stable web address and a Markdown version. For example, [Mac in Markdown](https://nogoon.io/method/mac.md) covers just the Mac steps.
 
-> Help me follow the Nogoon method on my devices. Ask what I use and who has administrator access. Start with a recovery plan. Explain each change, its risks and how I can undo it. Wait for me to confirm before moving to the next step. Keep passwords and recovery keys out of the conversation.
+> Help me follow The NoGoon Method on my devices. Ask what I use and who has administrator access. Start with a recovery plan. Explain each change, its risks and how I can undo it. Wait for me to confirm before moving to the next step. Keep passwords and recovery keys out of the conversation.
 
 ## Optional one-to-one help
 

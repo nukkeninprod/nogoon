@@ -18,7 +18,7 @@ export default [
     keywords: ['how to block porn from yourself', 'how to block porn from myself', 'block myself from porn', 'how to block yourself from porn', 'block porn for myself'],
     h1: 'How to block porn',
     h1Highlight: 'from yourself',
-    subtitle: 'Start with a filter on the computer you use most. A separate administrator login makes it easier to keep everyday browsing and settings changes apart.',
+    subtitle: 'Start with the free blocker on your Mac or Windows PC. To include your iPhone and home Wi-Fi and make filters harder to undo, use The NoGoon Method.',
     guide: selfGuide,
     midTitle: 'Set up a filter on your own terms',
     faq: [
@@ -42,7 +42,7 @@ export default [
     keywords: ['porn blocker', 'porn blockers', 'block porn', 'porn block', 'pornography blocker', 'adult content blocker', 'porn site blocker'],
     h1: 'A free porn blocker',
     h1Highlight: 'FOR MAC AND PC',
-    subtitle: 'Use the free Nogoon method to filter adult sites on the computer you own. Choose a 72-hour block or keep the settings in place without an end date.',
+    subtitle: 'Use Nogoon’s free app to filter adult sites on your Mac or Windows PC. Choose a 72-hour block or keep the settings in place without an end date.',
     s1: {
       title: 'Think about the last site you opened',
       text: 'Maybe you followed a saved link or typed the first letters into the address bar. Which browser did you use?',
@@ -59,7 +59,7 @@ export default [
       punch: 'Check regular and private windows on your usual network.',
     },
     shameText: '…another tab opens',
-    midTitle: 'Get started with the free method',
+    midTitle: 'Get the free desktop blocker',
     faq: [
       { q: 'How does Nogoon work?', a: 'The optional desktop app sets up filtered DNS, a local list of adult domains and SafeSearch. Closing the app leaves those rules in place. You can change them with administrator access.' },
       { q: 'Who is this for?', a: 'The desktop setup is for adults who want to filter sites on their own computer. If several people share a machine and need different rules, look for controls that work per user.' },
@@ -317,7 +317,7 @@ export default [
         ],
       ],
     },
-    midTitle: 'Try the free method on your Mac',
+    midTitle: 'Get the free Mac blocker',
     faq: [
       { q: 'What is the best porn blocker for Mac?', a: 'Nogoon offers free ongoing desktop filtering. Apple Screen Time is useful for Safari restrictions and Cold Turkey suits a timed list of websites.' },
       { q: 'Can I block adult websites on a Mac without downloading anything?', a: 'Yes. Screen Time includes a Safari adult website restriction in macOS. A free CleanBrowsing DNS configuration is another option if you control your network settings.' },
@@ -379,7 +379,7 @@ export default [
         ],
       ],
     },
-    midTitle: 'Try the free method on Windows',
+    midTitle: 'Get the free Windows blocker',
     faq: [
       { q: 'What is the best porn blocker for PC?', a: 'For an ongoing filter on your own Windows PC, try Nogoon for free. Microsoft Family Safety fits a child’s Edge account, while Cold Turkey is useful for timed website blocks.' },
       { q: 'What is the best free option for a Windows family PC?', a: 'Start with Microsoft Family Safety for a member who uses Edge while signed in. If the priority is filtering domain requests across a home network, consider CleanBrowsing’s free Family Filter.' },
@@ -526,7 +526,7 @@ export default [
     ],
     sharedFaq: ['undo', 'safe', 'slow', 'phone'],
     finalTitle: 'Set up a list on your computer',
-    finalText: 'Use the free method on Mac or Windows.\nKeep the rules in place without renewing a timer.',
+    finalText: 'Use the free app on Mac or Windows.\nKeep the rules in place without renewing a timer.',
     related: ['porn-blocker-dns', 'porn-blocker', 'block-porn-from-yourself', 'free-porn-blocker'],
   },
 
@@ -564,7 +564,7 @@ export default [
     ],
     sharedFaq: ['undo', 'safe', 'phone'],
     finalTitle: 'Try one change tonight',
-    finalText: 'Follow the free method at your own pace.\nChoose 72 hours or an ongoing block at no cost.',
+    finalText: 'Use the free desktop blocker.\nChoose 72 hours or an ongoing block at no cost.',
     related: ['stop-gooning', 'porn-addiction-test', 'quit-porn-app', 'block-porn-from-yourself'],
   },
   {
@@ -754,11 +754,11 @@ export default [
     faq: [
       { q: 'Is Nogoon an app?', a: 'Nogoon is a free setup method. An optional desktop app helps configure DNS, a domain list and SafeSearch on Mac or Windows.' },
       { q: 'Does it have streaks, a community or a panic button?', a: 'The desktop app focuses on website filtering. Keep a separate tracker or community if those are part of your routine.' },
-      { q: 'Does the desktop filter cover my phone?', a: 'No. Set up your phone separately. The free method explains how to approach each device.' },
+      { q: 'Does the desktop filter cover my phone?', a: 'No. Set up your phone separately. The NoGoon Method explains how to approach each device.' },
     ],
     sharedFaq: ['undo', 'safe', 'price'],
     finalTitle: 'Choose a setup that fits',
-    finalText: 'Use the free method with the tools you already like.\nOngoing desktop blocking is included.',
+    finalText: 'Use the free blocker with the tools you already like.\nOngoing desktop blocking is included.',
     related: ['accountability-app-alternative', 'quit-porn', 'nofap', 'porn-blocker'],
   },
   // Practical guidance for a particular browsing pattern.
@@ -796,7 +796,7 @@ export default [
     ],
     sharedFaq: ['undo', 'slow', 'phone', 'safe'],
     finalTitle: 'Choose a first step for tonight',
-    finalText: 'Use the free method on your own schedule.\nBoth desktop modes are free.',
+    finalText: 'Choose how long to block on your computer.\nBoth desktop modes are free.',
     related: ['quit-porn', 'nofap', 'block-porn-from-yourself', 'porn-blocker'],
   },
   // Distinguish files already on a device from future web requests.

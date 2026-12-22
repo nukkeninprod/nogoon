@@ -1,14 +1,16 @@
 (() => {
   for (const button of document.querySelectorAll('[data-copy]')) {
+    const label = button.textContent;
     button.addEventListener('click', async () => {
       const prompt = button.dataset.copy === 'prompt';
+      const share = button.closest('.share');
       const text = prompt ? button.parentElement.querySelector('p').textContent : button.dataset.copy;
       try {
         await navigator.clipboard.writeText(text);
         button.textContent = 'Copied ✓';
-        track(prompt ? 'method_prompt_copy' : 'free_key_copy');
+        track(share ? 'method_link_copy' : prompt ? 'method_prompt_copy' : 'free_key_copy');
       } catch {
-        const node = button.parentElement.querySelector(prompt ? 'p' : 'code');
+        const node = button.parentElement.querySelector(share ? 'span' : prompt ? 'p' : 'code');
         const range = document.createRange();
         range.selectNodeContents(node);
         const selection = getSelection();
@@ -16,7 +18,7 @@
         selection.addRange(range);
         button.textContent = 'Select & copy';
       }
-      setTimeout(() => { button.textContent = prompt ? 'Copy prompt' : 'Copy key'; }, 2200);
+      setTimeout(() => { button.textContent = label; }, 2200);
     });
   }
   for (const link of document.querySelectorAll('main a[href="/session"], .providers a, main a[href$=".md"]')) {

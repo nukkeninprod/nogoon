@@ -20,8 +20,8 @@ export function guideLayout(home, { title, copy }) {
       <li>No subscription</li>
     </ul>
     <div class="offer-links">
-      <a href="/free">Key for older versions</a>
-      <a href="mailto:support@nogoon.io">24/7 support</a>
+      <a href="/method">The NoGoon Method →</a>
+      <a href="/free">Older app key</a>
     </div>
 ${disk}      <div class="halo" aria-hidden="true"></div>
     </div>
@@ -48,7 +48,7 @@ ${action.replace(/^  /gm, '')}        </div>
 
   return home.replace('<body class="landing">', '<body>')
     .replace('href="/method" class="header-item"', 'href="#how-it-works" class="header-item"')
-    .replace('>The method</a>', '>How it works</a>').replace("label:'method'", "label:'how_it_works'")
+    .replace('>The NoGoon Method</a>', '>How it works</a>').replace("label:'method'", "label:'how_it_works'")
     // Skip home-only content (reviews) between the shared hero and the guide.
     .replace(block('  <div class="page-content">', '  <main class="premium-mid"'), '  <div class="page-content">\n\n')
     .replace(block('    <div class="hero-product">', '  <!-- Stylish Netflix'), () => hero + '  </div>\n\n')

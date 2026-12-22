@@ -1,4 +1,4 @@
-# The Nogoon method · Field notes
+# The NoGoon Method · Field notes
 
 An administrator can undo a computer block. A VPN can change DNS. Erasing an iPhone can remove local restrictions. No filter catches everything.
 

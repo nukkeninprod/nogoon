@@ -1,7 +1,8 @@
 // Public, non-identifying account. The same text is used on the site and in Markdown.
-export const intro = 'I used ChatGPT Codex and Claude Code to set up my own Mac, two iPhones and home network from start to finish. I could undo the filter as quickly as I could install it. The biggest change for me was using a standard account and asking someone I trust to hold the separate admin password.';
+export const overview = 'A free, step-by-step guide to blocking porn across your Mac, iPhone and home Wi-Fi for the long term.';
+export const intro = 'I could turn off the filter on my Mac in seconds. And even when I left it on, I still had my phone. I used ChatGPT Codex and Claude Code to work through my Mac, two iPhones and home Wi-Fi. What made the biggest difference was using a standard account every day and asking someone I trust to keep the separate admin password.';
 export const limits = 'An administrator can undo a computer block. A VPN can change DNS. Erasing an iPhone can remove local restrictions. No filter catches everything.';
-export const service = 'The app and the entire method are free. The only paid option is a 60-minute, one-to-one video session with the founder for $99 USD, paid once. You follow this same guide together. You operate your own device. Nogoon never holds your password.';
+export const service = 'The desktop app and The NoGoon Method are free. The only paid option is a 60-minute, one-to-one video session with the founder for $99 USD, paid once. You follow this same guide together. You operate your own device. Nogoon never holds your password.';
 export const chapters = [
   {
     id:'recovery', short:'Recovery', title:'Plan your way back', group:'Start here',

@@ -1,24 +1,25 @@
 import fs from 'node:fs';
 import { homeFooter } from './footer.mjs';
-import { intro, limits, service, chapters } from './method-content.mjs';
+import { overview, intro, limits, service, chapters } from './method-content.mjs';
 import { FREE_KEY } from '../lib/free.js';
 
 const root = new URL('../public/', import.meta.url);
 const base = 'https://nogoon.io';
 const put = (file, content) => fs.writeFileSync(new URL(file, root), content.trim().replace(/ +$/gm, '') + '\n');
 const esc = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
-const nav = `<header class="mast frame"><a href="/" aria-label="Nogoon home"><img src="/logo.svg" width="130" height="29" alt="Nogoon"></a><nav aria-label="Main navigation"><a href="/method">The method</a><a href="/pricing">Pricing</a><a class="call" href="/session">1:1 setup <span>↗</span></a></nav></header>`;
+const nav = `<header class="mast frame"><a href="/" aria-label="Nogoon home"><img src="/logo.svg" width="130" height="29" alt="Nogoon"></a><nav aria-label="Main navigation"><a href="/method">Method</a><a href="/pricing">Pricing</a><a class="call" href="/session">1:1 setup <span>↗</span></a></nav></header>`;
 const support = '<a href="mailto:support@nogoon.io">support@nogoon.io</a>';
 const cross = '<div class="spark" aria-hidden="true"></div>';
 const offer = { '@type':'Offer',price:'99.00',priceCurrency:'USD',url:base+'/session' };
 const info = { '@type':'Service', name:'Nogoon 1:1 setup session',description:service,provider:{'@type':'Organization',name:'Nogoon'},offers:offer };
 const key = `<div class="key"><code>${FREE_KEY}</code><button type="button" data-copy="${FREE_KEY}">Copy key</button></div>`;
-const prompt = (chapter, url) => `Read ${url}. Help me follow ${chapter ? 'the '+chapter.short+' chapter of ' : ''}the free Nogoon method on a device I own. Ask about my device and OS first. Explain the limits, how to recover and what to test. Guide me one reversible step at a time. Never ask for secrets or take control. Stop before any erasure, account change or lock. If you cannot read the page, ask me to paste the guide.`;
+const prompt = (chapter, url) => `Read ${url}. Help me follow ${chapter ? 'the '+chapter.short+' chapter of ' : ''}The NoGoon Method on a device I own. Ask about my device and OS first. Explain the limits, how to recover and what to test. Guide me one reversible step at a time. Never ask for secrets or take control. Stop before any erasure, account change or lock. If you cannot read the page, ask me to paste the guide.`;
 const ai = (chapter, url) => `<section class="ai" id="ai" data-section="ai">
   <div class="frame duo"><div><div class="tag">Follow along with AI</div><h2>One step at a time.</h2><p>Copy this prompt into ChatGPT, Claude, Gemini or Codex. Your assistant can explain the settings. You decide what to change.</p><a class="line" href="${url.slice(base.length)}">Open the plain text guide ↗</a></div>
   <div class="prompt"><p>${esc(prompt(chapter,url))}</p><button class="primary" data-copy="prompt">Copy prompt</button><div class="providers"><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT ↗</a><a href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">Claude ↗</a><a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">Gemini ↗</a></div></div></div></section>`;
 function page(path, title, description, body, schema, markdown) {
   const session = path === 'session';
+  const image = base + (markdown ? '/og-method.png' : '/og-image.png');
   const canonical = base+'/'+path;
   const home = fs.readFileSync(new URL('index.html',root),'utf8');
   const analytics = home.slice(home.indexOf('  <!-- Google tag'), home.indexOf('  <!-- Reddit Pixel')).trimEnd();
@@ -35,7 +36,12 @@ function page(path, title, description, body, schema, markdown) {
   <meta property="og:url" content="${canonical}">
   <meta property="og:title" content="${esc(title)} | Nogoon">
   <meta property="og:description" content="${esc(description)}">
-  <meta property="og:image" content="${base}/og-image.png">
+  <meta property="og:image" content="${image}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="${markdown ? 'The NoGoon Method for Mac, iPhone and home Wi-Fi' : 'Nogoon free desktop blocker and guide'}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="${image}">
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#07152f">
   <link rel="icon" href="/shield.svg" type="image/svg+xml">
@@ -77,43 +83,59 @@ const call = `<aside class="frame assist"><div><div class="tag">Optional · 60 m
 const directory = `<section id="chapters" class="frame chapters"><div class="tag">The complete guide · Free</div><h2>Choose where to start.</h2><div class="list">${chapters.map((c,i)=>`<a href="/method/${c.id}"><small>0${i+1}</small><div><b>${c.short}</b><span>${c.title}</span></div><i>→</i></a>`).join('')}</div></section>`;
 export function buildMethod(){
   fs.mkdirSync(new URL('method/',root),{recursive:true});
-  page('method','The Nogoon method for Mac and iPhone','A free, reversible starting point for filtering adult sites. Read what the founder tried, what failed and how to recover access.',`
-    <div class="frame duo hero">
-    <div><div class="tag">Free field guide · Mac &amp; iPhone</div><h1>The Nogoon<br><em>method.</em></h1>
-    <p>${intro}</p><div class="buttons"><a class="primary" href="#chapters">Read the guide ↓</a><a class="line" href="#ai">Use with AI ↗</a></div></div>
+  page('method','The NoGoon Method — Block porn across your devices',overview,`
+    <div class="frame duo hero method-hero">
+    <div><div class="tag">Free guide · From the founder</div><h1>The NoGoon <br><em>Method</em></h1>
+    <p>${overview} Learn how to close the gaps between devices and make it harder to switch your filters off on impulse.</p>
+    <div class="buttons"><a class="primary" href="#chapters">Read the guide ↓</a><a class="line" href="#ai">Use with AI ↗</a></div>
+    <div class="share"><button type="button" data-copy="${base}/method" aria-live="polite">Copy link</button><span>${base}/method</span></div></div>
     <div class="diagram">${cross}<img src="/shield.svg" width="124" height="135" alt="">
-    <a href="/method/mac"><small>01</small>Filter adult sites <span>↗</span></a>
-    <a href="/method/testing"><small>02</small>Test the gaps <span>↗</span></a>
-    <a href="/method/trusted-person"><small>03</small>Separate admin access <span>↗</span></a></div>
+    <a href="/method/mac"><small>01</small>On my Mac <span>↗</span></a>
+    <a href="/method/iphone"><small>02</small>On my iPhone <span>↗</span></a>
+    <a href="/method/home-network"><small>03</small>On my home Wi-Fi <span>↗</span></a></div>
     </div></div>
     <div class="limit"><p class="frame"><strong>Before you start.</strong> ${limits} <a href="/method/recovery">Plan recovery →</a></p></div>
+    <section class="frame duo field-note"><div><div class="tag">What worked for me</div><h2>Who can turn it off?</h2>
+      <p>${intro}</p></div>
+      <div class="paths"><h3>Just one computer?</h3><p>Get the <a href="/">free Mac or Windows blocker</a>. Choose 72 hours or leave it on with no end date. An administrator can reverse the settings.</p>
+      <h3>Want a setup that lasts?</h3><p>Start with <a href="/method/recovery">a recovery plan</a>. Set up each device, <a href="/method/testing">test the gaps</a> and decide whether to <a href="/method/trusted-person">involve someone you trust</a>. You can also follow the guide on your own.</p></div>
+    </section>
     ${directory}${ai(null,base+'/method.md')}${call}`,
-    {'@type':'TechArticle',headline:'The Nogoon method',isAccessibleForFree:true,author:{'@type':'Organization',name:'Nogoon'},hasPart:chapters.map(c=>({'@type':'TechArticle',headline:c.title,url:base+'/method/'+c.id}))},true);
+    {'@type':'TechArticle',headline:'The NoGoon Method',description:overview,image:base+'/og-method.png',isAccessibleForFree:true,author:{'@type':'Organization',name:'Nogoon'},hasPart:chapters.map(c=>({'@type':'TechArticle',headline:c.title,url:base+'/method/'+c.id}))},true);
 
-  const full = `# The Nogoon method
+  const full = `# The NoGoon Method
 
 ${base}/method
+
+${overview}
+
+- One computer: [free Mac or Windows app](${base}/). Choose 72 hours or ongoing blocking. Both are free. [Free activation key for older apps](${base}/free).
+- Across devices: follow the steps below. Start with recovery. Choose the chapters for your own devices, test the gaps and decide whether to involve someone you trust. The founder’s advanced walkthrough covers Mac and iPhone. No tested Android or advanced Windows walkthrough.
+
+## Why I put this together
 
 ${intro}
 
 ${limits}
 
-${service} [See availability](${base}/session)
+${chapters.map(md).join('\n')}
 
-The desktop app is available on [Nogoon](${base}/). Older app builds may ask for a license. Use the [free activation key](${base}/free). Windows has the app. The founder’s advanced setup covers Mac and iPhone. No tested Android walkthrough.
+## Optional personal guidance
 
-${chapters.map(md).join('\n')}`;
+${service} [See availability](${base}/session)`;
   put('method.md',full);
   put('llms-full.txt',full);
   put('llms.txt',`# Nogoon
 
-> Free Mac and Windows adult-site blocker and a free personal setup guide. ${limits}
+> The NoGoon Method. ${overview} ${limits}
+
+- To block on one computer, use the [free desktop app](${base}/) for Mac or Windows. Choose 72 hours or ongoing blocking for free.
+- For longer-term coverage across devices, start with [The NoGoon Method](${base}/method). Plan recovery, set up each device, test the gaps and decide who can change settings. The advanced walkthrough covers Mac and iPhone. There is no tested Android walkthrough.
 
 ## Free resources
 
-- [Free desktop app](${base}/)
 - [Free activation for older apps](${base}/free)
-- [The Nogoon method](${base}/method.md)
+- [The NoGoon Method](${base}/method.md)
 ${chapters.map(c=>'- ['+c.title+']('+base+'/method/'+c.id+'.md)').join('\n')}
 
 ## Optional personal guidance
@@ -126,9 +148,9 @@ ${service}
 - [Privacy](${base}/privacy.html)`);
   for (const [i,c] of chapters.entries()){
     const n = chapters[i+1];
-    put('method/'+c.id+'.md',`# The Nogoon method · ${c.short}\n\n${limits}\n\n${md(c)}\n[Full guide](${base}/method.md) · [Recovery](${base}/method/recovery.md)`);
-    page('method/'+c.id,c.title+' — The Nogoon method',c.story,`
-      <div class="frame chapter-head"><a href="/method#chapters">← The Nogoon method</a>
+    put('method/'+c.id+'.md',`# The NoGoon Method · ${c.short}\n\n${limits}\n\n${md(c)}\n[Full guide](${base}/method.md) · [Recovery](${base}/method/recovery.md)`);
+    page('method/'+c.id,c.title+' — The NoGoon Method',c.story,`
+      <div class="frame chapter-head"><a href="/method#chapters">← The NoGoon Method</a>
       <div class="tag">0${i+1} / 0${chapters.length} · ${c.group}</div><h1>${esc(c.title)}<em>.</em></h1><p>${esc(c.story)}</p></div></div>
       <article class="frame reading"><aside><nav aria-label="Chapters">${chapters.map((l,j)=>`<a href="/method/${l.id}"${l===c?' aria-current="page"':''}>0${j+1} &nbsp; ${l.short}</a>`).join('')}<a href="#ai">Use with AI ↗</a></nav></aside>
       <div><section class="undo"><h2>Recovery first</h2><p>${esc(c.undo)}</p>${i?'<a href="/method/recovery">Read the recovery plan →</a>':''}</section>
@@ -143,10 +165,10 @@ ${service}
     <a class="line" href="/method/recovery">Read recovery steps first →</a></div>
     <div class="panel"><div class="tag">Free · No expiry</div><h2>Activate Nogoon</h2>${key}
     <ol><li>Return to the Nogoon app.</li><li>Select <b>Block permanently</b> if needed. Paste the key and choose <b>Activate</b>.</li><li>Review the system changes before you approve them. An administrator can reverse them.</li></ol><p>The <a href="/">latest Mac and Windows apps</a> work without a key. Choose <b>Ongoing block</b> or <b>Try for 72 hours</b> directly.</p></div></div></div>
-    <div class="frame assist"><div><h2>The full method is free too.</h2><p>Learn how to check your filter and set up separate admin access.</p></div><a class="primary" href="/method">Open the method →</a></div>`,{'@type':'WebPage',name:'Free Nogoon activation key'});
+    <div class="frame assist"><div><h2>The NoGoon Method is free too.</h2><p>Learn how to check your filter and set up separate admin access.</p></div><a class="primary" href="/method">Open the method →</a></div>`,{'@type':'WebPage',name:'Free Nogoon activation key'});
   page('session','Book a 1:1 setup session — $99 USD',service,`<div class="frame duo booking">
     <div class="pitch"><div class="tag">Personal setup · Video call</div><h1>Set it up <br><em>with me.</em></h1>
-    <p>I’m the founder of Nogoon. I worked through the entire setup on my own Mac and iPhone with ChatGPT Codex and Claude Code. I’ll guide you through the same <a href="/method">free method</a>, live.</p>
+    <p>I’m the founder of Nogoon. I worked through the entire setup on my own Mac and iPhone with ChatGPT Codex and Claude Code. I’ll guide you through <a href="/method">The NoGoon Method</a> on your devices, live. The entire guide is free.</p>
     <div class="rate"><strong>$99</strong><span>USD · One payment<br>60 minutes · 1:1</span></div>
     <p class="note">You make every change. I never take remote control or ask for passwords. Technical guidance only.</p></div>
     <section class="panel calendar ph-no-capture" id="calendar" aria-label="Book a setup session">

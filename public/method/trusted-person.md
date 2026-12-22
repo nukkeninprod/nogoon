@@ -1,4 +1,4 @@
-# The Nogoon method · Trusted person
+# The NoGoon Method · Trusted person
 
 An administrator can undo a computer block. A VPN can change DNS. Erasing an iPhone can remove local restrictions. No filter catches everything.
 

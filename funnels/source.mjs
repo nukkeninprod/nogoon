@@ -77,7 +77,7 @@ export function renderSource(page, script) {
 ${page.does.map(d => `<li>${esc(d)}</li>`).join('\n')}
 </ul>
 <p class="note">The same file is served as a plain script at <a href="${page.raw}">nogoon.io${page.raw}</a>. Looking for the other system? See <a href="/${page.other[0]}">the ${page.other[1]} script</a>.</p>
-<p>Older versions of the script mention a paid license. Both modes are now free. If your app asks for a key, use the <a href="/free">free activation key</a>.</p>
+<p>The desktop app is free in both modes. Any reference to buying a license in the script below is outdated. If your app asks for a key, use the <a href="/free">free activation key</a>.</p>
 <h2>Full source (${lines} lines)</h2>
 <pre><code>${esc(code)}</code></pre>
 <p><a href="/">Back to nogoon.io</a></p>
