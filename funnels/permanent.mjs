@@ -65,7 +65,7 @@ export default {
   faq: [
     {
       q: 'What does “Ongoing block” mean in the desktop app?',
-      a: 'Older versions called this “Block permanently”. There is no expiry date. An administrator can still change the settings. If an older version asks for a key, the free activation page provides it without a payment.',
+      a: 'Your app may call this “Block permanently”. There is no expiry date. An administrator can still change the settings. If your app asks for a key, the free activation page provides it without a payment.',
     },
     sharedFaq.price,
     sharedFaq.safe,
