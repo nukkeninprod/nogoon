@@ -10,7 +10,7 @@ I chose relatives who understood why I wanted a pause before I could change a se
 
 **Recovery first.** Agree in advance how to get the password back immediately, including emergencies. With your working administrator, restore the daily account to Administrator and rotate the password privately. Keep independent recovery access throughout.
 
-1. **Decide together.** Choose someone you trust and who agrees freely. Decide how to reach them, a backup contact and when the arrangement ends. If access could be used to pressure you or the person is unavailable, skip this part.
+1. **Decide together.** Choose someone you trust and who agrees freely. Decide how to reach them, a backup contact and when the arrangement ends. If access could be used to pressure you or the person is unavailable, skip this part. [Plan independent recovery](https://nogoon.io/method/recovery)
 
 2. **Separate admin from everyday use.** On a personal Mac open System Settings → Users & Groups. Add a separate administrator. Sign in to it and confirm it can unlock settings and that you can restart the Mac. Confirm disk recovery works independently. Never demote your only administrator.
 

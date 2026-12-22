@@ -10,7 +10,7 @@ I started with filtered DNS. Browser extensions and proxy sites still opened oth
 
 **Recovery first.** Keep a working administrator and a backup of the original settings. As that administrator, remove only the rules you added, restore each previous DNS value and test again. Do this before removing any admin rights.
 
-1. **Start with one network.** In System Settings → Network choose your active connection and open Details → DNS. Save its existing values. Choose one family DNS provider. I used CleanBrowsing Adult Filter on Mac. Use its current IPv4 and IPv6 values. Or use the free Nogoon app to apply DNS and a local list together.
+1. **Start with one network.** In System Settings → Network choose your active connection and open Details → DNS. Save its existing values. Choose one family DNS provider. I used CleanBrowsing Adult Filter on Mac. Use its current IPv4 and IPv6 values. Or use the free Nogoon app to apply DNS and a local list together. [Get the free desktop app](https://nogoon.io/)
 
 2. **Check the local list.** The app adds entries to /etc/hosts. Compare it with your saved copy. An exact hostname entry is narrow. It does not cover every subdomain. The timed option restores settings after 72 hours. The ongoing option has no timer and can be reversed by an administrator. Both are free.
 

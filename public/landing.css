@@ -1301,13 +1301,56 @@
 .landing .hero-license .method-choice:hover {text-decoration:underline;text-underline-offset:.25em}
 .landing .hero-license a[href="/free"] {color:#bdcfe7}
 @media(max-width:760px){.landing .hero .subtitle a{margin-inline:auto}.landing .hero-license .offer-links{justify-content:center;column-gap:1.75em}}
-.ng-intro {display:grid;grid-template-columns:1.04fr 1fr;gap:8%;align-items:center;margin:0 auto;padding-block:clamp(60px,8vw,116px);border-bottom:1px solid #dce5f2;text-align:left;color:#0c162b}
-.ng-intro h2 {font:790 clamp(36px,4vw,56px)/1.07 Inter,sans-serif;letter-spacing:-.06em;margin:19px 0}
-.ng-intro p {font:450 clamp(17px,1.35vw,20px)/1.58 Inter,sans-serif;letter-spacing:-.02em;color:#435778;margin-bottom:20px}
-.ng-intro a {font-weight:680;letter-spacing:-.025em;color:#1158de;text-decoration:none}
-.ng-routes a {display:flex;align-items:center;gap:17px;border-bottom:1px solid #dbe5f4;padding:22px 4px;color:#0d1832;font-size:clamp(17px,1.7vw,22px)}
-.ng-routes small {color:#185dde;font:600 13px ui-monospace,monospace;width:24px}
-.ng-routes span {margin-left:auto;font-size:.81em;color:#185dde;white-space:nowrap;transition:transform .2s}
-.ng-routes a:hover span {transform:translateX(4px)}
-.ng-routes a:hover {color:#185dde}
-@media(max-width:800px){.ng-intro {grid-template-columns:1fr;gap:22px;width:88%}.ng-routes a {padding:17px 0;gap:10px}.hero-license .offer-links a{white-space:nowrap}}
+/* Let the cross-device guide stand on its own alongside the app. */
+.ng-intro {
+  display:grid; grid-template-columns: .92fr 1.08fr; gap:7%;
+  align-items:center; padding-block:var(--space);
+  border-bottom:1px solid var(--rule); text-align:left; color:#0c162b;
+}
+.ng-copy h2 { font:790 clamp(44px,5.25vw,74px)/1.01 Inter,sans-serif; letter-spacing:-.061em; margin:21px 0 25px; }
+.ng-copy h2 span { display:block; width:fit-content; color:#115bea; background:linear-gradient(112deg,#1049c7 10%,#1475fc 62%,#00a4de); background-clip:text; -webkit-text-fill-color:transparent; padding-right:.07em; }
+.ng-copy p { font:450 clamp(16px,1.3vw,19px)/1.57 Inter,sans-serif; letter-spacing:-.018em; color:#435778; margin:0 0 16px; text-wrap:pretty; }
+.ng-copy a { color:#1155ce; text-decoration:underline; text-decoration-color:#adc9f5; text-underline-offset:.2em; }
+.ng-intro a:focus-visible { outline:3px solid #289cff; outline-offset:4px; }
+.ng-actions,.ng-routes,.ng-actions a,.ng-routes a { display:flex; align-items:center; }
+.ng-actions { margin-top:27px; gap:12px 24px; flex-wrap:wrap; }
+.ng-actions a,.ng-routes a { min-height:44px; gap:11px; font:660 16px Inter,sans-serif; letter-spacing:-.027em; text-decoration:none; }
+.ng-actions a:first-child { padding:17px 22px; border-radius:14px; color:white; background:radial-gradient(ellipse at 50% 140%,#20cfff,transparent 58%),linear-gradient(120deg,#136df7,#1547db); box-shadow:0 7px 21px #1a69fa29; transition:box-shadow .24s; }
+.ng-actions a:first-child:hover { box-shadow:0 0 28px #52c3ff80,0 6px 16px #2b69ed5c; }
+.ng-actions a+a { font-size:15px; color:#3e5474; }
+.ng-actions a+a:hover { color:#145ce4; }
+.ng-atlas { position:relative; isolation:isolate; border-radius:clamp(23px,2.4vw,36px); overflow:hidden; padding:6% 3% 0; background:radial-gradient(ellipse at 68% 47%,#239dff,#124ec8 39%,#041f68 87%); }
+.ng-atlas:before { content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(#9befff70 .9px,transparent 1.1px) 0 0 / 7px 7px; mask-image:linear-gradient(125deg,#000,transparent 42%,#0007); }
+.ng-atlas img { width:100%; height:auto; display:block; margin-bottom:5%; filter:drop-shadow(0 19px 18px #01185388); transition:transform .55s cubic-bezier(.2,.7,.25,1); }
+.ng-routes { position:relative; justify-content:space-evenly; background:#05174373; border-top:1px solid #98d9ff55; margin:0 -3.2%; }
+.ng-routes a { flex:auto; justify-content:center; min-height:clamp(57px,5.35vw,73px); color:white; transition:background .22s; }
+.ng-routes a+a { border-left:1px solid #98d9ff40; }
+.ng-routes a:hover { background:#1775ff99; }
+.ng-routes span { color:#8eeeff; }
+.ng-routes a:focus-visible { outline-offset:-5px; outline-color:white; }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .ng-atlas:has(a:hover) img { transform:translateY(-2%) scale(1.025); }
+}
+@media(max-width:980px){
+  .ng-actions { gap:8px 15px; }
+  .ng-actions a:first-child { padding:15px 16px; }
+  .ng-routes a { font-size:14px; gap:6px; }
+}
+@media(max-width:800px){
+  .ng-intro { grid-template-columns:1fr; gap:28px; width:min(88%,510px); padding:57px 0; }
+  .ng-copy .eyeline { font-size:11px; gap:9px; white-space:nowrap; }
+  .ng-copy h2 { font-size:clamp(45px,11vw,61px); margin-block:17px; }
+  .hero-license .offer-links a { white-space:nowrap; }
+}
+@media(max-width:760px){
+  .landing .hero-license .offer-links { gap:10px 15px; margin-block:13px 18px; }
+  .landing .hero-license .offer-links .method-choice { padding:0 11px; border-radius:10px; min-height:41px; border:1px solid #81ceff6b; background:#2b7ff42e; color:white; font-size:clamp(12px,3.38vw,14px); }
+  .landing .hero-license .offer-links .method-choice:hover { background:#1061cf; }
+  .landing .hero-license .offer-links a[href="/free"] { min-height:41px; }
+}
+@media(max-width:365px){
+  .ng-routes a { font-size:13px; gap:4px; }
+  .ng-actions a,.ng-actions a+a { font-size:14px; }
+  .landing .hero-license .offer-links { gap:8px; }
+  .landing .hero-license .offer-links .method-choice { padding-inline:7px; }
+}

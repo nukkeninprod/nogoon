@@ -12,7 +12,7 @@ On two iPhones I tested Wi-Fi and mobile data separately. Restricting adult site
 
 1. **Try Wi-Fi first.** In Settings → Wi-Fi tap the information button next to your network. Record Configure DNS. Choose Manual and enter the adult and malware filter from Cloudflare for Families, 1.1.1.3 and 1.0.0.3. Test, then return to the original setting to check recovery. This covers that network only.
 
-2. **Check mobile data.** For device-wide DNS I used a DNS configuration profile. Review the provider, DNS payload and removability before installing. Only use a profile from a source you trust. Test on Wi-Fi, then switch Wi-Fi off and test again. Check both IPv4 and IPv6.
+2. **Check mobile data.** For device-wide DNS I used a DNS configuration profile. Review the provider, DNS payload and removability before installing. Only use a profile from a source you trust. Test on Wi-Fi, then switch Wi-Fi off and test again. Check both IPv4 and IPv6. [View the removable iPhone profile](https://nogoon.io/ios)
 
 3. **Add Apple’s filter.** Under Screen Time → Content & Privacy Restrictions look for Web Content and choose Limit Adult Websites. The labels depend on the iOS version. Turn on strict SafeSearch in each search engine you use. Test image search with a neutral query and check the setting itself.
 

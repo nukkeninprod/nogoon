@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 640 440" fill="none">
+  <title>Mac, iPhone and home Wi-Fi</title>
+  <defs>
+    <linearGradient id="titanium" x2="1" y2=".37">
+      <stop stop-color="#fff"/><stop offset=".18" stop-color="#95edff"/><stop offset=".32" stop-color="#3774c9"/><stop offset=".71" stop-color="#b0ecff"/><stop offset=".95" stop-color="#4388e9"/><stop offset="1" stop-color="#0331a5"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="0" y2="1">
+      <stop stop-color="#d7fbff"/><stop offset=".27" stop-color="#619dff"/><stop offset=".4" stop-color="#1f58bc"/><stop offset="1" stop-color="#062057"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".95" y2=".75">
+      <stop stop-color="#bafcff" stop-opacity=".38"/><stop offset=".4" stop-color="#0daeff" stop-opacity=".04"/><stop offset=".82" stop-color="#3923fc" stop-opacity=".32"/><stop offset="1" stop-color="#f2ffff" stop-opacity=".34"/>
+    </linearGradient>
+    <radialGradient id="screen" cx=".84" cy=".01" r="1.1">
+      <stop stop-color="#70ffff"/><stop offset=".22" stop-color="#169cff"/><stop offset=".48" stop-color="#0750cc"/><stop offset=".79" stop-color="#031d66"/><stop offset="1" stop-color="#060f36"/>
+    </radialGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#17efff" stop-opacity=".86"/><stop offset=".45" stop-color="#009aff" stop-opacity=".47"/><stop offset="1" stop-color="#1673ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ray" x2="1" y2=".18">
+      <stop stop-color="#86eeff" stop-opacity="0"/><stop offset=".38" stop-color="#67eaff" stop-opacity=".72"/><stop offset=".5" stop-color="#eaffff"/><stop offset="1" stop-color="#3790ff" stop-opacity="0"/>
+    </linearGradient>
+    <g id="shine"><circle r="33" fill="url(#halo)"/><path d="M0-19Q1-1 18 0Q1 1 0 19Q-1 1-18 0Q-1-1 0-19" fill="white"/></g>
+    <g id="mark"><defs>
+    <radialGradient id="depth" gradientUnits="userSpaceOnUse" cx="22" cy="32" r="46">
+      <stop stop-color="#39d7ff"/>
+      <stop offset=".54" stop-color="#0662f2"/>
+      <stop offset=".88" stop-color="#0734c1"/>
+      <stop offset="1" stop-color="#1427ae"/>
+    </radialGradient>
+    <radialGradient id="tide" gradientUnits="userSpaceOnUse" cx="10" cy="22" r="61">
+      <stop stop-color="#b1fff9"/>
+      <stop offset=".37" stop-color="#25eff9"/>
+      <stop offset=".8" stop-color="#049fff"/>
+      <stop offset="1" stop-color="#1751e2"/>
+    </radialGradient>
+    <linearGradient id="turn" gradientUnits="userSpaceOnUse" x1="87" y1="6" x2="45" y2="67">
+      <stop stop-color="#70ffde"/>
+      <stop offset=".35" stop-color="#17e9f4"/>
+      <stop offset=".68" stop-color="#03b6fa"/>
+      <stop offset="1" stop-color="#0b72ff"/>
+    </linearGradient>
+    <radialGradient id="swell" gradientUnits="userSpaceOnUse" cx="7" cy="71" r="91">
+      <stop stop-color="#22d2ff"/>
+      <stop offset=".34" stop-color="#078fff"/>
+      <stop offset=".7" stop-color="#2349f0"/>
+      <stop offset="1" stop-color="#151da8"/>
+    </radialGradient>
+    <linearGradient id="glint" gradientUnits="userSpaceOnUse" x1="30" y1="53" x2="95" y2="40">
+      <stop stop-color="#6ceaff" stop-opacity="0"/>
+      <stop offset=".45" stop-color="#a1fff8" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#6ceaff" stop-opacity="0"/>
+    </linearGradient>
+    <path id="crest" d="M49 0C60 0 80 7 89 14Q96 20 97 32C101 66 91 85 54 102Q49 104.5 44 102C7 85-3 66 1 32Q2 20 9 14C18 7 38 0 49 0Z"/>
+    <mask id="bounds" maskUnits="userSpaceOnUse" x="-4" y="-4" width="106" height="112"><use xlink:href="#crest" fill="white"/></mask>
+    <g id="shield" mask="url(#bounds)">
+      <rect x="-4" y="-4" width="106" height="112" fill="url(#depth)"/>
+      <path fill="url(#swell)" d="M15 22C-11 72 77 103 104 24V110H-6V40Z"/>
+      <path fill="url(#tide)" d="M-6-4H106V4L58 52C76 24 24 3-6 67Z"/>
+      <path fill="url(#turn)" d="M4 17C61-9 87 39 36 63C75 68 96 53 102 20V-6H4Z"/>
+      <path fill="url(#glint)" d="M36 63C75 68 96 53 102 20C94 52 73 66 36 63Z"/>
+    </g>
+  </defs>
+  <use xlink:href="#shield"/>
+</g>
+    <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="#b3faff" opacity=".36"/></pattern>
+    <path id="wave" d="M-5 215C157 209 198 30 447 78" stroke="url(#ray)"/>
+    <clipPath id="display"><rect x="11" y="10" width="397" height="246" rx="11"/></clipPath>
+  </defs>
+  <ellipse cx="314" cy="228" rx="311" ry="206" fill="url(#halo)" transform="rotate(-16 314 228)"/>
+  <g transform="rotate(-22 319 217)" stroke="#93e9ff">
+    <ellipse cx="319" cy="217" rx="330" ry="141" opacity=".45"/>
+    <ellipse cx="319" cy="217" rx="342" ry="155" stroke-dasharray="1 9" opacity=".7"/>
+    <ellipse cx="319" cy="217" rx="315" ry="127" opacity=".21"/>
+  </g>
+  <g transform="matrix(1 -.117 .04 1 63 119)">
+    <rect x="-3" y="2" width="421" height="269" rx="22" fill="url(#edge)" stroke="#4aa5fc"/>
+    <rect width="419" height="268" rx="21" fill="#071433" stroke="url(#titanium)" stroke-width="3"/>
+    <g clip-path="url(#display)">
+      <rect width="419" height="265" fill="url(#screen)"/>
+      <path d="M0 170Q108 160 219 67T450 37V256H0" fill="url(#glass)"/>
+      <path d="M29 240Q261 236 361 103T465 26V270H0" fill="url(#glass)"/>
+      <g opacity=".63">
+        <use href="#wave"/><use href="#wave" y="6"/><use href="#wave" y="12"/><use href="#wave" y="18"/><use href="#wave" y="24"/><use href="#wave" y="30"/><use href="#wave" y="36"/><use href="#wave" y="42"/><use href="#wave" y="48"/><use href="#wave" y="54"/><use href="#wave" y="60"/><use href="#wave" y="66"/>
+      </g>
+      <rect width="418" height="265" fill="url(#dots)" opacity=".37"/>
+      <circle cx="210" cy="133" r="124" fill="url(#halo)"/>
+      <circle cx="210" cy="133" r="91" fill="#003daa" fill-opacity=".29" stroke="#90dfff" stroke-opacity=".6"/>
+      <circle cx="210" cy="133" r="102" stroke="#a9ebff" stroke-dasharray="1 7" opacity=".68"/>
+      <use href="#mark" transform="translate(143 64) scale(1.37)"/>
+      <path d="M177 5H242V17Q242 22 237 22H182Q177 22 177 17Z" fill="#071432"/>
+    </g>
+    <path d="M-36 268H456Q449 283 429 283H-11Q-29 282-36 268Z" fill="url(#edge)" stroke="#407df4"/>
+    <rect x="-36" y="265" width="492" height="7" rx="3" fill="url(#titanium)"/>
+    <path d="M162 265H258L254 269Q253 270 250 270H170Q167 270 166 269Z" fill="#244d94"/>
+  </g>
+  <g transform="translate(457 155) rotate(8)">
+    <rect width="133" height="254" rx="30" fill="url(#edge)" stroke="#88ceff" stroke-width="2"/>
+    <rect width="129" height="254" x="-4" rx="30" fill="#041137" stroke="url(#titanium)" stroke-width="3"/>
+    <rect width="116" height="241" x="2.5" y="6.5" rx="24" fill="url(#screen)"/>
+    <rect x="39" y="13" width="42" height="11" rx="6" fill="#030f2d"/>
+    <circle cx="60" cy="91" r="66" fill="url(#halo)"/>
+    <use href="#mark" transform="translate(29 56) scale(.64)"/>
+    <g stroke="#c3fbff" stroke-linecap="round">
+      <path d="M25 151L28 154L34 147M25 176L28 179L34 172M25 201L28 204L34 197" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M48 151H95M48 176H82M48 201H91" stroke-width="5" opacity=".73"/>
+      <path d="M40 239H80" stroke-width="3"/>
+    </g>
+  </g>
+  <g transform="translate(487 88) rotate(10)">
+    <circle r="86" fill="url(#halo)"/>
+    <rect x="-45" y="-45" width="90" height="92" rx="25" fill="#1244bf" stroke="#3987ff" stroke-width="3"/>
+    <rect x="-46" y="-49" width="90" height="91" rx="25" fill="url(#screen)" stroke="#87faff" stroke-width="2"/>
+    <rect x="-44" y="-47" width="86" height="87" rx="24" fill="url(#glass)"/>
+    <path d="M-28-11Q-1-34 26-11M-17 1Q-1-13 15 1" stroke="white" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="-1" cy="14" r="5.5" fill="#fff"/>
+  </g>
+  <use href="#shine" x="79" y="113"/>
+  <use href="#shine" transform="translate(588 234) scale(.75)"/>
+  <use href="#shine" transform="translate(300 376) scale(.66)"/>
+  <use href="#shine" transform="translate(370 38) scale(.48)"/>
+</svg>

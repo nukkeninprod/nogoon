@@ -43,7 +43,7 @@ I started with filtered DNS. Browser extensions and proxy sites still opened oth
 
 **Recovery first.** Keep a working administrator and a backup of the original settings. As that administrator, remove only the rules you added, restore each previous DNS value and test again. Do this before removing any admin rights.
 
-1. **Start with one network.** In System Settings → Network choose your active connection and open Details → DNS. Save its existing values. Choose one family DNS provider. I used CleanBrowsing Adult Filter on Mac. Use its current IPv4 and IPv6 values. Or use the free Nogoon app to apply DNS and a local list together.
+1. **Start with one network.** In System Settings → Network choose your active connection and open Details → DNS. Save its existing values. Choose one family DNS provider. I used CleanBrowsing Adult Filter on Mac. Use its current IPv4 and IPv6 values. Or use the free Nogoon app to apply DNS and a local list together. [Get the free desktop app](https://nogoon.io/)
 
 2. **Check the local list.** The app adds entries to /etc/hosts. Compare it with your saved copy. An exact hostname entry is narrow. It does not cover every subdomain. The timed option restores settings after 72 hours. The ongoing option has no timer and can be reversed by an administrator. Both are free.
 
@@ -67,7 +67,7 @@ On two iPhones I tested Wi-Fi and mobile data separately. Restricting adult site
 
 1. **Try Wi-Fi first.** In Settings → Wi-Fi tap the information button next to your network. Record Configure DNS. Choose Manual and enter the adult and malware filter from Cloudflare for Families, 1.1.1.3 and 1.0.0.3. Test, then return to the original setting to check recovery. This covers that network only.
 
-2. **Check mobile data.** For device-wide DNS I used a DNS configuration profile. Review the provider, DNS payload and removability before installing. Only use a profile from a source you trust. Test on Wi-Fi, then switch Wi-Fi off and test again. Check both IPv4 and IPv6.
+2. **Check mobile data.** For device-wide DNS I used a DNS configuration profile. Review the provider, DNS payload and removability before installing. Only use a profile from a source you trust. Test on Wi-Fi, then switch Wi-Fi off and test again. Check both IPv4 and IPv6. [View the removable iPhone profile](https://nogoon.io/ios)
 
 3. **Add Apple’s filter.** Under Screen Time → Content & Privacy Restrictions look for Web Content and choose Limit Adult Websites. The labels depend on the iOS version. Turn on strict SafeSearch in each search engine you use. Test image search with a neutral query and check the setting itself.
 
@@ -107,7 +107,7 @@ I chose relatives who understood why I wanted a pause before I could change a se
 
 **Recovery first.** Agree in advance how to get the password back immediately, including emergencies. With your working administrator, restore the daily account to Administrator and rotate the password privately. Keep independent recovery access throughout.
 
-1. **Decide together.** Choose someone you trust and who agrees freely. Decide how to reach them, a backup contact and when the arrangement ends. If access could be used to pressure you or the person is unavailable, skip this part.
+1. **Decide together.** Choose someone you trust and who agrees freely. Decide how to reach them, a backup contact and when the arrangement ends. If access could be used to pressure you or the person is unavailable, skip this part. [Plan independent recovery](https://nogoon.io/method/recovery)
 
 2. **Separate admin from everyday use.** On a personal Mac open System Settings → Users & Groups. Add a separate administrator. Sign in to it and confirm it can unlock settings and that you can restart the Mac. Confirm disk recovery works independently. Never demote your only administrator.
 

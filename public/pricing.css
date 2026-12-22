@@ -1784,3 +1784,11 @@ figcaption svg {
 }
 
 .lede a, .intro-copy a, .why strong a, .trial p a, #trial p a { color:inherit; text-decoration:underline; text-underline-offset:.18em; }
+
+.personal { display:inline-flex; align-items:center; flex-wrap:wrap; gap:6px 13px; margin-top:12px; min-height:36px; color:#c7daf8; font-size:15px; font-weight:540; }
+.personal span { color:#a0f4ff; font-weight:680; }
+.personal:hover span,.why .copy a { text-decoration:underline; text-underline-offset:.2em; }
+.why .copy a { color:#a4f2ff; }
+.why strong a { display:inline-flex; align-items:center; min-height:50px; border:1px solid #73d5ff80; border-radius:14px; padding:0 19px; color:white; background:#1885ff30; text-decoration:none; font-size:16px; }
+.why strong a:hover { background:#1b70ef; }
+@media(max-width:760px){.personal{justify-content:center; font-size:14px; gap:3px 9px}}
