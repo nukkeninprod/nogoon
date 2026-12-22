@@ -462,11 +462,16 @@
   gap: 30px;
 }
 #stories .story-row figure:nth-child(2) { background: linear-gradient(135deg,#ecf1ff,#e2ecff); }
-#stories .story-row figure:last-child { background: linear-gradient(135deg,#e6f4ff,#e7f8fd); }
+#stories .story-row figure:nth-child(3) { background: linear-gradient(135deg,#e6f4ff,#e7f8fd); }
+#stories .story-row figure:nth-child(4) { background: linear-gradient(135deg,#e2ecff,#eef1ff); }
 #stories .story-row blockquote { letter-spacing: -.027em; line-height: 1.53; color: #233750; font-size: clamp(17px, 1.43vw, 20px); font-weight: 500; }
 #stories .story-row blockquote::before { width: 31px; height: 24px; margin-bottom: 25px; }
 #stories .story-row strong { color: #115bca; font-weight: 740; }
 #stories .story-row figcaption { border-color: #b6d2fbab; color: #162e4f; padding-top: 20px; font-size: 13px; }
+@media (min-width: 1200px) {
+  #stories .story-row figure { padding: clamp(22px, 1.8vw, 26px); }
+  #stories .story-row blockquote { font-size: clamp(17px, 1.3vw, 18px); }
+}
 
 /* The lifetime license floats beside the trial, on the full-width night sky. */
 .landing #install {
