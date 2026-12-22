@@ -75,7 +75,7 @@ function reportToSite(eventName, params) {
 
 async function track(eventName, params = {}) {
   if (process.platform === 'win32') {
-    const names = { app_open: 'app_open', install_success: 'install_success', license_validated: 'license_activated', install_started: 'install_started', install_failed: 'install_failed' };
+    const names = { app_open: 'app_open', install_success: 'install_success', install_started: 'install_started', install_failed: 'install_failed' };
     if (names[eventName]) windowsTelemetry?.track(names[eventName], params.type);
     return;
   }
@@ -305,58 +305,3 @@ ipcMain.on('window:minimize', () => win?.minimize());
 
 // Renderer-side analytics events
 ipcMain.handle('track:event', (_e, eventName, params = {}) => track(eventName, params));
-
-// Stripe checkout: create session and open browser
-ipcMain.handle('checkout:create', async () => {
-  try {
-    const testParam = app.isPackaged ? '' : '&test=1';
-    const platformParam = process.platform === 'win32' ? `&os=win&app_version=${encodeURIComponent(app.getVersion())}` : '';
-    const res = await fetch(`https://nogoon.io/api/checkout?json=1&app=1${testParam}${platformParam}`);
-    const data = await res.json();
-    if (!data.url) return { ok: false, error: 'No checkout URL' };
-    // sessionId from response body, or parse from URL (cs_live_... / cs_test_...)
-    const sessionId = data.sessionId || (data.url.match(/\/(cs_(?:live|test)_[^#?/]+)/) || [])[1];
-    if (!sessionId) return { ok: false, error: 'Could not get session ID' };
-    track('checkout_opened');
-    await shell.openExternal(data.url);
-    return { ok: true, sessionId };
-  } catch (e) {
-    return { ok: false, error: e.message };
-  }
-});
-
-// Stripe checkout: poll payment status
-ipcMain.handle('checkout:check', async (_e, sessionId) => {
-  try {
-    const res = await fetch(`https://nogoon.io/api/check-payment?session=${encodeURIComponent(sessionId)}`);
-    const data = await res.json();
-    return { paid: !!data.paid };
-  } catch (e) {
-    return { paid: false };
-  }
-});
-
-// License key activation
-// checkOnly=true: validates the key exists and is unused without consuming it (GET)
-// checkOnly=false (default): marks the key as used (POST)
-ipcMain.handle('license:activate', async (_e, key, checkOnly = false) => {
-  try {
-    let res;
-    if (checkOnly) {
-      res = await fetch(`https://nogoon.io/api/activate?key=${encodeURIComponent(key)}`, { method: 'GET' });
-    } else {
-      res = await fetch('https://nogoon.io/api/activate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ key }),
-      });
-    }
-    const data = await res.json();
-    if (data.ok && !checkOnly) track('license_validated');
-    return data;
-  } catch (e) {
-    return { ok: false, error: e.message };
-  }
-});
-
-

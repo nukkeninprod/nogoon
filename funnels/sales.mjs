@@ -44,9 +44,9 @@ const apple27 = [
 ];
 const lock = 'On macOS 27, go back to Screen Time → Passcode & Management → Lock Screen Time Settings. If someone you trust agrees to hold the code, let them enter it privately.';
 const trial = [
-  'Download nogoon for the computer you administer. Open the app, choose Block 72 hours (free) and approve the system changes when prompted.',
+  'Download nogoon for the computer you administer. Choose the 72-hour option and approve the system changes when prompted.',
   'Wait for confirmation. Close the app and check that your usual work sites, sign-ins and video calls still work. The timed block ends automatically after 72 hours.',
-  'For continuous filtering, use the public key from nogoon.io/free in the ongoing mode and select Activate. Approve the setup when prompted.',
+  'For continuous filtering, choose Ongoing block, then Start blocking. If your app shows Block permanently instead, use the free key from nogoon.io/free and select Activate.',
 ];
 const filter = 'By default, nogoon sets CleanBrowsing Adult Filter as the system DNS service, adds a list of adult hosts and sets Google and Bing SafeSearch. The hosts list also includes common encrypted DNS names such as mozilla.cloudflare-dns.com.';
 const searchSteps = [

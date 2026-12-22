@@ -19,7 +19,7 @@
   });
   // Match the exact Windows release. The browser only sees a download request,
   // so never report a completed transfer or installation from this dialog.
-  const version = '0.2.1';
+  const version = '0.2.2';
   const installer = 'Nogoon-Setup-' + version + '.exe';
   const release = 'https://github.com/nukkeninprod/nogoon/releases/tag/v' + version;
   const send = (name, data) => {
@@ -31,11 +31,11 @@
   // The example is an animation, not an interactive Windows prompt.
   const smartScreen = `
     <div class="ngw-demo-bar">
-      <span>Windows setup demo</span>
+      <span>Earlier example · v0.2.1</span>
       <button type="button" class="ngw-motion" hidden></button>
     </div>
     <img class="ngw-movie" width="920" height="652"
-      alt="Windows protected your PC. More info shows the app name and publisher. After installation, choose Block permanently or Block 72 hours (free) in Nogoon.">`;
+      alt="Windows protected your PC. More info shows the app name and publisher. This example shows an older version of Nogoon.">`;
 
   function setupDemo(panel, source) {
     const ask = panel.querySelector('.ngw-ask');
@@ -83,14 +83,14 @@
           <p>If a blue Windows warning appears, <b>More info</b> shows the file name and publisher.</p>
           <details>
             <summary>Installation details ${glyph('m6 9 6 6 6-6')}</summary>
-            <p>The setup wizard needs administrator access. Save your work before activating the block, as your browser may close. Nogoon changes DNS settings, the hosts file and browser policies. If Controlled Folder Access is on, Nogoon tries to turn it off while editing the hosts file, then restore it. The free block restores your settings after 72 hours.</p>
+            <p>The setup wizard needs administrator access. Save your work before activating the block, as your browser may close. Nogoon changes DNS settings, the hosts file and browser policies. If Controlled Folder Access is on, Nogoon tries to turn it off while editing the hosts file, then restore it. The timed block restores your settings after 72 hours.</p>
             <a class="ngw-release" href="${release}" target="_blank" rel="noopener noreferrer">Release and checksum on GitHub ↗</a>
           </details>
         </li>
         <li>
           <h3>Choose your block</h3>
-          <p>In Nogoon, choose <b>Block permanently</b> with the <a href="/free">free key</a> or <b>Block 72 hours (free)</b>.</p>
-          <p>Both options block porn sites on this PC.</p>
+          <p>Choose <b>Ongoing block</b> or <b>Try for 72 hours</b>.</p>
+          <p>Both options are free. No key or payment needed.</p>
         </li>
       </ol>
       <div class="ngw-example">

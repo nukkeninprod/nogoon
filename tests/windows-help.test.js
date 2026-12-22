@@ -77,7 +77,7 @@ test('Windows setup opens from Downloads, offers both modes, and uses the same C
     const steps = [...html.matchAll(/<li>([\s\S]*?)<\/li>/g)].slice(0, 3).map(m => m[1]);
     assert.match(steps[0], /Downloads.*double-click.*Nogoon-Setup-/);
     assert.doesNotMatch(steps[0], /Ctrl|Check file|ngw-check|<button/);
-    assert.match(steps[2], /Block permanently.*href="\/free">free key.*Block 72 hours \(free\)/);
+    assert.match(steps[2], /Ongoing block.*Try for 72 hours/);
     assert.match(html, /Why does Windows show this\?[\s\S]*?SmartScreen may not recognize it yet\.<\/p>[\s\S]*?Ask ChatGPT if it’s safe[\s\S]*?mailto:support@nogoon.io/);
   }
   for (const [view, scope, location] of [
@@ -113,8 +113,19 @@ test('SmartScreen demo precedes the explanation and respects reduced motion on b
   assert.deepEqual(landing.events.map(e => e.name), ['windows_download_requested', 'windows_help_shown']);
 });
 
-test('SmartScreen artwork matches the current installer and ships with a static alternative', () => {
-  assert.equal(WINDOWS_VERSION, '0.2.1', 'Update the filename shown in the SmartScreen GIF with the release');
+test('The previous-version example is clearly labelled and both current buttons match the installer', () => {
+  const view = page();
+  const standalone = page({ pathname: '/windows-install.html' });
+  view.link.click();
+  const app = readFileSync(new URL('../wizard/src/renderer/index.html', import.meta.url), 'utf8');
+  for (const section of [view.dialog.innerHTML, standalone.example.innerHTML]) {
+    assert.match(section, /Earlier example · v0\.2\.1/);
+  }
+  for (const id of ['btn-permanent', 'btn-free']) {
+    const label = app.split('id="' + id + '">')[1].split('</button>')[0];
+    assert.ok(view.dialog.innerHTML.includes('<b>' + label + '</b>'));
+    assert.ok(installPage.includes('<b>' + label + '</b>'));
+  }
   const asset = ext => readFileSync(new URL('../public/windows-smartscreen.' + ext, import.meta.url));
   const gif = asset('gif');
   assert.equal(gif.subarray(0, 6).toString(), 'GIF89a');

@@ -42,6 +42,7 @@ test('Windows upgrades keep existing counters and accept queued 0.2.0 events', a
   await redis.sadd('nogoon:windows:0.2.0:app_open', client);
   const old = validateWindowsEvent({ ...event('app_open', randomUUID()), version: '0.2.0' });
   assert.equal(old.version, '0.2.0');
+  assert.equal(validateWindowsEvent({ ...old, version: '0.2.1' }).version, '0.2.1');
   await recordWindowsEvent(redis, old);
   await recordWindowsEvent(redis, event('app_open', client));
   assert.equal((await readWindowsFunnel(redis)).counts.app_open, 2);
