@@ -44,7 +44,7 @@ const apple27 = [
 ];
 const lock = 'On macOS 27, go back to Screen Time → Passcode & Management → Lock Screen Time Settings. If someone you trust agrees to hold the code, let them enter it privately.';
 const trial = [
-  'Download nogoon for the computer you administer. Choose the 72-hour option and approve the system changes when prompted.',
+  'Download nogoon for the computer you administer. Choose Try for 72 hours and approve the system changes when prompted.',
   'Wait for confirmation. Close the app and check that your usual work sites, sign-ins and video calls still work. The timed block ends automatically after 72 hours.',
   'For continuous filtering, choose Ongoing block, then Start blocking. If your app shows Block permanently instead, use the free key from nogoon.io/free and select Activate.',
 ];
@@ -208,7 +208,7 @@ function browserGuide(browser) {
   ];
   const policy = firefox ? [
     'On Windows, the installer also writes the Firefox DNSOverHTTPS policy with Enabled = 0 and Locked = 1. This tells Firefox to use system DNS and locks that browser setting. It does not prevent an administrator from making system changes.',
-    'On Mac, the setup script writes the same Firefox policy, plus DNS preferences for Chrome, Edge and Brave. The Firefox policy was added to the Mac script on December 21, 2026. A Mac app downloaded before its next release does not include it yet. The system filter and hosts entries are present either way. Check Firefox on the Mac separately before counting on DNS coverage.',
+    'On Mac, the setup script writes the same Firefox policy, plus DNS preferences for Chrome, Edge and Brave. Nogoon 0.2.2 for Mac includes the Firefox policy. If you installed version 0.1.0, check Firefox separately or update the app.',
   ] : safari ? [
     'On Mac, the installer sets no separate Safari policy, adds no Safari extension and does not create a Screen Time passcode. Safari relies on the Mac’s system lookups for this form of blocking.',
     'Use timed mode to check a normal day on your Mac. Open your school or work portal, try a video meeting and check any health resources you need. A domain filter cannot tell which article on a site you meant to read.',

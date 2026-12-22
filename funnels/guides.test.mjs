@@ -1,7 +1,7 @@
 // Run after build and links with node --test funnels/guides.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 
 const questions = {
   'block-porn-on-firefox': [
@@ -116,6 +116,22 @@ const control = 'porn-blocker-you-cant-turn-off';
 const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
 const page = slug => read('public/' + slug + '.html');
 
+test('Mac downloads share one versioned installer and both free modes match the app', () => {
+  const links = new Set();
+  for (const file of readdirSync(new URL('../public/', import.meta.url)).filter(name => name.endsWith('.html'))) {
+    for (const [, url] of read('public/' + file).matchAll(/href="([^"]+\.dmg)"/g)) links.add(url);
+  }
+  assert.equal(links.size, 1);
+  const [url] = links;
+  assert.match(url, /^https:\/\/github\.com\/nukkeninprod\/nogoon\/releases\/download\/v(\d+\.\d+\.\d+)\/Nogoon-\1-universal\.dmg$/);
+  for (const slug of ['index', 'about', 'pricing', 'porn-blocker-for-mac']) assert.ok(page(slug).includes(url), slug);
+  for (const html of [page('pricing'), page('free'), read('wizard/src/renderer/index.html')]) {
+    assert.ok(html.includes('Try for 72 hours'));
+    assert.ok(html.includes('Ongoing block'));
+  }
+  assert.match(page('free'), /latest Mac and Windows apps<\/a> work without a key/);
+});
+
 test('the first data column answers the buying question beside the pinned product name', () => {
   for (const [slug, column, products] of [
     [cost, 'Pricing (USD)', ['nogoon', 'Cold Turkey', 'BlockerX', 'Cloudflare 1.1.1.3', 'CleanBrowsing', 'Apple Screen Time', 'Microsoft Family Safety']],
@@ -218,7 +234,7 @@ test('browser guides distinguish policies and link to current extension listings
   const [ff, chrome, safari] = browsers.map(body);
   assert.match(ff, /On Windows,.*DNSOverHTTPS.*Enabled = 0.*Locked = 1/);
   assert.match(ff, /On Mac, the setup script writes the same Firefox policy/);
-  assert.match(ff, /A Mac app downloaded before its next release does not include it yet/);
+  assert.match(ff, /Nogoon 0\.2\.2 for Mac includes the Firefox policy/);
   assert.match(ff, /mozilla\.cloudflare-dns\.com/);
   assert.match(chrome, /On Mac,.*DnsOverHttpsMode = off.*On Windows,.*DnsOverHttpsMode = off/);
   assert.match(safari, /macOS 27[\s\S]*Limit Adult Websites[\s\S]*Tahoe 26[\s\S]*Limit Adult Websites/);
