@@ -112,6 +112,7 @@ for (const file of otherPages) {
 
 // ── Blog articles ───────────────────────────────────────────────────────────
 const blog = {
+  'porn-blocker-prices-compared': ['porn-blocker-without-subscription', 'best-porn-blocker', 'covenant-eyes-alternative'],
   'how-to-help-someone-with-porn-addiction': ['quit-porn', 'porn-addiction-test', 'block-porn-from-yourself'],
   'husband-watches-porn-couples': ['quit-porn', 'porn-addiction-test', 'block-porn-from-yourself'],
   'does-porn-cause-erectile-dysfunction': ['effects-of-porn', 'quit-porn', 'porn-addiction-test'],
