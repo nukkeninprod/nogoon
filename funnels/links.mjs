@@ -112,6 +112,7 @@ for (const file of otherPages) {
 
 // ── Blog articles ───────────────────────────────────────────────────────────
 const blog = {
+  'how-to-help-someone-with-porn-addiction': ['quit-porn', 'porn-addiction-test', 'block-porn-from-yourself'],
   'husband-watches-porn-couples': ['quit-porn', 'porn-addiction-test', 'block-porn-from-yourself'],
   'does-porn-cause-erectile-dysfunction': ['effects-of-porn', 'quit-porn', 'porn-addiction-test'],
   'k9-web-protection-alternatives': ['porn-blocker-dns', 'porn-blocker-for-mac', 'porn-blocker-for-windows'],
