@@ -45,22 +45,24 @@
   <script defer src="/method.js"></script>
 </head>
 <body class="session">
-  <main><div class="sky"><header class="mast frame"><a href="/" aria-label="Nogoon home"><img src="/logo.svg" width="130" height="29" alt="Nogoon"></a><nav aria-label="Main navigation"><a href="/method">Method</a><a href="/pricing">Pricing</a><a class="call" href="/session">1:1 setup <span>↗</span></a></nav></header><div class="frame duo booking">
-    <div class="pitch"><div class="tag">Personal setup · Video call</div><h1>Set it up <br><em>with me.</em></h1>
-    <p>I’m the founder of Nogoon. I worked through the entire setup on my own Mac and iPhone with ChatGPT Codex and Claude Code. I’ll guide you through <a href="/method">The NoGoon Method</a> on your devices, live. The entire guide is free.</p>
-    <div class="rate"><strong>$99</strong><span>USD · One payment<br>60 minutes · 1:1</span></div>
-    <p class="note">You make every change. I never take remote control or ask for passwords. Technical guidance only.</p></div>
+  <main><div class="sky"><header class="mast frame"><a href="/" aria-label="Nogoon home"><img src="/logo.svg" width="130" height="29" alt="Nogoon"></a><nav aria-label="Main navigation"><a href="/method">Method</a><a href="/pricing">Pricing</a><a class="call" href="/session" aria-current="page">1:1 setup <span>↗</span></a></nav></header><div class="frame duo booking">
+    <div class="pitch"><div class="tag"><svg class="symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h10q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2M16 10l6-4v12l-6-4"/></svg> Private video call · 60 minutes</div><h1>Set it up <br><em>with me.</em></h1>
+    <p>I’m the founder of Nogoon. Bring your Mac, iPhone or home Wi-Fi questions. We’ll work through <a href="/method">The NoGoon Method</a> together, starting with what matters most to you.</p>
+    <div class="rate"><strong>$99</strong><span>USD · One payment<br>The guide stays free</span></div>
+    <p class="note"><svg class="symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 13 5 5L20 6"/></svg> You make the changes on your own device.</p>
+    <p class="note"><svg class="symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 13 5 5L20 6"/></svg> Your passwords stay private.</p></div>
     <section class="panel calendar ph-no-capture" id="calendar" aria-label="Book a setup session">
     <h2 tabindex="-1" id="heading">Choose a time</h2><p id="zone"></p>
+    <p role="status" id="status">Loading available times…</p>
     <div id="schedule" hidden><div class="weeks"><button id="prev" type="button" aria-label="Previous week">←</button><strong id="month"></strong><button id="next" type="button" aria-label="Next week">→</button></div>
-    <div id="days" role="group" aria-label="Date"></div><div id="times" role="group" aria-label="Available start times"></div>
+    <div id="days" role="group" aria-label="Date"></div>
+    <div id="periods" role="group" aria-label="Time of day"></div><div id="times" role="group" aria-label="Available start times"></div>
     <p id="summary" aria-live="polite">Select a start time.</p><button id="pay" class="primary" type="button" disabled>Continue to Stripe · $99 →</button>
     <p class="fine">Held for up to 10 minutes during checkout. Your call is booked once payment is confirmed.</p></div>
-    <p role="status" id="status">Loading available times…</p>
     <div id="result"></div><noscript>Enable JavaScript to see the calendar, or contact support.</noscript>
     <div class="fine">Questions? <a href="mailto:support@nogoon.io">support@nogoon.io</a></div></section></div></div>
-    <section class="frame details"><div><div class="tag">Before the call</div><h2>Bring your device.</h2></div><div>
-    <h3>What will we do?</h3><p>Choose your priority, plan recovery, set up a first layer and check it together. A complete supervised iPhone setup may take more than one session. Finish at your pace with the free instructions.</p>
+    <section class="frame details"><div><div class="tag">Before the call</div><h2>What to expect.</h2><a href="/method">Explore the free guide →</a></div><div>
+    <h3>What can we do in one hour?</h3><p>Choose your priority, plan recovery, set up a first layer and check it together. A complete supervised iPhone setup may take more than one session. Finish at your pace with the free instructions.</p>
     <h3>How do I join?</h3><p>Use your private Jitsi link on the confirmation page or in the calendar invitation sent to your checkout email. Join from another device if you plan to restart your computer.</p>
     <h3>Need to change your time?</h3><p>Contact <a href="mailto:support@nogoon.io">support@nogoon.io</a> for help rescheduling or requesting a refund. <a href="/terms.html#refunds">Read the terms</a>.</p>
     <h3>Can I do this for free?</h3><p>Yes. Both the <a href="/">desktop app</a> and <a href="/method">every chapter</a> are free. The call adds personal guidance only.</p></div></section></main>

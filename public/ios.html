@@ -19,67 +19,7 @@
   <meta property="og:image" content="https://nogoon.io/og-image.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <style>
-    *{margin:0;padding:0;box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    :root{--bg:#0B1120;--card:#111827;--border:rgba(161,234,251,.15);--text:#fafafa;--muted:#c0d0e8;--accent:#145bea;--accent-glow:rgba(17,97,225,.42);--blue:#a1eafb;--green:#83ecff}
-    body{font-family:'Inter',-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-
-    /* ── Glow ── */
-    .glow-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-    .glow-bg::before{content:'';position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:600px;height:600px;background:radial-gradient(circle,var(--accent-glow) 0%,transparent 70%)}
-
-    /* ── Header ── */
-    header{padding:1.5rem 2rem;display:flex;align-items:center;justify-content:center;position:relative;z-index:10}
-    header nav{position:absolute;right:2rem;display:flex;align-items:center;gap:1.25rem}
-    header nav a{color:var(--muted);text-decoration:none;font-size:.85rem;transition:color .2s}
-    header nav a:hover{color:var(--text)}
-
-    /* ── Main ── */
-    main{max-width:640px;margin:0 auto;padding:1rem 1.5rem 4rem;position:relative;z-index:1}
-
-    h1{font-size:clamp(1.8rem,5vw,2.4rem);font-weight:800;line-height:1.15;letter-spacing:-.02em;margin-bottom:.5rem;text-align:center}
-    .subtitle{color:var(--muted);font-size:1rem;text-align:center;margin:0 auto 1.55rem;line-height:1.6;text-wrap:pretty;max-width:29em}
-    main a:not(.download-btn){color:var(--blue);font-weight:620;text-underline-offset:.2em}
-    main a:not(.download-btn):hover{color:white}
-    .subtitle a{display:block;width:fit-content;margin:.65rem auto 0;padding:5px 0}
-    main a:focus-visible{outline:2px solid #9defff;outline-offset:4px}
-
-    /* ── Download Button ── */
-    .download-btn{display:block;width:100%;max-width:400px;margin:0 auto 2rem;padding:1.1rem 2rem;background:linear-gradient(165deg,#1968f5,var(--accent));color:#fff;font-size:1.1rem;font-weight:700;text-align:center;text-decoration:none;border-radius:12px;transition:all .3s;border:1px solid rgba(161,234,251,.2);position:relative;overflow:hidden}
-    .download-btn:hover{background:#1354dc;transform:translateY(-2px);box-shadow:0 8px 30px #1472ff73}
-    .download-btn::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent 40%,rgba(255,255,255,.08) 50%,transparent 60%);pointer-events:none}
-    .download-btn .btn-sub{display:block;font-size:.8rem;font-weight:400;color:#fff;margin-top:.25rem}
-
-    /* ── Steps ── */
-    .steps{margin:2.5rem 0}
-    .step{display:flex;gap:1rem;margin-bottom:1.5rem;align-items:flex-start}
-    .step-num{flex-shrink:0;width:36px;height:36px;background:var(--card);border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem;color:var(--blue)}
-    .step-content h3{font-size:1rem;font-weight:600;margin-bottom:.25rem}
-    .step-content p{color:var(--muted);font-size:.9rem;line-height:1.5}
-
-    /* ── Info Cards ── */
-    .info-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem;margin-bottom:1rem}
-    .info-card h3{font-size:1rem;font-weight:700;margin-bottom:.5rem;color:var(--blue)}
-    .info-card p{color:var(--muted);font-size:.9rem;line-height:1.6}
-
-    /* ── Checklist ── */
-    .check-list{list-style:none;margin:1.5rem 0}
-    .check-list li{padding:.5rem 0;color:var(--muted);font-size:.9rem;display:flex;align-items:center;gap:.6rem}
-    .check-list li::before{content:'✓';color:var(--green);font-weight:700;font-size:1rem}
-
-    /* ── Trust ── */
-    .trust-signal{background:rgba(0,85,90,.15);border:1px solid rgba(161,234,251,.1);border-radius:10px;padding:1rem 1.25rem;margin:2rem 0;font-size:.9rem;line-height:1.6;color:var(--muted)}
-    .trust-signal strong{color:var(--text)}
-
-    /* ── PC link ── */
-    .pc-link{text-align:center;margin:2rem 0;padding:1.25rem;background:var(--card);border:1px solid var(--border);border-radius:12px}
-    .pc-link p{color:var(--muted);font-size:.9rem;margin-bottom:.5rem}
-    .pc-link a{color:var(--blue);font-weight:600;text-decoration:none;font-size:.95rem}
-    .pc-link a:hover{text-decoration:underline}
-
-  </style>
-  <link rel="stylesheet" href="/brand.css">
+  <link rel="stylesheet" href="/method.css">
   <link rel="stylesheet" href="/hero-proof.css">
   <link rel="stylesheet" href="/footer.css">
   <!-- Google tag (gtag.js) — Google Ads + GA4 -->
@@ -109,85 +49,47 @@
     })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
   </script>
 </head>
-<body>
-
-  <div class="glow-bg"></div>
-
-  <header>
-    <a href="/">
-      <img src="/logo.svg" alt="nogoon" class="header-logo">
-    </a>
-    <nav>
-      <a href="/">Home</a>
-      <a href="/blog">Blog</a>
-    </nav>
-  </header>
-
+<body class="reader ios">
   <main>
-    <p class="hero-proof">Join 500+ people blocking porn</p>
-    <h1>Block Porn on iPhone.<br>No App Required.</h1>
-    <p class="subtitle">Start with a free, removable DNS filter. A VPN or custom DNS can bypass it. <a href="/method/iphone">The NoGoon Method for iPhone →</a></p>
-
-    <a href="/nogoon-ios.mobileconfig" class="download-btn" onclick="track('download_click',{location:'ios_page',os:'ios',product:'ios_profile'})">
-      Download for iPhone Free
-      <span class="btn-sub">Removable DNS profile</span>
-    </a>
-
-    <ul class="check-list">
-      <li>Covers apps using system DNS</li>
-      <li>Test on Wi-Fi and cellular data</li>
-      <li>No app to install or update</li>
-      <li>No account or email required</li>
-      <li>DNS handled by Cloudflare</li>
-      <li>Encrypted DNS-over-HTTPS (DoH)</li>
-    </ul>
-
-    <div class="steps">
-      <h2 style="font-size:1.2rem;font-weight:700;margin-bottom:1.5rem;color:var(--blue)">How to install</h2>
-
-      <div class="step">
-        <div class="step-num">1</div>
-        <div class="step-content">
-          <h3>Tap “Download for iPhone Free” above</h3>
-          <p>Safari will show "This website is trying to download a configuration profile." Tap <strong>Allow</strong>.</p>
+    <div class="sky">
+      <header class="mast frame">
+        <a href="/" aria-label="Nogoon home"><img src="/logo.svg" width="130" height="29" alt="Nogoon"></a>
+        <nav aria-label="Main navigation"><a href="/method">Method</a><a href="/pricing">Pricing</a><a class="call" href="/session">1:1 setup <span>↗</span></a></nav>
+      </header>
+      <div class="frame duo hero">
+        <div>
+          <p class="hero-proof">Join 500+ people blocking porn</p>
+          <h1>Block porn <br><em>on iPhone.</em></h1>
+          <p>Filter known adult sites with a free, removable DNS profile. No app or account required.</p>
+          <a href="/nogoon-ios.mobileconfig" class="download-btn" onclick="track('download_click',{location:'ios_page',os:'ios',product:'ios_profile'})">
+            <svg class="symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+            Download for iPhone Free
+          </a>
+          <a class="line" href="/method/iphone">Read the full iPhone chapter →</a>
         </div>
-      </div>
-
-      <div class="step">
-        <div class="step-num">2</div>
-        <div class="step-content">
-          <h3>Open Settings</h3>
-          <p>Go to <strong>Settings → General → VPN & Device Management</strong>. You'll see "Nogoon — iPhone DNS Filter" listed as a downloaded profile.</p>
-        </div>
-      </div>
-
-      <div class="step">
-        <div class="step-num">3</div>
-        <div class="step-content">
-          <h3>Tap "Install"</h3>
-          <p>Review the DNS provider and profile details. If you approve, confirm on your own phone. <a href="/method/testing">Test the settings</a> after installation.</p>
-        </div>
+        <section class="panel activate">
+          <div class="tag">iPhone · Removable profile</div>
+          <h2>How to install</h2>
+          <ol>
+            <li><b>Download in Safari.</b> Review the profile download request on your iPhone.</li>
+            <li><b>Open Settings.</b> Go to General → VPN &amp; Device Management and look for <strong>Nogoon — iPhone DNS Filter</strong>.</li>
+            <li><b>Review the profile.</b> Cloudflare for Families handles the DNS requests sent to it. If you agree, tap Install and confirm.</li>
+          </ol>
+          <p>After installing, <a href="/method/testing">test the filter</a> on Wi-Fi and mobile data separately.</p>
+        </section>
       </div>
     </div>
-
-    <div class="info-card">
-      <h3>How does it work?</h3>
-      <p>This profile uses encrypted DNS for supported requests. It filters known adult domains. It cannot reliably filter individual posts or images on a mixed-content site.</p>
-    </div>
-
-    <div class="info-card">
-      <h3>Can it be removed?</h3>
-      <p>Yes. Open Settings → General → VPN &amp; Device Management → Nogoon → Remove Profile. This download does not supervise your iPhone.</p>
-    </div>
-
-    <div class="trust-signal">
-      The profile uses Cloudflare for Families. Cloudflare handles the DNS requests sent to it. For details on the separate supervised setup, including the risk of erasing a device, read the <a href="/method/iphone">iPhone chapter</a>.
-    </div>
-
-    <div class="pc-link">
-      <p>Also need to block on your Mac or PC?</p>
-      <a href="/">→ Get the free desktop app</a>
-    </div>
+    <section class="frame details">
+      <div><div class="tag">Before you install</div><h2>What changes<br> on your phone?</h2><a href="/method">The NoGoon Method →</a></div>
+      <div>
+        <h3>Which apps does this cover?</h3>
+        <p>Apps that use the system DNS settings send supported requests over encrypted DNS. A VPN or custom DNS can bypass the filter. It cannot reliably filter individual posts or images on the same site.</p>
+        <h3>Can I remove it?</h3>
+        <p>Yes. In Settings → General → VPN &amp; Device Management, select the Nogoon profile and choose Remove Profile.</p>
+        <h3>Does this supervise my iPhone?</h3>
+        <p>No. Supervision is a separate setup that can erase your device. Read the <a href="/method/recovery">recovery plan</a> and <a href="/method/iphone">iPhone walkthrough</a> before considering it.</p>
+      </div>
+    </section>
   </main>
 
   <footer id="footer">

@@ -500,4 +500,10 @@ figcaption svg { width: 20px; }
   .sheet { translate: none !important; }
 }
 
-.lede a, .intro-copy a, .why strong a, .trial p a, #trial p a { color:inherit; text-decoration:underline; text-underline-offset:.18em; }
+.lede a, .intro-copy a:not(.read-story), .why strong a, .trial p a, #trial p a { color:inherit; text-decoration:underline; text-underline-offset:.18em; }
+
+.read-story { display:inline-flex; align-items:center; gap:14px; color:white; font:650 16px Inter,sans-serif; letter-spacing:-.025em; border:1px solid #91deff80; border-radius:14px; padding:15px 19px; margin-top:25px; background:linear-gradient(105deg,#1756ba70,#298cff48); }
+.read-story:hover { background-color:#135edf; box-shadow:0 4px 22px #2389ff55; }
+.copy a,.trial p a { text-decoration:underline; text-underline-offset:.21em; text-decoration-color:#8eb6f3; }
+.copy a { color:#1154c5; }
+.copy a:hover { text-decoration-color:currentColor; }

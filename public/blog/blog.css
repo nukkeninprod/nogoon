@@ -489,3 +489,30 @@ h1 { font-weight: 800; letter-spacing: -.058em; line-height: 1.055; text-wrap: b
 @media (forced-colors: active) {
   .post h1, .library h1 span { color: CanvasText }
 }
+
+/* A guide preview that also works with script-free articles. */
+.library .start-here { margin-top:20px }
+.intro a.method-start { display:inline-flex; align-items:center; justify-content:center; gap:14px; padding:6px 15px 6px 8px; border:1px solid #8ad9ff61; border-radius:16px; font-size:16px; background:#2878f626; color:white; letter-spacing:-.025em }
+.intro a.method-start:before { content:""; width:66px; aspect-ratio:640/440; background:url("/method-devices.svg") center/contain no-repeat }
+.intro a.method-start span { color:#a6f5ff; font-size:14px; font-weight:580 }
+.intro a.method-start:hover { background:#195ece66; text-decoration:none }
+.success-cta .method-cta { position:relative; display:grid; width:min(100%,405px); grid-template-columns:28% auto; align-items:center; text-align:left; gap:2px 6%; margin:32px auto 0; padding:16px 21px; border-radius:18px; border:1px solid #8edfff55; background:linear-gradient(104deg,#3887ff38,#0f245280); letter-spacing:-.015em }
+.success-cta .method-cta br { display:none }
+.success-cta .method-cta:before { content:""; grid-area:1/1/3/2; aspect-ratio:640/440; background:url("/method-devices.svg") center/contain no-repeat }
+.success-cta .method-cta a[href="/method"] { grid-area:1/2; align-self:end; padding:0; color:white; text-decoration:none; font-size:19px; line-height:1.26; letter-spacing:-.036em }
+.success-cta .method-cta a[href="/method"]:after { content:""; position:absolute; inset:0; border-radius:18px }
+.success-cta .method-cta:has(a:hover) { background:#165fd58a; border-color:#96ebff }
+@media(max-width:540px){
+  .intro a.method-start { font-size:14px; padding:7px 10px; gap:9px }
+  .intro a.method-start:before { width:48px }
+  .intro a.method-start span { font-size:12px }
+  .success-cta .method-cta { padding:12px; gap:4px 4%; font-size:12px; line-height:1.42; grid-template-columns:23% auto }
+  .success-cta .method-cta a[href="/method"] { font-size:16px }
+}
+@media(max-width:355px){.intro a.method-start:before{display:none}}
+
+.k9 .instructions a.k9-method {
+  color:#1255cb; background:#e9f4ff; border-radius:6px; padding:2px 6px;
+  font-weight:670; text-decoration:none; box-decoration-break:clone; -webkit-box-decoration-break:clone;
+}
+.k9 .instructions a.k9-method:hover { text-decoration:underline; }
