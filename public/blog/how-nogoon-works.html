@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en" id="top">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How Does Nogoon Work? What It Changes on Your Mac or PC — nogoon</title>
+  <meta name="description" content="How Nogoon works on Mac and Windows: the DNS filter, hosts entries and SafeSearch it sets, the free 72-hour and ongoing modes, and what it does not collect.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://nogoon.io/blog/how-nogoon-works">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://nogoon.io/blog/how-nogoon-works">
+  <meta property="og:title" content="How Does Nogoon Work? What It Changes on Your Mac or PC">
+  <meta property="og:description" content="How Nogoon works on Mac and Windows: the DNS filter, hosts entries and SafeSearch it sets, the free 72-hour and ongoing modes, and what it does not collect.">
+  <meta property="og:image" content="https://nogoon.io/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="icon" type="image/svg+xml" href="/shield.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#0B1120">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How Does Nogoon Work? What It Changes on Your Mac or PC",
+    "description": "How Nogoon works on Mac and Windows: the DNS filter, hosts entries and SafeSearch it sets, the free 72-hour and ongoing modes, and what it does not collect.",
+    "author": { "@type": "Person", "name": "nogoon" },
+    "publisher": { "@type": "Organization", "name": "nogoon", "url": "https://nogoon.io" },
+    "datePublished": "2026-12-23",
+    "dateModified": "2026-12-23",
+    "mainEntityOfPage": "https://nogoon.io/blog/how-nogoon-works"
+  }
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Nogoon really free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Both the 72-hour block and the ongoing block are free on Mac and Windows, with no subscription and no account. The only paid service is an optional $99 video call with the founder."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Nogoon work in incognito or private windows?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The filter lives in system settings rather than in a browser, so it applies in every browser, private windows included. See porn blockers in incognito for why extensions differ."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Nogoon safe to install?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It asks for your administrator password because DNS and the hosts file are system settings. The full Mac and Windows setup scripts are published on nogoon.io, so you can read what runs before you install."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Nogoon work on iPhone or Android?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The app is for Mac and Windows only. There is a separate free iPhone DNS profile, and the founder has not tested an Android setup."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can my partner or a friend control Nogoon?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The app has no partner feature and sends no reports. Some people let a trusted person hold a separate administrator password for the computer; the method's trusted-person chapter explains how to agree on it."
+      }
+    }
+  ]
+}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/blog/blog.css">
+  <script defer src="/home.js"></script>
+  <script defer src="/blog/blog.js"></script>
+  <!-- Google tag (gtag.js) — Google Ads + GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17897044845"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    function track(name, data) {
+      if (window.ngWebContext) data = Object.assign(window.ngWebContext(name, data), data);
+      if (typeof gtag === 'function') gtag('event', name, data);
+    }
+    gtag('js', new Date());
+    gtag('config', 'AW-17897044845');
+    gtag('config', 'G-0TPCRYPNQT');
+  </script>
+  <script src="/ph.js" defer></script>
+  <script src="/journey.js" defer></script>
+  <!-- Hotjar Tracking Code for nogoon -->
+  <script>
+    (function(h,o,t,j,a,r){
+        h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};
+        h._hjSettings={hjid:6709227,hjsv:6};
+        a=o.getElementsByTagName('head')[0];
+        r=o.createElement('script');r.async=1;
+        r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;
+        a.appendChild(r);
+    })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
+  </script>
+</head>
+<body class="post">
+  <div id="progress-bar" aria-hidden="true"></div>
+  <main>
+  <article>
+    <div class="sky">
+    <canvas class="signal" aria-hidden="true"></canvas>
+    <header>
+      <nav class="masthead" aria-label="Main navigation">
+        <a class="back" href="/blog/"><span aria-hidden="true"></span>All articles</a>
+        <a class="wordmark" href="/" aria-label="Nogoon home"><img src="/logo.svg" width="144" height="32" alt="Nogoon"></a>
+        <a class="try" href="https://nogoon.io">Try<span> Nogoon</span> Free</a>
+      </nav>
+    </header>
+      <div class="intro">
+        <a class="topic" href="/blog/">Blog</a>
+        <h1>How Does Nogoon Work? What It Changes on Your Mac or PC</h1>
+        <div class="meta">December 23, 2026 · 6 min read</div>
+      </div>
+    </div>
+
+    <div class="reading-grid">
+      <aside class="rail" aria-label="Article navigation">
+        <details class="contents" hidden>
+          <summary>On this page</summary>
+          <nav aria-label="Table of contents"></nav>
+        </details>
+        <a href="https://nogoon.io" class="mobile-trial" hidden>Try Nogoon Free</a>
+        <div id="sticky-cta">
+          <img src="/shield.svg" alt="" width="34" height="36">
+          <span>Ready to set up a block?</span>
+          <a href="https://nogoon.io">Get Nogoon Free</a>
+        </div>
+      </aside>
+
+      <div class="prose">
+
+    <div class="shortcut-box">
+      <strong>Short answer:</strong> Nogoon is a free desktop app for Mac and Windows. With your administrator password, it sets the computer's DNS to CleanBrowsing's adult filter, adds adult sites to the system hosts file and forces SafeSearch on Google and Bing. You pick a 72-hour block that ends by itself or an ongoing block with no scheduled end. Both are free, with no account.
+    </div>
+
+    <p>This page is the plain description of what Nogoon is and what it does to a computer, written for people deciding whether to install it and for anyone looking the brand up. It covers the three settings it changes, the two modes, what happens when the 72 hours end, what it does not do and what it sends back. If you want the general background first, our guide to <a href="/blog/how-do-porn-blockers-work">how porn blockers work</a> explains DNS filters, hosts files and extensions side by side.</p>
+
+    <h2>What is Nogoon?</h2>
+
+    <p>Nogoon is a porn blocker for one Mac or Windows PC. It is made by Nogoon Technologies Inc., an independent project started by a founder who could undo his own filter as fast as he set it up. The app is free in both modes: no subscription, no purchase and no account. The only paid service is an optional 60-minute video call with the founder, covered at the end of this page.</p>
+
+    <p>There is no phone app. For a setup that covers a Mac, an iPhone and home Wi-Fi, the founder wrote <a href="/method">The NoGoon Method</a>, a free guide based on the devices he set up himself. The desktop app is the quick start for one computer; the guide is the long-term plan across devices.</p>
+
+    <h2>What does Nogoon change on my computer?</h2>
+
+    <p>When you start a block, the app asks for your administrator password. With it, it changes three things in the computer's own settings, not inside a browser:</p>
+
+    <h3>1. The DNS filter</h3>
+    <p>DNS is how a computer turns a site name into an address. Nogoon sets the DNS of each network connection to CleanBrowsing's adult content filter, so lookups for adult domains on its list come back blocked. On a Mac it does this for each network service (Wi-Fi, Ethernet, adapters); on Windows for each network adapter.</p>
+
+    <h3>2. The hosts file</h3>
+    <p>Every Mac and Windows PC has a hosts file, a local text list of names the computer resolves itself before asking any DNS server. Nogoon adds a block of adult domains to it, between clearly marked lines. Because this list lives on the computer, it still applies when something else changes the DNS.</p>
+
+    <h3>3. SafeSearch on Google and Bing</h3>
+    <p>The same hosts block includes entries that send Google and Bing to their SafeSearch addresses, so explicit images and results are filtered in those two search engines whatever browser you use.</p>
+
+    <p>You do not have to take this on trust: the complete setup scripts are published as the <a href="/source-mac">Mac source</a> and the <a href="/source-windows">Windows source</a>, so you, or an AI assistant you ask, can read every line before installing. On a work or school computer that someone else manages, ask its administrator before changing these settings.</p>
+
+    <h2>What is the difference between the 72-hour block and the ongoing block?</h2>
+
+    <p>You choose a mode each time you start. Both apply the same three settings; what differs is how they end.</p>
+
+    <div class="table-wrap" role="region" aria-label="Nogoon's 72-hour block and ongoing block compared" tabindex="0">
+      <table class="comp-table">
+        <thead>
+          <tr><th>Question</th><th>72-hour block</th><th>Ongoing block</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>When does it end?</td><td>Automatically, 72 hours after you start it</td><td>No scheduled end</td></tr>
+          <tr><td>Pause or off switch in the app?</td><td>No</td><td>No</td></tr>
+          <tr><td>How is it undone?</td><td>A scheduled system task reverses the changes when the time is up</td><td>An administrator restores the system settings by hand</td></tr>
+          <tr><td>Cost</td><td>Free</td><td>Free</td></tr>
+          <tr><td>Account, card or key?</td><td>None</td><td>None in current builds</td></tr>
+          <tr><td>Good for</td><td>Checking that work sites, apps and games still behave</td><td>Keeping the filter on once you know it fits your computer</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>What happens after the 72 hours?</h2>
+
+    <p>The timed block lifts by itself and your computer goes back to how it was. There is no charge, no reminder email (there is no email to send one to) and nothing to cancel. If the three days went well, you can start another timed block or choose the ongoing block, again for free. Some older downloads still show a purchase or key screen; the <a href="/free">free activation page</a> has the key, and the latest download needs none.</p>
+
+    <h2>Can I turn the ongoing block off?</h2>
+
+    <p>Not from the app: the ongoing block has no switch to flip and no pause button. Undoing it takes deliberate work as an administrator, restoring the DNS and removing the hosts entries yourself. That friction is the point. It is also why we never call it unbreakable: anyone with the administrator password can reverse it. The founder's answer was to use a standard account day to day and let a trusted person hold a separate administrator password. If you consider that, write your way back first with the <a href="/method/recovery">recovery chapter</a>, so a blocked work site or a missing password does not lock you out of your own computer.</p>
+
+    <p class="action"><a href="https://nogoon.io" class="cta-btn">Get Nogoon free for Mac or Windows</a></p>
+
+    <h2>What does Nogoon not do?</h2>
+
+    <ul>
+      <li><strong>It does not cover phones.</strong> The app does not set up an iPhone or Android. For iPhone there is a separate, removable <a href="/ios">iPhone DNS profile</a>, and the method's iPhone chapter explains stronger settings and their risks.</li>
+      <li><strong>It does not block Reddit, X or Tumblr.</strong> It blocks dedicated adult sites. A domain filter cannot pick out single posts inside a social feed.</li>
+      <li><strong>It does not catch every site.</strong> A new adult site may be on neither list yet, and an unrelated site can occasionally be blocked by mistake.</li>
+      <li><strong>It does not stop a VPN's own DNS.</strong> A VPN that uses its own DNS can skip the DNS filter; the hosts entries still apply.</li>
+      <li><strong>It sends no reports.</strong> There is no partner feature, no accountability report and no screenshots. Nobody is told what you do.</li>
+      <li><strong>It does not run in the background.</strong> No VPN, no traffic filtering. You can close the app once the block is on.</li>
+    </ul>
+
+    <h2>Does Nogoon collect my data or slow my computer?</h2>
+
+    <p>It does not collect your browsing history, files or passwords. The setup sends one installation ping to nogoon.io so the team can see which installs fail and fix them. Starting a block needs no account, email or card; only booking the optional call asks for an email, to send the invitation.</p>
+
+    <p>Because nothing keeps running after setup, there is no process inspecting your traffic. What remains are a DNS setting and a text file, the same kind of change you could make by hand. Our page on <a href="/blog/is-nogoon-worth-it">whether Nogoon is worth it when DNS and hosts files are free</a> compares the app with doing those steps yourself.</p>
+
+    <h2>How do I install it?</h2>
+
+    <ol>
+      <li>Read the recovery chapter and note your current DNS settings, especially if you use custom DNS for work.</li>
+      <li>Download the app for Mac or Windows from <a href="https://nogoon.io">nogoon.io</a>.</li>
+      <li>Choose <strong>Try for 72 hours</strong> for a first test, or <strong>Ongoing block</strong>, then start blocking and approve the administrator prompt.</li>
+      <li>Check that a known adult site no longer opens in each browser you use, including a private window, and that your usual sites still work.</li>
+    </ol>
+
+    <p>If you would rather do the setup with someone, the founder offers a <a href="/session">one-hour video call for $99 USD</a>. It follows the same free steps on your own devices, you keep your passwords, and it unlocks no extra features.</p>
+
+    <div class="verdict">
+      <p><strong>Bottom line.</strong> Nogoon applies three filters in one go on a Mac or Windows PC: CleanBrowsing's adult DNS filter, a hosts-file blocklist and SafeSearch on Google and Bing. It is free in both modes, collects no browsing history and has no off switch in the app for the ongoing block. It does not cover phones, social media or a determined administrator, and it says so.</p>
+    </div>
+
+    <h2>Frequently asked questions</h2>
+
+    <h3>Is Nogoon really free?</h3>
+    <p>Yes. Both the 72-hour block and the ongoing block are free on Mac and Windows, with no subscription and no account. The only paid service is an optional $99 video call with the founder.</p>
+
+    <h3>Does Nogoon work in incognito or private windows?</h3>
+    <p>Yes. The filter lives in system settings rather than in a browser, so it applies in every browser, private windows included. See <a href="/blog/do-porn-blockers-work-in-incognito">porn blockers in incognito</a> for why extensions differ.</p>
+
+    <h3>Is Nogoon safe to install?</h3>
+    <p>It asks for your administrator password because DNS and the hosts file are system settings. The full Mac and Windows setup scripts are published on nogoon.io, so you can read what runs before you install.</p>
+
+    <h3>Does Nogoon work on iPhone or Android?</h3>
+    <p>No. The app is for Mac and Windows only. There is a separate free iPhone DNS profile, and the founder has not tested an Android setup.</p>
+
+    <h3>Can my partner or a friend control Nogoon?</h3>
+    <p>The app has no partner feature and sends no reports. Some people let a trusted person hold a separate administrator password for the computer; the method's trusted-person chapter explains how to agree on it.</p>
+
+    <div class="success-cta">
+      <h3>See it on your own computer</h3>
+      <p>Start with a 72-hour block on Mac or Windows, then keep it on for free if it fits. No account or subscription required.</p>
+      <a href="https://nogoon.io" class="cta-btn-primary">Get Nogoon Free</a>
+      <div class="method-cta">For Mac, iPhone and home Wi-Fi<br><a href="/method">The NoGoon Method <span aria-hidden="true">→</span></a></div>
+    </div>
+
+    <!-- ═══ RELATED (SEO keyword-rich interlinks) ═══ -->
+    <!-- funnel-links:start -->
+    <div class="related">
+      <h3>Related pages</h3>
+      <a href="/free-porn-blocker">Free porn blocker</a>
+      <a href="/porn-blocker-for-mac">Porn blocker for Mac</a>
+      <a href="/porn-blocker-for-windows">Porn blocker for Windows</a>
+    </div>
+    <!-- funnel-links:end -->
+    <div class="related">
+      <h3>Related articles</h3>
+      <a href="/blog/is-nogoon-worth-it">Is Nogoon Worth Using If You Can Set Up DNS Yourself?</a>
+      <a href="/blog/how-do-porn-blockers-work">How Do Porn Blockers Work? DNS, Hosts Files and Extensions</a>
+      <a href="/blog/do-porn-blockers-actually-work">Do Porn Blockers Actually Work? An Honest Answer</a>
+      <a href="/blog/hosts-file-block-vs-nogoon">Hosts File Porn Block vs. Nogoon</a>
+      <a href="/blog/porn-blocker-prices-compared">Porn Blocker Prices Compared (2026)</a>
+    </div>
+      </div>
+    </div>
+  </article>
+  </main>
+
+  <footer id="footer">
+    <a class="footer-logo" href="/" aria-label="Nogoon home">
+      <img src="/logo.svg" alt="Nogoon" width="608" height="134" loading="lazy">
+    </a>
+    <div class="offer-links">
+      <a href="/method" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'method'})">The NoGoon Method</a>
+      <a href="mailto:support@nogoon.io" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'contact'})">Contact support</a>
+    </div>
+    <nav class="footer-dir" aria-label="nogoon pages">
+      <details open>
+        <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 3.5 5v6c0 5 4 9 8.5 11 4.5-2 8.5-6 8.5-11V5Z M8.5 11.5l2.4 2.4 4.7-5"/></svg>Block porn</summary>
+        <a href="/block-porn-permanently" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'block-porn-permanently'})">Can a block be permanent?</a>
+        <a href="/block-porn-from-yourself" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'block-porn-from-yourself'})">Block porn from yourself</a>
+        <a href="/porn-blocker" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'porn-blocker'})">Porn blocker</a>
+        <a href="/best-porn-blocker" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'best-porn-blocker'})">Best porn blocker</a>
+        <a href="/free-porn-blocker" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'free-porn-blocker'})">Free porn blocker</a>
+        <a href="/porn-blocker-without-subscription" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'porn-blocker-without-subscription'})">Blockers without a subscription</a>
+        <a href="/porn-blocker-you-cant-turn-off" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'porn-blocker-you-cant-turn-off'})">Blockers with pause and removal controls</a>
+        <a href="/remove-porn-forever" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'remove-porn-forever'})">Remove saved porn and filter sites</a>
+      </details>
+      <details open>
+        <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1M6 21h5m-2-4v4 M16 9h4a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z M17.6 18h.8"/></svg>Device guides</summary>
+        <a href="/porn-blocker-for-mac" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'porn-blocker-for-mac'})">Porn blocker for Mac</a>
+        <a href="/porn-blocker-for-windows" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'porn-blocker-for-windows'})">Porn blocker for Windows</a>
+        <a href="/block-porn-on-chrome" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'block-porn-on-chrome'})">Block porn on Chrome</a>
+        <a href="/block-porn-on-safari" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'block-porn-on-safari'})">Block porn on Safari</a>
+        <a href="/block-porn-on-firefox" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'block-porn-on-firefox'})">Block porn on Firefox</a>
+        <a href="/porn-blocker-dns" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'porn-blocker-dns'})">Porn-blocking DNS</a>
+        <a href="/porn-sites-block-list" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'porn-sites-block-list'})">Porn sites block list</a>
+      </details>
+      <details open>
+        <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 18h20M6 21h12m-6-18v4M5 6l2 2m12-2-2 2M2 12l2 1m18-1-2 1M6 18a6 6 0 0 1 12 0"/></svg>Quit porn</summary>
+        <a href="/how-to-stop-gooning" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'how-to-stop-gooning'})">How to stop gooning</a>
+        <a href="/stop-gooning" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'stop-gooning'})">Stop gooning</a>
+        <a href="/quit-porn" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'quit-porn'})">Quit porn</a>
+        <a href="/stop-masturbating" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'stop-masturbating'})">Stop masturbating to porn</a>
+        <a href="/nofap" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'nofap'})">NoFap</a>
+        <a href="/porn-addiction-test" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'porn-addiction-test'})">Am I addicted to porn?</a>
+        <a href="/effects-of-porn" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'effects-of-porn'})">Effects of porn</a>
+        <a href="/quit-porn-app" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'quit-porn-app'})">Quit-porn app</a>
+      </details>
+      <details open>
+        <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12.5 7.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM2 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1 M16 4a3.5 3.5 0 0 1 0 7m2 3a5 5 0 0 1 4 5v1"/></svg>Accountability</summary>
+        <a href="/covenant-eyes-alternative" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'covenant-eyes-alternative'})">Covenant Eyes alternative</a>
+        <a href="/accountable2you-alternative" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'accountable2you-alternative'})">Accountable2You alternative</a>
+        <a href="/ever-accountable-alternative" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'ever-accountable-alternative'})">Ever Accountable alternative</a>
+        <a href="/truple-alternative" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'truple-alternative'})">Truple alternative</a>
+        <a href="/accountability-app-alternative" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'accountability-app-alternative'})">Accountability app alternative</a>
+      </details>
+      <details open>
+        <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Other blockers</summary>
+        <a href="/blockerx-alternative" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'blockerx-alternative'})">BlockerX alternative</a>
+        <a href="/canopy-alternative" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'canopy-alternative'})">Canopy alternative</a>
+        <a href="/cold-turkey-alternative" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'cold-turkey-alternative'})">Cold Turkey alternative</a>
+        <a href="/blocksite-alternative" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'blocksite-alternative'})">BlockSite alternative</a>
+        <a href="/cleanbrowsing-alternative" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'cleanbrowsing-alternative'})">CleanBrowsing alternative</a>
+      </details>
+    </nav>
+    <div class="footer-base">
+      <small>&copy; 2026 Nogoon Technologies Inc. All&nbsp;rights&nbsp;reserved.</small>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="/session">1:1 setup</a>
+        <a href="/free">Free key</a>
+        <a href="/about" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'about'})">About</a>
+        <a href="/blog" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'blog'})">Blog</a>
+        <a href="/privacy.html" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'privacy'})">Privacy Policy</a>
+        <a href="/terms.html" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'terms'})">Terms of Service</a>
+      </nav>
+      <a href="#top" class="footer-up" aria-label="Back to top" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'top'})"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 16V4m-6 6 6-6 6 6"/></svg></a>
+    </div>
+    <script defer src="/footer.js"></script>
+  </footer>
+</body>
+</html>
