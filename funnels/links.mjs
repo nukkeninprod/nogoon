@@ -115,6 +115,7 @@ for (const file of otherPages) {
 // ── Blog articles ───────────────────────────────────────────────────────────
 const blog = {
   'how-do-porn-blockers-work': ['porn-blocker', 'porn-blocker-dns', 'free-porn-blocker'],
+  'do-porn-blockers-actually-work': ['porn-blocker-you-cant-turn-off', 'block-porn-from-yourself', 'porn-blocker'],
   'do-porn-blockers-work-in-incognito': ['porn-blocker-you-cant-turn-off', 'block-porn-on-chrome', 'porn-blocker-dns'],
   'is-nogoon-worth-it': ['free-porn-blocker', 'porn-blocker-dns', 'porn-blocker-without-subscription'],
   'porn-blocker-prices-compared': ['porn-blocker-without-subscription', 'best-porn-blocker', 'covenant-eyes-alternative'],
