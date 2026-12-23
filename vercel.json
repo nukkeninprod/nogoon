@@ -592,6 +592,10 @@
     {
       "source": "/blog/do-porn-blockers-actually-work",
       "destination": "/blog/do-porn-blockers-actually-work.html"
+    },
+    {
+      "source": "/blog/how-nogoon-works",
+      "destination": "/blog/how-nogoon-works.html"
     }
   ],
   "headers": [
