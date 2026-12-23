@@ -584,6 +584,10 @@
     {
       "source": "/blog/do-porn-blockers-work-in-incognito",
       "destination": "/blog/do-porn-blockers-work-in-incognito.html"
+    },
+    {
+      "source": "/blog/how-do-porn-blockers-work",
+      "destination": "/blog/how-do-porn-blockers-work.html"
     }
   ],
   "headers": [
