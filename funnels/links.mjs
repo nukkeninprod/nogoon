@@ -114,6 +114,7 @@ for (const file of otherPages) {
 
 // ── Blog articles ───────────────────────────────────────────────────────────
 const blog = {
+  'parental-controls-vs-porn-blocker-for-adults': ['block-porn-from-yourself', 'porn-blocker-for-mac', 'porn-blocker-for-windows'],
   'how-nogoon-works': ['free-porn-blocker', 'porn-blocker-for-mac', 'porn-blocker-for-windows'],
   'how-do-porn-blockers-work': ['porn-blocker', 'porn-blocker-dns', 'free-porn-blocker'],
   'do-porn-blockers-actually-work': ['porn-blocker-you-cant-turn-off', 'block-porn-from-yourself', 'porn-blocker'],

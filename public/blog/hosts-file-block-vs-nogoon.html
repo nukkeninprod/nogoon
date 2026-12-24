@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hosts File Porn Block vs. Nogoon in 2026 — nogoon</title>
-  <meta name="description" content="Compare manual hosts-file edits with Nogoon’s free DNS and hosts setup, including how each works and who can reverse it.">
+  <meta name="description" content="Can the hosts file block porn? How to do it on Mac and Windows, what it misses, and how a free app adds a DNS filter and SafeSearch on top of it.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://nogoon.io/blog/hosts-file-block-vs-nogoon">
 
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://nogoon.io/blog/hosts-file-block-vs-nogoon">
   <meta property="og:title" content="Hosts File Porn Block vs. Nogoon in 2026">
-  <meta property="og:description" content="Compare manual hosts-file edits with Nogoon’s free DNS and hosts setup, including how each works and who can reverse it.">
+  <meta property="og:description" content="Can the hosts file block porn? How to do it on Mac and Windows, what it misses, and how a free app adds a DNS filter and SafeSearch on top of it.">
   <meta property="og:image" content="https://nogoon.io/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
 
@@ -26,13 +26,62 @@
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": "Hosts File Porn Block vs. Nogoon in 2026",
-    "description": "Compare manual hosts-file edits with Nogoon’s free DNS and hosts setup, including how each works and who can reverse it.",
+    "description": "Can the hosts file block porn? How to do it on Mac and Windows, what it misses, and how a free app adds a DNS filter and SafeSearch on top of it.",
     "author": { "@type": "Person", "name": "nogoon" },
     "publisher": { "@type": "Organization", "name": "nogoon", "url": "https://nogoon.io" },
     "datePublished": "2026-03-02",
-    "dateModified": "2026-03-02",
+    "dateModified": "2026-12-24",
     "mainEntityOfPage": "https://nogoon.io/blog/hosts-file-block-vs-nogoon"
   }
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does a hosts file block work in incognito or private mode?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The hosts file is read by the operating system, so private windows in every browser use it too. Browser extensions are different: they are usually off in private windows unless you allow them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use a wildcard like *.example.com in the hosts file?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The hosts file only matches exact names, so every subdomain you want to block needs its own line. A DNS filter is the usual way to cover whole domains and categories."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a VPN get around a hosts file block?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A VPN with its own DNS can skip a DNS filter, but the hosts entries on the computer still apply, because the computer checks the hosts file first."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does Nogoon add to my hosts file?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On a Mac, the published script adds a block of adult sites between NOGOON.IO markers, along with entries that force SafeSearch on Google and Bing. It also sets your DNS to CleanBrowsing’s adult filter."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will editing the hosts file break my internet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Adding lines for specific domains only affects those domains. Keep a copy of the original file, add your lines at the end, and leave the existing lines as they are."
+      }
+    }
+  ]
+}
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -83,7 +132,7 @@
       <div class="intro">
         <a class="topic" href="/blog/">Blog</a>
         <h1>Hosts File Porn Block vs. Nogoon in 2026</h1>
-        <div class="meta">March 4, 2026 · 5 min read</div>
+        <div class="meta">March 4, 2026 · 6 min read</div>
       </div>
     </div>
 
@@ -104,100 +153,155 @@
       <div class="prose">
 
     <div class="shortcut-box">
-      <strong>Too busy to read?</strong>
-      Editing your hosts file is free, and an administrator can reverse the changes. If you’d like to combine a hosts list with filtered DNS, <a href="https://nogoon.io">go to nogoon.io</a> for the free method and desktop blocker.
+      <strong>Short answer</strong>
+      Yes, the hosts file can block porn sites: point a domain to <code>0.0.0.0</code> and every browser on that computer fails to load it, private windows included. It only blocks the exact names you list, and anyone with the administrator password can delete the lines in a minute. Nogoon is a free Mac and Windows app that adds a hosts list, a DNS filter and SafeSearch on Google and Bing in one step.
     </div>
 
-    <!-- ═══ RIGHT IDEA WRONG EXECUTION ═══ -->
-    <h2>The right idea, the wrong execution</h2>
+    <h2>What does blocking porn with the hosts file actually do?</h2>
 
-    <p>If you are researching how to block adult content using your Mac or Windows hosts file, congratulations: you already understand something that 90% of people don’t. You know that browser extensions and “Accountability Apps” are useless because they operate at the application layer.</p>
+    <p>The hosts file is a small text file your computer reads before it asks a DNS server where a website lives. Each line pairs an address with a name. If a line says <code>0.0.0.0 example-site.com</code>, the computer is told that the site lives nowhere, so the page cannot load. On a Mac the file is <code>/etc/hosts</code>; on Windows it is <code>C:\Windows\System32\drivers\etc\hosts</code>.</p>
 
-    <p>Routing explicit domains to <code>0.0.0.0</code> or <code>127.0.0.1</code> via the system hosts file is the correct theory. It stops the browser from ever resolving the IP address. It works in Incognito mode, it works across all browsers, and it doesn’t drain your battery.</p>
+    <p>Because the lookup happens in the operating system and not in the browser, a hosts entry applies to Chrome, Safari, Firefox, Edge and every other browser on that computer, in normal and private windows alike. That is the main advantage over a browser extension. For how this compares with DNS filters, extensions and full apps, see our guide to <a href="/blog/how-do-porn-blockers-work">how porn blockers work</a>.</p>
 
-    <p>However, relying on a manual hosts file edit for addiction recovery has two fatal flaws: <strong>The Whack-a-Mole Problem</strong> and <strong>The 2 AM Loophole</strong>.</p>
+    <h2>How do I block a website in the hosts file on Mac or Windows?</h2>
 
-    <!-- ═══ FLAW 1 ═══ -->
-    <h2>Flaw 1: The Whack-a-Mole Problem</h2>
+    <h3>On a Mac</h3>
+    <ol>
+      <li>Open Terminal and type <code>sudo nano /etc/hosts</code>, then enter your administrator password.</li>
+      <li>At the end of the file, add one line per domain, for example <code>0.0.0.0 example-site.com</code> and <code>0.0.0.0 www.example-site.com</code>.</li>
+      <li>Save with Control-O, press Return, and exit with Control-X.</li>
+      <li>Clear the DNS cache with <code>sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder</code>.</li>
+    </ol>
 
-    <p>The adult entertainment industry relies on massive, constantly shifting Content Delivery Networks (CDNs). If you manually paste a list of 50 popular tube sites into your <code>/etc/hosts</code> file, you might block the front doors.</p>
+    <h3>On Windows 10 or 11</h3>
+    <ol>
+      <li>Open Notepad with “Run as administrator”.</li>
+      <li>Open <code>C:\Windows\System32\drivers\etc\hosts</code> (choose “All files” in the file picker so it appears).</li>
+      <li>Add the same kind of lines at the end, one domain per line, and save.</li>
+      <li>Open Command Prompt and run <code>ipconfig /flushdns</code>.</li>
+    </ol>
 
-    <p>But what happens when they spin up a new CDN for their video players? Or when you stumble across a new forum or alternative domain?</p>
+    <p>Keep a copy of the original file before you change it. Then test each domain in two browsers and in a private window.</p>
 
-    <p>Managing a manual hosts file means you have to constantly hunt down new domain names, open your terminal, edit the text file, save it, and flush your DNS cache. You are turning your recovery into a part-time IT job.</p>
+    <h2>What does a hosts file block miss?</h2>
 
-    <p>Nogoon adds known adult domains to the hosts file and uses a DNS filter to cover additional domains. No list covers every site.</p>
+    <p>The method is sound, but it has clear limits that are worth knowing before you rely on it:</p>
 
-    <!-- ═══ FLAW 2 ═══ -->
-    <h2>Flaw 2: The 2 AM Loophole (The Reversibility Problem)</h2>
+    <ul>
+      <li><strong>Exact names only.</strong> The hosts file has no wildcards. Blocking <code>example-site.com</code> does not block <code>www.example-site.com</code>, a regional subdomain or a mirror on another domain. Each needs its own line.</li>
+      <li><strong>The list is never finished.</strong> New adult sites appear all the time, and a list you wrote last month knows nothing about them. A maintained list such as our <a href="/porn-sites-block-list">porn sites block list</a> helps, but you still have to copy it in and keep it current.</li>
+      <li><strong>Search results stay open.</strong> The hosts file does nothing to image results in a search engine unless you also add entries that force SafeSearch.</li>
+      <li><strong>One computer only.</strong> The file covers the machine it sits on. Your phone, tablet and other computers are untouched.</li>
+      <li><strong>Easy to undo.</strong> Anyone who can open the file as an administrator can delete the lines. If that person is you, the block lasts as long as you leave it alone.</li>
+    </ul>
 
-    <p>This is the real reason manual hosts files fail.</p>
+    <h2>What does a DNS filter add on top of the hosts file?</h2>
 
-    <p>If you know how to open your terminal and type <code>sudo nano /etc/hosts</code> to paste the blocklist in, you know exactly how to delete it. When temptation hits at 2 AM, your willpower drops to zero. It takes less than 30 seconds to open the file, delete the lines, and hit save.</p>
+    <p>A DNS filter works one step later: instead of a list on your computer, a filtering DNS service refuses to answer for whole categories of sites. Its provider maintains the category, so sites you never heard of can be covered too. CleanBrowsing offers free filters of this kind (Nogoon uses its adult filter); our <a href="/blog/cleanbrowsing-family-filter-setup">CleanBrowsing family filter setup guide</a> shows how to set its Family filter by hand.</p>
 
-    <p>You haven’t actually built a wall; you’ve just put a piece of tape across the door.</p>
+    <p>A DNS filter has its own gaps. A VPN that uses its own DNS can skip it, and anyone with administrator access can change the DNS setting back. That is why the two layers work better together: the hosts entries still apply when a VPN replaces DNS, and the DNS filter covers sites that are not on your list.</p>
 
-    <p>Nogoon uses the same hosts file as a manual setup and adds DNS filtering. You can undo both changes with administrator access. A separate standard account helps keep those controls out of your everyday routine.</p>
+    <h2>Hosts file vs. Nogoon: how do they compare?</h2>
 
-    <!-- ═══ COMPARISON TABLE ═══ -->
-    <h2>Manual edit vs. Nogoon (honest comparison)</h2>
-
-    <div class="table-wrap" role="region" aria-label="Comparison table" tabindex="0">
+    <div class="table-wrap" role="region" aria-label="Manual hosts file compared with Nogoon" tabindex="0">
     <table class="comp-table">
       <tr>
-        <th>Feature</th>
-        <th>DIY Hosts File</th>
-        <th>Nogoon</th>
+        <th></th>
+        <th>Manual hosts file</th>
+        <th>Nogoon (free app)</th>
       </tr>
       <tr>
-        <td><strong>Setup Time</strong></td>
-        <td>30+ mins (finding & pasting lists)</td>
-        <td>Guided setup</td>
+        <td><strong>What it blocks</strong></td>
+        <td>Only the domains you type in</td>
+        <td>Its hosts list of adult sites plus CleanBrowsing’s adult DNS filter</td>
       </tr>
       <tr>
-        <td><strong>Reversibility</strong></td>
-        <td>Extremely easy (just delete the text)</td>
-        <td>Administrator can change settings</td>
+        <td><strong>Sites not on a list</strong></td>
+        <td>Not covered</td>
+        <td>Covered when the DNS filter knows them</td>
       </tr>
       <tr>
-        <td><strong>Domain List</strong></td>
-        <td>Limited to what you manually find</td>
-        <td>Hosts list plus filtered DNS</td>
+        <td><strong>SafeSearch on Google and Bing</strong></td>
+        <td>Only if you add the entries yourself</td>
+        <td>Forced</td>
       </tr>
       <tr>
-        <td><strong>Privacy</strong></td>
-        <td>100% Private</td>
-        <td>No browsing reports to a partner</td>
+        <td><strong>Private windows, every browser</strong></td>
+        <td>Yes</td>
+        <td>Yes</td>
+      </tr>
+      <tr>
+        <td><strong>Setup</strong></td>
+        <td>Terminal or Notepad as administrator, then a cache flush</td>
+        <td>Install, choose a mode, approve the administrator prompt</td>
+      </tr>
+      <tr>
+        <td><strong>How it ends</strong></td>
+        <td>When someone deletes the lines</td>
+        <td>72-hour mode ends by itself; the ongoing mode has no off switch in the app</td>
+      </tr>
+      <tr>
+        <td><strong>What you can inspect</strong></td>
+        <td>Your own file</td>
+        <td>The published setup scripts</td>
+      </tr>
+      <tr>
+        <td><strong>Phones</strong></td>
+        <td>No</td>
+        <td>No (see the iPhone profile)</td>
       </tr>
       <tr>
         <td><strong>Cost</strong></td>
         <td>Free</td>
-        <td>Free, no subscription</td>
+        <td>Free, no account</td>
       </tr>
     </table>
     </div>
 
-    <div class="verdict">
-      <p><strong>Plan for changes.</strong> Whichever method you choose, decide who can edit the settings and how you’ll recover access if something breaks.</p>
-    </div>
+    <h2>Can a hosts file block, or Nogoon, be undone?</h2>
 
-    <!-- ═══ INSTALL ═══ -->
-    <h2>How to set up DNS and hosts filtering together</h2>
+    <p>Yes, both can, and it is better to know that up front. A manual block is undone by deleting lines from a text file. Nogoon’s ongoing mode has no switch to flip and no pause button; undoing it means changing system settings by hand, which takes deliberate work. On a computer where you hold the administrator password, neither is irreversible.</p>
 
-    <p>Nogoon can set up both layers for free on Mac or Windows. Review the system changes before you approve them.</p>
+    <p>What changes the picture is who holds that password. Using a standard account for everyday work, with a separate administrator password kept by someone you trust, puts a person between you and the settings. The NoGoon Method explains this in its <a href="/method/trusted-person">trusted person chapter</a>. Plan how you would get back in first: the <a href="/method/recovery">recovery chapter</a> covers that before anything is locked down.</p>
 
-    <p class="action"><a href="https://nogoon.io" class="cta-btn">Get Nogoon on Mac or Windows Free</a></p>
+    <h2>When is a manual hosts file enough?</h2>
 
-    <p>Open Nogoon, review the settings and approve the administrator prompt to apply the block. The blocker and setup guide are free. If an older app asks for a key, get one free at nogoon.io/free. Test the filter in the browsers you use.</p>
+    <p>A hand-edited hosts file is a reasonable choice if you want to block a short list of specific sites, you are comfortable with Terminal or an administrator Notepad, and you prefer to install nothing. It costs nothing and you can read every line.</p>
+
+    <p>If you want a broader filter and SafeSearch on Google and Bing without editing files, the free app applies those layers in one step on Mac or Windows. If you want the block to reach your iPhone and home Wi-Fi as well, <a href="/method">The NoGoon Method</a> walks through the setup device by device, with or without an AI assistant.</p>
+
+    <p class="action"><a href="https://nogoon.io" class="cta-btn">Get the free Nogoon app for Mac or Windows</a></p>
 
     <div class="trust-signal">
-      <strong>Full transparency:</strong> Because Nogoon modifies your system’s DNS and routing layers, we encourage you to be skeptical. The setup script the app runs is public in Nogoon's GitHub repository, so you can read it, or paste it into ChatGPT and ask what it does, before you install.
+      <strong>Read it before you run it:</strong> the setup scripts the app runs with your administrator password are published in full on <a href="/source-mac">the Mac source page</a> and <a href="/source-windows">the Windows source page</a>. You can read every line, or paste it into an AI assistant and ask what it changes, before you install.
     </div>
+
+    <div class="verdict">
+      <p><strong>Bottom line:</strong> the hosts file is the right idea and a fine tool for a few named sites. It misses new domains and search results, and it is as easy to remove as it is to add. A DNS filter plus SafeSearch covers more ground, and the person who holds the administrator password matters more than any list.</p>
+    </div>
+
+    <h2>Questions about hosts file porn blocking</h2>
+
+    <h3>Does a hosts file block work in incognito or private mode?</h3>
+    <p>Yes. The hosts file is read by the operating system, so private windows in every browser use it too. Browser extensions are different: they are usually off in private windows unless you allow them.</p>
+
+    <h3>Can I use a wildcard like *.example.com in the hosts file?</h3>
+    <p>No. The hosts file only matches exact names, so every subdomain you want to block needs its own line. A DNS filter is the usual way to cover whole domains and categories.</p>
+
+    <h3>Does a VPN get around a hosts file block?</h3>
+    <p>A VPN with its own DNS can skip a DNS filter, but the hosts entries on the computer still apply, because the computer checks the hosts file first.</p>
+
+    <h3>What does Nogoon add to my hosts file?</h3>
+    <p>On a Mac, the published script adds a block of adult sites between NOGOON.IO markers, along with entries that force SafeSearch on Google and Bing. It also sets your DNS to CleanBrowsing’s adult filter. The source pages linked above show exactly what runs on each system.</p>
+
+    <h3>Will editing the hosts file break my internet?</h3>
+    <p>Adding lines for specific domains only affects those domains. Keep a copy of the original file, add your lines at the end, and leave the existing lines as they are.</p>
+
 
     <!-- ═══ SUCCESS PATH ═══ -->
     <div class="success-cta">
-      <h3>Stop managing text files. Start recovering.</h3>
-      <p>Use the free setup guide and blocker without an account or subscription.</p>
+      <h3>Skip the text files on your computer.</h3>
+      <p>The free Mac and Windows app sets the hosts list, DNS filter and SafeSearch in one step, with no account. For iPhone and home Wi-Fi, follow The NoGoon Method.</p>
       <a href="https://nogoon.io" class="cta-btn-primary">Get Nogoon Free</a>
       <div class="method-cta">For Mac, iPhone and home Wi-Fi<br><a href="/method">The NoGoon Method <span aria-hidden="true">→</span></a></div>
     </div>
@@ -215,7 +319,9 @@
       <h3>Related articles</h3>
       <a href="/blog/best-permanent-porn-blocker-2026">Best Porn Blocker for Long-Term Use in 2026</a>
       <a href="/blog/how-to-block-porn-forever">How to Block Porn for the Long Term on Mac and PC</a>
-      <a href="/blog/nogoon-vs-cold-turkey">Cold Turkey vs. Nogoon: Which is Harder to Bypass?</a>
+      <a href="/blog/how-do-porn-blockers-work">How Do Porn Blockers Work? DNS, Hosts Files and Extensions</a>
+      <a href="/blog/cleanbrowsing-family-filter-setup">CleanBrowsing Family Filter: Set It Up on Mac and Windows</a>
+      <a href="/blog/is-nogoon-worth-it">Is Nogoon Worth Using If You Can Set Up DNS Yourself?</a>
     </div>
       </div>
     </div>
