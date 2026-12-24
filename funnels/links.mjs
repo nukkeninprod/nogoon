@@ -114,6 +114,7 @@ for (const file of otherPages) {
 
 // ── Blog articles ───────────────────────────────────────────────────────────
 const blog = {
+  'how-to-block-onlyfans': ['porn-sites-block-list', 'block-porn-from-yourself', 'porn-blocker-for-mac'],
   'porn-blocker-partner-holds-the-password': ['block-porn-from-yourself', 'porn-blocker-you-cant-turn-off', 'block-porn-permanently'],
   'parental-controls-vs-porn-blocker-for-adults': ['block-porn-from-yourself', 'porn-blocker-for-mac', 'porn-blocker-for-windows'],
   'how-nogoon-works': ['free-porn-blocker', 'porn-blocker-for-mac', 'porn-blocker-for-windows'],
