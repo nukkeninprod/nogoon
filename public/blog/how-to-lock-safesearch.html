@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en" id="top">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Lock SafeSearch on Google and Bing on Your Computer — nogoon</title>
+  <meta name="description" content="Lock SafeSearch on Google and Bing so it stays on: why the settings page is not enough, hosts and DNS locks for Mac and Windows, and a free one-click way.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://nogoon.io/blog/how-to-lock-safesearch">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://nogoon.io/blog/how-to-lock-safesearch">
+  <meta property="og:title" content="How to Lock SafeSearch on Google and Bing on Your Computer">
+  <meta property="og:description" content="Lock SafeSearch on Google and Bing so it stays on: why the settings page is not enough, hosts and DNS locks for Mac and Windows, and a free one-click way.">
+  <meta property="og:image" content="https://nogoon.io/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="icon" type="image/svg+xml" href="/shield.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#0B1120">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to Lock SafeSearch on Google and Bing on Your Computer",
+    "description": "Lock SafeSearch on Google and Bing so it stays on: why the settings page is not enough, hosts and DNS locks for Mac and Windows, and a free one-click way.",
+    "author": { "@type": "Person", "name": "nogoon" },
+    "publisher": { "@type": "Organization", "name": "nogoon", "url": "https://nogoon.io" },
+    "datePublished": "2026-12-24",
+    "dateModified": "2026-12-24",
+    "mainEntityOfPage": "https://nogoon.io/blog/how-to-lock-safesearch"
+  }
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why does my SafeSearch keep turning off?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The setting is saved in a browser profile or an account. Searching in another browser, in a private window that is not signed in, or after clearing cookies can show the default again. Locking it in the hosts file or with a DNS filter applies to the whole computer instead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I lock SafeSearch without parental controls?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. On a computer you administer, adding the SafeSearch lines to the hosts file or using a DNS filter that enforces SafeSearch locks it for every browser, with no child account or parental-control app involved."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does locking SafeSearch block porn sites?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It filters what Google and Bing show in their results. A site opened from a bookmark, a link or a typed address is not affected. Pair it with a DNS filter or hosts entries for adult domains."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a SafeSearch lock work in incognito?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A lock in the hosts file or the system DNS applies to private windows in browsers that use the system’s lookups, because it is set on the computer, not in the browser. See do porn blockers work in incognito for the details."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Nogoon lock SafeSearch on other search engines or YouTube?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Nogoon forces SafeSearch on Google and Bing only. Its DNS filter and hosts entries block dedicated adult sites; they do not change the settings of other search engines or video platforms."
+      }
+    }
+  ]
+}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/blog/blog.css">
+  <script defer src="/home.js"></script>
+  <script defer src="/blog/blog.js"></script>
+  <!-- Google tag (gtag.js) — Google Ads + GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17897044845"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    function track(name, data) {
+      if (window.ngWebContext) data = Object.assign(window.ngWebContext(name, data), data);
+      if (typeof gtag === 'function') gtag('event', name, data);
+    }
+    gtag('js', new Date());
+    gtag('config', 'AW-17897044845');
+    gtag('config', 'G-0TPCRYPNQT');
+  </script>
+  <script src="/ph.js" defer></script>
+  <script src="/journey.js" defer></script>
+  <!-- Hotjar Tracking Code for nogoon -->
+  <script>
+    (function(h,o,t,j,a,r){
+        h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};
+        h._hjSettings={hjid:6709227,hjsv:6};
+        a=o.getElementsByTagName('head')[0];
+        r=o.createElement('script');r.async=1;
+        r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;
+        a.appendChild(r);
+    })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
+  </script>
+</head>
+<body class="post">
+  <div id="progress-bar" aria-hidden="true"></div>
+  <main>
+  <article>
+    <div class="sky">
+    <canvas class="signal" aria-hidden="true"></canvas>
+    <header>
+      <nav class="masthead" aria-label="Main navigation">
+        <a class="back" href="/blog/"><span aria-hidden="true"></span>All articles</a>
+        <a class="wordmark" href="/" aria-label="Nogoon home"><img src="/logo.svg" width="144" height="32" alt="Nogoon"></a>
+        <a class="try" href="https://nogoon.io">Try<span> Nogoon</span> Free</a>
+      </nav>
+    </header>
+      <div class="intro">
+        <a class="topic" href="/blog/">Blog</a>
+        <h1>How to Lock SafeSearch on Google and Bing on Your Computer</h1>
+        <div class="meta">December 24, 2026 · 7 min read</div>
+      </div>
+    </div>
+
+    <div class="reading-grid">
+      <aside class="rail" aria-label="Article navigation">
+        <details class="contents" hidden>
+          <summary>On this page</summary>
+          <nav aria-label="Table of contents"></nav>
+        </details>
+        <a href="https://nogoon.io" class="mobile-trial" hidden>Try Nogoon Free</a>
+        <div id="sticky-cta">
+          <img src="/shield.svg" alt="" width="34" height="36">
+          <span>Ready to set up a block?</span>
+          <a href="https://nogoon.io">Get Nogoon Free</a>
+        </div>
+      </aside>
+
+      <div class="prose">
+
+    <div class="shortcut-box">
+      <strong>Short answer:</strong> Choosing Filter in Google’s SafeSearch settings or Strict in Bing’s only saves a preference, and anyone using the browser can switch it back. To lock it for the whole computer, point google.com and bing.com to their SafeSearch addresses in the hosts file, or use a DNS filter that enforces SafeSearch. Nogoon, a free blocker for Mac and Windows, does both in one step.
+    </div>
+
+    <p>SafeSearch is the search engine’s own filter for explicit results: images, videos and links that show up on the results page before you ever open a website. Turning it on takes a minute. Keeping it on is the harder part, because the choice lives in a browser profile or an account. A new profile, a different browser, a signed-out private window or cleared cookies can bring back the default. This guide shows the difference between turning SafeSearch on and locking it, then three ways to lock it on a Mac or Windows PC, and what a lock still leaves open.</p>
+
+    <h2>What is the difference between turning SafeSearch on and locking it?</h2>
+
+    <p>On Google, open <a href="https://www.google.com/safesearch">SafeSearch settings</a> and pick one of three levels. <strong>Filter</strong> removes explicit results. <strong>Blur</strong> only blurs explicit images, so explicit text and links can still appear. <strong>Off</strong> shows everything. Google explains the levels on its <a href="https://support.google.com/websearch/answer/510?hl=en">SafeSearch help page</a>. On Bing, open Settings, set SafeSearch to <strong>Strict</strong> and click Save. Strict covers explicit text, pictures and video, as Microsoft describes on its <a href="https://support.microsoft.com/en-us/bing/blocking-explicit-content-with-safesearch">Bing SafeSearch page</a>.</p>
+
+    <p>Either way, the setting stays with the browser profile or account that saved it. That is why it can seem to switch itself off: you searched in another browser, in a private window that is not signed in, or after clearing site data. When SafeSearch is <em>locked</em>, the choice is made somewhere the settings page cannot reach, either in a managed account (a parent’s family settings, a school or work account) or on the computer or network itself. For an adult managing their own computer, the second kind is the one that matters.</p>
+
+    <h2>How do I lock Google SafeSearch on my whole computer?</h2>
+
+    <p>Google publishes a way to <a href="https://support.google.com/websearch/answer/186669?hl=en">lock SafeSearch on the devices and networks you manage</a>: Google searches are sent to an address that always applies SafeSearch. On a single Mac or PC, the hosts file is the simplest place to do it. It is a small system file that the computer checks before it asks DNS where a website lives, so every browser that uses the system’s lookups follows it, including private windows.</p>
+
+    <p>Nogoon’s public setup script, which you can read on its <a href="/source-mac">Mac source page</a>, uses these two lines for Google:</p>
+
+    <p><code>216.239.38.120 www.google.com</code><br><code>216.239.38.120 google.com</code></p>
+
+    <p>Before you rely on the address, compare it with the one on Google’s page above: if Google ever changes it, use Google’s. If you search on a country version of Google, add a line for that name too, such as <code>www.google.co.uk</code> or <code>www.google.ca</code>. The Nogoon script covers google.com and 13 country domains (France, the UK, Germany, Spain, Italy, the Netherlands, Belgium, Canada, Turkey, Australia, Japan and Brazil). Any version of Google you use that is not on your list stays unlocked.</p>
+
+    <h3>On a Mac</h3>
+    <ol>
+      <li>Open Terminal and type <code>sudo nano /private/etc/hosts</code>, then enter your administrator password.</li>
+      <li>Leave the existing lines alone. At the end of the file, add the Google lines, and the Bing lines from the next section if you want both.</li>
+      <li>Press Control-O, then Return to save, and Control-X to close the editor.</li>
+      <li>Clear the DNS cache with <code>sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder</code>, then quit and reopen your browsers.</li>
+    </ol>
+
+    <h3>On Windows 10 or 11</h3>
+    <ol>
+      <li>Search the Start menu for Notepad, right-click it and choose Run as administrator.</li>
+      <li>Open <code>C:\Windows\System32\drivers\etc\hosts</code> (set the file type to All files to see it).</li>
+      <li>Add the lines at the end, keep everything else, and save without a .txt extension.</li>
+      <li>Open Command Prompt and run <code>ipconfig /flushdns</code>, then restart your browsers.</li>
+    </ol>
+
+    <h2>How do I lock Bing SafeSearch to Strict?</h2>
+
+    <p>Bing works the same way. The Nogoon script sends Bing to the address it uses for Bing’s strict SafeSearch, with one line for each name:</p>
+
+    <p><code>204.79.197.220 www.bing.com</code><br><code>204.79.197.220 bing.com</code></p>
+
+    <p>Add them in the same file, in the same session, and clear the DNS cache once at the end. Locking Bing matters even if you never open bing.com yourself: it is the default search engine in Microsoft Edge and in the Windows search box on many PCs, so an unlocked Bing is often the gap people notice first.</p>
+
+    <h2>Can a DNS filter lock SafeSearch instead?</h2>
+
+    <p>Yes. Some family DNS services apply SafeSearch for you as well as blocking adult domains. CleanBrowsing’s Adult Filter (185.228.168.10 and 185.228.169.11) enforces SafeSearch on Google and Bing, so setting it as your computer’s DNS covers both search engines and a maintained list of adult sites at once. Our <a href="/blog/cleanbrowsing-family-filter-setup">step-by-step CleanBrowsing setup for Mac and Windows</a> walks through it, and the <a href="/porn-blocker-dns">comparison of free porn-blocking DNS services</a> shows which ones include SafeSearch and which do not.</p>
+
+    <p>You can also set the filter on your home router so every device on the Wi-Fi gets it. That stops at the edge of the network: a phone on mobile data or a laptop on another Wi-Fi is no longer covered. The <a href="/method/home-network">home network chapter of The NoGoon Method</a> covers router filtering and its limits.</p>
+
+    <div class="table-wrap" role="region" aria-label="Ways to keep SafeSearch on, compared" tabindex="0">
+    <table class="comp-table">
+      <tr><th>Method</th><th>What it keeps on</th><th>Private windows</th><th>Who can undo it</th></tr>
+      <tr><td>Settings page (Filter or Strict)</td><td>The preference in one browser profile or account</td><td>Not always: a signed-out window can show the default</td><td>Anyone using that browser, in a few clicks</td></tr>
+      <tr><td>Managed account (family, school, work)</td><td>That account, wherever it signs in</td><td>Only when signed in to that account</td><td>The person who manages the account</td></tr>
+      <tr><td>Hosts file lines</td><td>The Google and Bing names you list</td><td>Yes, in browsers that use system lookups</td><td>An administrator who edits the file</td></tr>
+      <tr><td>DNS filter with SafeSearch</td><td>Google, Bing and a list of adult domains</td><td>Yes, in browsers that use the system DNS</td><td>Whoever controls the DNS settings; a VPN with its own DNS skips it</td></tr>
+      <tr><td>Nogoon (free)</td><td>Hosts lines, the CleanBrowsing adult DNS filter and adult-site entries together</td><td>Yes, across browsers</td><td>An administrator, by changing system settings by hand (ongoing mode has no off switch in the app)</td></tr>
+    </table>
+    </div>
+
+    <h2>What does a SafeSearch lock not cover?</h2>
+
+    <ul>
+      <li><strong>Websites themselves.</strong> SafeSearch filters search results. A bookmark, a typed address or a link in a message goes straight to the site. You need a DNS filter or hosts entries for adult domains to cover that.</li>
+      <li><strong>Other search engines.</strong> The lines above only concern Google and Bing. If you also use another engine, set its own safe-search option and rely on a domain filter for the sites behind the results.</li>
+      <li><strong>Other apps with their own search.</strong> Video platforms and social apps have separate content settings. Nogoon does not set those either.</li>
+      <li><strong>Your own administrator account.</strong> Anyone with the administrator password can edit the hosts file or the DNS settings. If you are the one who might undo it, read about <a href="/method/trusted-person">giving a trusted person a separate admin password</a>, after you have planned how to recover access.</li>
+      <li><strong>Your phone.</strong> A computer’s hosts file does nothing for an iPhone. The free <a href="/ios">iPhone DNS profile</a> is a separate first step.</li>
+    </ul>
+
+    <h2>How do I check that SafeSearch is locked?</h2>
+
+    <p>You do not need to search for anything explicit to test it. Open a private window, go to Google’s SafeSearch settings and try to choose Off, then reload. Do the same on Bing’s settings page. If either engine lets you switch the filter off and keeps it off, the lock is not in place: check that every name you search on is in the file, that you saved the file under its original name, and that you cleared the DNS cache. Then repeat the check in each browser you use, and once more after a restart. The same test is useful a few days later, after browser updates.</p>
+
+    <h2>Can Nogoon lock SafeSearch for me?</h2>
+
+    <p>Yes, on Mac and Windows. With your administrator password, Nogoon sets the system DNS to CleanBrowsing’s adult filter, adds adult sites to the hosts file and forces SafeSearch on Google and Bing, in one step. It works across browsers, including private windows, and the app can be closed once the block is on. It does not use a VPN, filter your traffic or collect your browsing history; <a href="/blog/how-nogoon-works">how Nogoon works</a> lists every change it makes.</p>
+
+    <p>You choose between two free modes: 72 hours, which ends on its own, or an ongoing block with no scheduled end. The ongoing block has no off switch or pause button in the app; undoing it means changing system settings by hand. No account, card or key is needed with current builds.</p>
+
+    <p class="action"><a href="https://nogoon.io" class="cta-btn">Lock SafeSearch with Nogoon, free</a></p>
+
+    <div class="verdict">
+      <p><strong>Bottom line.</strong> The settings page is a preference, not a lock. Hosts lines or a DNS filter that enforces SafeSearch keep Google and Bing filtered in every browser on the computer, and a site filter covers the addresses SafeSearch never sees. Test it in a private window after setup.</p>
+    </div>
+
+    <div class="trust-signal">
+      <strong>More than one device?</strong> <a href="/method">The NoGoon Method</a> is the founder’s free guide to setting up a Mac, an iPhone and home Wi-Fi for the long term, with testing and recovery planned first.
+    </div>
+
+    <h2>Frequently asked questions</h2>
+
+    <h3>Why does my SafeSearch keep turning off?</h3>
+    <p>The setting is saved in a browser profile or an account. Searching in another browser, in a private window that is not signed in, or after clearing cookies can show the default again. Locking it in the hosts file or with a DNS filter applies to the whole computer instead.</p>
+
+    <h3>Can I lock SafeSearch without parental controls?</h3>
+    <p>Yes. On a computer you administer, adding the SafeSearch lines to the hosts file or using a DNS filter that enforces SafeSearch locks it for every browser, with no child account or parental-control app involved.</p>
+
+    <h3>Does locking SafeSearch block porn sites?</h3>
+    <p>No. It filters what Google and Bing show in their results. A site opened from a bookmark, a link or a typed address is not affected. Pair it with a DNS filter or hosts entries for adult domains.</p>
+
+    <h3>Does a SafeSearch lock work in incognito?</h3>
+    <p>A lock in the hosts file or the system DNS applies to private windows in browsers that use the system’s lookups, because it is set on the computer, not in the browser. See <a href="/blog/do-porn-blockers-work-in-incognito">do porn blockers work in incognito</a> for the details.</p>
+
+    <h3>Does Nogoon lock SafeSearch on other search engines or YouTube?</h3>
+    <p>No. Nogoon forces SafeSearch on Google and Bing only. Its DNS filter and hosts entries block dedicated adult sites; they do not change the settings of other search engines or video platforms.</p>
+
+
+    <div class="success-cta">
+      <h3>Start on your computer</h3>
+      <p>Lock SafeSearch on Google and Bing and block adult sites on Mac or Windows, for free. No account or subscription.</p>
+      <a href="https://nogoon.io" class="cta-btn-primary">Get Nogoon Free</a>
+      <div class="method-cta">For Mac, iPhone and home Wi-Fi<br><a href="/method">The NoGoon Method <span aria-hidden="true">→</span></a></div>
+    </div>
+
+    <!-- ═══ RELATED (SEO keyword-rich interlinks) ═══ -->
+    <!-- funnel-links:start -->
+    <div class="related">
+      <h3>Related pages</h3>
+      <a href="/porn-blocker-dns">Porn-blocking DNS</a>
+      <a href="/block-porn-on-chrome">Block porn on Chrome</a>
+      <a href="/block-porn-from-yourself">Block porn from yourself</a>
+    </div>
+    <!-- funnel-links:end -->
+    <div class="related">
+      <h3>Related articles</h3>
+      <a href="/blog/cleanbrowsing-family-filter-setup">CleanBrowsing Family Filter: How to Set It Up on Mac and Windows</a>
+      <a href="/blog/hosts-file-block-vs-nogoon">Hosts File Porn Block vs. Nogoon</a>
+      <a href="/blog/how-do-porn-blockers-work">How Do Porn Blockers Work? DNS, Hosts Files and Extensions</a>
+      <a href="/blog/do-porn-blockers-work-in-incognito">Do Porn Blockers Work in Incognito and Private Browsing?</a>
+      <a href="/blog/how-nogoon-works">How Does Nogoon Work? What It Changes on Your Mac or PC</a>
+    </div>
+      </div>
+    </div>
+  </article>
+  </main>
+
+  <footer id="footer">
+    <a class="footer-logo" href="/" aria-label="Nogoon home">
+      <img src="/logo.svg" alt="Nogoon" width="608" height="134" loading="lazy">
+    </a>
+    <div class="offer-links">
+      <a href="/method" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'method'})">The NoGoon Method</a>
+      <a href="mailto:support@nogoon.io" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'contact'})">Contact support</a>
+    </div>
+    <nav class="footer-dir" aria-label="nogoon pages">
+      <details open>
+        <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 3.5 5v6c0 5 4 9 8.5 11 4.5-2 8.5-6 8.5-11V5Z M8.5 11.5l2.4 2.4 4.7-5"/></svg>Block porn</summary>
+        <a href="/block-porn-permanently" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'block-porn-permanently'})">Can a block be permanent?</a>
+        <a href="/block-porn-from-yourself" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'block-porn-from-yourself'})">Block porn from yourself</a>
+        <a href="/porn-blocker" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'porn-blocker'})">Porn blocker</a>
+        <a href="/best-porn-blocker" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'best-porn-blocker'})">Best porn blocker</a>
+        <a href="/free-porn-blocker" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'free-porn-blocker'})">Free porn blocker</a>
+        <a href="/porn-blocker-without-subscription" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'porn-blocker-without-subscription'})">Blockers without a subscription</a>
+        <a href="/porn-blocker-you-cant-turn-off" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'porn-blocker-you-cant-turn-off'})">Blockers with pause and removal controls</a>
+        <a href="/remove-porn-forever" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'remove-porn-forever'})">Remove saved porn and filter sites</a>
+      </details>
+      <details open>
+        <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1M6 21h5m-2-4v4 M16 9h4a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z M17.6 18h.8"/></svg>Device guides</summary>
+        <a href="/porn-blocker-for-mac" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'porn-blocker-for-mac'})">Porn blocker for Mac</a>
+        <a href="/porn-blocker-for-windows" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'porn-blocker-for-windows'})">Porn blocker for Windows</a>
+        <a href="/block-porn-on-chrome" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'block-porn-on-chrome'})">Block porn on Chrome</a>
+        <a href="/block-porn-on-safari" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'block-porn-on-safari'})">Block porn on Safari</a>
+        <a href="/block-porn-on-firefox" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'block-porn-on-firefox'})">Block porn on Firefox</a>
+        <a href="/porn-blocker-dns" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'porn-blocker-dns'})">Porn-blocking DNS</a>
+        <a href="/porn-sites-block-list" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'porn-sites-block-list'})">Porn sites block list</a>
+      </details>
+      <details open>
+        <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 18h20M6 21h12m-6-18v4M5 6l2 2m12-2-2 2M2 12l2 1m18-1-2 1M6 18a6 6 0 0 1 12 0"/></svg>Quit porn</summary>
+        <a href="/how-to-stop-gooning" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'how-to-stop-gooning'})">How to stop gooning</a>
+        <a href="/stop-gooning" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'stop-gooning'})">Stop gooning</a>
+        <a href="/quit-porn" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'quit-porn'})">Quit porn</a>
+        <a href="/stop-masturbating" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'stop-masturbating'})">Stop masturbating to porn</a>
+        <a href="/nofap" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'nofap'})">NoFap</a>
+        <a href="/porn-addiction-test" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'porn-addiction-test'})">Am I addicted to porn?</a>
+        <a href="/effects-of-porn" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'effects-of-porn'})">Effects of porn</a>
+        <a href="/quit-porn-app" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'quit-porn-app'})">Quit-porn app</a>
+      </details>
+      <details open>
+        <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12.5 7.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM2 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1 M16 4a3.5 3.5 0 0 1 0 7m2 3a5 5 0 0 1 4 5v1"/></svg>Accountability</summary>
+        <a href="/covenant-eyes-alternative" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'covenant-eyes-alternative'})">Covenant Eyes alternative</a>
+        <a href="/accountable2you-alternative" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'accountable2you-alternative'})">Accountable2You alternative</a>
+        <a href="/ever-accountable-alternative" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'ever-accountable-alternative'})">Ever Accountable alternative</a>
+        <a href="/truple-alternative" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'truple-alternative'})">Truple alternative</a>
+        <a href="/accountability-app-alternative" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'accountability-app-alternative'})">Accountability app alternative</a>
+      </details>
+      <details open>
+        <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Other blockers</summary>
+        <a href="/blockerx-alternative" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'blockerx-alternative'})">BlockerX alternative</a>
+        <a href="/canopy-alternative" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'canopy-alternative'})">Canopy alternative</a>
+        <a href="/cold-turkey-alternative" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'cold-turkey-alternative'})">Cold Turkey alternative</a>
+        <a href="/blocksite-alternative" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'blocksite-alternative'})">BlockSite alternative</a>
+        <a href="/cleanbrowsing-alternative" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'cleanbrowsing-alternative'})">CleanBrowsing alternative</a>
+      </details>
+    </nav>
+    <div class="footer-base">
+      <small>&copy; 2026 Nogoon Technologies Inc. All&nbsp;rights&nbsp;reserved.</small>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="/session">1:1 setup</a>
+        <a href="/free">Free key</a>
+        <a href="/about" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'about'})">About</a>
+        <a href="/blog" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'blog'})">Blog</a>
+        <a href="/privacy.html" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'privacy'})">Privacy Policy</a>
+        <a href="/terms.html" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'terms'})">Terms of Service</a>
+      </nav>
+      <a href="#top" class="footer-up" aria-label="Back to top" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'top'})"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 16V4m-6 6 6-6 6 6"/></svg></a>
+    </div>
+    <script defer src="/footer.js"></script>
+  </footer>
+</body>
+</html>

@@ -608,6 +608,10 @@
     {
       "source": "/blog/how-to-block-onlyfans",
       "destination": "/blog/how-to-block-onlyfans.html"
+    },
+    {
+      "source": "/blog/how-to-lock-safesearch",
+      "destination": "/blog/how-to-lock-safesearch.html"
     }
   ],
   "headers": [
