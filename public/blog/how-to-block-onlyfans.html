@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en" id="top">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Block OnlyFans on Your Computer (Mac and Windows) — nogoon</title>
+  <meta name="description" content="Block OnlyFans on a Mac or Windows PC in every browser, private windows included: the hosts-file way, a DNS filter, or a free app that adds it for you.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://nogoon.io/blog/how-to-block-onlyfans">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://nogoon.io/blog/how-to-block-onlyfans">
+  <meta property="og:title" content="How to Block OnlyFans on Your Computer (Mac and Windows)">
+  <meta property="og:description" content="Block OnlyFans on a Mac or Windows PC in every browser, private windows included: the hosts-file way, a DNS filter, or a free app that adds it for you.">
+  <meta property="og:image" content="https://nogoon.io/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="icon" type="image/svg+xml" href="/shield.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#0B1120">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to Block OnlyFans on Your Computer (Mac and Windows)",
+    "description": "Block OnlyFans on a Mac or Windows PC in every browser, private windows included: the hosts-file way, a DNS filter, or a free app that adds it for you.",
+    "author": { "@type": "Person", "name": "nogoon" },
+    "publisher": { "@type": "Organization", "name": "nogoon", "url": "https://nogoon.io" },
+    "datePublished": "2026-12-24",
+    "dateModified": "2026-12-24",
+    "mainEntityOfPage": "https://nogoon.io/blog/how-to-block-onlyfans"
+  }
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can you block OnlyFans on a work or school computer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only with administrator access, which on a managed computer belongs to the IT team. Ask them; many organizations already filter adult sites on their network."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does blocking OnlyFans cancel my subscriptions?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. A block only stops the site from loading on that device. Turn off renewal for each subscription and remove your saved card on your account first, then block the site."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a hosts-file block work in incognito mode?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The hosts file is read by the operating system, not the browser, so the block applies in private and incognito windows in every browser on that computer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will blocking OnlyFans stop me from seeing creators on Reddit or X?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Posts on those platforms stay visible; only the links to onlyfans.com will fail to open. Nogoon does not block Reddit or X, so use their own content settings as well."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I unblock OnlyFans later?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For a manual block, an administrator deletes the two lines from the hosts file and clears the DNS cache. Nogoon’s 72-hour mode ends by itself; its ongoing mode has no switch in the app and takes manual changes to system settings."
+      }
+    }
+  ]
+}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/blog/blog.css">
+  <script defer src="/home.js"></script>
+  <script defer src="/blog/blog.js"></script>
+  <!-- Google tag (gtag.js) — Google Ads + GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17897044845"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    function track(name, data) {
+      if (window.ngWebContext) data = Object.assign(window.ngWebContext(name, data), data);
+      if (typeof gtag === 'function') gtag('event', name, data);
+    }
+    gtag('js', new Date());
+    gtag('config', 'AW-17897044845');
+    gtag('config', 'G-0TPCRYPNQT');
+  </script>
+  <script src="/ph.js" defer></script>
+  <script src="/journey.js" defer></script>
+  <!-- Hotjar Tracking Code for nogoon -->
+  <script>
+    (function(h,o,t,j,a,r){
+        h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};
+        h._hjSettings={hjid:6709227,hjsv:6};
+        a=o.getElementsByTagName('head')[0];
+        r=o.createElement('script');r.async=1;
+        r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;
+        a.appendChild(r);
+    })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
+  </script>
+</head>
+<body class="post">
+  <div id="progress-bar" aria-hidden="true"></div>
+  <main>
+  <article>
+    <div class="sky">
+    <canvas class="signal" aria-hidden="true"></canvas>
+    <header>
+      <nav class="masthead" aria-label="Main navigation">
+        <a class="back" href="/blog/"><span aria-hidden="true"></span>All articles</a>
+        <a class="wordmark" href="/" aria-label="Nogoon home"><img src="/logo.svg" width="144" height="32" alt="Nogoon"></a>
+        <a class="try" href="https://nogoon.io">Try<span> Nogoon</span> Free</a>
+      </nav>
+    </header>
+      <div class="intro">
+        <a class="topic" href="/blog/">Blog</a>
+        <h1>How to Block OnlyFans on Your Computer (Mac and Windows)</h1>
+        <div class="meta">December 24, 2026 · 7 min read</div>
+      </div>
+    </div>
+
+    <div class="reading-grid">
+      <aside class="rail" aria-label="Article navigation">
+        <details class="contents" hidden>
+          <summary>On this page</summary>
+          <nav aria-label="Table of contents"></nav>
+        </details>
+        <a href="https://nogoon.io" class="mobile-trial" hidden>Try Nogoon Free</a>
+        <div id="sticky-cta">
+          <img src="/shield.svg" alt="" width="34" height="36">
+          <span>Ready to set up a block?</span>
+          <a href="https://nogoon.io">Get Nogoon Free</a>
+        </div>
+      </aside>
+
+      <div class="prose">
+
+    <div class="shortcut-box">
+      <strong>Short answer:</strong> To block OnlyFans on a Mac or Windows PC, add two lines to the computer’s hosts file, <code>0.0.0.0 onlyfans.com</code> and <code>0.0.0.0 www.onlyfans.com</code>, then clear the DNS cache. The site then fails to load in every browser, private windows included. Nogoon, a free blocker for Mac and Windows, adds both lines for you, along with an adult DNS filter and SafeSearch on Google and Bing.
+    </div>
+
+    <p>OnlyFans is a subscription site, so it works a little differently from a free video site. People who want it gone from their computer usually want two things: the site itself to stop loading, and the monthly charges to stop. This guide covers both, on a Mac and on Windows, and is honest about what a block on the domain does not catch: links and reposts on other sites, and your phone.</p>
+
+    <h2>How do I block OnlyFans on my computer?</h2>
+
+    <p>There are three ways that work across every browser, and two that only cover one browser or one account.</p>
+
+    <ul>
+      <li><strong>The hosts file (Mac or Windows, free).</strong> The computer is told that onlyfans.com lives nowhere, so no browser can open it. This is the most direct way to block one named site.</li>
+      <li><strong>A filtering DNS service (free or paid).</strong> A DNS filter refuses to answer for a category of sites chosen by its provider. Whether OnlyFans falls in a given provider’s adult category is the provider’s decision, so test it after you switch.</li>
+      <li><strong>A blocker app.</strong> Nogoon puts onlyfans.com and www.onlyfans.com in its hosts list and adds CleanBrowsing’s adult DNS filter on top, in one step.</li>
+      <li><strong>Screen Time or Microsoft Family Safety.</strong> Both can block a single address, but Screen Time is centered on Safari and Family Safety’s web filter on Microsoft Edge. Fine for one browser, weaker if you use several.</li>
+      <li><strong>A browser extension.</strong> It only covers the browser it is installed in, and it is usually off in private windows unless you allow it. Our page on <a href="/blog/do-porn-blockers-work-in-incognito">whether porn blockers work in incognito</a> explains why.</li>
+    </ul>
+
+    <h2>How do I block OnlyFans in the hosts file on a Mac?</h2>
+
+    <ol>
+      <li>Open Terminal (Applications → Utilities) and run <code>sudo nano /etc/hosts</code>. Type your administrator password when asked; nothing appears as you type.</li>
+      <li>Move to the last line and add <code>0.0.0.0 onlyfans.com</code>, then on a new line <code>0.0.0.0 www.onlyfans.com</code>. The hosts file has no wildcards, so the version with www needs its own line.</li>
+      <li>Press Control-O and Return to save, then Control-X to leave the editor.</li>
+      <li>Run <code>sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder</code> so the Mac forgets the old address.</li>
+      <li>Quit and reopen your browsers, then try the address in Safari, in Chrome or Firefox if you use them, and in a private window.</li>
+    </ol>
+
+    <h2>How do I block OnlyFans on Windows 10 or 11?</h2>
+
+    <ol>
+      <li>Search for Notepad in the Start menu, right-click it and choose “Run as administrator”.</li>
+      <li>In Notepad, choose File → Open, go to <code>C:\Windows\System32\drivers\etc</code>, switch the file type from “Text documents” to “All files” and open <code>hosts</code>.</li>
+      <li>Add the same two lines at the end, <code>0.0.0.0 onlyfans.com</code> and <code>0.0.0.0 www.onlyfans.com</code>, and save. If Windows refuses to save, Notepad was not started as administrator.</li>
+      <li>Open Command Prompt and run <code>ipconfig /flushdns</code>.</li>
+      <li>Restart Edge, Chrome or Firefox and test the address in a normal window and a private one.</li>
+    </ol>
+
+    <p>If the page still opens, the browser may be using its own secure DNS setting or a cached copy; closing every browser window and testing again usually settles it. For what the hosts file can and cannot do in general, see our guide to the <a href="/blog/hosts-file-block-vs-nogoon">hosts file block vs. Nogoon</a>.</p>
+
+    <h2>Should I cancel my OnlyFans subscriptions before blocking the site?</h2>
+
+    <p>Yes, if you have any. A block stops the site from loading on that computer; it does not cancel anything on your account. Subscriptions you leave active can keep renewing while you cannot reach the site to stop them. So, before you add the block, sign in once, turn off renewal for each subscription you no longer want and remove any saved card, following OnlyFans’ own help pages. If a charge keeps coming after that, your bank or card issuer can tell you how to stop a recurring payment.</p>
+
+    <p>If the spending or the time feels out of your control, that is worth saying out loud to someone. A therapist or your doctor can help you look at it without judgment, and a block works best alongside that kind of support rather than instead of it.</p>
+
+    <h2>Does Nogoon block OnlyFans?</h2>
+
+    <p>Yes, on the computer it is installed on. With your administrator password, Nogoon adds onlyfans.com and www.onlyfans.com to the system hosts file, together with its list of other adult sites. You can read those lines yourself in the published setup scripts for <a href="/source-mac">Mac</a> and <a href="/source-windows">Windows</a>. It also sets the system DNS to CleanBrowsing’s adult filter and forces SafeSearch on Google and Bing. Because these are system settings, they apply in every browser and in private windows, and the app can be closed once the block is on.</p>
+
+    <p>You choose between 72 hours, which ends by itself, and an ongoing block with no scheduled end. Both are free, with no account. The ongoing block has no off switch and no pause button in the app: undoing it means changing system settings by hand, which takes deliberate work. On a computer where you hold the administrator password, that is still possible, so no block on your own computer is permanent.</p>
+
+    <p class="action"><a href="https://nogoon.io" class="cta-btn">Block OnlyFans and other adult sites for free</a></p>
+
+    <div class="table-wrap" role="region" aria-label="Ways to block OnlyFans on a computer" tabindex="0">
+      <table class="comp-table">
+        <thead>
+          <tr><th>Method</th><th>Covers OnlyFans</th><th>Every browser and private windows</th><th>Other adult sites</th><th>Cost</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Hosts file by hand</td><td>Yes, the two lines you add</td><td>Yes</td><td>Only those you type in</td><td>Free</td></tr>
+          <tr><td>Filtering DNS service</td><td>If the provider lists it; test it</td><td>Yes, unless a VPN or browser uses its own DNS</td><td>A whole category</td><td>Free or paid</td></tr>
+          <tr><td>Screen Time (Mac)</td><td>Yes, as a blocked address</td><td>Mainly Safari</td><td>Optional adult-website filter</td><td>Free</td></tr>
+          <tr><td>Family Safety (Windows)</td><td>Yes, as a blocked address</td><td>Edge, with the member signed in</td><td>Optional web filter</td><td>Free</td></tr>
+          <tr><td>Browser extension</td><td>Usually</td><td>One browser, often not private windows</td><td>Depends on the extension</td><td>Varies</td></tr>
+          <tr><td>Nogoon</td><td>Yes, in its hosts list</td><td>Yes</td><td>Its hosts list plus CleanBrowsing’s adult filter</td><td>Free</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>What does blocking onlyfans.com not stop?</h2>
+
+    <p>Blocking the domain stops the site. It does not remove OnlyFans content from the rest of the internet, and it is worth knowing the gaps before you count on it:</p>
+
+    <ul>
+      <li><strong>Links and promotion on social media.</strong> Creators often promote their pages on Reddit and X. A link to onlyfans.com will not open, but the posts around it stay visible. Nogoon does not block Reddit, X or Tumblr; use each platform’s own content settings for that.</li>
+      <li><strong>Reposts on other sites.</strong> Content copied to other adult sites is only blocked if those sites are on a list or in a filter’s adult category. A maintained list such as our <a href="/porn-sites-block-list">porn sites block list</a> covers far more than one domain.</li>
+      <li><strong>Other devices.</strong> A hosts file or a computer app covers that computer only. Your phone and tablet need their own setup.</li>
+      <li><strong>VPNs with their own DNS.</strong> They can skip a DNS filter. Hosts entries still apply, which is one reason to keep both layers.</li>
+      <li><strong>Your own administrator password.</strong> Whoever can edit the hosts file can delete the lines. A separate administrator password held by someone you trust closes that door; the NoGoon Method’s <a href="/method/trusted-person">trusted person chapter</a> explains how to set that up without locking yourself out.</li>
+    </ul>
+
+    <h2>How do I block OnlyFans on my iPhone or Android phone too?</h2>
+
+    <p>Nogoon does not set up a phone. On an iPhone, Screen Time can block a specific address under Content &amp; Privacy Restrictions, and our free <a href="/ios">iPhone DNS profile</a> adds an adult filter that you can remove later. On Android, a family DNS filter set under Private DNS works across browsers. Our guide to <a href="/blog/how-to-block-porn-on-your-phone">blocking porn on your phone</a> walks through both. A filter on your home Wi-Fi router covers every device at home, but not a phone on mobile data.</p>
+
+    <div class="verdict">
+      <p><strong>Bottom line:</strong> two lines in the hosts file stop OnlyFans from loading in every browser on a Mac or a PC. Cancel your subscriptions first, add a DNS filter for the rest of the adult web, and set up your phone separately. If you would rather not edit system files, Nogoon does all of it on your computer for free.</p>
+    </div>
+
+    <div class="trust-signal">
+      <strong>What Nogoon is not:</strong> it is a free blocker for one Mac or Windows PC. It does not cancel subscriptions, block social media or set up a phone. For a long-term setup across a Mac, an iPhone and home Wi-Fi, see <a href="/method">The NoGoon Method</a>, a free guide.
+    </div>
+
+    <h2>Questions about blocking OnlyFans</h2>
+
+    <h3>Can you block OnlyFans on a work or school computer?</h3>
+    <p>Only with administrator access, which on a managed computer belongs to the IT team. Ask them; many organizations already filter adult sites on their network.</p>
+
+    <h3>Does blocking OnlyFans cancel my subscriptions?</h3>
+    <p>No. A block only stops the site from loading on that device. Turn off renewal for each subscription and remove your saved card on your account first, then block the site.</p>
+
+    <h3>Does a hosts-file block work in incognito mode?</h3>
+    <p>Yes. The hosts file is read by the operating system, not the browser, so the block applies in private and incognito windows in every browser on that computer.</p>
+
+    <h3>Will blocking OnlyFans stop me from seeing creators on Reddit or X?</h3>
+    <p>No. Posts on those platforms stay visible; only the links to onlyfans.com will fail to open. Nogoon does not block Reddit or X, so use their own content settings as well.</p>
+
+    <h3>How do I unblock OnlyFans later?</h3>
+    <p>For a manual block, an administrator deletes the two lines from the hosts file and clears the DNS cache. Nogoon’s 72-hour mode ends by itself; its ongoing mode has no switch in the app and takes manual changes to system settings.</p>
+
+    <div class="success-cta">
+      <h3>Block it on your computer in one step</h3>
+      <p>Nogoon adds OnlyFans and other adult sites to your Mac or Windows PC’s block list for free, for 72 hours or ongoing. No account, no subscription.</p>
+      <a href="https://nogoon.io" class="cta-btn-primary">Get Nogoon Free</a>
+      <div class="method-cta">For Mac, iPhone and home Wi-Fi<br><a href="/method">The NoGoon Method <span aria-hidden="true">→</span></a></div>
+    </div>
+
+    <!-- ═══ RELATED (SEO keyword-rich interlinks) ═══ -->
+    <!-- funnel-links:start -->
+    <div class="related">
+      <h3>Related pages</h3>
+      <a href="/porn-sites-block-list">Porn sites block list</a>
+      <a href="/block-porn-from-yourself">Block porn from yourself</a>
+      <a href="/porn-blocker-for-mac">Porn blocker for Mac</a>
+    </div>
+    <!-- funnel-links:end -->
+    <div class="related">
+      <h3>Related articles</h3>
+      <a href="/blog/hosts-file-block-vs-nogoon">Hosts File Porn Block vs. Nogoon</a>
+      <a href="/blog/how-nogoon-works">How Does Nogoon Work? What It Changes on Your Mac or PC</a>
+      <a href="/blog/do-porn-blockers-work-in-incognito">Do Porn Blockers Work in Incognito and Private Browsing?</a>
+      <a href="/blog/how-to-block-porn-on-your-phone">How to Block Porn on Your Phone (iPhone and Android)</a>
+    </div>
+      </div>
+    </div>
+  </article>
+  </main>
+
+  <footer id="footer">
+    <a class="footer-logo" href="/" aria-label="Nogoon home">
+      <img src="/logo.svg" alt="Nogoon" width="608" height="134" loading="lazy">
+    </a>
+    <div class="offer-links">
+      <a href="/method" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'method'})">The NoGoon Method</a>
+      <a href="mailto:support@nogoon.io" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'contact'})">Contact support</a>
+    </div>
+    <nav class="footer-dir" aria-label="nogoon pages">
+      <details open>
+        <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 3.5 5v6c0 5 4 9 8.5 11 4.5-2 8.5-6 8.5-11V5Z M8.5 11.5l2.4 2.4 4.7-5"/></svg>Block porn</summary>
+        <a href="/block-porn-permanently" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'block-porn-permanently'})">Can a block be permanent?</a>
+        <a href="/block-porn-from-yourself" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'block-porn-from-yourself'})">Block porn from yourself</a>
+        <a href="/porn-blocker" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'porn-blocker'})">Porn blocker</a>
+        <a href="/best-porn-blocker" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'best-porn-blocker'})">Best porn blocker</a>
+        <a href="/free-porn-blocker" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'free-porn-blocker'})">Free porn blocker</a>
+        <a href="/porn-blocker-without-subscription" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'porn-blocker-without-subscription'})">Blockers without a subscription</a>
+        <a href="/porn-blocker-you-cant-turn-off" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'porn-blocker-you-cant-turn-off'})">Blockers with pause and removal controls</a>
+        <a href="/remove-porn-forever" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'remove-porn-forever'})">Remove saved porn and filter sites</a>
+      </details>
+      <details open>
+        <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1M6 21h5m-2-4v4 M16 9h4a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z M17.6 18h.8"/></svg>Device guides</summary>
+        <a href="/porn-blocker-for-mac" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'porn-blocker-for-mac'})">Porn blocker for Mac</a>
+        <a href="/porn-blocker-for-windows" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'porn-blocker-for-windows'})">Porn blocker for Windows</a>
+        <a href="/block-porn-on-chrome" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'block-porn-on-chrome'})">Block porn on Chrome</a>
+        <a href="/block-porn-on-safari" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'block-porn-on-safari'})">Block porn on Safari</a>
+        <a href="/block-porn-on-firefox" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'block-porn-on-firefox'})">Block porn on Firefox</a>
+        <a href="/porn-blocker-dns" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'porn-blocker-dns'})">Porn-blocking DNS</a>
+        <a href="/porn-sites-block-list" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'porn-sites-block-list'})">Porn sites block list</a>
+      </details>
+      <details open>
+        <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 18h20M6 21h12m-6-18v4M5 6l2 2m12-2-2 2M2 12l2 1m18-1-2 1M6 18a6 6 0 0 1 12 0"/></svg>Quit porn</summary>
+        <a href="/how-to-stop-gooning" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'how-to-stop-gooning'})">How to stop gooning</a>
+        <a href="/stop-gooning" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'stop-gooning'})">Stop gooning</a>
+        <a href="/quit-porn" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'quit-porn'})">Quit porn</a>
+        <a href="/stop-masturbating" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'stop-masturbating'})">Stop masturbating to porn</a>
+        <a href="/nofap" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'nofap'})">NoFap</a>
+        <a href="/porn-addiction-test" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'porn-addiction-test'})">Am I addicted to porn?</a>
+        <a href="/effects-of-porn" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'effects-of-porn'})">Effects of porn</a>
+        <a href="/quit-porn-app" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'quit-porn-app'})">Quit-porn app</a>
+      </details>
+      <details open>
+        <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12.5 7.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM2 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1 M16 4a3.5 3.5 0 0 1 0 7m2 3a5 5 0 0 1 4 5v1"/></svg>Accountability</summary>
+        <a href="/covenant-eyes-alternative" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'covenant-eyes-alternative'})">Covenant Eyes alternative</a>
+        <a href="/accountable2you-alternative" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'accountable2you-alternative'})">Accountable2You alternative</a>
+        <a href="/ever-accountable-alternative" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'ever-accountable-alternative'})">Ever Accountable alternative</a>
+        <a href="/truple-alternative" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'truple-alternative'})">Truple alternative</a>
+        <a href="/accountability-app-alternative" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'accountability-app-alternative'})">Accountability app alternative</a>
+      </details>
+      <details open>
+        <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Other blockers</summary>
+        <a href="/blockerx-alternative" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'blockerx-alternative'})">BlockerX alternative</a>
+        <a href="/canopy-alternative" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'canopy-alternative'})">Canopy alternative</a>
+        <a href="/cold-turkey-alternative" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'cold-turkey-alternative'})">Cold Turkey alternative</a>
+        <a href="/blocksite-alternative" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'blocksite-alternative'})">BlockSite alternative</a>
+        <a href="/cleanbrowsing-alternative" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'cleanbrowsing-alternative'})">CleanBrowsing alternative</a>
+      </details>
+    </nav>
+    <div class="footer-base">
+      <small>&copy; 2026 Nogoon Technologies Inc. All&nbsp;rights&nbsp;reserved.</small>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="/session">1:1 setup</a>
+        <a href="/free">Free key</a>
+        <a href="/about" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'about'})">About</a>
+        <a href="/blog" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'blog'})">Blog</a>
+        <a href="/privacy.html" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'privacy'})">Privacy Policy</a>
+        <a href="/terms.html" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'terms'})">Terms of Service</a>
+      </nav>
+      <a href="#top" class="footer-up" aria-label="Back to top" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'top'})"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 16V4m-6 6 6-6 6 6"/></svg></a>
+    </div>
+    <script defer src="/footer.js"></script>
+  </footer>
+</body>
+</html>
