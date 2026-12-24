@@ -596,6 +596,10 @@
     {
       "source": "/blog/how-nogoon-works",
       "destination": "/blog/how-nogoon-works.html"
+    },
+    {
+      "source": "/blog/parental-controls-vs-porn-blocker-for-adults",
+      "destination": "/blog/parental-controls-vs-porn-blocker-for-adults.html"
     }
   ],
   "headers": [
