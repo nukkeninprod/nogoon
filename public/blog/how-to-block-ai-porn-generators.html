@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en" id="top">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How Do I Block AI Porn Generators and Nudify Apps? — nogoon</title>
+  <meta name="description" content="Block AI porn generators and nudify sites on a computer or phone: DNS filters, hosts entries, SafeSearch and app limits, what each misses and where to get help.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://nogoon.io/blog/how-to-block-ai-porn-generators">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://nogoon.io/blog/how-to-block-ai-porn-generators">
+  <meta property="og:title" content="How Do I Block AI Porn Generators and Nudify Apps?">
+  <meta property="og:description" content="Block AI porn generators and nudify sites on a computer or phone: DNS filters, hosts entries, SafeSearch and app limits, what each misses and where to get help.">
+  <meta property="og:image" content="https://nogoon.io/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="icon" type="image/svg+xml" href="/shield.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#0B1120">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How Do I Block AI Porn Generators and Nudify Apps?",
+    "description": "Block AI porn generators and nudify sites on a computer or phone: DNS filters, hosts entries, SafeSearch and app limits, what each misses and where to get help.",
+    "author": { "@type": "Person", "name": "nogoon" },
+    "publisher": { "@type": "Organization", "name": "nogoon", "url": "https://nogoon.io" },
+    "datePublished": "2026-12-25",
+    "dateModified": "2026-12-25",
+    "mainEntityOfPage": "https://nogoon.io/blog/how-to-block-ai-porn-generators"
+  }
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does CleanBrowsing block AI porn sites?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Its Adult filter blocks sites in its adult category. An AI site it has classed as adult is blocked; a new site or a mixed-use tool may not be. Add any domain you want blocked to the hosts file or to a DNS service that lets you keep your own denylist."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I block nudify apps without blocking all AI tools?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Block the exact domains of the nudify or explicit-image tools in the hosts file, and leave general AI services alone. You will need to add new names as they appear, because no category list keeps up with them perfectly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does SafeSearch block AI-generated porn?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SafeSearch filters explicit images and links in Google and Bing results, whether they are AI-made or not. It does nothing for a site opened directly from a link, a bookmark or a typed address, so pair it with a site filter."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Nogoon block AI chatbots or apps?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Nogoon blocks dedicated adult sites through a DNS filter and hosts entries, and forces SafeSearch on Google and Bing, on Mac and Windows. It does not filter chatbots, inspect what an app produces, or set up a phone."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I report a fake nude image of me?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Save evidence, report it to the platform, and use Take It Down (for images of people under 18) or StopNCII.org (for adults) to help remove copies from participating platforms. In the US, the TAKE IT DOWN Act requires covered platforms to remove such images after a valid request."
+      }
+    }
+  ]
+}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/blog/blog.css">
+  <script defer src="/home.js"></script>
+  <script defer src="/blog/blog.js"></script>
+  <!-- Google tag (gtag.js) — Google Ads + GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17897044845"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    function track(name, data) {
+      if (window.ngWebContext) data = Object.assign(window.ngWebContext(name, data), data);
+      if (typeof gtag === 'function') gtag('event', name, data);
+    }
+    gtag('js', new Date());
+    gtag('config', 'AW-17897044845');
+    gtag('config', 'G-0TPCRYPNQT');
+  </script>
+  <script src="/ph.js" defer></script>
+  <script src="/journey.js" defer></script>
+  <!-- Hotjar Tracking Code for nogoon -->
+  <script>
+    (function(h,o,t,j,a,r){
+        h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};
+        h._hjSettings={hjid:6709227,hjsv:6};
+        a=o.getElementsByTagName('head')[0];
+        r=o.createElement('script');r.async=1;
+        r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;
+        a.appendChild(r);
+    })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
+  </script>
+</head>
+<body class="post">
+  <div id="progress-bar" aria-hidden="true"></div>
+  <main>
+  <article>
+    <div class="sky">
+    <canvas class="signal" aria-hidden="true"></canvas>
+    <header>
+      <nav class="masthead" aria-label="Main navigation">
+        <a class="back" href="/blog/"><span aria-hidden="true"></span>All articles</a>
+        <a class="wordmark" href="/" aria-label="Nogoon home"><img src="/logo.svg" width="144" height="32" alt="Nogoon"></a>
+        <a class="try" href="https://nogoon.io">Try<span> Nogoon</span> Free</a>
+      </nav>
+    </header>
+      <div class="intro">
+        <a class="topic" href="/blog/">Blog</a>
+        <h1>How Do I Block AI Porn Generators and Nudify Apps?</h1>
+        <div class="meta">December 25, 2026 · 8 min read</div>
+      </div>
+    </div>
+
+    <div class="reading-grid">
+      <aside class="rail" aria-label="Article navigation">
+        <details class="contents" hidden>
+          <summary>On this page</summary>
+          <nav aria-label="Table of contents"></nav>
+        </details>
+        <a href="https://nogoon.io" class="mobile-trial" hidden>Try Nogoon Free</a>
+        <div id="sticky-cta">
+          <img src="/shield.svg" alt="" width="34" height="36">
+          <span>Ready to set up a block?</span>
+          <a href="https://nogoon.io">Get Nogoon Free</a>
+        </div>
+      </aside>
+
+      <div class="prose">
+
+    <div class="shortcut-box">
+      <strong>Short answer:</strong> To block AI porn generators and “nudify” sites, combine a DNS filter with an adult category, your own blocklist entries in the hosts file for any site the filter misses, locked SafeSearch, and app-store age limits on phones. No filter knows every new AI site, so plan to add domains yourself. Nogoon, a free blocker for Mac and Windows, sets the first layers in one step.
+    </div>
+
+    <p>AI image tools that produce explicit pictures, and “nudify” or “undress” apps that fake nude images of real people, spread differently from classic adult sites. New ones appear under fresh domain names, many run in a browser rather than as an installed app, and some sit inside general platforms that you cannot block without losing the whole service. That changes what a blocker can do for you. This guide explains which layers catch them, which miss them, how to add the ones you find yourself, and what to do if someone has made an image of you.</p>
+
+    <p>This page does not name or link any of these tools, and it does not test blockers by visiting them. You do not need to open one to block it.</p>
+
+    <h2>Can a porn blocker block AI porn generators?</h2>
+
+    <p>Partly. Every blocker works from a list or a category. A DNS filter answers “does this domain belong to the adult category?” and a hosts file answers “is this exact name on my list?” A site that calls itself an AI art tool, or that launched last week, may be on neither list yet. Filters that sort sites into categories do add new adult sites over time, but you cannot know how fast, and a tool that mixes ordinary and explicit images may never be classed as adult at all.</p>
+
+    <p>So the honest answer is that a filter catches many of them, misses some, and needs your own entries for the rest. If you already know the domains that pull you in, you can block those exact names today, whatever the filter thinks of them.</p>
+
+    <h3>Does Nogoon block AI porn and nudify sites?</h3>
+
+    <p>Do not count on it for a specific site. With your administrator password, Nogoon sets the system DNS to CleanBrowsing’s adult filter, adds adult sites to the hosts file and forces SafeSearch on Google and Bing. That covers dedicated adult sites in every browser, including private windows. A new AI site may be on neither CleanBrowsing’s adult category nor Nogoon’s own list, so treat Nogoon as the base layer and add the names you know. <a href="/blog/how-nogoon-works">How Nogoon works</a> lists everything it changes on the computer.</p>
+
+    <h2>Which methods block AI porn sites, and what does each miss?</h2>
+
+    <div class="table-wrap" role="region" aria-label="Ways to block AI porn generators compared" tabindex="0">
+      <table class="comp-table">
+        <thead>
+          <tr><th>Method</th><th>What it catches</th><th>What it misses</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>DNS filter with an adult category</td><td>AI sites the provider has already classed as adult, on every app of the device or network</td><td>New domains not yet classed; tools that mix explicit and ordinary content</td></tr>
+          <tr><td>Your own hosts entries or DNS denylist</td><td>Any exact domain you add, whatever its category</td><td>Sites you have not listed; the same tool moved to a new name</td></tr>
+          <tr><td>Locked SafeSearch (Google, Bing)</td><td>Explicit images and links in those search results, which is how many people find these tools</td><td>Sites opened from a link, a bookmark or a typed address; other search engines</td></tr>
+          <tr><td>App-store age limits on a phone</td><td>Installing apps above the age rating you set</td><td>Web versions in the browser; apps rated as general tools</td></tr>
+          <tr><td>Browser extension</td><td>Sites on its list, in that browser</td><td>Other browsers and, often, private windows</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>No single row covers everything, which is why the layers stack. On a computer, the first three work together; on a phone, the DNS and app-store rows do most of the work.</p>
+
+    <h2>How do I block an AI nudify site on my computer?</h2>
+
+    <p>Start with a system-wide filter, then add the exact names you want gone.</p>
+
+    <ol>
+      <li><strong>Set a family DNS filter on the computer.</strong> CleanBrowsing’s Adult filter and Cloudflare’s family resolver (1.1.1.3) both block an adult category; the addresses and what each blocks are on <a href="/porn-blocker-dns">our porn-blocking DNS page</a>. Setting DNS by hand on Mac or Windows takes a few minutes in network settings.</li>
+      <li><strong>Add the domains you know to the hosts file.</strong> The hosts file is checked before DNS, so a line in it wins over any category. Each entry sends the name nowhere, for example <code>0.0.0.0 example.com</code> and <code>0.0.0.0 www.example.com</code>, with the real domain in place of example.com. Add both the bare name and the www version. <a href="/blog/hosts-file-block-vs-nogoon">Hosts file blocking vs. Nogoon</a> shows where the file is on each system and how to edit it safely.</li>
+      <li><strong>Lock SafeSearch.</strong> A lot of these tools are found through image search. Locking SafeSearch on Google and Bing keeps explicit results off the results page in every browser; <a href="/blog/how-to-lock-safesearch">how to lock SafeSearch</a> walks through the hosts lines and the DNS route.</li>
+      <li><strong>Turn off the browser’s own secure DNS if it bypasses your filter.</strong> Chrome, Edge and Firefox can send lookups straight to a DNS provider of their choice. If that provider has no adult filter, your system filter is skipped in that browser; the hosts file still applies.</li>
+      <li><strong>Flush the DNS cache and restart the browser.</strong> Old answers can linger for a few minutes after a change.</li>
+    </ol>
+
+    <p>Keep a short private note of the domains you add and the date. When a tool reappears under a new name, add the new one the same way. If you notice you keep searching for the next one, that is worth knowing too: the block is buying you a pause, and the habit itself may need attention (see the last section).</p>
+
+    <h3>What about AI tools that also make normal images?</h3>
+
+    <p>General-purpose AI apps and chat assistants live on domains you probably use for work or study, so blocking the domain blocks everything. Most large services have their own content rules and account settings; use those, and if a particular tool keeps becoming a problem for you, block it entirely and accept the trade-off. A filter cannot judge what a single prompt produces.</p>
+
+    <h2>How do I block AI porn apps on an iPhone or Android phone?</h2>
+
+    <p>Nogoon is a desktop app and does not set up a phone, so phones need their own settings. On an iPhone, Screen Time’s Content &amp; Privacy Restrictions let you limit apps by age rating and limit adult websites in Safari, and our free <a href="/ios">iPhone DNS profile</a> adds an adult-content DNS filter that you can remove later. On Android, the Private DNS setting can point the phone to a family filter, and Google Play’s parental controls limit apps by rating. <a href="/blog/how-to-block-porn-on-your-phone">How to block porn on your phone</a> has the steps for both.</p>
+
+    <p>Two limits to keep in mind. Many nudify tools are websites, so an app-store rating does nothing for them; the DNS filter and Safari’s web limits matter more. And if you are setting these limits on your own phone, you also hold the passcode. A trusted person who keeps the Screen Time passcode, as described in the <a href="/method/trusted-person">trusted-person chapter of The NoGoon Method</a>, changes that, with recovery planned first.</p>
+
+    <h3>Can I block them for everyone on my home Wi-Fi?</h3>
+
+    <p>Yes, for devices connected to that network. Setting a family DNS filter on the router covers phones, tablets and consoles at home, but not phones on mobile data or devices on another network. <a href="/blog/how-to-block-porn-on-wifi-router">How to block porn on your Wi-Fi router</a> explains the setup and its gaps.</p>
+
+    <p class="action"><a href="https://nogoon.io" class="cta-btn">Block adult sites on your computer, free</a></p>
+
+    <h2>What if someone made a fake nude image of me?</h2>
+
+    <p>Blocking is about your own devices; a fake image of you is a different problem, and it is not your fault. Do not pay anyone who threatens to share it. Save evidence (screenshots, links, usernames, dates) before you report it, then report it to the platform where it appears. In the United States, the TAKE IT DOWN Act, signed in May 2025, makes it a federal crime to knowingly publish intimate images of someone without consent, including AI-generated ones, and requires covered platforms to remove them after a valid request. If the image shows someone under 18, the National Center for Missing &amp; Exploited Children runs <a href="https://takeitdown.ncmec.org/">Take It Down</a>, a free service that helps remove such images from participating platforms. Adults can use <a href="https://stopncii.org/">StopNCII.org</a>, which creates a digital fingerprint of the image on your own device so partner platforms can detect copies. If you feel unsafe, contact local police or a lawyer.</p>
+
+    <h2>What if I keep going back to these sites?</h2>
+
+    <p>Some people find that AI-generated content pulls them in more than ordinary porn, because it can be made to order and never runs out. Whether this counts as an addiction is debated among researchers, but you do not need a label to decide you want less of it. A block adds friction at the moment of the urge; it does not change why the urge comes. If it is affecting your sleep, work, relationships or mood, a therapist or doctor is a good person to talk to, and our page on <a href="/quit-porn">how to quit porn</a> covers practical steps alongside blocking.</p>
+
+    <div class="verdict">
+      <p><strong>Bottom line.</strong> No filter lists every AI porn generator or nudify site. Use a DNS filter with an adult category as the base, add the exact domains you know to the hosts file, lock SafeSearch and set app limits on phones. Expect to add new names now and then, and if images of you are involved, report them rather than trying to block them.</p>
+    </div>
+
+    <div class="trust-signal">
+      <strong>More than one device?</strong> <a href="/method">The NoGoon Method</a> is the founder’s free guide to setting up a Mac, an iPhone and home Wi-Fi for the long term, with testing and recovery planned first.
+    </div>
+
+    <h2>Frequently asked questions</h2>
+
+    <h3>Does CleanBrowsing block AI porn sites?</h3>
+    <p>Its Adult filter blocks sites in its adult category. An AI site it has classed as adult is blocked; a new site or a mixed-use tool may not be. Add any domain you want blocked to the hosts file or to a DNS service that lets you keep your own denylist.</p>
+
+    <h3>Can I block nudify apps without blocking all AI tools?</h3>
+    <p>Yes. Block the exact domains of the nudify or explicit-image tools in the hosts file, and leave general AI services alone. You will need to add new names as they appear, because no category list keeps up with them perfectly.</p>
+
+    <h3>Does SafeSearch block AI-generated porn?</h3>
+    <p>SafeSearch filters explicit images and links in Google and Bing results, whether they are AI-made or not. It does nothing for a site opened directly from a link, a bookmark or a typed address, so pair it with a site filter.</p>
+
+    <h3>Does Nogoon block AI chatbots or apps?</h3>
+    <p>No. Nogoon blocks dedicated adult sites through a DNS filter and hosts entries, and forces SafeSearch on Google and Bing, on Mac and Windows. It does not filter chatbots, inspect what an app produces, or set up a phone.</p>
+
+    <h3>How do I report a fake nude image of me?</h3>
+    <p>Save evidence, report it to the platform, and use Take It Down (for images of people under 18) or StopNCII.org (for adults) to help remove copies from participating platforms. In the US, the TAKE IT DOWN Act requires covered platforms to remove such images after a valid request.</p>
+
+
+    <!-- ════════════════════════════════════════════════════
+         6. THE "SUCCESS PATH" FOOTER — Final Push
+         ════════════════════════════════════════════════════ -->
+    <div class="success-cta">
+      <h3>Start on your computer</h3>
+      <p>Block dedicated adult sites and lock SafeSearch on Google and Bing, on Mac or Windows, for free. No account or subscription. Add your own domains on top.</p>
+      <a href="https://nogoon.io" class="cta-btn-primary">Get Nogoon Free</a>
+      <div class="method-cta">For Mac, iPhone and home Wi-Fi<br><a href="/method">The NoGoon Method <span aria-hidden="true">→</span></a></div>
+    </div>
+
+    <!-- ═══ RELATED (SEO keyword-rich interlinks) ═══ -->
+    <!-- funnel-links:start -->
+    <div class="related">
+      <h3>Related pages</h3>
+      <a href="/porn-blocker-dns">Porn-blocking DNS</a>
+      <a href="/porn-sites-block-list">Porn sites block list</a>
+      <a href="/block-porn-from-yourself">Block porn from yourself</a>
+    </div>
+    <!-- funnel-links:end -->
+    <div class="related">
+      <h3>Related articles</h3>
+      <a href="/blog/hosts-file-block-vs-nogoon">Hosts File Porn Block vs. Nogoon</a>
+      <a href="/blog/how-to-lock-safesearch">How to Lock SafeSearch on Google and Bing on Your Computer</a>
+      <a href="/blog/how-to-block-onlyfans">How to Block OnlyFans on Your Computer</a>
+      <a href="/blog/how-to-block-porn-on-your-phone">How to Block Porn on Your Phone (iPhone and Android)</a>
+      <a href="/blog/how-do-porn-blockers-work">How Do Porn Blockers Work? DNS, Hosts Files and Extensions</a>
+    </div>
+      </div>
+    </div>
+  </article>
+  </main>
+
+  <footer id="footer">
+    <a class="footer-logo" href="/" aria-label="Nogoon home">
+      <img src="/logo.svg" alt="Nogoon" width="608" height="134" loading="lazy">
+    </a>
+    <div class="offer-links">
+      <a href="/method" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'method'})">The NoGoon Method</a>
+      <a href="mailto:support@nogoon.io" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'contact'})">Contact support</a>
+    </div>
+    <nav class="footer-dir" aria-label="nogoon pages">
+      <details open>
+        <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 3.5 5v6c0 5 4 9 8.5 11 4.5-2 8.5-6 8.5-11V5Z M8.5 11.5l2.4 2.4 4.7-5"/></svg>Block porn</summary>
+        <a href="/block-porn-permanently" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'block-porn-permanently'})">Can a block be permanent?</a>
+        <a href="/block-porn-from-yourself" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'block-porn-from-yourself'})">Block porn from yourself</a>
+        <a href="/porn-blocker" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'porn-blocker'})">Porn blocker</a>
+        <a href="/best-porn-blocker" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'best-porn-blocker'})">Best porn blocker</a>
+        <a href="/free-porn-blocker" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'free-porn-blocker'})">Free porn blocker</a>
+        <a href="/porn-blocker-without-subscription" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'porn-blocker-without-subscription'})">Blockers without a subscription</a>
+        <a href="/porn-blocker-you-cant-turn-off" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'porn-blocker-you-cant-turn-off'})">Blockers with pause and removal controls</a>
+        <a href="/remove-porn-forever" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'remove-porn-forever'})">Remove saved porn and filter sites</a>
+      </details>
+      <details open>
+        <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1M6 21h5m-2-4v4 M16 9h4a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z M17.6 18h.8"/></svg>Device guides</summary>
+        <a href="/porn-blocker-for-mac" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'porn-blocker-for-mac'})">Porn blocker for Mac</a>
+        <a href="/porn-blocker-for-windows" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'porn-blocker-for-windows'})">Porn blocker for Windows</a>
+        <a href="/block-porn-on-chrome" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'block-porn-on-chrome'})">Block porn on Chrome</a>
+        <a href="/block-porn-on-safari" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'block-porn-on-safari'})">Block porn on Safari</a>
+        <a href="/block-porn-on-firefox" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'block-porn-on-firefox'})">Block porn on Firefox</a>
+        <a href="/porn-blocker-dns" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'porn-blocker-dns'})">Porn-blocking DNS</a>
+        <a href="/porn-sites-block-list" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'porn-sites-block-list'})">Porn sites block list</a>
+      </details>
+      <details open>
+        <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 18h20M6 21h12m-6-18v4M5 6l2 2m12-2-2 2M2 12l2 1m18-1-2 1M6 18a6 6 0 0 1 12 0"/></svg>Quit porn</summary>
+        <a href="/how-to-stop-gooning" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'how-to-stop-gooning'})">How to stop gooning</a>
+        <a href="/stop-gooning" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'stop-gooning'})">Stop gooning</a>
+        <a href="/quit-porn" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'quit-porn'})">Quit porn</a>
+        <a href="/stop-masturbating" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'stop-masturbating'})">Stop masturbating to porn</a>
+        <a href="/nofap" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'nofap'})">NoFap</a>
+        <a href="/porn-addiction-test" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'porn-addiction-test'})">Am I addicted to porn?</a>
+        <a href="/effects-of-porn" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'effects-of-porn'})">Effects of porn</a>
+        <a href="/quit-porn-app" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'quit-porn-app'})">Quit-porn app</a>
+      </details>
+      <details open>
+        <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12.5 7.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM2 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1 M16 4a3.5 3.5 0 0 1 0 7m2 3a5 5 0 0 1 4 5v1"/></svg>Accountability</summary>
+        <a href="/covenant-eyes-alternative" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'covenant-eyes-alternative'})">Covenant Eyes alternative</a>
+        <a href="/accountable2you-alternative" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'accountable2you-alternative'})">Accountable2You alternative</a>
+        <a href="/ever-accountable-alternative" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'ever-accountable-alternative'})">Ever Accountable alternative</a>
+        <a href="/truple-alternative" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'truple-alternative'})">Truple alternative</a>
+        <a href="/accountability-app-alternative" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'accountability-app-alternative'})">Accountability app alternative</a>
+      </details>
+      <details open>
+        <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Other blockers</summary>
+        <a href="/blockerx-alternative" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'blockerx-alternative'})">BlockerX alternative</a>
+        <a href="/canopy-alternative" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'canopy-alternative'})">Canopy alternative</a>
+        <a href="/cold-turkey-alternative" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'cold-turkey-alternative'})">Cold Turkey alternative</a>
+        <a href="/blocksite-alternative" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'blocksite-alternative'})">BlockSite alternative</a>
+        <a href="/cleanbrowsing-alternative" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'cleanbrowsing-alternative'})">CleanBrowsing alternative</a>
+      </details>
+    </nav>
+    <div class="footer-base">
+      <small>&copy; 2026 Nogoon Technologies Inc. All&nbsp;rights&nbsp;reserved.</small>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="/session">1:1 setup</a>
+        <a href="/free">Free key</a>
+        <a href="/about" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'about'})">About</a>
+        <a href="/blog" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'blog'})">Blog</a>
+        <a href="/privacy.html" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'privacy'})">Privacy Policy</a>
+        <a href="/terms.html" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'terms'})">Terms of Service</a>
+      </nav>
+      <a href="#top" class="footer-up" aria-label="Back to top" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'top'})"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 16V4m-6 6 6-6 6 6"/></svg></a>
+    </div>
+    <script defer src="/footer.js"></script>
+  </footer>
+</body>
+</html>
