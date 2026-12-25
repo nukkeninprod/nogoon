@@ -612,6 +612,10 @@
     {
       "source": "/blog/how-to-lock-safesearch",
       "destination": "/blog/how-to-lock-safesearch.html"
+    },
+    {
+      "source": "/blog/how-to-block-porn-on-wifi-router",
+      "destination": "/blog/how-to-block-porn-on-wifi-router.html"
     }
   ],
   "headers": [
