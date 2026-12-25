@@ -114,6 +114,7 @@ for (const file of otherPages) {
 
 // ── Blog articles ───────────────────────────────────────────────────────────
 const blog = {
+  'how-to-block-porn-on-wifi-router': ['porn-blocker-dns', 'porn-blocker', 'block-porn-from-yourself'],
   'how-to-lock-safesearch': ['porn-blocker-dns', 'block-porn-on-chrome', 'block-porn-from-yourself'],
   'how-to-block-onlyfans': ['porn-sites-block-list', 'block-porn-from-yourself', 'porn-blocker-for-mac'],
   'porn-blocker-partner-holds-the-password': ['block-porn-from-yourself', 'porn-blocker-you-cant-turn-off', 'block-porn-permanently'],
