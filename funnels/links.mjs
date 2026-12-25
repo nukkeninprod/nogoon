@@ -114,6 +114,7 @@ for (const file of otherPages) {
 
 // ── Blog articles ───────────────────────────────────────────────────────────
 const blog = {
+  'how-to-block-porn-on-twitter-x': ['block-porn-from-yourself', 'porn-sites-block-list', 'porn-blocker'],
   'how-to-block-porn-on-wifi-router': ['porn-blocker-dns', 'porn-blocker', 'block-porn-from-yourself'],
   'ai-girlfriend-addiction-how-to-quit': ['quit-porn', 'how-to-stop-gooning', 'porn-addiction-test'],
   'how-to-block-ai-porn-generators': ['porn-blocker-dns', 'porn-sites-block-list', 'block-porn-from-yourself'],
