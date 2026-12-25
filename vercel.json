@@ -616,6 +616,10 @@
     {
       "source": "/blog/how-to-block-porn-on-wifi-router",
       "destination": "/blog/how-to-block-porn-on-wifi-router.html"
+    },
+    {
+      "source": "/blog/how-to-block-ai-porn-generators",
+      "destination": "/blog/how-to-block-ai-porn-generators.html"
     }
   ],
   "headers": [
