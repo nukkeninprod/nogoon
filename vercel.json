@@ -628,6 +628,10 @@
     {
       "source": "/blog/how-to-block-porn-on-twitter-x",
       "destination": "/blog/how-to-block-porn-on-twitter-x.html"
+    },
+    {
+      "source": "/blog/how-to-block-porn-on-reddit",
+      "destination": "/blog/how-to-block-porn-on-reddit.html"
     }
   ],
   "headers": [
