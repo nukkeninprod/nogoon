@@ -640,6 +640,10 @@
     {
       "source": "/blog/covenant-eyes-vs-canopy",
       "destination": "/blog/covenant-eyes-vs-canopy.html"
+    },
+    {
+      "source": "/blog/covenant-eyes-vs-blockerx",
+      "destination": "/blog/covenant-eyes-vs-blockerx.html"
     }
   ],
   "headers": [
