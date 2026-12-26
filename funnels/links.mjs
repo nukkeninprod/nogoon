@@ -183,6 +183,7 @@ const blog = {
   'is-gooning-bad-for-you-how-to-quit': ['how-to-stop-gooning', 'stop-gooning', 'porn-addiction-test'],
   'the-easy-peasy-way-to-quit-porn': ['quit-porn', 'nofap', 'quit-porn-app'],
   'hardstop-alternative': ['free-porn-blocker', 'porn-blocker-without-subscription', 'best-porn-blocker'],
+  'covenant-eyes-vs-canopy': ['covenant-eyes-alternative', 'canopy-alternative', 'accountability-app-alternative'],
 };
 
 for (const [article, slugs] of Object.entries(blog)) {
