@@ -636,6 +636,10 @@
     {
       "source": "/blog/hardstop-alternative",
       "destination": "/blog/hardstop-alternative.html"
+    },
+    {
+      "source": "/blog/covenant-eyes-vs-canopy",
+      "destination": "/blog/covenant-eyes-vs-canopy.html"
     }
   ],
   "headers": [
