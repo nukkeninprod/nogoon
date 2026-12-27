@@ -648,6 +648,10 @@
     {
       "source": "/blog/covenant-eyes-vs-ever-accountable",
       "destination": "/blog/covenant-eyes-vs-ever-accountable.html"
+    },
+    {
+      "source": "/blog/covenant-eyes-vs-truple",
+      "destination": "/blog/covenant-eyes-vs-truple.html"
     }
   ],
   "headers": [
