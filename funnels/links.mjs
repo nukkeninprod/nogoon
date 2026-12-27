@@ -114,6 +114,7 @@ for (const file of otherPages) {
 
 // ── Blog articles ───────────────────────────────────────────────────────────
 const blog = {
+  'can-freedom-or-opal-block-porn': ['blocksite-alternative', 'porn-blocker-you-cant-turn-off', 'free-porn-blocker'],
   'how-to-block-porn-on-reddit': ['block-porn-from-yourself', 'porn-blocker-dns', 'porn-sites-block-list'],
   'how-to-block-porn-on-twitter-x': ['block-porn-from-yourself', 'porn-sites-block-list', 'porn-blocker'],
   'how-to-block-porn-on-wifi-router': ['porn-blocker-dns', 'porn-blocker', 'block-porn-from-yourself'],
