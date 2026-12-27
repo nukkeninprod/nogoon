@@ -185,6 +185,7 @@ const blog = {
   'hardstop-alternative': ['free-porn-blocker', 'porn-blocker-without-subscription', 'best-porn-blocker'],
   'covenant-eyes-vs-canopy': ['covenant-eyes-alternative', 'canopy-alternative', 'accountability-app-alternative'],
   'covenant-eyes-vs-blockerx': ['covenant-eyes-alternative', 'blockerx-alternative', 'accountability-app-alternative'],
+  'covenant-eyes-vs-ever-accountable': ['covenant-eyes-alternative', 'ever-accountable-alternative', 'accountability-app-alternative'],
 };
 
 for (const [article, slugs] of Object.entries(blog)) {
