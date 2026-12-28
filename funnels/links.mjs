@@ -114,6 +114,7 @@ for (const file of otherPages) {
 
 // ── Blog articles ───────────────────────────────────────────────────────────
 const blog = {
+  'porn-addiction-symptoms': ['porn-addiction-test', 'quit-porn', 'effects-of-porn'],
   'is-porn-bad-for-you': ['effects-of-porn', 'porn-addiction-test', 'quit-porn'],
   'how-porn-affects-relationships-couples': ['effects-of-porn', 'quit-porn', 'porn-addiction-test'],
   'best-porn-blocker-for-christians': ['covenant-eyes-alternative', 'accountability-app-alternative', 'free-porn-blocker'],
