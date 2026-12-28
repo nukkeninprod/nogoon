@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>How to Block Porn on Firefox Beyond Add-ons — nogoon</title>
-  <meta name="description" content="Learn how to filter adult sites in Firefox, check private browsing and test whether Firefox uses your computer’s DNS settings.">
+  <title>Firefox Porn Blocker Add-ons: Why They Fail and What Works — nogoon</title>
+  <meta name="description" content="Firefox porn blocker add-ons switch off in a click and skip private windows. See how DNS over HTTPS affects filters and how to test a block that holds.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://nogoon.io/blog/how-to-block-porn-on-firefox-permanently">
 
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://nogoon.io/blog/how-to-block-porn-on-firefox-permanently">
-  <meta property="og:title" content="How to Block Porn on Firefox Beyond Add-ons">
-  <meta property="og:description" content="Learn how to filter adult sites in Firefox, check private browsing and test whether Firefox uses your computer’s DNS settings.">
+  <meta property="og:title" content="Firefox Porn Blocker Add-ons: Why They Fail and What Works">
+  <meta property="og:description" content="Firefox porn blocker add-ons switch off in a click and skip private windows. See how DNS over HTTPS affects filters and how to test a block that holds.">
   <meta property="og:image" content="https://nogoon.io/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
 
@@ -25,14 +25,55 @@
   {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "How to Block Porn on Firefox Beyond Add-ons",
-    "description": "Learn how to filter adult sites in Firefox, check private browsing and test whether Firefox uses your computer’s DNS settings.",
+    "headline": "Firefox Porn Blocker Add-ons: Why They Fail and What Works",
+    "description": "Firefox porn blocker add-ons switch off in a click and skip private windows. See how DNS over HTTPS affects filters and how to test a block that holds.",
     "author": { "@type": "Person", "name": "nogoon" },
     "publisher": { "@type": "Organization", "name": "nogoon", "url": "https://nogoon.io" },
     "datePublished": "2026-05-11",
-    "dateModified": "2026-05-11",
+    "dateModified": "2026-12-28",
     "mainEntityOfPage": "https://nogoon.io/blog/how-to-block-porn-on-firefox-permanently"
   }
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does private browsing in Firefox get past a porn blocker?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It gets past an add-on that you have not allowed in private windows. A system-level DNS filter and hosts file apply to private windows the same way, as long as Firefox uses the system DNS."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I block one specific site, like OnlyFans, in Firefox?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. A hosts entry or a DNS filter blocks a domain in every browser at once. onlyfans.com is already on nogoon’s list; our guide on how to block OnlyFans also shows the manual way."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does nogoon force SafeSearch in Firefox?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, on Google and Bing, in every browser on the computer including Firefox. It does not cover other search engines. See how to lock SafeSearch for what that does and does not hide."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this work for Firefox on a phone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Nogoon is a Mac and Windows app and does not set up a phone. For an iPhone, the free iPhone DNS profile is a removable system-level filter that applies to every browser on the device."
+      }
+    }
+  ]
+}
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -82,8 +123,8 @@
     </header>
       <div class="intro">
         <a class="topic" href="/blog/">Blog</a>
-        <h1>How to Block Porn on Firefox Beyond Add-ons</h1>
-        <div class="meta">May 12, 2026 · 5 min read</div>
+        <h1>Firefox Porn Blocker Add-ons: Why They Fail and What Works</h1>
+        <div class="meta">Updated December 28, 2026 · 6 min read</div>
       </div>
     </div>
 
@@ -104,87 +145,129 @@
       <div class="prose">
 
     <div class="shortcut-box">
-      <strong>Too busy to read?</strong>
-      Firefox add-ons can be easy to remove. A system-level filter can help when Firefox uses the computer’s DNS settings. <a href="https://nogoon.io">Get Nogoon Free</a>.
+      <strong>Short answer:</strong>
+      A Firefox add-on filters only Firefox, and it can be disabled in the Add-ons Manager in a few clicks. For a block that sits outside the browser, filter at the system level (a DNS filter plus the hosts file), then check that Firefox’s own DNS over HTTPS setting is not sending lookups around it. Nogoon sets up the system layers for free on Mac and Windows.
     </div>
 
-    <h2>If you are a dedicated Firefox user...</h2>
+    <h2>Can a Firefox add-on block porn?</h2>
 
-    <p>...you likely value privacy, customization, and having total control over your browsing experience. But when you are trying to break a deeply ingrained porn habit, that level of ultimate control becomes your worst enemy.</p>
-
-    <p>When you decide to block adult content, your first instinct is probably to open the Firefox Add-ons manager and install a blocker like BlockSite or LeechBlock. You configure your settings, close the tab, and feel a surge of motivation.</p>
-
-    <p>But if you have been fighting this battle for a while, you know what happens next. A few days later, your willpower drains, an urge hits, and you bypass your own restrictions in a matter of seconds. Here is why Firefox add-ons fail to protect you, and how to actually lock down your browser for good.</p>
-
-    <h2>The Flaw with Firefox Add-ons</h2>
-
-    <p>Firefox gives its users a massive amount of freedom. While that is great for developers and privacy advocates, it is a nightmare for someone trying to rely on a browser extension to enforce self-control.</p>
-
-    <p>When a dopamine craving hits, your brain will exploit the path of least resistance. Here are the massive loopholes that make standard Firefox blockers useless during a moment of weakness:</p>
+    <p>Yes, while it is switched on. A blocking extension checks pages inside Firefox and stops the ones on its list. That is useful, and for a quick start it may be all you need. The trouble is that it lives in the same place as everything else you control in the browser, so it is only as strong as your resolve at the worst moment.</p>
 
     <ul>
-      <li><strong>The 3-Click Uninstall:</strong> Add-ons live in the <code>about:addons</code> menu. No matter how complex you make your blocklist, hitting "Remove" or "Disable" takes exactly three clicks and zero technical skill.</li>
-      <li><strong>The Private Window Loophole:</strong> By default, Firefox restricts many add-ons from running in Private Browsing mode. Even if you manually allow a blocker to run in Private Windows, you can easily toggle it back off when the urge peaks.</li>
-      <li><strong>Troubleshoot Mode (Safe Mode):</strong> Firefox has a built-in "Troubleshoot Mode" designed to temporarily disable all extensions for debugging. It is a backdoor that completely bypasses any blocker you have installed.</li>
+      <li><strong>It can be turned off in seconds.</strong> Every add-on sits in the Add-ons Manager (<code>about:addons</code>), where Disable and Remove are one click away. No administrator password is asked for.</li>
+      <li><strong>Private windows are a separate case.</strong> Firefox does not run extensions in private windows unless you allow each one with its Run in Private Windows option. We explain how each browser handles this in <a href="/blog/do-porn-blockers-work-in-incognito">do porn blockers work in incognito</a>.</li>
+      <li><strong>Other browsers never had it.</strong> An extension installed in Firefox does nothing in Safari, Edge or Chrome on the same computer.</li>
+      <li><strong>Firefox can start with add-ons off.</strong> Its Troubleshoot Mode restarts the browser with all extensions disabled so you can diagnose problems. It is a normal browser feature, not a flaw of any one blocker, but it means an add-on is never the last line.</li>
     </ul>
 
-    <div class="verdict">
-      <p><strong>The Hard Truth:</strong> You cannot use a browser to lock down a browser. If you are the administrator of your Firefox settings, a flimsy add-on will never stop you from getting what you want. You need a barrier that sits outside of your control.</p>
-    </div>
+    <p>If you just want the quick setup for this browser, our page on how to <a href="/block-porn-on-firefox">block porn on Firefox</a> covers it. The rest of this guide is about the next step: a block that does not depend on an add-on staying on.</p>
 
-    <h2>The "No Add-on" Solution: Block the Operating System</h2>
+    <h2>How do I block porn in Firefox without an add-on?</h2>
 
-    <p>To extend filtering beyond a Firefox add-on, start with the computer’s network settings. Check which DNS service Firefox actually uses.</p>
+    <p>Move the filter below the browser. Two system-level layers do most of the work on a computer:</p>
 
-    <p>A DNS filter helps when Firefox uses the configured resolver. Look at your DNS settings, then check both regular and private windows. Test again if you change VPNs or use a different browser.</p>
+    <ul>
+      <li><strong>A filtering DNS service.</strong> Before Firefox loads a site, it asks a DNS service for the site’s address. A family or adult filter, such as CleanBrowsing’s, refuses to answer for adult domains, so the page never loads.</li>
+      <li><strong>The hosts file.</strong> A short system file that maps chosen domains to nowhere. It is checked on the computer itself, so it keeps applying even if a VPN replaces your DNS settings.</li>
+    </ul>
 
-    <h3>How to set up a free system-level block</h3>
+    <p>Both layers cover every browser that uses the computer’s lookups, in normal and private windows alike. Neither one can be switched off from inside Firefox. Our guide to <a href="/blog/how-do-porn-blockers-work">how porn blockers work</a> compares these layers with extensions and router filters, including what each one misses.</p>
 
-    <p>The blocker and full setup guide are free. Use a Mac or Windows PC you own or manage and review the settings before you approve changes.</p>
+    <h2>Does Firefox’s DNS over HTTPS get around a porn filter?</h2>
 
-    <p class="action"><a href="https://nogoon.io" class="cta-btn">Get Nogoon on Mac or Windows Free</a></p>
+    <p>It can, and this is the step most Firefox guides skip. Firefox can send its lookups over an encrypted connection straight to a DNS provider it picks, instead of using the DNS service set on your computer. In some regions this is on by default. If that provider does not filter adult sites, a filter set in your system’s network settings never sees Firefox’s lookups.</p>
 
-    <p>Open Nogoon, review the settings and approve the administrator prompt to apply the block. The blocker and setup guide are free. If an older app asks for a key, get one free at nogoon.io/free. Test the filter in the browsers you use.</p>
+    <p>To check it, open Firefox’s <strong>Settings → Privacy &amp; Security</strong> and scroll to <strong>DNS over HTTPS</strong>. Turning it off makes Firefox use the system DNS, which is where a filter like nogoon’s sits. Menus can move between Firefox versions, so if you do not see it there, search the settings page for “DNS”. Mozilla’s help page on <a href="https://support.mozilla.org/en-US/kb/dns-over-https" rel="noopener">DNS over HTTPS protection levels</a> explains each option. It also says the default level steps aside when Firefox detects parental controls, so check what your copy actually uses rather than guessing.</p>
 
-    <p>Nogoon configures filtered DNS and a hosts list on your computer. An administrator can reverse the changes. A standard account for everyday browsing adds a separate step before settings can change.</p>
+    <p>Do not assume the hosts file covers the gap on its own. After any change, test both a normal and a private window, as described below.</p>
 
-    <h2>Firefox Add-ons vs. System-Level Blocking</h2>
+    <h3>Can that setting be locked?</h3>
 
-    <div class="table-wrap" role="region" aria-label="Comparison table" tabindex="0">
+    <p>Firefox supports management policies, built for schools and companies, that can lock certain settings so they cannot be changed from the menus. They are an administrator’s tool, not an everyday option. If you try one on your own computer, write down how to undo it first: whoever holds the administrator password can remove it again.</p>
+
+    <h2>How do I set up a system-level block for Firefox?</h2>
+
+    <ol>
+      <li><strong>Install nogoon on your Mac or Windows PC</strong> and choose 72 hours with automatic expiry, or ongoing blocking with no scheduled end. Both are free, with no account.</li>
+      <li><strong>Approve the administrator prompt.</strong> Nogoon sets the system DNS to CleanBrowsing’s adult filter, adds adult sites to the hosts file and forces SafeSearch on Google and Bing. You can close the app once the block is on.</li>
+      <li><strong>Check DNS over HTTPS in Firefox</strong> as shown above, then restart Firefox.</li>
+      <li><strong>Test it without visiting an adult site.</strong> Use your filter provider’s test page if it has one, in a normal window, then a private window.</li>
+      <li><strong>Repeat in every other browser</strong> you have installed, and again after connecting to a VPN or a new network.</li>
+    </ol>
+
+    <p class="action"><a href="https://nogoon.io" class="cta-btn">Get Nogoon Free for Mac or Windows</a></p>
+
+    <p>Prefer to do it by hand? Our walkthrough of the <a href="/blog/cleanbrowsing-family-filter-setup">CleanBrowsing family filter setup</a> shows how to enter the filter yourself on a Mac or PC. The result is similar, without the hosts entries and SafeSearch layer.</p>
+
+    <h2>Firefox add-on vs system-level block</h2>
+
+    <div class="table-wrap" role="region" aria-label="Firefox add-on compared with a system-level block" tabindex="0">
     <table class="comp-table">
       <tr>
-        <th>Feature</th>
-        <th>Firefox Add-ons</th>
-        <th>System-Level Block</th>
+        <th></th>
+        <th>Firefox add-on</th>
+        <th>System-level block (DNS + hosts)</th>
       </tr>
       <tr>
-        <td>Where it operates</td>
-        <td>Only inside the Firefox browser</td>
-        <td>Browsers using system DNS</td>
+        <td>Where it works</td>
+        <td>Firefox only</td>
+        <td>Every browser using the computer’s lookups</td>
       </tr>
       <tr>
-        <td>Private Browsing</td>
-        <td>Often bypasses the block</td>
-        <td>Depends on browser DNS settings</td>
+        <td>Private windows</td>
+        <td>Only if allowed per add-on</td>
+        <td>Yes, same as normal windows</td>
       </tr>
       <tr>
-        <td>Bypass Difficulty</td>
-        <td>Very Easy (3 clicks to delete)</td>
-        <td>An administrator can change settings</td>
+        <td>Firefox DNS over HTTPS</td>
+        <td>Not affected (filters the page)</td>
+        <td>Turn it off or the DNS filter may be skipped</td>
       </tr>
       <tr>
-        <td>Willpower Required</td>
-        <td>High (You must choose not to delete it)</td>
-        <td>Can reduce decisions in the moment</td>
+        <td>How it is turned off</td>
+        <td>Disable or Remove in the Add-ons Manager</td>
+        <td>Changing system settings with the administrator password</td>
+      </tr>
+      <tr>
+        <td>Sites like Reddit and X</td>
+        <td>Depends on the add-on</td>
+        <td>Nogoon blocks dedicated adult sites, not Reddit or X</td>
       </tr>
     </table>
     </div>
 
-    <p>Check that the filter works in Firefox. Keep the ability to recover administrator access if you need to fix an unexpected problem.</p>
+    <h2>How hard is it to turn off?</h2>
+
+    <p>Be honest with yourself about this before you choose. Nogoon’s ongoing block has no off switch and no pause button in the app: undoing it means changing the computer’s DNS settings and hosts file by hand, with the administrator password. That is deliberate manual work, not a click, but it is not impossible, and nobody should promise you otherwise.</p>
+
+    <p>If you want the password out of your own hands, the strongest step is a separate administrator account held by someone you trust, while you browse from a standard account. <a href="/method">The NoGoon Method</a> explains that setup, and how to plan recovery first, across a Mac, an iPhone and home Wi-Fi.</p>
+
+    <div class="verdict">
+      <p><strong>Bottom line:</strong> a Firefox add-on is a fine first step, but it only covers one browser and comes off in a click. Put a DNS filter and hosts entries under the browser, turn off Firefox’s own DNS over HTTPS so the filter sees its lookups, and test in private windows and every other browser.</p>
+    </div>
+
+    <div class="trust-signal">
+      <strong>How we wrote this:</strong> Firefox setting names follow Mozilla’s own help pages and current Firefox releases; menus can move between versions. Nogoon’s details come from its home page FAQ and the published setup scripts. We name no third-party add-on because we did not test one for this guide.
+    </div>
+
+    <h2>Questions about blocking porn in Firefox</h2>
+
+    <h3>Does private browsing in Firefox get past a porn blocker?</h3>
+    <p>It gets past an add-on that you have not allowed in private windows. A system-level DNS filter and hosts file apply to private windows the same way, as long as Firefox uses the system DNS.</p>
+
+    <h3>Can I block one specific site, like OnlyFans, in Firefox?</h3>
+    <p>Yes. A hosts entry or a DNS filter blocks a domain in every browser at once. onlyfans.com is already on nogoon’s list; our guide on <a href="/blog/how-to-block-onlyfans">how to block OnlyFans</a> also shows the manual way.</p>
+
+    <h3>Does nogoon force SafeSearch in Firefox?</h3>
+    <p>Yes, on Google and Bing, in every browser on the computer including Firefox. It does not cover other search engines. See <a href="/blog/how-to-lock-safesearch">how to lock SafeSearch</a> for what that does and does not hide.</p>
+
+    <h3>Does this work for Firefox on a phone?</h3>
+    <p>No. Nogoon is a Mac and Windows app and does not set up a phone. For an iPhone, the free <a href="/ios">iPhone DNS profile</a> is a removable system-level filter that applies to every browser on the device.</p>
+
 
     <div class="success-cta">
-      <h3>Stop relying on willpower.</h3>
-      <p>Start with a free setup for your Mac or Windows PC and test the filter in your usual browser.</p>
+      <h3>Block it below the browser.</h3>
+      <p>Set up a free DNS filter, hosts entries and SafeSearch on your Mac or Windows PC, then test it in Firefox and every other browser.</p>
       <a href="https://nogoon.io" class="cta-btn-primary">Get Nogoon Free</a>
       <div class="method-cta">For Mac, iPhone and home Wi-Fi<br><a href="/method">The NoGoon Method <span aria-hidden="true">→</span></a></div>
     </div>
@@ -201,10 +284,10 @@
     <div class="related">
       <h3>Related articles</h3>
       <a href="/blog/how-to-block-porn-on-chrome-permanently">How to Block Porn on Chrome Without an Extension</a>
+      <a href="/blog/do-porn-blockers-work-in-incognito">Do Porn Blockers Work in Incognito?</a>
+      <a href="/blog/how-do-porn-blockers-work">How Do Porn Blockers Work?</a>
       <a href="/blog/how-to-block-porn-on-safari-mac">How to Block Porn on Safari (Mac)</a>
-      <a href="/blog/how-to-block-porn-forever">How to Block Porn for the Long Term</a>
-      <a href="/blog/best-permanent-porn-blocker-2026">Best Porn Blocker for Long-Term Use in 2026</a>
-      <a href="/blog/how-to-make-porn-blocker-impossible-to-bypass">How to Make Your Porn Blocker Harder to Bypass (Mac &amp; PC)</a>
+      <a href="/blog/how-to-make-porn-blocker-impossible-to-bypass">How to Make Your Porn Blocker Hard to Bypass (Mac &amp; PC)</a>
     </div>
       </div>
     </div>
