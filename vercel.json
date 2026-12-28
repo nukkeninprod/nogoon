@@ -668,6 +668,10 @@
     {
       "source": "/blog/is-porn-bad-for-you",
       "destination": "/blog/is-porn-bad-for-you.html"
+    },
+    {
+      "source": "/blog/porn-addiction-symptoms",
+      "destination": "/blog/porn-addiction-symptoms.html"
     }
   ],
   "headers": [
