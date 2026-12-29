@@ -117,6 +117,7 @@ const blog = {
   'porn-addiction-treatment-options': ['porn-addiction-test', 'quit-porn', 'quit-porn-app'],
   'porn-addiction-statistics': ['porn-addiction-test', 'quit-porn', 'effects-of-porn'],
   'porn-relapse-how-to-quit': ['quit-porn', 'porn-addiction-test', 'quit-porn-app'],
+  'how-to-stop-thinking-about-porn-quit': ['quit-porn', 'porn-addiction-test', 'how-to-stop-gooning'],
   'does-porn-cause-depression': ['effects-of-porn', 'porn-addiction-test', 'quit-porn'],
   'porn-addiction-symptoms': ['porn-addiction-test', 'quit-porn', 'effects-of-porn'],
   'is-porn-bad-for-you': ['effects-of-porn', 'porn-addiction-test', 'quit-porn'],
