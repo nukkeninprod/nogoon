@@ -115,6 +115,7 @@ for (const file of otherPages) {
 // ── Blog articles ───────────────────────────────────────────────────────────
 const blog = {
   'porn-addiction-in-women': ['quit-porn', 'porn-addiction-test', 'effects-of-porn'],
+  'how-to-block-porn-on-youtube': ['block-porn-from-yourself', 'porn-blocker-dns', 'porn-blocker'],
   'porn-addiction-treatment-options': ['porn-addiction-test', 'quit-porn', 'quit-porn-app'],
   'porn-addiction-statistics': ['porn-addiction-test', 'quit-porn', 'effects-of-porn'],
   'porn-relapse-how-to-quit': ['quit-porn', 'porn-addiction-test', 'quit-porn-app'],

@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en" id="top">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Block Adult Content on YouTube (Restricted Mode) — nogoon</title>
+  <meta name="description" content="Turn on YouTube Restricted Mode, lock it with DNS so it stays on, supervise a child's account, and see what each method blocks and what it still misses.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://nogoon.io/blog/how-to-block-porn-on-youtube">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://nogoon.io/blog/how-to-block-porn-on-youtube">
+  <meta property="og:title" content="How to Block Adult Content on YouTube (Restricted Mode)">
+  <meta property="og:description" content="Turn on YouTube Restricted Mode, lock it with DNS so it stays on, supervise a child's account, and see what each method blocks and what it still misses.">
+  <meta property="og:image" content="https://nogoon.io/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="icon" type="image/svg+xml" href="/shield.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#0B1120">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to Block Adult Content on YouTube (Restricted Mode)",
+    "description": "Turn on YouTube Restricted Mode, lock it with DNS so it stays on, supervise a child's account, and see what each method blocks and what it still misses.",
+    "author": { "@type": "Person", "name": "nogoon" },
+    "publisher": { "@type": "Organization", "name": "nogoon", "url": "https://nogoon.io" },
+    "datePublished": "2026-12-30",
+    "dateModified": "2026-12-30",
+    "mainEntityOfPage": "https://nogoon.io/blog/how-to-block-porn-on-youtube"
+  }
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is there porn on YouTube?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "YouTube’s rules do not allow pornography or sexually explicit content, and it removes or age-restricts videos that break them. Suggestive videos, thumbnails and Shorts that stay inside the rules are common, which is what Restricted Mode and recommendation settings help with."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I block 18+ content on YouTube?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Turn on Restricted Mode in each browser and app you use. Age-restricted videos also stay hidden for signed-out viewers and for accounts under 18. To stop Restricted Mode from being turned off, enforce it with DNS on your router or computer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I lock Restricted Mode with a password?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not inside YouTube for your own adult account. The ways to lock it are a supervised child account managed through Family Link, or network enforcement with DNS, where the router or administrator password protects the setting."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Restricted Mode work in incognito?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not if you set it in the app or browser menu: a private window starts without your settings. A DNS lock applies to private windows in browsers that use the system’s DNS. Our guide on whether porn blockers work in incognito explains why."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I block specific YouTube channels?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can stop them appearing in recommendations with “Don’t recommend channel”. It does not stop the channel from showing up in search or opening from a link, so it is a cleanup tool rather than a block."
+      }
+    }
+  ]
+}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/blog/blog.css">
+  <script defer src="/home.js"></script>
+  <script defer src="/blog/blog.js"></script>
+  <!-- Google tag (gtag.js) — Google Ads + GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17897044845"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    function track(name, data) {
+      if (window.ngWebContext) data = Object.assign(window.ngWebContext(name, data), data);
+      if (typeof gtag === 'function') gtag('event', name, data);
+    }
+    gtag('js', new Date());
+    gtag('config', 'AW-17897044845');
+    gtag('config', 'G-0TPCRYPNQT');
+  </script>
+  <script src="/ph.js" defer></script>
+  <script src="/journey.js" defer></script>
+  <!-- Hotjar Tracking Code for nogoon -->
+  <script>
+    (function(h,o,t,j,a,r){
+        h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};
+        h._hjSettings={hjid:6709227,hjsv:6};
+        a=o.getElementsByTagName('head')[0];
+        r=o.createElement('script');r.async=1;
+        r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;
+        a.appendChild(r);
+    })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
+  </script>
+</head>
+<body class="post">
+  <div id="progress-bar" aria-hidden="true"></div>
+  <main>
+  <article>
+    <div class="sky">
+    <canvas class="signal" aria-hidden="true"></canvas>
+    <header>
+      <nav class="masthead" aria-label="Main navigation">
+        <a class="back" href="/blog/"><span aria-hidden="true"></span>All articles</a>
+        <a class="wordmark" href="/" aria-label="Nogoon home"><img src="/logo.svg" width="144" height="32" alt="Nogoon"></a>
+        <a class="try" href="https://nogoon.io">Try<span> Nogoon</span> Free</a>
+      </nav>
+    </header>
+      <div class="intro">
+        <a class="topic" href="/blog/">Blog</a>
+        <h1>How to Block Adult Content on YouTube (Restricted Mode)</h1>
+        <div class="meta">December 30, 2026 · 8 min read</div>
+      </div>
+    </div>
+
+    <div class="reading-grid">
+      <aside class="rail" aria-label="Article navigation">
+        <details class="contents" hidden>
+          <summary>On this page</summary>
+          <nav aria-label="Table of contents"></nav>
+        </details>
+        <a href="https://nogoon.io" class="mobile-trial" hidden>Try Nogoon Free</a>
+        <div id="sticky-cta">
+          <img src="/shield.svg" alt="" width="34" height="36">
+          <span>Ready to set up a block?</span>
+          <a href="https://nogoon.io">Get Nogoon Free</a>
+        </div>
+      </aside>
+
+      <div class="prose">
+    <div class="shortcut-box">
+      <strong>Short answer:</strong> YouTube’s own filter is Restricted Mode. Turn it on from your profile picture (on a computer) or in Settings → General (in the app), in every browser, app and profile you use. It is one switch away, so to lock it, set it at the network level with Google’s restrict.youtube.com DNS method or a family DNS filter. Nogoon, a free Mac and Windows blocker, blocks adult websites but does not change YouTube’s settings.
+    </div>
+
+    <p>YouTube does not allow pornography, but it is full of suggestive videos, thumbnails and Shorts that sit just inside its rules, and its recommendations learn from what you click. That is why people look for a way to filter it rather than block it: most need YouTube for music, school or work. This guide covers YouTube’s own setting, how to make it stick, what to do for a child’s account, and where each method stops working.</p>
+
+    <h2>How do I block adult content on YouTube?</h2>
+
+    <p>Use Restricted Mode. It is an optional setting that hides videos YouTube’s systems flag as potentially mature. According to <a href="https://support.google.com/youtube/answer/174084" rel="noopener">YouTube Help</a>, it works at the browser or device level, so you turn it on separately in each browser you use, and for each profile if your browser or device has several.</p>
+
+    <h3>On a computer</h3>
+    <ol>
+      <li>Go to youtube.com and sign in.</li>
+      <li>Click your profile picture at the top right.</li>
+      <li>At the bottom of the menu, click <strong>Restricted Mode</strong>.</li>
+      <li>Switch on <strong>Activate Restricted Mode</strong>.</li>
+    </ol>
+
+    <h3>In the YouTube app on iPhone, iPad or Android</h3>
+    <ol>
+      <li>Tap your profile picture, then the <strong>Settings</strong> gear.</li>
+      <li>Open <strong>General</strong> (on some versions the switch sits directly in Settings).</li>
+      <li>Turn on <strong>Restricted Mode</strong>.</li>
+    </ol>
+
+    <p>YouTube moves its menus from time to time. If the path above does not match your app, search YouTube Help for “Restricted Mode” and pick your device. Smart TVs and game consoles have their own Restricted Mode switch in the YouTube app’s settings; changing it on your phone does not change it on the TV.</p>
+
+    <h2>What does YouTube Restricted Mode actually hide?</h2>
+
+    <p>Restricted Mode is automatic. YouTube says it uses signals such as a video’s title, description, metadata and language, plus age restrictions applied by its reviewers, to decide what to hide. When it is on, you also cannot see comments under videos. YouTube itself says the system makes mistakes, and its own <a href="https://blog.youtube/news-and-events/an-update-on-restricted-mode/" rel="noopener">blog post on Restricted Mode</a> says it will never be perfect.</p>
+
+    <p>In practice that means three things:</p>
+    <ul>
+      <li><strong>It catches labeled material best.</strong> Age-restricted videos and videos with explicit titles are the easiest for it to hide.</li>
+      <li><strong>Suggestive content slips through.</strong> A thumbnail or a Short can be provocative without any of the words or labels the filter looks for.</li>
+      <li><strong>It hides some ordinary videos too.</strong> Videos on health, sexual education or news can disappear. That is the price of an automatic filter, not a sign it is broken.</li>
+    </ul>
+
+    <h2>Why does Restricted Mode keep turning off?</h2>
+
+    <p>Usually because it was never on where you are now. The setting belongs to one browser or one app. A second browser, a private window, a different Chrome profile, the TV app or a signed-out session each starts with its own state. It is also not a lock: anyone using that browser or app can flip the same switch back, which is the main weakness if you are trying to protect yourself from your own late-night choices.</p>
+
+    <h2>How do I lock Restricted Mode so it can’t be turned off?</h2>
+
+    <p>Set it below the app, at the network. Google documents this for schools and companies in its <a href="https://support.google.com/a/answer/6214622" rel="noopener">guide to controlling YouTube content</a>: a DNS record points YouTube’s addresses (www.youtube.com, m.youtube.com, youtubei.googleapis.com, youtube.googleapis.com and www.youtube-nocookie.com) to restrict.youtube.com for the strict level or to restrictmoderate.youtube.com for the moderate level. Every device using that DNS then gets Restricted Mode, and the switch in the app no longer turns it off. Google warns against redirecting other YouTube names such as youtube.com or youtu.be.</p>
+
+    <p>At home there are two practical ways to do it:</p>
+    <ul>
+      <li><strong>A family DNS filter that enforces it for you.</strong> CleanBrowsing says its free Family filter enforces SafeSearch on Google, Bing and YouTube. Set it on the computer or on the router; our <a href="/blog/cleanbrowsing-family-filter-setup">CleanBrowsing Family filter setup guide</a> has the steps. The Family filter also blocks mixed-content sites such as Reddit, which may be more than you want.</li>
+      <li><strong>Your router or a home DNS server.</strong> Some routers and home DNS tools let you add the redirect yourself; many basic routers do not. Our guide to <a href="/blog/how-to-block-porn-on-wifi-router">blocking porn on Wi-Fi at the router</a> explains where these settings live.</li>
+    </ul>
+
+    <p>Two limits apply. A network lock covers only devices on that network or with that DNS: a phone on mobile data leaves it behind. And whoever holds the router or administrator password can undo it. If that is you, consider handing that password to someone you trust, as described on <a href="/block-porn-from-yourself">blocking porn from yourself</a>.</p>
+
+    <h2>How do I block adult content on YouTube for my child?</h2>
+
+    <p>Restricted Mode alone is a weak tool for a child, because they can switch it off. YouTube offers supervised options for children managed through Google’s Family Link:</p>
+    <ul>
+      <li><strong>YouTube Kids</strong>, a separate app with its own content levels by age.</li>
+      <li><strong>A supervised experience on YouTube</strong> for children under 13 (or the age that applies in your country), with three content settings chosen by the parent: <strong>Explore</strong> (generally content for ages 9+), <strong>Explore more</strong> (generally 13+) and <strong>Most of YouTube</strong>.</li>
+      <li><strong>Teen accounts.</strong> Age-restricted videos are not shown to accounts under 18, and Family Link lets a parent supervise a teen’s Google Account.</li>
+    </ul>
+
+    <p>The settings are changed in the Family Link app under your child’s controls, and Google’s <a href="https://www.youtube.com/myfamily/" rel="noopener">YouTube family page</a> describes each option. Our guide to the <a href="/blog/best-porn-blocker-for-parents">best porn blockers for parents</a> covers the device side, such as Screen Time on an iPhone.</p>
+
+    <h2>Which YouTube settings stop what?</h2>
+
+    <div class="table-wrap" role="region" aria-label="What each way of filtering YouTube stops and misses" tabindex="0">
+      <table class="comp-table">
+        <thead>
+          <tr><th>Method</th><th>What it covers</th><th>What it misses</th><th>How easy to undo</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Restricted Mode in a browser or app</td><td>Videos YouTube flags as mature, comments</td><td>Suggestive videos with no flag; every other browser, profile and app</td><td>One switch</td></tr>
+          <tr><td>“Not interested” and “Don’t recommend channel”</td><td>What appears in your recommendations</td><td>Search results and direct links</td><td>Clearing your feedback history</td></tr>
+          <tr><td>DNS lock (restrict.youtube.com) on router or computer</td><td>Restricted Mode on every device using that DNS</td><td>Phones on mobile data, other networks</td><td>Needs the router or administrator password</td></tr>
+          <tr><td>Supervised account or YouTube Kids</td><td>Content level set by the parent</td><td>Other accounts, signed-out browsing</td><td>Needs the parent’s Google account</td></tr>
+          <tr><td>Nogoon on a Mac or PC</td><td>Dedicated adult sites, SafeSearch on Google and Bing</td><td>YouTube itself, Reddit and X</td><td>No off switch in the app; manual system changes</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>How do I stop YouTube recommending suggestive videos?</h2>
+
+    <p>Recommendations follow what you watch, so one late-night click can reshape your home page for days. Clean it up deliberately:</p>
+    <ul>
+      <li>On a video or Short you do not want more of, open the menu (⋮) and choose <strong>Not interested</strong>, or <strong>Don’t recommend channel</strong> for the whole channel. YouTube explains both on its page about <a href="https://support.google.com/youtube/answer/6342839" rel="noopener">managing your recommendations</a>.</li>
+      <li>Remove videos you regret from your watch history, or pause watch history for a while, so they stop feeding the algorithm.</li>
+      <li>Watch Shorts with care: the feed is endless and moves fast, which makes it easy to drift. Some people simply avoid the Shorts tab.</li>
+    </ul>
+
+    <p>These steps change what YouTube shows you; they do not block anything. They are worth doing alongside Restricted Mode, not instead of it.</p>
+
+    <h2>Does Nogoon block adult content on YouTube?</h2>
+
+    <p>No, and it does not claim to. Nogoon is a free blocker for a Mac or Windows PC. With your administrator password it sets your computer’s DNS to CleanBrowsing’s adult filter, adds adult sites to the hosts file and forces SafeSearch on Google and Bing, in every browser including private windows. It does not change YouTube’s settings and does not block mixed sites like YouTube, Reddit or X. The useful pairing is Restricted Mode, ideally locked, for YouTube, and Nogoon for the adult websites a search or a link in a video description can lead to.</p>
+
+    <p class="action"><a href="https://nogoon.io" class="cta-btn">Block adult sites on your Mac or PC for free</a></p>
+
+    <p>Nogoon offers a 72-hour block that ends on its own, or an ongoing block with no scheduled end. The ongoing block has no off switch in the app: undoing it means changing system settings by hand. For your phone and home Wi-Fi as well, <a href="/method">The NoGoon Method</a> is a free guide to a long-term setup across a Mac, an iPhone and a home network.</p>
+
+    <h2>What if YouTube is where the habit starts?</h2>
+
+    <p>For many people YouTube is not where they meant to look; it is where scrolling became searching. Notice when it happens, such as in bed with a phone or late at night on a laptop, and change that situation first: keep YouTube off the phone at night, or watch on a TV in a shared room. Our guide on <a href="/blog/how-to-stop-watching-porn">how to stop watching porn</a> has more practical steps. If the habit is affecting your sleep, work or relationships, a therapist or your doctor can help.</p>
+
+    <div class="verdict">
+      <p><strong>Bottom line:</strong> Turn on Restricted Mode in every browser, app and TV you use, and clean up your recommendations. On its own it is one switch away, so lock it at the network with Google’s DNS method or a family DNS filter, and use supervised accounts for children. For the adult websites outside YouTube, Nogoon blocks them on a Mac or PC for free.</p>
+    </div>
+
+    <div class="trust-signal">
+      <strong>What Nogoon is not:</strong> it does not filter YouTube, Reddit or X, set up a phone or send reports to anyone. It is a free blocker for dedicated adult sites on one Mac or Windows PC.
+    </div>
+
+    <h2>Questions about blocking adult content on YouTube</h2>
+
+    <h3>Is there porn on YouTube?</h3>
+    <p>YouTube’s rules do not allow pornography or sexually explicit content, and it removes or age-restricts videos that break them. Suggestive videos, thumbnails and Shorts that stay inside the rules are common, which is what Restricted Mode and recommendation settings help with.</p>
+
+    <h3>How do I block 18+ content on YouTube?</h3>
+    <p>Turn on Restricted Mode in each browser and app you use. Age-restricted videos also stay hidden for signed-out viewers and for accounts under 18. To stop Restricted Mode from being turned off, enforce it with DNS on your router or computer.</p>
+
+    <h3>Can I lock Restricted Mode with a password?</h3>
+    <p>Not inside YouTube for your own adult account. The ways to lock it are a supervised child account managed through Family Link, or network enforcement with DNS, where the router or administrator password protects the setting.</p>
+
+    <h3>Does Restricted Mode work in incognito?</h3>
+    <p>Not if you set it in the app or browser menu: a private window starts without your settings. A DNS lock applies to private windows in browsers that use the system’s DNS. Our guide on <a href="/blog/do-porn-blockers-work-in-incognito">whether porn blockers work in incognito</a> explains why.</p>
+
+    <h3>Can I block specific YouTube channels?</h3>
+    <p>You can stop them appearing in recommendations with “Don’t recommend channel”. It does not stop the channel from showing up in search or opening from a link, so it is a cleanup tool rather than a block.</p>
+
+    <!-- ════════════════════════════════════════════════════
+         6. THE "SUCCESS PATH" FOOTER — Final Push
+         ════════════════════════════════════════════════════ -->
+    <div class="success-cta">
+      <h3>Block the adult sites outside YouTube</h3>
+      <p>Nogoon blocks adult sites on your Mac or Windows PC for free, in every browser, for 72 hours or ongoing. No account, no subscription.</p>
+      <a href="https://nogoon.io" class="cta-btn-primary">Get Nogoon Free</a>
+      <div class="method-cta">For Mac, iPhone and home Wi-Fi<br><a href="/method">The NoGoon Method <span aria-hidden="true">→</span></a></div>
+    </div>
+
+    <!-- ═══ RELATED (SEO keyword-rich interlinks) ═══ -->
+    <!-- funnel-links:start -->
+    <div class="related">
+      <h3>Related pages</h3>
+      <a href="/block-porn-from-yourself">Block porn from yourself</a>
+      <a href="/porn-blocker-dns">Porn-blocking DNS</a>
+      <a href="/porn-blocker">Porn blocker</a>
+    </div>
+    <!-- funnel-links:end -->
+    <div class="related">
+      <h3>Related articles</h3>
+      <a href="/blog/how-to-lock-safesearch">How to Lock SafeSearch on Google and Bing on Your Computer</a>
+      <a href="/blog/how-to-block-porn-on-reddit">How Do I Block Porn on Reddit? NSFW Settings and Limits</a>
+      <a href="/blog/how-to-block-porn-on-twitter-x">How Do I Block Porn on X (Twitter)? Settings and Limits</a>
+      <a href="/blog/cleanbrowsing-family-filter-setup">CleanBrowsing Family Filter: Set It Up on Mac and Windows</a>
+      <a href="/blog/how-to-block-porn-on-wifi-router">How to Block Porn on Your Wi-Fi Router (Every Device at Home)</a>
+    </div>
+      </div>
+    </div>
+  </article>
+  </main>
+
+  <footer id="footer">
+    <a class="footer-logo" href="/" aria-label="Nogoon home">
+      <img src="/logo.svg" alt="Nogoon" width="608" height="134" loading="lazy">
+    </a>
+    <div class="offer-links">
+      <a href="/method" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'method'})">The NoGoon Method</a>
+      <a href="mailto:support@nogoon.io" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'contact'})">Contact support</a>
+    </div>
+    <nav class="footer-dir" aria-label="nogoon pages">
+      <details open>
+        <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 3.5 5v6c0 5 4 9 8.5 11 4.5-2 8.5-6 8.5-11V5Z M8.5 11.5l2.4 2.4 4.7-5"/></svg>Block porn</summary>
+        <a href="/block-porn-permanently" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'block-porn-permanently'})">Can a block be permanent?</a>
+        <a href="/block-porn-from-yourself" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'block-porn-from-yourself'})">Block porn from yourself</a>
+        <a href="/porn-blocker" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'porn-blocker'})">Porn blocker</a>
+        <a href="/best-porn-blocker" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'best-porn-blocker'})">Best porn blocker</a>
+        <a href="/free-porn-blocker" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'free-porn-blocker'})">Free porn blocker</a>
+        <a href="/porn-blocker-without-subscription" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'porn-blocker-without-subscription'})">Blockers without a subscription</a>
+        <a href="/porn-blocker-you-cant-turn-off" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'porn-blocker-you-cant-turn-off'})">Blockers with pause and removal controls</a>
+        <a href="/remove-porn-forever" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'remove-porn-forever'})">Remove saved porn and filter sites</a>
+      </details>
+      <details open>
+        <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1M6 21h5m-2-4v4 M16 9h4a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z M17.6 18h.8"/></svg>Device guides</summary>
+        <a href="/porn-blocker-for-mac" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'porn-blocker-for-mac'})">Porn blocker for Mac</a>
+        <a href="/porn-blocker-for-windows" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'porn-blocker-for-windows'})">Porn blocker for Windows</a>
+        <a href="/block-porn-on-chrome" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'block-porn-on-chrome'})">Block porn on Chrome</a>
+        <a href="/block-porn-on-safari" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'block-porn-on-safari'})">Block porn on Safari</a>
+        <a href="/block-porn-on-firefox" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'block-porn-on-firefox'})">Block porn on Firefox</a>
+        <a href="/porn-blocker-dns" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'porn-blocker-dns'})">Porn-blocking DNS</a>
+        <a href="/porn-sites-block-list" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'porn-sites-block-list'})">Porn sites block list</a>
+      </details>
+      <details open>
+        <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 18h20M6 21h12m-6-18v4M5 6l2 2m12-2-2 2M2 12l2 1m18-1-2 1M6 18a6 6 0 0 1 12 0"/></svg>Quit porn</summary>
+        <a href="/how-to-stop-gooning" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'how-to-stop-gooning'})">How to stop gooning</a>
+        <a href="/stop-gooning" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'stop-gooning'})">Stop gooning</a>
+        <a href="/quit-porn" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'quit-porn'})">Quit porn</a>
+        <a href="/stop-masturbating" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'stop-masturbating'})">Stop masturbating to porn</a>
+        <a href="/nofap" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'nofap'})">NoFap</a>
+        <a href="/porn-addiction-test" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'porn-addiction-test'})">Am I addicted to porn?</a>
+        <a href="/effects-of-porn" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'effects-of-porn'})">Effects of porn</a>
+        <a href="/quit-porn-app" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'quit-porn-app'})">Quit-porn app</a>
+      </details>
+      <details open>
+        <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12.5 7.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM2 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1 M16 4a3.5 3.5 0 0 1 0 7m2 3a5 5 0 0 1 4 5v1"/></svg>Accountability</summary>
+        <a href="/covenant-eyes-alternative" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'covenant-eyes-alternative'})">Covenant Eyes alternative</a>
+        <a href="/accountable2you-alternative" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'accountable2you-alternative'})">Accountable2You alternative</a>
+        <a href="/ever-accountable-alternative" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'ever-accountable-alternative'})">Ever Accountable alternative</a>
+        <a href="/truple-alternative" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'truple-alternative'})">Truple alternative</a>
+        <a href="/accountability-app-alternative" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'accountability-app-alternative'})">Accountability app alternative</a>
+      </details>
+      <details open>
+        <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Other blockers</summary>
+        <a href="/blockerx-alternative" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'blockerx-alternative'})">BlockerX alternative</a>
+        <a href="/canopy-alternative" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'canopy-alternative'})">Canopy alternative</a>
+        <a href="/cold-turkey-alternative" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'cold-turkey-alternative'})">Cold Turkey alternative</a>
+        <a href="/blocksite-alternative" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'blocksite-alternative'})">BlockSite alternative</a>
+        <a href="/cleanbrowsing-alternative" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'cleanbrowsing-alternative'})">CleanBrowsing alternative</a>
+      </details>
+    </nav>
+    <div class="footer-base">
+      <small>&copy; 2026 Nogoon Technologies Inc. All&nbsp;rights&nbsp;reserved.</small>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="/session">1:1 setup</a>
+        <a href="/free">Free key</a>
+        <a href="/about" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'about'})">About</a>
+        <a href="/blog" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'blog'})">Blog</a>
+        <a href="/privacy.html" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'privacy'})">Privacy Policy</a>
+        <a href="/terms.html" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'terms'})">Terms of Service</a>
+      </nav>
+      <a href="#top" class="footer-up" aria-label="Back to top" onclick="if(typeof track==='function')track('nav_click',{location:'footer',label:'top'})"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 16V4m-6 6 6-6 6 6"/></svg></a>
+    </div>
+    <script defer src="/footer.js"></script>
+  </footer>
+</body>
+</html>
