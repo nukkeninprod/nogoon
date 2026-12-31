@@ -116,6 +116,7 @@ for (const file of otherPages) {
 const blog = {
   'how-much-porn-is-too-much': ['porn-addiction-test', 'quit-porn', 'effects-of-porn'],
   'wife-watches-porn-couples': ['quit-porn', 'porn-addiction-test', 'block-porn-from-yourself'],
+  'does-porn-lower-testosterone': ['quit-porn', 'effects-of-porn', 'stop-masturbating'],
   'porn-and-adhd-how-to-quit': ['quit-porn', 'porn-addiction-test', 'effects-of-porn'],
   'porn-guilt-how-to-quit': ['quit-porn', 'porn-addiction-test', 'effects-of-porn'],
   'porn-addiction-in-women': ['quit-porn', 'porn-addiction-test', 'effects-of-porn'],
