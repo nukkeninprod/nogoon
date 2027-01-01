@@ -736,6 +736,10 @@
     {
       "source": "/blog/does-masturbation-cause-hair-loss",
       "destination": "/blog/does-masturbation-cause-hair-loss.html"
+    },
+    {
+      "source": "/blog/does-masturbation-cause-acne",
+      "destination": "/blog/does-masturbation-cause-acne.html"
     }
   ],
   "headers": [
