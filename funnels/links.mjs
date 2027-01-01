@@ -114,6 +114,7 @@ for (const file of otherPages) {
 
 // ── Blog articles ───────────────────────────────────────────────────────────
 const blog = {
+  'porn-escalation-quit': ['quit-porn', 'effects-of-porn', 'porn-addiction-test'],
   'is-it-normal-to-masturbate-every-day': ['stop-masturbating', 'quit-porn', 'effects-of-porn'],
   'how-much-porn-is-too-much': ['porn-addiction-test', 'quit-porn', 'effects-of-porn'],
   'wife-watches-porn-couples': ['quit-porn', 'porn-addiction-test', 'block-porn-from-yourself'],
