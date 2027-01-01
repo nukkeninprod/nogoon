@@ -114,6 +114,7 @@ for (const file of otherPages) {
 
 // ── Blog articles ───────────────────────────────────────────────────────────
 const blog = {
+  'does-masturbation-cause-acne': ['stop-masturbating', 'effects-of-porn', 'quit-porn'],
   'does-masturbation-cause-hair-loss': ['stop-masturbating', 'effects-of-porn', 'quit-porn'],
   'porn-escalation-quit': ['quit-porn', 'effects-of-porn', 'porn-addiction-test'],
   'is-it-normal-to-masturbate-every-day': ['stop-masturbating', 'quit-porn', 'effects-of-porn'],
