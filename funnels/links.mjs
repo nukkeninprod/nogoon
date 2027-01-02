@@ -114,6 +114,7 @@ for (const file of otherPages) {
 
 // ── Blog articles ───────────────────────────────────────────────────────────
 const blog = {
+  'compulsive-sexual-behavior-disorder-addiction': ['porn-addiction-test', 'quit-porn', 'effects-of-porn'],
   'does-masturbation-cause-acne': ['stop-masturbating', 'effects-of-porn', 'quit-porn'],
   'does-masturbation-cause-hair-loss': ['stop-masturbating', 'effects-of-porn', 'quit-porn'],
   'porn-escalation-quit': ['quit-porn', 'effects-of-porn', 'porn-addiction-test'],

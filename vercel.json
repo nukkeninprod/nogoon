@@ -740,6 +740,10 @@
     {
       "source": "/blog/does-masturbation-cause-acne",
       "destination": "/blog/does-masturbation-cause-acne.html"
+    },
+    {
+      "source": "/blog/compulsive-sexual-behavior-disorder-addiction",
+      "destination": "/blog/compulsive-sexual-behavior-disorder-addiction.html"
     }
   ],
   "headers": [
