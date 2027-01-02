@@ -115,6 +115,7 @@ for (const file of otherPages) {
 // ── Blog articles ───────────────────────────────────────────────────────────
 const blog = {
   'is-edging-bad-for-you': ['how-to-stop-gooning', 'stop-masturbating', 'effects-of-porn'],
+  'does-masturbation-affect-muscle-growth': ['stop-masturbating', 'nofap', 'effects-of-porn'],
   'porn-addiction-support-groups-quit': ['quit-porn', 'porn-addiction-test', 'quit-porn-app'],
   'compulsive-sexual-behavior-disorder-addiction': ['porn-addiction-test', 'quit-porn', 'effects-of-porn'],
   'does-masturbation-cause-acne': ['stop-masturbating', 'effects-of-porn', 'quit-porn'],
